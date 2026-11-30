@@ -13,41 +13,12 @@
 				"page": 0
 			},
 			{
-				"product_id": "tranquilizer_a",
-				"item": "tranquilizer_a",
-				"count": 1,
-				"price": 5,
-				"stock": 10,
-				"slot": 1,
-				"page": 0
-			},
-			{
 				"product_id": "chocolate_bar_a",
 				"item": "chocolate_bar_a",
 				"count": 1,
-				"price": 10,
-				"stock": 20,
-				"slot": 2,
-				"page": 0,
-				"required_flag": "story_first_enter_swimming_pool_hallway_01_done"
-			},
-			{
-				"product_id": "tranquilizer_b",
-				"item": "tranquilizer_b",
-				"count": 1,
-				"price": 10,
-				"stock": 10,
-				"slot": 3,
-				"page": 0,
-				"required_flag": "story_first_enter_swimming_pool_hallway_01_done"
-			},
-			{
-				"product_id": "tranquilizer_c",
-				"item": "tranquilizer_c",
-				"count": 1,
-				"price": 20,
-				"stock": 10,
-				"slot": 4,
+				"price": 15,
+				"stock": 5,
+				"slot": 1,
 				"page": 0,
 				"required_flag": "story_first_enter_swimming_pool_hallway_01_done"
 			},
@@ -55,11 +26,50 @@
 				"product_id": "tuna_can_a",
 				"item": "tuna_can_a",
 				"count": 1,
-				"price": 25,
+				"price": 30,
+				"stock": 5,
+				"slot": 2,
+				"page": 0,
+				"required_flag": "story_first_enter_broadcasting_room_02_after_grail_filled_unknown_hall_03_done"
+			},
+			{
+				"product_id": "tranquilizer_a",
+				"item": "tranquilizer_a",
+				"count": 1,
+				"price": 5,
+				"stock": 5,
+				"slot": 3,
+				"page": 0
+			},
+			{
+				"product_id": "tranquilizer_b",
+				"item": "tranquilizer_b",
+				"count": 1,
+				"price": 20,
+				"stock": 5,
+				"slot": 4,
+				"page": 0,
+				"required_flag": "story_first_enter_swimming_pool_hallway_01_done"
+			},
+			{
+				"product_id": "tranquilizer_c",
+				"item": "tranquilizer_c",
+				"count": 1,
+				"price": 30,
 				"stock": 5,
 				"slot": 5,
 				"page": 0,
-				"required_flag": "story_first_enter_broadcasting_room_02_after_grail_filled_unknown_hall_03_done"
+				"required_flag": "story_first_enter_swimming_pool_hallway_01_done"
+			},
+			{
+				"product_id": "bag_big",
+				"item": "bag_big",
+				"count": 1,
+				"price": 200,
+				"stock": 1,
+				"slot": 12,
+				"page": 0,
+				"hide_if_flag": "bag_big_upgraded"
 			},
 			{
 				"product_id": "razor",
@@ -67,26 +77,17 @@
 				"count": 1,
 				"price": 50,
 				"stock": 1,
-				"slot": 9,
-				"page": 0
+				"slot": 0,
+				"page": 1
 			},
 			{
 				"product_id": "cutter_knife",
 				"item": "cutter_knife",
 				"count": 1,
-				"price": 100,
+				"price": 80,
 				"stock": 1,
-				"slot": 6,
-				"page": 0
-			},
-			{
-				"product_id": "iron_skewer",
-				"item": "iron_skewer",
-				"count": 1,
-				"price": 200,
-				"stock": 1,
-				"slot": 8,
-				"page": 0
+				"slot": 1,
+				"page": 1
 			},
 			{
 				"product_id": "knife",
@@ -94,16 +95,25 @@
 				"count": 1,
 				"price": 150,
 				"stock": 1,
-				"slot": 10,
-				"page": 0
+				"slot": 3,
+				"page": 1
 			},
 			{
 				"product_id": "axe",
 				"item": "axe",
 				"count": 1,
-				"price": 180,
+				"price": 200,
 				"stock": 1,
-				"slot": 0,
+				"slot": 4,
+				"page": 1
+			},
+			{
+				"product_id": "iron_skewer",
+				"item": "iron_skewer",
+				"count": 1,
+				"price": 300,
+				"stock": 1,
+				"slot": 5,
 				"page": 1
 			},
 			{
@@ -112,8 +122,8 @@
 				"count": 1,
 				"price": 300,
 				"stock": 1,
-				"slot": 1,
-				"page": 1
+				"slot": 0,
+				"page": 2
 			},
 			{
 				"product_id": "old_water_ball",
@@ -122,7 +132,7 @@
 				"price": 50,
 				"stock": 1,
 				"slot": 0,
-				"page": 2
+				"page": 3
 			},
 			{
 				"product_id": "old_abacus",
@@ -131,7 +141,7 @@
 				"price": 50,
 				"stock": 1,
 				"slot": 1,
-				"page": 2
+				"page": 3
 			},
 			{
 				"product_id": "dice_relic",
@@ -140,7 +150,7 @@
 				"price": 60,
 				"stock": 1,
 				"slot": 2,
-				"page": 2
+				"page": 3
 			},
 			{
 				"product_id": "cube_relic",
@@ -149,7 +159,7 @@
 				"price": 60,
 				"stock": 1,
 				"slot": 3,
-				"page": 2
+				"page": 3
 			},
 			{
 				"product_id": "torn_eyepatch",
@@ -158,7 +168,7 @@
 				"price": 80,
 				"stock": 1,
 				"slot": 4,
-				"page": 2
+				"page": 3
 			},
 			{
 				"product_id": "broken_headset_relic",
@@ -167,7 +177,7 @@
 				"price": 80,
 				"stock": 1,
 				"slot": 5,
-				"page": 2
+				"page": 3
 			},
 			{
 				"product_id": "music_box_relic",
@@ -176,7 +186,7 @@
 				"price": 100,
 				"stock": 1,
 				"slot": 6,
-				"page": 2
+				"page": 3
 			},
 			{
 				"product_id": "teddy_bear_relic",
@@ -185,7 +195,7 @@
 				"price": 100,
 				"stock": 1,
 				"slot": 7,
-				"page": 2
+				"page": 3
 			},
 			{
 				"product_id": "character_figure_relic",
@@ -194,7 +204,7 @@
 				"price": 100,
 				"stock": 1,
 				"slot": 8,
-				"page": 2
+				"page": 3
 			},
 			{
 				"product_id": "cross_relic",
@@ -203,7 +213,7 @@
 				"price": 150,
 				"stock": 1,
 				"slot": 9,
-				"page": 2
+				"page": 3
 			},
 			{
 				"product_id": "holy_grail_relic",
@@ -212,7 +222,7 @@
 				"price": 200,
 				"stock": 1,
 				"slot": 10,
-				"page": 2
+				"page": 3
 			},
 			{
 				"product_id": "sneakers_fetish",
@@ -221,7 +231,7 @@
 				"price": 80,
 				"stock": 1,
 				"slot": 0,
-				"page": 3
+				"page": 4
 			},
 			{
 				"product_id": "dumbbell_fetish",
@@ -230,7 +240,7 @@
 				"price": 80,
 				"stock": 1,
 				"slot": 1,
-				"page": 3
+				"page": 4
 			},
 			{
 				"product_id": "sandbag_fetish",
@@ -239,7 +249,7 @@
 				"price": 80,
 				"stock": 1,
 				"slot": 2,
-				"page": 3
+				"page": 4
 			},
 			{
 				"product_id": "bible_fetish",
@@ -248,7 +258,7 @@
 				"price": 150,
 				"stock": 1,
 				"slot": 3,
-				"page": 3
+				"page": 4
 			},
 			{
 				"product_id": "metal_syringe",
@@ -257,7 +267,7 @@
 				"price": 150,
 				"stock": 1,
 				"slot": 4,
-				"page": 3
+				"page": 4
 			},
 			{
 				"product_id": "rosary_fetish",
@@ -266,7 +276,7 @@
 				"price": 150,
 				"stock": 1,
 				"slot": 5,
-				"page": 3
+				"page": 4
 			},
 			{
 				"product_id": "lung_model_fetish",
@@ -275,7 +285,7 @@
 				"price": 180,
 				"stock": 1,
 				"slot": 6,
-				"page": 3
+				"page": 4
 			},
 			{
 				"product_id": "first_aid_box_fetish",
@@ -284,7 +294,7 @@
 				"price": 180,
 				"stock": 1,
 				"slot": 7,
-				"page": 3
+				"page": 4
 			},
 			{
 				"product_id": "classic_camera_fetish",
@@ -293,7 +303,7 @@
 				"price": 180,
 				"stock": 1,
 				"slot": 8,
-				"page": 3
+				"page": 4
 			},
 			{
 				"product_id": "hourglass_fetish",
@@ -302,7 +312,7 @@
 				"price": 250,
 				"stock": 1,
 				"slot": 9,
-				"page": 3
+				"page": 4
 			},
 			{
 				"product_id": "hand_bone_fetish",
@@ -311,7 +321,7 @@
 				"price": 250,
 				"stock": 1,
 				"slot": 10,
-				"page": 3
+				"page": 4
 			},
 			{
 				"product_id": "skull_model_fetish",
@@ -320,7 +330,7 @@
 				"price": 250,
 				"stock": 1,
 				"slot": 11,
-				"page": 3
+				"page": 4
 			},
 			{
 				"product_id": "small_frame_fetish",
@@ -329,7 +339,7 @@
 				"price": 250,
 				"stock": 1,
 				"slot": 12,
-				"page": 3
+				"page": 4
 			},
 			{
 				"product_id": "hand_candlestick_fetish",
@@ -338,7 +348,7 @@
 				"price": 350,
 				"stock": 1,
 				"slot": 13,
-				"page": 3
+				"page": 4
 			},
 			{
 				"product_id": "brain_model_fetish",
@@ -347,7 +357,7 @@
 				"price": 350,
 				"stock": 1,
 				"slot": 14,
-				"page": 3
+				"page": 4
 			},
 			{
 				"product_id": "heart_model_fetish",
@@ -356,7 +366,7 @@
 				"price": 500,
 				"stock": 1,
 				"slot": 15,
-				"page": 3
+				"page": 4
 			}
 		]
 	}

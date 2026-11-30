@@ -675,7 +675,7 @@
 			},
 			{
 				"type": "bgm",
-				"path": "res://sounds/bgm2.mp3",
+				"path": "res://sounds/school.mp3",
 				"volume_db": -5,
 				"loop": true
 			},
@@ -706,7 +706,7 @@
 			},
 			{
 				"type": "bgm",
-				"path": "res://sounds/bgm2.mp3",
+				"path": "res://sounds/school.mp3",
 				"volume_db": -5,
 				"loop": true
 			},
@@ -1185,7 +1185,7 @@
 			},
 			{
 				"type": "bgm",
-				"path": "res://sounds/bgm2.mp3",
+				"path": "res://sounds/school.mp3",
 				"volume_db": -5,
 				"loop": true
 			},
@@ -1596,7 +1596,7 @@
 			},
 			{
 				"type": "bgm",
-				"path": "res://sounds/bgm2.mp3",
+				"path": "res://sounds/school.mp3",
 				"volume_db": -5,
 				"loop": true
 			},
@@ -1835,7 +1835,7 @@
 			},
 			{
 				"type": "bgm",
-				"path": "res://sounds/bgm2.mp3",
+				"path": "res://sounds/school.mp3",
 				"volume_db": -5,
 				"loop": true
 			},
@@ -2169,7 +2169,7 @@
 			},
 			{
 				"type": "bgm",
-				"path": "res://sounds/bgm2.mp3",
+				"path": "res://sounds/school.mp3",
 				"volume_db": -5,
 				"loop": true
 			},
@@ -2703,7 +2703,7 @@
 			},
 			{
 				"type": "bgm",
-				"path": "res://sounds/bgm2.mp3",
+				"path": "res://sounds/school.mp3",
 				"volume_db": -5,
 				"loop": true
 			},
@@ -3983,7 +3983,7 @@
 			},
 			{
 				"type": "bgm",
-				"path": "res://sounds/bgm2.mp3",
+				"path": "res://sounds/school.mp3",
 				"volume_db": -5,
 				"loop": true
 			},
@@ -4652,7 +4652,7 @@
 			},
 			{
 				"type": "bgm",
-				"path": "res://sounds/bgm2.mp3",
+				"path": "res://sounds/school.mp3",
 				"volume_db": -5,
 				"loop": true
 			},
@@ -5076,7 +5076,7 @@
 			},
 			{
 				"type": "bgm",
-				"path": "res://sounds/bgm2.mp3",
+				"path": "res://sounds/school.mp3",
 				"volume_db": -5,
 				"loop": true
 			},
@@ -6609,7 +6609,7 @@
 			},
 			{
 				"type": "bgm",
-				"path": "res://sounds/bgm2.mp3",
+				"path": "res://sounds/school.mp3",
 				"volume_db": -5,
 				"loop": true
 			},
@@ -14883,7 +14883,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "자세히 보니 아무런 스피커도 달려있지 않았고 오직 카메라만 있었다."
+				"text": "자세히 살펴보니 아무런 스피커도 달려있지 않았고 오직 카메라만 있었다."
 			},
 			{
 				"type": "story_dialogue",
@@ -17277,7 +17277,7 @@
 			},
 			{
 				"type": "background",
-				"path": "res://imgs/backgrounds/dark_forest_cave_outside_03.png"
+				"path": "res://imgs/backgrounds/dark_forest_cave_07.png"
 			},
 			{
 				"type": "stop_bgm"
@@ -17357,24 +17357,12 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "가까워질수록 빛은 조금씩 선명해졌다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "동굴 천장 어딘가에 벌어진 작은 틈 사이로 희미한 빛줄기가 내려오고 있었다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "그 아래만큼은 어둠이 완전히 물러나 있었다."
-			},
-			{
-				"type": "story_dialogue",
 				"name": "나",
 				"text": "조금만..."
 			},
 			{
 				"type": "story_dialogue",
-				"text": "빛 아래까지 도착하자 긴장이 풀린 탓인지 갑자기 다리에서 힘이 빠졌다."
+				"text": "갑자기 다리에서 힘이 빠졌다."
 			},
 			{
 				"type": "story_dialogue",
@@ -17405,10 +17393,6 @@
 				"text": "시야가 흐려졌다."
 			},
 			{
-				"type": "story_dialogue",
-				"text": "눈앞에 내려오던 빛이 천천히 번져갔다."
-			},
-			{
 				"type": "screen_color",
 				"color": "#000000",
 				"alpha": 1.0,
@@ -17432,7 +17416,7 @@
 			},
 			{
 				"type": "change_room",
-				"room": "dark_forest_cave_10"
+				"room": "dark_forest_cave_08"
 			},
 			{
 				"type": "show_game_ui"
@@ -17445,6 +17429,12 @@
 			{
 				"type": "flag",
 				"flag": "story_first_enter_dark_forest_room_21_02_done"
+			},
+			{
+				"type": "auto_save",
+				"slot": 1,
+				"show_message": false,
+				"play_sound": true
 			}
 		]
 	}

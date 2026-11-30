@@ -75,17 +75,40 @@ signal inventory_arrange_closed(closing_mode)
 
 @onready var battle_loading_label = $BattleLoadingLabel
 
+@onready var inventory_background = $InventoryUI/InventoryBackground
+
 # ============================================================
-# 상점 / 창고 인벤토리 정리 UI 리소스
-# Inspector에서 각각 대응되는 PNG 파일을 연결한다.
+# 인벤토리 / 상점 / 창고 UI 리소스
 # ============================================================
+
 @export_group("상점 / 창고 UI 배경")
 
-@export var shop_background_4x4: Texture2D
-@export var shop_background_4x5: Texture2D
+@export var shop_background_4x4: Texture2D = preload("res://imgs/ui/상점_4x4_1920x1080.png")
+@export var shop_background_4x5: Texture2D = preload("res://imgs/ui/상점_4x5_1920x1080.png")
 
-@export var storage_background_4x4: Texture2D
-@export var storage_background_4x5: Texture2D
+@export var storage_background_4x4: Texture2D = preload("res://imgs/ui/창고_4x4_1920x1080.png")
+@export var storage_background_4x5: Texture2D = preload("res://imgs/ui/창고_4x5_1920x1080.png")
+
+# 일반 인벤토리 배경
+const INVENTORY_BACKGROUND_4X4 = preload("res://imgs/ui/인벤토리_4x4_1920x1080.png")
+const INVENTORY_BACKGROUND_4X5 = preload("res://imgs/ui/인벤토리_4x5_1920x1080.png")
+
+# 전리품 정리 화면 배경
+const ARRANGE_LOOT_BACKGROUND_4X4 = preload("res://imgs/ui/인벤토리_정리_4x4_1920x1080.png")
+const ARRANGE_LOOT_BACKGROUND_4X5 = preload("res://imgs/ui/인벤토리_정리_4x5_1920x1080.png")
+
+# 가방 버튼 이미지
+const BAG_BUTTON_TEXTURE = preload("res://imgs/ui/bag200x300.png")
+const BAG_BIG_BUTTON_TEXTURE = preload("res://imgs/ui/bag_big200x300.png")
+
+# 가방 업그레이드 설정
+const BAG_UPGRADE_ITEM_ID = "bag_big"
+const BAG_UPGRADE_FLAG = "bag_big_upgraded"
+const INVENTORY_DEFAULT_ROWS = 4
+const INVENTORY_UPGRADED_ROWS = 5
+
+# 가방 구매 전용 암전 오버레이 (연출 중 입력 차단에도 사용)
+var bag_upgrade_fade: ColorRect = null
 
 # 일반 변수 모음
 var arrow_time = 0.0
@@ -424,7 +447,7 @@ const SHOP_PURCHASE_SOUND_PATH = "res://sounds/coin.mp3"
 const SHOP_PURCHASE_FAIL_SOUND_PATH = "res://sounds/fail.mp3"
 
 # 탐색 화면 기본 BGM
-const DEFAULT_ROOM_BGM_PATH = "res://sounds/bgm2.mp3"
+const DEFAULT_ROOM_BGM_PATH = "res://sounds/school.mp3"
 const DEFAULT_ROOM_BGM_VOLUME_DB = -5.0
 
 # 랜덤 인카운터 선택지에서 도주 선택지가 등장할 기본 확률
@@ -510,6 +533,10 @@ func _process(delta):
 	# 이 함수도 멈춰 Pause 시간은 자동으로 제외된다.
 	if is_play_time_tracking:
 		total_play_time_seconds += delta
+
+	# 가방 구매 암전 중에는 키보드/드래그 등의 일반 조작 차단
+	if bag_upgrade_fade != null:
+		return
 		
 	update_room_idle_motion(delta)
 	update_room_ambient_overlay_animation(delta)
@@ -1033,6 +1060,9 @@ func _ready():
 	
 	# 기존 전리품 정리 화면 배경 보관
 	arrange_loot_background_texture = arrange_background.texture
+	
+	# 기본 가방 상태 적용
+	apply_bag_upgrade_state()
 
 	# 게임 시작 시 UI 레이어 순서를 초기화하는 함수
 	setup_initial_z_index()
@@ -1736,6 +1766,11 @@ func get_debug_start_item_ids():
 			return []
 # 디버그 입력 처리 함수
 func _input(event):
+	# 가방 구매 암전 중에는 GUI 및 디버그 입력도 차단
+	if bag_upgrade_fade != null:
+		get_viewport().set_input_as_handled()
+		return
+
 	if not OS.is_debug_build():
 		return
 
@@ -9290,23 +9325,34 @@ func update_arrange_left_page_controls():
 
 # 현재 인벤토리 행 수에 맞는 정리 화면 배경 반환
 func get_arrange_background_texture():
-	var target_texture: Texture2D = arrange_loot_background_texture
+	var is_upgraded = inventory_rows == INVENTORY_UPGRADED_ROWS
+	var target_texture: Texture2D = null
 
-	if inventory_arrange_mode == ARRANGE_MODE_STORAGE:
-		if inventory_rows >= 5:
-			target_texture = storage_background_4x5
-		else:
-			target_texture = storage_background_4x4
+	match inventory_arrange_mode:
+		ARRANGE_MODE_STORAGE:
+			if is_upgraded:
+				target_texture = storage_background_4x5
+			else:
+				target_texture = storage_background_4x4
 
-	elif inventory_arrange_mode == ARRANGE_MODE_SHOP:
-		if inventory_rows >= 5:
-			target_texture = shop_background_4x5
-		else:
-			target_texture = shop_background_4x4
+		ARRANGE_MODE_SHOP:
+			if is_upgraded:
+				target_texture = shop_background_4x5
+			else:
+				target_texture = shop_background_4x4
 
-	# Inspector에 이미지가 비어 있어도 기존 전리품 배경으로 안전하게 처리
+		_:
+			if is_upgraded:
+				target_texture = ARRANGE_LOOT_BACKGROUND_4X5
+			else:
+				target_texture = ARRANGE_LOOT_BACKGROUND_4X4
+
+	# 배경 리소스가 없는 경우 안전 처리
 	if target_texture == null:
-		target_texture = arrange_loot_background_texture
+		if is_upgraded:
+			target_texture = ARRANGE_LOOT_BACKGROUND_4X5
+		else:
+			target_texture = ARRANGE_LOOT_BACKGROUND_4X4
 
 	return target_texture
 # 현재 모드에 맞는 배경과 오른쪽 가방 크기 적용
@@ -9417,6 +9463,48 @@ func should_show_shop_product(product):
 			return false
 
 	return true
+# 가방 업그레이드 상태 적용
+func apply_bag_upgrade_state():
+	if has_flag(BAG_UPGRADE_FLAG):
+		# 대용량 가방 적용
+		inventory_rows = INVENTORY_UPGRADED_ROWS
+
+		bag_button.texture_normal = BAG_BIG_BUTTON_TEXTURE
+		inventory_background.texture = INVENTORY_BACKGROUND_4X5
+
+	else:
+		# 기본 가방 적용
+		inventory_rows = INVENTORY_DEFAULT_ROWS
+
+		bag_button.texture_normal = BAG_BUTTON_TEXTURE
+		inventory_background.texture = INVENTORY_BACKGROUND_4X4
+
+	# 정리 화면 오른쪽 가방 행 수 동기화
+	arrange_right_rows = inventory_rows
+
+	# 상점 / 창고 / 전리품 화면 배경 갱신
+	apply_arrange_mode_visuals()
+
+# 가방 구매 직전 화면을 즉시 암전시킨다.
+func begin_bag_upgrade_fade():
+	bag_upgrade_fade = ColorRect.new()
+	bag_upgrade_fade.name = "BagUpgradeFade"
+	bag_upgrade_fade.color = Color.BLACK
+	bag_upgrade_fade.mouse_filter = Control.MOUSE_FILTER_STOP
+	bag_upgrade_fade.z_index = 4096
+
+	add_child(bag_upgrade_fade)
+	bag_upgrade_fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+# 배경 및 아이템 UI 갱신 후 화면을 서서히 밝힌다.
+func end_bag_upgrade_fade():
+	var tween = create_tween()
+	tween.tween_interval(0.15)
+	tween.tween_property(bag_upgrade_fade, "color:a", 0.0, 0.65)
+	tween.finished.connect(func():
+		bag_upgrade_fade.queue_free()
+		bag_upgrade_fade = null
+	)
 
 # ============================================================
 # 상점 재고 상태 / 상품 목록 처리
@@ -9723,6 +9811,9 @@ func append_shop_purchase_message(message, color):
 		arrange_selected_item_text.text += "\n" + message
 # 상점 상품 구매 실행
 func try_buy_shop_product(shop_item):
+	if bag_upgrade_fade != null:
+		return
+
 	if inventory_arrange_mode != ARRANGE_MODE_SHOP:
 		return
 
@@ -9739,6 +9830,15 @@ func try_buy_shop_product(shop_item):
 	var stock = int(shop_item.get("shop_stock", -1))
 
 	if item_id == "" or product_id == "":
+		return
+
+	var is_bag_upgrade = item_id == BAG_UPGRADE_ITEM_ID
+
+	if is_bag_upgrade and has_flag(BAG_UPGRADE_FLAG):
+		append_shop_purchase_message(
+			"이미 대용량 가방을 가지고 있다.",
+			"#ff7777"
+		)
 		return
 
 	# 혹시 화면 갱신 직전 품절된 경우 안전 처리
@@ -9773,7 +9873,7 @@ func try_buy_shop_product(shop_item):
 		append_shop_purchase_message("결제 처리에 실패했다.", "#ff7777")
 		return
 
-	if not can_add_item_to_item_list(test_inventory, item_id, product_count):
+	if not is_bag_upgrade and not can_add_item_to_item_list(test_inventory, item_id, product_count):
 		var item_data = get_item_data_by_id(item_id)
 
 		if not bool(item_data.get("stackable", false)) and has_item(item_id):
@@ -9800,13 +9900,19 @@ func try_buy_shop_product(shop_item):
 		append_shop_purchase_message("결제 처리에 실패했다.", "#ff7777")
 		return
 
-	# 실제 아이템 지급
-	if not add_item_to_item_list(inventory, item_id, product_count):
-		# 이론상 여기까지 오지 않지만, 문제가 생기면 코인을 복구한다.
-		add_item_to_item_list(inventory, currency_item_id, removed_count)
+	# 실제 아이템 지급 또는 가방 업그레이드
+	if is_bag_upgrade:
+		begin_bag_upgrade_fade()
+		set_flag(BAG_UPGRADE_FLAG)
+		apply_bag_upgrade_state()
 
-		append_shop_purchase_message("구매 처리에 실패했다.", "#ff7777")
-		return
+		print("대용량 가방으로 업그레이드 완료.")
+	else:
+		if not add_item_to_item_list(inventory, item_id, product_count):
+			add_item_to_item_list(inventory, currency_item_id, removed_count)
+
+			append_shop_purchase_message("구매 처리에 실패했다.", "#ff7777")
+			return
 
 	# 유한 재고만 1 감소
 	if stock > 0:
@@ -9842,6 +9948,10 @@ func try_buy_shop_product(shop_item):
 	update_inventory_ui()
 	update_equipped_weapon_ui()
 	update_player_status_ui()
+
+	# 구매 및 UI 갱신이 모두 완료된 뒤 암전을 해제한다.
+	if is_bag_upgrade:
+		end_bag_upgrade_fade()
 # shops.json 상품 목록을 정리 UI 왼쪽 표시용 목록으로 변환
 func make_shop_display_items(shop_id):
 	var shop_data = get_shop_data_by_id(shop_id, false)
@@ -12586,6 +12696,9 @@ func load_game(slot_index):
 		shop_states = {}
 
 	current_shop_id = ""
+
+	# 저장된 가방 업그레이드 상태 복원
+	apply_bag_upgrade_state()
 
 	restore_equipped_weapon(player_data.get("equipped_weapon_slot", -1))
 

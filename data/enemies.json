@@ -7147,12 +7147,12 @@
 			},
 			{
 				"item": "torn_eyepatch",
-				"chance": 2,
+				"chance": 1,
 				"count": 1
 			},
 			{
 				"item": "teddy_bear_relic",
-				"chance": 2,
+				"chance": 1,
 				"count": 1
 			}
 		],

@@ -613,6 +613,15 @@
 		"stackable": true,
 		"max_stack": 3
 	},
+	"bag_big": {
+		"name": "대용량 가방",
+		"description": "아이템 소지 가능 공간이 한 줄 늘어난다.",
+		"image": "res://imgs/items/bag_big360x360.png",
+		"width": 2,
+		"height": 2,
+		"type": "etc",
+		"stackable": false
+	},
 	"old_water_ball": {
 		"name": "오래된 워터볼",
 		"description": "흐릿한 물속에 무언가가 흔들리고 있다.소지시 장착한 무기의 최소 공격력이 3 증가한다.",

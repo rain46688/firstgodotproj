@@ -10503,7 +10503,9 @@
 									"classroom_12_coin_payment_01_done",
 									"classroom_12_coin_payment_02_done",
 									"dark_forest_river_01_coin_payment_01_done",
-									"dark_forest_river_01_coin_payment_02_done"
+									"dark_forest_river_01_coin_payment_02_done",
+									"dark_forest_room_12_coin_payment_01_done",
+									"dark_forest_room_12_coin_payment_02_done"
 								],
 								"required_flag_missing": [
 									"got_holy_sword_albus_room_01"
@@ -10545,19 +10547,19 @@
 										"type": "portrait",
 										"character": "albus",
 										"emotion": "normal",
-										"text": "하찮은 존재가 내 눈을 죽이다니."
+										"text": "내 눈을 죽이다니."
 									},
 									{
 										"type": "portrait",
 										"character": "albus",
 										"emotion": "angry",
-										"text": "썩 꺼져라."
+										"text": "썩 꺼져라!"
 									},
 									{
 										"type": "portrait",
 										"character": "albus",
 										"emotion": "angry",
-										"text": "이 불경한 자가!!!"
+										"text": "이 불경한!"
 									}
 								]
 							}
@@ -10565,11 +10567,26 @@
 						"default_events": [
 							{
 								"type": "text",
-								"text": "눈앞의 존재가 당신을 내려다보고 있다."
+								"text": "눈앞의 거대한 존재가 당신을 내려다보고 있다."
 							},
 							{
 								"type": "choices",
 								"choices": [
+									{
+										"text": "거래를 한다.",
+										"events": [
+											{
+												"type": "portrait",
+												"character": "albus",
+												"emotion": "normal",
+												"text": "원하는 걸 말해라."
+											},
+											{
+												"type": "open_shop",
+												"shop_id": "albus_shop_01"
+											}
+										]
+									},
 									{
 										"text": "이야기를 한다.",
 										"events": [
@@ -11043,6 +11060,35 @@
 																"text": "금화나 더 모아 와라."
 															}
 														]
+													},
+													{
+														"required_flag": [
+															"story_first_grail_filled_unknown_hall_05_done"
+														],
+														"required_flag_missing": [
+															"story_first_grail_filled_unknown_hall_06_done"
+														],
+														"events": [
+															{
+																"type": "portrait",
+																"character": "albus",
+																"emotion": "expressionless",
+																"text": "세 번째 잔까지 채웠군."
+															}
+														]
+													},
+													{
+														"required_flag": [
+															"story_first_grail_filled_unknown_hall_06_done"
+														],
+														"events": [
+															{
+																"type": "portrait",
+																"character": "albus",
+																"emotion": "expressionless",
+																"text": "모든 잔을 채웠군."
+															}
+														]
 													}
 												],
 												"default_events": [
@@ -11075,21 +11121,6 @@
 														"text": "진짜 재수 없네요."
 													}
 												]
-											}
-										]
-									},
-									{
-										"text": "거래를 한다.",
-										"events": [
-											{
-												"type": "portrait",
-												"character": "albus",
-												"emotion": "normal",
-												"text": "원하는 걸 말해라."
-											},
-											{
-												"type": "open_shop",
-												"shop_id": "albus_shop_01"
 											}
 										]
 									},
@@ -11710,7 +11741,7 @@
 					},
 					{
 						"type": "text",
-						"text": "자세히 들여다보니 기묘하게도 바닥이 막혀있는 것 같다."
+						"text": "자세히 살펴보니 기묘하게도 바닥이 막혀있는 것 같다."
 					}
 				]
 			},
@@ -16261,7 +16292,7 @@
 					},
 					{
 						"type": "text",
-						"text": "자세히 보니 손잡이 부분이 안쪽에서 용접되어 있다."
+						"text": "자세히 살펴보니 손잡이 부분이 안쪽에서 용접되어 있다."
 					}
 				]
 			},
@@ -20293,7 +20324,7 @@
 					},
 					{
 						"type": "text",
-						"text": "자세히 보니 파라솔 안쪽에 무언가 적혀있다."
+						"text": "자세히 살펴보니 파라솔 안쪽에 무언가 적혀있다."
 					},
 					{
 						"type": "text",
@@ -27961,7 +27992,7 @@
 			"loop": true
 		},
 		"bgm": {
-			"path": "res://sounds/bgm2.mp3",
+			"path": "res://sounds/water_drops.mp3",
 			"volume_db": 0.0,
 			"loop": true
 		},
@@ -28087,7 +28118,7 @@
 			"loop": true
 		},
 		"bgm": {
-			"path": "res://sounds/bgm2.mp3",
+			"path": "res://sounds/water_drops.mp3",
 			"volume_db": 0.0,
 			"loop": true
 		},
@@ -28534,7 +28565,7 @@
 			"loop": true
 		},
 		"bgm": {
-			"path": "res://sounds/bgm2.mp3",
+			"path": "res://sounds/water_drops.mp3",
 			"volume_db": 0.0,
 			"loop": true
 		},
@@ -28660,7 +28691,7 @@
 			"loop": true
 		},
 		"bgm": {
-			"path": "res://sounds/bgm2.mp3",
+			"path": "res://sounds/water_drops.mp3",
 			"volume_db": 0.0,
 			"loop": true
 		},
@@ -29088,7 +29119,7 @@
 			"loop": true
 		},
 		"bgm": {
-			"path": "res://sounds/bgm2.mp3",
+			"path": "res://sounds/water_drops.mp3",
 			"volume_db": 0.0,
 			"loop": true
 		},
@@ -29244,7 +29275,7 @@
 			"loop": true
 		},
 		"bgm": {
-			"path": "res://sounds/bgm2.mp3",
+			"path": "res://sounds/water_drops.mp3",
 			"volume_db": 0.0,
 			"loop": true
 		},
@@ -30224,7 +30255,7 @@
 					571.0
 				],
 				"required_flag": "opened_swimming_pool_huge_hall_door_01",
-				"required_flag_missing": "dark_forest_river_01_forest_key_a_done",
+				"required_flag_missing": "got_forest_key_a_dark_forest_river_01",
 				"events": [
 					{
 						"type": "text",
@@ -30285,7 +30316,7 @@
 											},
 											{
 												"type": "flag",
-												"flag": "dark_forest_river_01_forest_key_a_done"
+												"flag": "got_forest_key_a_dark_forest_river_01"
 											}
 										]
 									}
@@ -30359,7 +30390,7 @@
 															},
 															{
 																"type": "flag",
-																"flag": "dark_forest_river_01_forest_key_a_done"
+																"flag": "got_forest_key_a_dark_forest_river_01"
 															}
 														]
 													}
@@ -30408,7 +30439,7 @@
 															},
 															{
 																"type": "flag",
-																"flag": "dark_forest_river_01_forest_key_a_done"
+																"flag": "got_forest_key_a_dark_forest_river_01"
 															}
 														]
 													}
@@ -30456,7 +30487,7 @@
 															},
 															{
 																"type": "flag",
-																"flag": "dark_forest_river_01_forest_key_a_done"
+																"flag": "got_forest_key_a_dark_forest_river_01"
 															}
 														]
 													}
@@ -35263,7 +35294,7 @@
 		}
 	},
 	"dark_forest_room_12": {
-		"background": "res://imgs/backgrounds/dark_forest_room_01.png",
+		"background": "res://imgs/backgrounds/dark_forest_room_08.png",
 		"idle_motion": {
 			"enabled": true,
 			"scale": 1.012,
@@ -35279,8 +35310,8 @@
 			"alpha": 0.55
 		},
 		"ambient_sound": {
-			"path": "res://sounds/insect_sound.mp3",
-			"volume_db": -5.0,
+			"path": "res://sounds/crows.mp3",
+			"volume_db": 0.0,
 			"loop": true
 		},
 		"bgm": {
@@ -35304,10 +35335,10 @@
 		"interactions": {
 			"moon": {
 				"click_rect": [
-					845.0,
-					8.0,
-					255.0,
-					195.0
+					477,
+					29,
+					940,
+					535
 				],
 				"events": [
 					{
@@ -35327,70 +35358,242 @@
 					{
 						"type": "text",
 						"text": "길게 자란 수풀은 칠흑 같은 어둠 속에 뒤엉켜 있고, 안쪽에서 무언가 소리가 들리는 듯하다."
-					},
-					{
-						"type": "choices",
-						"choices": [
-							{
-								"text": "왼쪽을 뒤져본다.",
-								"events": [
-									{
-										"type": "sound",
-										"path": "res://sounds/bush_rustling_sound.mp3",
-										"volume_db": 10.0,
-										"wait": false
-									},
-									{
-										"type": "text",
-										"text": "아무것도 없다."
-									}
-								]
-							},
-							{
-								"text": "중앙을 뒤져본다.",
-								"events": [
-									{
-										"type": "sound",
-										"path": "res://sounds/bush_rustling_sound.mp3",
-										"volume_db": 10.0,
-										"wait": false
-									},
-									{
-										"type": "text",
-										"text": "아무것도 없다."
-									}
-								]
-							},
-							{
-								"text": "오른쪽을 뒤져본다.",
-								"events": [
-									{
-										"type": "sound",
-										"path": "res://sounds/bush_rustling_sound.mp3",
-										"volume_db": 10.0,
-										"wait": false
-									},
-									{
-										"type": "text",
-										"text": "아무것도 없다."
-									}
-								]
-							}
-						]
 					}
 				]
 			},
 			"crow": {
 				"click_rect": [
-					500.0,
-					500.0,
-					500.0,
-					500.0
+					435,
+					583,
+					1027,
+					376
+				],
+				"required_flag_missing": "dark_forest_room_12_coin_payment_01_done",
+				"events": [
+					{
+						"type": "sound",
+						"path": "res://sounds/crow.mp3",
+						"volume_db": 0.0,
+						"wait": false
+					},
+					{
+						"type": "text",
+						"text": "까악. 까악."
+					},
+					{
+						"type": "text",
+						"text": "까마귀 떼가 하늘 위에서 놀고 있다."
+					},
+					{
+						"type": "text",
+						"name": "의문의 까마귀",
+						"text": "너 거기 반짝이는거 많이 놓고 가라."
+					},
+					{
+						"type": "text",
+						"name": "의문의 까마귀",
+						"text": "놓고 가면 보물 주겠다."
+					},
+					{
+						"type": "choices",
+						"choices": [
+							{
+								"text": "금화를 내려놓는다.",
+								"events": [
+									{
+										"type": "item_payment",
+										"item": "unknown_coin",
+										"count": 100.0,
+										"success_text": "금화 100개를 바쳤다.",
+										"fail_text": "금화가 부족하다. (알수없는 코인 100개 필요)",
+										"success_events": [
+											{
+												"type": "item",
+												"item": "rosary_fetish",
+												"count": 1.0
+											},
+											{
+												"type": "flag",
+												"flag": "dark_forest_room_12_coin_payment_01_done"
+											}
+										]
+									}
+								]
+							},
+							{
+								"text": "그만둔다.",
+								"events": []
+							}
+						]
+					}
+				]
+			},
+			"crow_02": {
+				"click_rect": [
+					435,
+					583,
+					1027,
+					376
+				],
+				"required_flag": [
+					"dark_forest_room_12_coin_payment_01_done"
+				],
+				"required_flag_missing": "dark_forest_room_12_coin_payment_02_done",
+				"events": [
+					{
+						"type": "sound",
+						"path": "res://sounds/crow.mp3",
+						"volume_db": 0.0,
+						"wait": false
+					},
+					{
+						"type": "text",
+						"name": "의문의 까마귀",
+						"text": "까악. 동굴 안에서 좋은 보물이 가져왔다."
+					},
+					{
+						"type": "text",
+						"name": "의문의 까마귀",
+						"text": "까악. 거래하자."
+					},
+					{
+						"type": "choices",
+						"choices": [
+							{
+								"text": "금화를 내려놓는다.",
+								"events": [
+									{
+										"type": "item_payment",
+										"item": "unknown_coin",
+										"count": 200.0,
+										"success_text": "금화 200개를 바쳤다.",
+										"fail_text": "금화가 부족하다. (알수없는 코인 200개 필요)",
+										"success_events": [
+											{
+												"type": "item",
+												"item": "lung_model_fetish",
+												"count": 1.0
+											},
+											{
+												"type": "flag",
+												"flag": "dark_forest_room_12_coin_payment_02_done"
+											}
+										]
+									}
+								]
+							},
+							{
+								"text": "그만둔다.",
+								"events": []
+							}
+						]
+					}
+				]
+			},
+			"crow_done": {
+				"click_rect": [
+					435,
+					583,
+					1027,
+					376
+				],
+				"required_flag": "dark_forest_room_12_coin_payment_02_done",
+				"events": [
+					{
+						"type": "sound",
+						"path": "res://sounds/crow.mp3",
+						"volume_db": 0.0,
+						"wait": false
+					},
+					{
+						"type": "text",
+						"text": "까마귀 떼가 금화를 쪼아대며 시끄럽게 울고 있다."
+					},
+					{
+						"type": "text",
+						"name": "의문의 까마귀",
+						"text": "까악. 거래는 끝났다."
+					}
+				]
+			},
+			"crow_eye": {
+				"click_rect": [
+					435,
+					583,
+					1027,
+					376
+				],
+				"required_flag_missing": [
+					"got_unknown_eye_dark_forest_cave_01",
+					"got_unknown_eye_dark_forest_room_12"
 				],
 				"events": [
 					{
 						"type": "text",
-						"text": "까마귀 상호작용 추가 예정"
+						"text": "까마귀 무리 중 한 마리가 내려와 말을 걸었다."
+					},
+					{
+						"type": "sound",
+						"path": "res://sounds/crow.mp3",
+						"volume_db": 0.0,
+						"wait": false
+					},
+					{
+						"type": "text",
+						"name": "의문의 까마귀",
+						"text": "까악! 못 보던 놈이다, 너도 거래를 할거냐?"
+					},
+					{
+						"type": "text",
+						"name": "의문의 까마귀",
+						"text": "이거 찾았는데 이거 원하냐? 반짝이는 거 많이 주면 바꿔주겠다!"
+					},
+					{
+						"type": "text",
+						"text": "까마귀가 눈알 모양의 장식을 굴리면서 쳐다보고 있다."
+					},
+					{
+						"type": "choices",
+						"choices": [
+							{
+								"text": "금화 건넨다.",
+								"events": [
+									{
+										"type": "item_payment",
+										"item": "unknown_coin",
+										"count": 100.0,
+										"success_text": "금화 100개를 건넸다.",
+										"fail_text": "충분한 금화를 갖고 있지 않은 것 같다.",
+										"success_events": [
+											{
+												"type": "sound",
+												"path": "res://sounds/crow.mp3",
+												"volume_db": 0.0,
+												"wait": false
+											},
+											{
+												"type": "text",
+												"name": "의문의 까마귀",
+												"text": "까악! 반짝이는 건 내 거다! 이런건 필요없다!"
+											},
+											{
+												"type": "item",
+												"item": "unknown_eye",
+												"count": 1.0
+											},
+											{
+												"type": "flag",
+												"flag": "got_unknown_eye_dark_forest_room_12"
+											}
+										]
+									}
+								]
+							},
+							{
+								"text": "그만둔다.",
+								"events": []
+							}
+						]
 					}
 				]
 			}
@@ -38484,7 +38687,7 @@
 									},
 									{
 										"type": "text",
-										"text": "자세히 보니 수풀 사이로 기어서 갈 수 있는 길이 있다."
+										"text": "자세히 살펴보니 수풀 사이로 기어서 갈 수 있는 길이 있다."
 									},
 									{
 										"type": "unlock_exit",
@@ -39264,6 +39467,13 @@
 			"alpha": 0.7
 		},
 		"exits": {
+			"up": {
+				"target": "dark_forest_cave_03",
+				"position": [
+					900.0,
+					30.0
+				]
+			},
 			"down": {
 				"target": "dark_forest_hallway_24",
 				"position": [
@@ -41346,6 +41556,1120 @@
 								]
 							}
 						]
+					}
+				]
+			}
+		}
+	},
+	"dark_forest_cave_01": {
+		"background": "res://imgs/backgrounds/dark_forest_cave_06.png",
+		"display_name": "dark_forest_cave_01",
+		"idle_motion": {
+			"enabled": true,
+			"scale": 1.012,
+			"amplitude_x": 4.0,
+			"amplitude_y": 1.0,
+			"speed": 0.3
+		},
+		"ambient_overlay": {
+			"frame_pattern": "res://imgs/effects/dust/dust_%02d.png",
+			"frame_start": 1.0,
+			"frame_count": 10.0,
+			"fps": 6.0,
+			"alpha": 0.15
+		},
+		"ambient_sound": {
+			"path": "res://sounds/cave_sound_01.mp3",
+			"volume_db": 0.0,
+			"loop": true
+		},
+		"bgm": {
+			"path": "res://sounds/cave.mp3",
+			"volume_db": -5.0,
+			"loop": true
+		},
+		"exits": {
+			"up": {
+				"target": "dark_forest_cave_04",
+				"position": [
+					900.0,
+					30.0
+				]
+			},
+			"down": {
+				"target": "dark_forest_cave_10",
+				"position": [
+					900.0,
+					950.0
+				],
+				"move_effect": "enter"
+			},
+			"left": {
+				"target": "dark_forest_cave_02",
+				"position": [
+					60.0,
+					450.0
+				]
+			},
+			"right": {
+				"target": "dark_forest_cave_03",
+				"position": [
+					1830.0,
+					450.0
+				]
+			}
+		},
+		"interactions": {
+			"cloth": {
+				"click_rect": [
+					512,
+					391,
+					256,
+					162
+				],
+				"events": [
+					{
+						"type": "text",
+						"text": "옷가지들이 널브러져 있다."
+					},
+					{
+						"type": "conditional_events",
+						"branches": [
+							{
+								"required_flag_missing": [
+									"got_unknown_eye_dark_forest_cave_01",
+									"got_unknown_eye_dark_forest_room_12"
+								],
+								"events": [
+									{
+										"type": "text",
+										"text": "주머니 안에는 무언가가 있었다."
+									},
+									{
+										"type": "item",
+										"item": "unknown_eye",
+										"count": 1.0
+									},
+									{
+										"type": "flag",
+										"flag": "got_unknown_eye_dark_forest_cave_01"
+									}
+								]
+							}
+						],
+						"default_events": [
+							{
+								"type": "text",
+								"text": "주머니 안에는 아무것도 없다."
+							}
+						]
+					}
+				]
+			}
+		}
+	},
+	"dark_forest_cave_02": {
+		"background": "res://imgs/backgrounds/dark_forest_cave_03.png",
+		"display_name": "dark_forest_cave_02",
+		"idle_motion": {
+			"enabled": true,
+			"scale": 1.012,
+			"amplitude_x": 4.0,
+			"amplitude_y": 1.0,
+			"speed": 0.3
+		},
+		"ambient_overlay": {
+			"frame_pattern": "res://imgs/effects/dust/dust_%02d.png",
+			"frame_start": 1.0,
+			"frame_count": 10.0,
+			"fps": 6.0,
+			"alpha": 0.15
+		},
+		"ambient_sound": {
+			"path": "res://sounds/cave_sound_01.mp3",
+			"volume_db": 0.0,
+			"loop": true
+		},
+		"bgm": {
+			"path": "res://sounds/cave.mp3",
+			"volume_db": -5.0,
+			"loop": true
+		},
+		"exits": {
+			"up": {
+				"target": "dark_forest_cave_05",
+				"position": [
+					900.0,
+					30.0
+				]
+			},
+			"down": {
+				"target": "dark_forest_cave_11",
+				"position": [
+					900.0,
+					950.0
+				],
+				"move_effect": "enter"
+			},
+			"left": {
+				"target": "dark_forest_cave_03",
+				"position": [
+					60.0,
+					450.0
+				]
+			},
+			"right": {
+				"target": "dark_forest_cave_01",
+				"position": [
+					1830.0,
+					450.0
+				]
+			}
+		},
+		"interactions": {
+			"cave": {
+				"click_rect": [
+					54,
+					169,
+					1837,
+					253
+				],
+				"events": [
+					{
+						"type": "text",
+						"text": "세 갈래로 길이 나누어져 있다."
+					},
+					{
+						"type": "text",
+						"text": "나가는 길을 찾아야 된다."
+					}
+				]
+			},
+			"sign": {
+				"click_rect": [
+					192,
+					885,
+					155,
+					138
+				],
+				"events": [
+					{
+						"type": "text",
+						"text": "자세히 살펴보니 화살표가 그려져있다."
+					},
+					{
+						"type": "text",
+						"text": "뒤쪽을 가리키고 있다."
+					}
+				]
+			}
+		}
+	},
+	"dark_forest_cave_03": {
+		"background": "res://imgs/backgrounds/dark_forest_cave_01.png",
+		"display_name": "dark_forest_cave_03",
+		"idle_motion": {
+			"enabled": true,
+			"scale": 1.012,
+			"amplitude_x": 4.0,
+			"amplitude_y": 1.0,
+			"speed": 0.3
+		},
+		"ambient_overlay": {
+			"frame_pattern": "res://imgs/effects/dust/dust_%02d.png",
+			"frame_start": 1.0,
+			"frame_count": 10.0,
+			"fps": 6.0,
+			"alpha": 0.15
+		},
+		"ambient_sound": {
+			"path": "res://sounds/cave_sound_01.mp3",
+			"volume_db": 0.0,
+			"loop": true
+		},
+		"bgm": {
+			"path": "res://sounds/cave.mp3",
+			"volume_db": -5.0,
+			"loop": true
+		},
+		"exits": {
+			"up": {
+				"target": "dark_forest_cave_06",
+				"position": [
+					900.0,
+					30.0
+				]
+			},
+			"down": {
+				"target": "dark_forest_cave_exit_01",
+				"position": [
+					900.0,
+					950.0
+				],
+				"move_effect": "enter"
+			},
+			"left": {
+				"target": "dark_forest_cave_01",
+				"position": [
+					60.0,
+					450.0
+				]
+			},
+			"right": {
+				"target": "dark_forest_cave_02",
+				"position": [
+					1830.0,
+					450.0
+				]
+			}
+		},
+		"interactions": {
+			"cave": {
+				"click_rect": [
+					54,
+					169,
+					1837,
+					253
+				],
+				"events": [
+					{
+						"type": "text",
+						"text": "세 갈래로 길이 나누어져 있다."
+					},
+					{
+						"type": "text",
+						"text": "나가는 길을 찾아야 된다."
+					}
+				]
+			}
+		}
+	},
+	"dark_forest_cave_exit_01": {
+		"background": "res://imgs/backgrounds/dark_forest_cave_exit_01.png",
+		"display_name": "dark_forest_cave_exit_01",
+		"idle_motion": {
+			"enabled": true,
+			"scale": 1.012,
+			"amplitude_x": 4.0,
+			"amplitude_y": 1.0,
+			"speed": 0.3
+		},
+		"ambient_overlay": {
+			"frame_pattern": "res://imgs/effects/dust/dust_%02d.png",
+			"frame_start": 1.0,
+			"frame_count": 10.0,
+			"fps": 6.0,
+			"alpha": 0.15
+		},
+		"ambient_sound": {
+			"path": "res://sounds/cave_sound_01.mp3",
+			"volume_db": 0.0,
+			"loop": true
+		},
+		"bgm": {
+			"path": "res://sounds/wind_sound.mp3",
+			"volume_db": -5.0,
+			"loop": true
+		},
+		"exits": {
+			"up": {
+				"target": "dark_forest_hallway_24_02",
+				"position": [
+					900.0,
+					30.0
+				]
+			},
+			"down": {
+				"target": "dark_forest_cave_03",
+				"position": [
+					900.0,
+					950.0
+				],
+				"move_effect": "enter"
+			}
+		},
+		"interactions": {
+			"cave": {
+				"click_rect": [
+					290,
+					200,
+					1337,
+					596
+				],
+				"events": [
+					{
+						"type": "text",
+						"text": "구멍 안쪽에서 바람 소리가 들려온다."
+					}
+				]
+			}
+		}
+	},
+	"dark_forest_cave_04": {
+		"background": "res://imgs/backgrounds/dark_forest_cave_02.png",
+		"display_name": "dark_forest_cave_04",
+		"idle_motion": {
+			"enabled": true,
+			"scale": 1.012,
+			"amplitude_x": 4.0,
+			"amplitude_y": 1.0,
+			"speed": 0.3
+		},
+		"ambient_overlay": {
+			"frame_pattern": "res://imgs/effects/dust/dust_%02d.png",
+			"frame_start": 1.0,
+			"frame_count": 10.0,
+			"fps": 6.0,
+			"alpha": 0.15
+		},
+		"ambient_sound": {
+			"path": "res://sounds/cave_sound_01.mp3",
+			"volume_db": 0.0,
+			"loop": true
+		},
+		"bgm": {
+			"path": "res://sounds/cave.mp3",
+			"volume_db": -5.0,
+			"loop": true
+		},
+		"exits": {
+			"up": {
+				"target": "dark_forest_cave_07",
+				"position": [
+					900.0,
+					30.0
+				]
+			},
+			"down": {
+				"target": "dark_forest_cave_01",
+				"position": [
+					900.0,
+					950.0
+				],
+				"move_effect": "enter"
+			},
+			"left": {
+				"target": "dark_forest_cave_05",
+				"position": [
+					60.0,
+					450.0
+				]
+			},
+			"right": {
+				"target": "dark_forest_cave_06",
+				"position": [
+					1830.0,
+					450.0
+				]
+			}
+		},
+		"interactions": {
+			"cave": {
+				"click_rect": [
+					54,
+					169,
+					1837,
+					253
+				],
+				"events": [
+					{
+						"type": "text",
+						"text": "세 갈래로 길이 나누어져 있다."
+					},
+					{
+						"type": "text",
+						"text": "나가는 길을 찾아야 된다."
+					}
+				]
+			}
+		}
+	},
+	"dark_forest_cave_05": {
+		"background": "res://imgs/backgrounds/dark_forest_cave_01.png",
+		"display_name": "dark_forest_cave_05",
+		"idle_motion": {
+			"enabled": true,
+			"scale": 1.012,
+			"amplitude_x": 4.0,
+			"amplitude_y": 1.0,
+			"speed": 0.3
+		},
+		"ambient_overlay": {
+			"frame_pattern": "res://imgs/effects/dust/dust_%02d.png",
+			"frame_start": 1.0,
+			"frame_count": 10.0,
+			"fps": 6.0,
+			"alpha": 0.15
+		},
+		"ambient_sound": {
+			"path": "res://sounds/cave_sound_01.mp3",
+			"volume_db": 0.0,
+			"loop": true
+		},
+		"bgm": {
+			"path": "res://sounds/cave.mp3",
+			"volume_db": -5.0,
+			"loop": true
+		},
+		"exits": {
+			"up": {
+				"target": "dark_forest_cave_08",
+				"position": [
+					900.0,
+					30.0
+				]
+			},
+			"down": {
+				"target": "dark_forest_cave_02",
+				"position": [
+					900.0,
+					950.0
+				],
+				"move_effect": "enter"
+			},
+			"left": {
+				"target": "dark_forest_cave_06",
+				"position": [
+					60.0,
+					450.0
+				]
+			},
+			"right": {
+				"target": "dark_forest_cave_04",
+				"position": [
+					1830.0,
+					450.0
+				]
+			}
+		},
+		"interactions": {
+			"cave": {
+				"click_rect": [
+					54,
+					169,
+					1837,
+					253
+				],
+				"events": [
+					{
+						"type": "text",
+						"text": "세 갈래로 길이 나누어져 있다."
+					},
+					{
+						"type": "text",
+						"text": "나가는 길을 찾아야 된다."
+					}
+				]
+			}
+		}
+	},
+	"dark_forest_cave_06": {
+		"background": "res://imgs/backgrounds/dark_forest_cave_02.png",
+		"display_name": "dark_forest_cave_06",
+		"idle_motion": {
+			"enabled": true,
+			"scale": 1.012,
+			"amplitude_x": 4.0,
+			"amplitude_y": 1.0,
+			"speed": 0.3
+		},
+		"ambient_overlay": {
+			"frame_pattern": "res://imgs/effects/dust/dust_%02d.png",
+			"frame_start": 1.0,
+			"frame_count": 10.0,
+			"fps": 6.0,
+			"alpha": 0.15
+		},
+		"ambient_sound": {
+			"path": "res://sounds/cave_sound_01.mp3",
+			"volume_db": 0.0,
+			"loop": true
+		},
+		"bgm": {
+			"path": "res://sounds/cave.mp3",
+			"volume_db": -5.0,
+			"loop": true
+		},
+		"exits": {
+			"up": {
+				"target": "dark_forest_cave_09",
+				"position": [
+					900.0,
+					30.0
+				]
+			},
+			"down": {
+				"target": "dark_forest_cave_03",
+				"position": [
+					900.0,
+					950.0
+				],
+				"move_effect": "enter"
+			},
+			"left": {
+				"target": "dark_forest_cave_04",
+				"position": [
+					60.0,
+					450.0
+				]
+			},
+			"right": {
+				"target": "dark_forest_cave_05",
+				"position": [
+					1830.0,
+					450.0
+				]
+			}
+		},
+		"interactions": {
+			"cave": {
+				"click_rect": [
+					54,
+					169,
+					1837,
+					253
+				],
+				"events": [
+					{
+						"type": "text",
+						"text": "세 갈래로 길이 나누어져 있다."
+					},
+					{
+						"type": "text",
+						"text": "나가는 길을 찾아야 된다."
+					}
+				]
+			}
+		}
+	},
+	"dark_forest_cave_07": {
+		"background": "res://imgs/backgrounds/dark_forest_cave_01.png",
+		"display_name": "dark_forest_cave_07",
+		"idle_motion": {
+			"enabled": true,
+			"scale": 1.012,
+			"amplitude_x": 4.0,
+			"amplitude_y": 1.0,
+			"speed": 0.3
+		},
+		"ambient_overlay": {
+			"frame_pattern": "res://imgs/effects/dust/dust_%02d.png",
+			"frame_start": 1.0,
+			"frame_count": 10.0,
+			"fps": 6.0,
+			"alpha": 0.15
+		},
+		"ambient_sound": {
+			"path": "res://sounds/cave_sound_01.mp3",
+			"volume_db": 0.0,
+			"loop": true
+		},
+		"bgm": {
+			"path": "res://sounds/cave.mp3",
+			"volume_db": -5.0,
+			"loop": true
+		},
+		"exits": {
+			"up": {
+				"target": "dark_forest_cave_10",
+				"position": [
+					900.0,
+					30.0
+				]
+			},
+			"down": {
+				"target": "dark_forest_cave_04",
+				"position": [
+					900.0,
+					950.0
+				],
+				"move_effect": "enter"
+			},
+			"left": {
+				"target": "dark_forest_cave_08",
+				"position": [
+					60.0,
+					450.0
+				]
+			},
+			"right": {
+				"target": "dark_forest_cave_09",
+				"position": [
+					1830.0,
+					450.0
+				]
+			}
+		},
+		"interactions": {
+			"cave": {
+				"click_rect": [
+					54,
+					169,
+					1837,
+					253
+				],
+				"events": [
+					{
+						"type": "text",
+						"text": "세 갈래로 길이 나누어져 있다."
+					},
+					{
+						"type": "text",
+						"text": "나가는 길을 찾아야 된다."
+					}
+				]
+			}
+		}
+	},
+	"dark_forest_cave_08": {
+		"background": "res://imgs/backgrounds/dark_forest_cave_02.png",
+		"display_name": "dark_forest_cave_08",
+		"idle_motion": {
+			"enabled": true,
+			"scale": 1.012,
+			"amplitude_x": 4.0,
+			"amplitude_y": 1.0,
+			"speed": 0.3
+		},
+		"ambient_overlay": {
+			"frame_pattern": "res://imgs/effects/dust/dust_%02d.png",
+			"frame_start": 1.0,
+			"frame_count": 10.0,
+			"fps": 6.0,
+			"alpha": 0.15
+		},
+		"ambient_sound": {
+			"path": "res://sounds/cave_sound_01.mp3",
+			"volume_db": 0.0,
+			"loop": true
+		},
+		"bgm": {
+			"path": "res://sounds/cave.mp3",
+			"volume_db": -5.0,
+			"loop": true
+		},
+		"exits": {
+			"up": {
+				"target": "dark_forest_cave_11",
+				"position": [
+					900.0,
+					30.0
+				]
+			},
+			"down": {
+				"target": "dark_forest_cave_05",
+				"position": [
+					900.0,
+					950.0
+				],
+				"move_effect": "enter"
+			},
+			"left": {
+				"target": "dark_forest_cave_09",
+				"position": [
+					60.0,
+					450.0
+				]
+			},
+			"right": {
+				"target": "dark_forest_cave_07",
+				"position": [
+					1830.0,
+					450.0
+				]
+			}
+		},
+		"interactions": {
+			"cave": {
+				"click_rect": [
+					54,
+					169,
+					1837,
+					253
+				],
+				"events": [
+					{
+						"type": "text",
+						"text": "세 갈래로 길이 나누어져 있다."
+					},
+					{
+						"type": "text",
+						"text": "나가는 길을 찾아야 된다."
+					}
+				]
+			}
+		}
+	},
+	"dark_forest_cave_09": {
+		"background": "res://imgs/backgrounds/dark_forest_cave_01.png",
+		"display_name": "dark_forest_cave_09",
+		"idle_motion": {
+			"enabled": true,
+			"scale": 1.012,
+			"amplitude_x": 4.0,
+			"amplitude_y": 1.0,
+			"speed": 0.3
+		},
+		"ambient_overlay": {
+			"frame_pattern": "res://imgs/effects/dust/dust_%02d.png",
+			"frame_start": 1.0,
+			"frame_count": 10.0,
+			"fps": 6.0,
+			"alpha": 0.15
+		},
+		"ambient_sound": {
+			"path": "res://sounds/cave_sound_01.mp3",
+			"volume_db": 0.0,
+			"loop": true
+		},
+		"bgm": {
+			"path": "res://sounds/cave.mp3",
+			"volume_db": -5.0,
+			"loop": true
+		},
+		"exits": {
+			"up": {
+				"target": "dark_forest_cave_12",
+				"position": [
+					900.0,
+					30.0
+				]
+			},
+			"down": {
+				"target": "dark_forest_cave_06",
+				"position": [
+					900.0,
+					950.0
+				],
+				"move_effect": "enter"
+			},
+			"left": {
+				"target": "dark_forest_cave_07",
+				"position": [
+					60.0,
+					450.0
+				]
+			},
+			"right": {
+				"target": "dark_forest_cave_08",
+				"position": [
+					1830.0,
+					450.0
+				]
+			}
+		},
+		"interactions": {
+			"cave": {
+				"click_rect": [
+					54,
+					169,
+					1837,
+					253
+				],
+				"events": [
+					{
+						"type": "text",
+						"text": "세 갈래로 길이 나누어져 있다."
+					},
+					{
+						"type": "text",
+						"text": "나가는 길을 찾아야 된다."
+					}
+				]
+			}
+		}
+	},
+	"dark_forest_cave_10": {
+		"background": "res://imgs/backgrounds/dark_forest_cave_07.png",
+		"display_name": "dark_forest_cave_10",
+		"idle_motion": {
+			"enabled": true,
+			"scale": 1.012,
+			"amplitude_x": 4.0,
+			"amplitude_y": 1.0,
+			"speed": 0.3
+		},
+		"ambient_overlay": {
+			"frame_pattern": "res://imgs/effects/dust/dust_%02d.png",
+			"frame_start": 1.0,
+			"frame_count": 10.0,
+			"fps": 6.0,
+			"alpha": 0.15
+		},
+		"ambient_sound": {
+			"path": "res://sounds/crows.mp3",
+			"volume_db": -5.0,
+			"loop": true
+		},
+		"bgm": {
+			"path": "res://sounds/cave.mp3",
+			"volume_db": -5.0,
+			"loop": true
+		},
+		"exits": {
+			"up": {
+				"target": "dark_forest_cave_01",
+				"position": [
+					900.0,
+					30.0
+				]
+			},
+			"down": {
+				"target": "dark_forest_cave_07",
+				"position": [
+					900.0,
+					950.0
+				],
+				"move_effect": "enter"
+			},
+			"left": {
+				"target": "dark_forest_cave_11",
+				"position": [
+					60.0,
+					450.0
+				]
+			},
+			"right": {
+				"target": "dark_forest_cave_12",
+				"position": [
+					1830.0,
+					450.0
+				]
+			}
+		},
+		"interactions": {
+			"crows": {
+				"click_rect": [
+					893,
+					9,
+					614,
+					301
+				],
+				"events": [
+					{
+						"type": "conditional_events",
+						"branches": [
+							{
+								"required_flag": [
+									"test"
+								],
+								"required_flag_missing": [
+									"test"
+								],
+								"events": [
+									{
+										"type": "sound",
+										"path": "res://sounds/crow.mp3",
+										"volume_db": 0.0,
+										"wait": false
+									},
+									{
+										"type": "text",
+										"text": "까악. 까악."
+									}
+								]
+							}
+						],
+						"default_events": [
+							{
+								"type": "text",
+								"text": "까마귀 떼가 구멍 위를 날고 있다."
+							}
+						]
+					}
+				]
+			}
+		}
+	},
+	"dark_forest_cave_11": {
+		"background": "res://imgs/backgrounds/dark_forest_cave_04.png",
+		"display_name": "dark_forest_cave_11",
+		"idle_motion": {
+			"enabled": true,
+			"scale": 1.012,
+			"amplitude_x": 4.0,
+			"amplitude_y": 1.0,
+			"speed": 0.3
+		},
+		"ambient_overlay": {
+			"frame_pattern": "res://imgs/effects/dust/dust_%02d.png",
+			"frame_start": 1.0,
+			"frame_count": 10.0,
+			"fps": 6.0,
+			"alpha": 0.15
+		},
+		"ambient_sound": {
+			"path": "res://sounds/cave_sound_01.mp3",
+			"volume_db": 0.0,
+			"loop": true
+		},
+		"bgm": {
+			"path": "res://sounds/cave.mp3",
+			"volume_db": -5.0,
+			"loop": true
+		},
+		"exits": {
+			"up": {
+				"target": "dark_forest_cave_02",
+				"position": [
+					900.0,
+					30.0
+				]
+			},
+			"down": {
+				"target": "dark_forest_cave_08",
+				"position": [
+					900.0,
+					950.0
+				],
+				"move_effect": "enter"
+			},
+			"left": {
+				"target": "dark_forest_cave_12",
+				"position": [
+					60.0,
+					450.0
+				]
+			},
+			"right": {
+				"target": "dark_forest_cave_10",
+				"position": [
+					1830.0,
+					450.0
+				]
+			}
+		},
+		"interactions": {
+			"cave": {
+				"click_rect": [
+					54,
+					169,
+					1837,
+					253
+				],
+				"events": [
+					{
+						"type": "text",
+						"text": "세 갈래로 길이 나누어져 있다."
+					},
+					{
+						"type": "text",
+						"text": "나가는 길을 찾아야 된다."
+					}
+				]
+			},
+			"sign": {
+				"click_rect": [
+					1751,
+					817,
+					137,
+					147
+				],
+				"events": [
+					{
+						"type": "text",
+						"text": "자세히 살펴보니 화살표가 그려져있다."
+					},
+					{
+						"type": "text",
+						"text": "오른쪽 구멍을 가리키고 있다."
+					}
+				]
+			}
+		}
+	},
+	"dark_forest_cave_12": {
+		"background": "res://imgs/backgrounds/dark_forest_cave_05.png",
+		"display_name": "dark_forest_cave_12",
+		"idle_motion": {
+			"enabled": true,
+			"scale": 1.012,
+			"amplitude_x": 4.0,
+			"amplitude_y": 1.0,
+			"speed": 0.3
+		},
+		"ambient_overlay": {
+			"frame_pattern": "res://imgs/effects/dust/dust_%02d.png",
+			"frame_start": 1.0,
+			"frame_count": 10.0,
+			"fps": 6.0,
+			"alpha": 0.15
+		},
+		"ambient_sound": {
+			"path": "res://sounds/cave_sound_01.mp3",
+			"volume_db": 0.0,
+			"loop": true
+		},
+		"bgm": {
+			"path": "res://sounds/cave.mp3",
+			"volume_db": -5.0,
+			"loop": true
+		},
+		"exits": {
+			"up": {
+				"target": "dark_forest_cave_03",
+				"position": [
+					900.0,
+					30.0
+				]
+			},
+			"down": {
+				"target": "dark_forest_cave_09",
+				"position": [
+					900.0,
+					950.0
+				],
+				"move_effect": "enter"
+			},
+			"left": {
+				"target": "dark_forest_cave_10",
+				"position": [
+					60.0,
+					450.0
+				]
+			},
+			"right": {
+				"target": "dark_forest_cave_11",
+				"position": [
+					1830.0,
+					450.0
+				]
+			}
+		},
+		"interactions": {
+			"cave": {
+				"click_rect": [
+					54,
+					169,
+					1837,
+					253
+				],
+				"events": [
+					{
+						"type": "text",
+						"text": "세 갈래로 길이 나누어져 있다."
+					},
+					{
+						"type": "text",
+						"text": "나가는 길을 찾아야 된다."
+					}
+				]
+			},
+			"sign": {
+				"click_rect": [
+					667,
+					518,
+					112,
+					80
+				],
+				"events": [
+					{
+						"type": "text",
+						"text": "자세히 살펴보니 화살표가 그려져있다."
+					},
+					{
+						"type": "text",
+						"text": "왼쪽 구멍을 가리키고 있다."
 					}
 				]
 			}
