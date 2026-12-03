@@ -10276,7 +10276,8 @@
 									"story_first_grail_filled_unknown_hall_03_done"
 								],
 								"required_flag_missing": [
-									"started_episode_03"
+									"started_episode_03",
+									"story_first_enter_dark_forest_hallway_03_done"
 								],
 								"events": [
 									{
@@ -12106,6 +12107,7 @@
 	},
 	"school_hallway_29_02": {
 		"background": "res://imgs/backgrounds/school_hallway_huge_hole.png",
+		"display_name": "학교 3층 · 거대한 구멍",
 		"idle_motion": {
 			"enabled": true,
 			"scale": 1.012,
@@ -29914,35 +29916,7 @@
 					},
 					{
 						"type": "text",
-						"text": "문을 열을까?"
-					},
-					{
-						"type": "choices",
-						"choices": [
-							{
-								"text": "문을 연다.",
-								"events": [
-									{
-										"type": "unlock_exit",
-										"direction": "up",
-										"required_item": "locked",
-										"master_key": "",
-										"consume_required_key": true,
-										"consume_master_key": true,
-										"success_effect": "fade",
-										"locked_sound_path": "res://sounds/iron_door_locked.mp3",
-										"unlocked_sound_path": "res://sounds/iron_door_open.mp3",
-										"required_key_success_text": "{item_name}로 문을 열었다.",
-										"master_key_success_text": "{item_name}를 사용하여 문을 열었다.",
-										"fail_text": "잠겨있어서 열 수 없다."
-									}
-								]
-							},
-							{
-								"text": "그만둔다.",
-								"events": []
-							}
-						]
+						"text": "이쪽에서는 열수 없는 것 같다."
 					}
 				]
 			}
@@ -30920,7 +30894,9 @@
 					"story_first_enter_broadcasting_room_02_after_grail_filled_unknown_hall_03_done"
 				],
 				"required_flag_missing": [
-					"story_first_enter_dark_forest_hallway_03_done"
+					"story_first_enter_dark_forest_hallway_03_done",
+					"bad_ending_flag",
+					"normal_ending_flag"
 				]
 			}
 		],
@@ -31402,11 +31378,40 @@
 							},
 							{
 								"required_flag": [
-									"story_first_enter_dark_forest_hallway_03_done"
+									"story_first_enter_dark_forest_hallway_03_done",
+									"story_first_enter_dark_forest_hallway_21_after_mask_man_battle_done"
 								],
 								"required_flag_missing": [
 									"bad_ending_flag",
 									"normal_ending_flag"
+								],
+								"events": [
+									{
+										"type": "text",
+										"text": "길이 막혀있다."
+									},
+									{
+										"type": "portrait",
+										"character": "pizzagom",
+										"emotion": "normal",
+										"text": "그거 가까이 가면 위험해."
+									},
+									{
+										"type": "portrait",
+										"character": "pizzagom",
+										"emotion": "normal",
+										"text": "그래서 웬만하면 숲속보다는 길로 움직이는 게 좋아."
+									}
+								]
+							},
+							{
+								"required_flag": [
+									"story_first_enter_dark_forest_hallway_03_done"
+								],
+								"required_flag_missing": [
+									"bad_ending_flag",
+									"normal_ending_flag",
+									"story_first_enter_dark_forest_hallway_21_after_mask_man_battle_done"
 								],
 								"events": [
 									{
@@ -31423,7 +31428,7 @@
 										"type": "portrait",
 										"character": "mask_man",
 										"emotion": "mask",
-										"text": "넝쿨에 잡아먹혀 죽고 싶지 않으면..."
+										"text": "넝쿨에 잡아먹혀 뒤지고 싶지 않으면..."
 									}
 								]
 							},
@@ -31444,13 +31449,13 @@
 										"type": "portrait",
 										"character": "pizzagom",
 										"emotion": "normal",
-										"text": "그거 가까이 가지 마."
+										"text": "그거 가까이 가면 위험해."
 									},
 									{
 										"type": "portrait",
 										"character": "claire",
-										"emotion": "annoyed",
-										"text": "식물...?"
+										"emotion": "embarrassed",
+										"text": "히익! 넝쿨이 꿈틀거려."
 									},
 									{
 										"type": "portrait",
@@ -32103,10 +32108,6 @@
 							},
 							{
 								"type": "text",
-								"text": "하지만 일부는 읽을 수 있다."
-							},
-							{
-								"type": "text",
 								"text": "녀석이 하나를 갖고 도망가 버렸어."
 							},
 							{
@@ -32118,12 +32119,38 @@
 								"branches": [
 									{
 										"required_flag": [
-											"story_first_enter_dark_forest_hallway_03_done"
+											"story_first_enter_dark_forest_hallway_03_done",
+											"story_first_enter_dark_forest_hallway_21_after_mask_man_battle_done"
 										],
 										"required_flag_missing": [
 											"bad_ending_flag",
 											"normal_ending_flag",
 											"got_unknown_eye_dark_forest_room_07_02"
+										],
+										"events": [
+											{
+												"type": "portrait",
+												"character": "pizzagom",
+												"emotion": "normal",
+												"text": "이 안에 뭔가 중요한 게 있는 건 틀림없어."
+											},
+											{
+												"type": "portrait",
+												"character": "pizzagom",
+												"emotion": "normal",
+												"text": "상자부터 확인해 보자."
+											}
+										]
+									},
+									{
+										"required_flag": [
+											"story_first_enter_dark_forest_hallway_03_done"
+										],
+										"required_flag_missing": [
+											"bad_ending_flag",
+											"normal_ending_flag",
+											"got_unknown_eye_dark_forest_room_07_02",
+											"story_first_enter_dark_forest_hallway_21_after_mask_man_battle_done"
 										],
 										"events": [
 											{
@@ -32148,19 +32175,19 @@
 												"type": "portrait",
 												"character": "pizzagom",
 												"emotion": "normal",
-												"text": "이 안에 뭔가 중요한 게 있는 건 틀림없네."
+												"text": "이 안에 뭔가 중요한 게 있는 건 틀림없어."
 											},
 											{
 												"type": "portrait",
 												"character": "claire",
 												"emotion": "annoyed",
-												"text": "다른 하나... 대체 뭘 말하는 거지?"
+												"text": "일단 상자부터 확인해 봐요."
 											},
 											{
 												"type": "portrait",
 												"character": "isaac",
 												"emotion": "normal",
-												"text": "일단 철제 상자부터 확인해 보자. 열어 보면 알겠지."
+												"text": "맞아, 열어 보면 알겠지."
 											}
 										]
 									},
@@ -32244,7 +32271,8 @@
 								"branches": [
 									{
 										"required_flag": [
-											"story_first_enter_dark_forest_hallway_03_done"
+											"story_first_enter_dark_forest_hallway_03_done",
+											"story_first_enter_dark_forest_hallway_21_after_mask_man_battle_done"
 										],
 										"required_flag_missing": [
 											"bad_ending_flag",
@@ -32254,9 +32282,34 @@
 										"events": [
 											{
 												"type": "portrait",
+												"character": "pizzagom",
+												"emotion": "normal",
+												"text": "저쪽에 놓여 있는 화학 약품에 대한 설명 같아."
+											},
+											{
+												"type": "portrait",
+												"character": "pizzagom",
+												"emotion": "normal",
+												"text": "혹시 뭔가 도움이 될지도 몰라."
+											}
+										]
+									},
+									{
+										"required_flag": [
+											"story_first_enter_dark_forest_hallway_03_done"
+										],
+										"required_flag_missing": [
+											"bad_ending_flag",
+											"normal_ending_flag",
+											"got_unknown_eye_dark_forest_room_07_02",
+											"story_first_enter_dark_forest_hallway_21_after_mask_man_battle_done"
+										],
+										"events": [
+											{
+												"type": "portrait",
 												"character": "mask_man",
 												"emotion": "mask",
-												"text": "저쪽에 놓여 있는 화학 약품에 대한 설명 같은데."
+												"text": "저쪽에 놓여 있는 화학 약품에 대한 설명이네."
 											}
 										]
 									},
@@ -32274,7 +32327,7 @@
 												"type": "portrait",
 												"character": "pizzagom",
 												"emotion": "normal",
-												"text": "저쪽에 놓여 있는 화학 약품에 대한 설명 같은데."
+												"text": "저쪽에 놓여 있는 화학 약품에 대한 설명 같아."
 											},
 											{
 												"type": "portrait",
@@ -32286,7 +32339,7 @@
 												"type": "portrait",
 												"character": "isaac",
 												"emotion": "normal",
-												"text": "기록을 잘 읽어두자. 상자를 조사할 때 도움이 될지도 몰라."
+												"text": "기록을 잘 읽어두자. 뭔가 도움이 될지도 몰라."
 											}
 										]
 									},
@@ -32846,11 +32899,44 @@
 										"branches": [
 											{
 												"required_flag": [
-													"story_first_enter_dark_forest_hallway_03_done"
+													"story_first_enter_dark_forest_hallway_03_done",
+													"story_first_enter_dark_forest_hallway_21_after_mask_man_battle_done"
 												],
 												"required_flag_missing": [
 													"bad_ending_flag",
 													"normal_ending_flag"
+												],
+												"events": [
+													{
+														"type": "portrait",
+														"character": "pizzagom",
+														"emotion": "normal",
+														"text": "내가 해볼게."
+													},
+													{
+														"type": "text",
+														"text": "쾅쾅쾅!"
+													},
+													{
+														"type": "text",
+														"text": "금속음이 몇번 울려 퍼졌다."
+													},
+													{
+														"type": "portrait",
+														"character": "pizzagom",
+														"emotion": "angry",
+														"text": "뭐야 이거 단단하네..."
+													}
+												]
+											},
+											{
+												"required_flag": [
+													"story_first_enter_dark_forest_hallway_03_done"
+												],
+												"required_flag_missing": [
+													"bad_ending_flag",
+													"normal_ending_flag",
+													"story_first_enter_dark_forest_hallway_21_after_mask_man_battle_done"
 												],
 												"events": [
 													{
@@ -32902,7 +32988,7 @@
 														"type": "portrait",
 														"character": "pizzagom",
 														"emotion": "angry",
-														"text": "뭐야 이거 존나 단단하네..."
+														"text": "뭐야 이거 단단하네..."
 													},
 													{
 														"type": "portrait",
@@ -32983,11 +33069,36 @@
 										"branches": [
 											{
 												"required_flag": [
-													"story_first_enter_dark_forest_hallway_03_done"
+													"story_first_enter_dark_forest_hallway_03_done",
+													"story_first_enter_dark_forest_hallway_21_after_mask_man_battle_done"
 												],
 												"required_flag_missing": [
 													"bad_ending_flag",
 													"normal_ending_flag"
+												],
+												"events": [
+													{
+														"type": "portrait",
+														"character": "pizzagom",
+														"emotion": "normal",
+														"text": "서랍에 송곳이 있던데 그거 쓰는 거 어때?"
+													},
+													{
+														"type": "portrait",
+														"character": "pizzagom",
+														"emotion": "normal",
+														"text": "그게 더 뾰족할 거 같은데."
+													}
+												]
+											},
+											{
+												"required_flag": [
+													"story_first_enter_dark_forest_hallway_03_done"
+												],
+												"required_flag_missing": [
+													"bad_ending_flag",
+													"normal_ending_flag",
+													"story_first_enter_dark_forest_hallway_21_after_mask_man_battle_done"
 												],
 												"events": [
 													{
@@ -33011,7 +33122,7 @@
 														"type": "portrait",
 														"character": "pizzagom",
 														"emotion": "normal",
-														"text": "서랍에 송곳이 있던데 그거 쓰는 거 어떠냐."
+														"text": "서랍에 송곳이 있던데 그거 쓰는 거 어때?"
 													},
 													{
 														"type": "portrait",
@@ -33198,11 +33309,36 @@
 										"branches": [
 											{
 												"required_flag": [
-													"story_first_enter_dark_forest_hallway_03_done"
+													"story_first_enter_dark_forest_hallway_03_done",
+													"story_first_enter_dark_forest_hallway_21_after_mask_man_battle_done"
 												],
 												"required_flag_missing": [
 													"bad_ending_flag",
 													"normal_ending_flag"
+												],
+												"events": [
+													{
+														"type": "portrait",
+														"character": "pizzagom",
+														"emotion": "pain",
+														"text": "야! 뭐 어떻게 된 거야!"
+													},
+													{
+														"type": "portrait",
+														"character": "pizzagom",
+														"emotion": "pain",
+														"text": "으아악!"
+													}
+												]
+											},
+											{
+												"required_flag": [
+													"story_first_enter_dark_forest_hallway_03_done"
+												],
+												"required_flag_missing": [
+													"bad_ending_flag",
+													"normal_ending_flag",
+													"story_first_enter_dark_forest_hallway_21_after_mask_man_battle_done"
 												],
 												"events": [
 													{
@@ -33232,7 +33368,7 @@
 														"type": "portrait",
 														"character": "pizzagom",
 														"emotion": "pain",
-														"text": "야 이 새끼야! 뭐 어떻게 된 거야!"
+														"text": "야! 뭐 어떻게 된 거야!"
 													},
 													{
 														"type": "portrait",
@@ -33349,11 +33485,30 @@
 										"branches": [
 											{
 												"required_flag": [
-													"story_first_enter_dark_forest_hallway_03_done"
+													"story_first_enter_dark_forest_hallway_03_done",
+													"story_first_enter_dark_forest_hallway_21_after_mask_man_battle_done"
 												],
 												"required_flag_missing": [
 													"bad_ending_flag",
 													"normal_ending_flag"
+												],
+												"events": [
+													{
+														"type": "portrait",
+														"character": "pizzagom",
+														"emotion": "pain",
+														"text": "으악!... 목이..."
+													}
+												]
+											},
+											{
+												"required_flag": [
+													"story_first_enter_dark_forest_hallway_03_done"
+												],
+												"required_flag_missing": [
+													"bad_ending_flag",
+													"normal_ending_flag",
+													"story_first_enter_dark_forest_hallway_21_after_mask_man_battle_done"
 												],
 												"events": [
 													{
@@ -33484,11 +33639,36 @@
 										"branches": [
 											{
 												"required_flag": [
-													"story_first_enter_dark_forest_hallway_03_done"
+													"story_first_enter_dark_forest_hallway_03_done",
+													"story_first_enter_dark_forest_hallway_21_after_mask_man_battle_done"
 												],
 												"required_flag_missing": [
 													"bad_ending_flag",
 													"normal_ending_flag"
+												],
+												"events": [
+													{
+														"type": "portrait",
+														"character": "pizzagom",
+														"emotion": "joy",
+														"text": "오!?"
+													},
+													{
+														"type": "portrait",
+														"character": "pizzagom",
+														"emotion": "normal",
+														"text": "열린거 같은데."
+													}
+												]
+											},
+											{
+												"required_flag": [
+													"story_first_enter_dark_forest_hallway_03_done"
+												],
+												"required_flag_missing": [
+													"bad_ending_flag",
+													"normal_ending_flag",
+													"story_first_enter_dark_forest_hallway_21_after_mask_man_battle_done"
 												],
 												"events": [
 													{
@@ -33649,11 +33829,36 @@
 										"branches": [
 											{
 												"required_flag": [
-													"story_first_enter_dark_forest_hallway_03_done"
+													"story_first_enter_dark_forest_hallway_03_done",
+													"story_first_enter_dark_forest_hallway_21_after_mask_man_battle_done"
 												],
 												"required_flag_missing": [
 													"bad_ending_flag",
 													"normal_ending_flag"
+												],
+												"events": [
+													{
+														"type": "portrait",
+														"character": "pizzagom",
+														"emotion": "joy",
+														"text": "제법인걸?"
+													},
+													{
+														"type": "portrait",
+														"character": "pizzagom",
+														"emotion": "normal",
+														"text": "안에 뭐가 있는지 확인해 보자."
+													}
+												]
+											},
+											{
+												"required_flag": [
+													"story_first_enter_dark_forest_hallway_03_done"
+												],
+												"required_flag_missing": [
+													"bad_ending_flag",
+													"normal_ending_flag",
+													"story_first_enter_dark_forest_hallway_21_after_mask_man_battle_done"
 												],
 												"events": [
 													{
@@ -33788,7 +33993,8 @@
 								"branches": [
 									{
 										"required_flag": [
-											"story_first_enter_dark_forest_hallway_03_done"
+											"story_first_enter_dark_forest_hallway_03_done",
+											"story_first_enter_dark_forest_hallway_21_after_mask_man_battle_done"
 										],
 										"required_flag_missing": [
 											"bad_ending_flag",
@@ -33797,9 +34003,33 @@
 										"events": [
 											{
 												"type": "portrait",
+												"character": "pizzagom",
+												"emotion": "normal",
+												"text": "공구 같은 걸로 내려 쳐보면 열리지 않을까?"
+											},
+											{
+												"type": "portrait",
+												"character": "pizzagom",
+												"emotion": "normal",
+												"text": "우선 뭐 좀 없나 찾아보자."
+											}
+										]
+									},
+									{
+										"required_flag": [
+											"story_first_enter_dark_forest_hallway_03_done"
+										],
+										"required_flag_missing": [
+											"bad_ending_flag",
+											"normal_ending_flag",
+											"story_first_enter_dark_forest_hallway_21_after_mask_man_battle_done"
+										],
+										"events": [
+											{
+												"type": "portrait",
 												"character": "mask_man",
 												"emotion": "mask",
-												"text": "이런 건 망치 같은 걸로 내려 쳐보면 열리겠지."
+												"text": "공구 같은 걸로 내려 쳐보면 열리겠지."
 											},
 											{
 												"type": "portrait",
@@ -33821,26 +34051,26 @@
 											{
 												"type": "portrait",
 												"character": "pizzagom",
-												"emotion": "angry",
-												"text": "이런 건 망치 같은 걸로 내려 쳐보면 열리겠지."
-											},
-											{
-												"type": "portrait",
-												"character": "pizzagom",
-												"emotion": "annoyed",
-												"text": "야 뭐 좀 없나 서랍 한번 뒤져봐."
-											},
-											{
-												"type": "portrait",
-												"character": "claire",
-												"emotion": "annoyed",
-												"text": "힘으로 열 수 있을까요?"
+												"emotion": "normal",
+												"text": "공구 같은 걸로 내려 쳐보면 열리지 않을까?"
 											},
 											{
 												"type": "portrait",
 												"character": "isaac",
 												"emotion": "normal",
 												"text": "우선 주변에 쓸 만한 도구가 있는지 찾아보자."
+											},
+											{
+												"type": "portrait",
+												"character": "claire",
+												"emotion": "normal",
+												"text": "넵! 저는 여기 찾아볼게요."
+											},
+											{
+												"type": "portrait",
+												"character": "pizzagom",
+												"emotion": "normal",
+												"text": "알았어."
 											}
 										]
 									},
@@ -34318,11 +34548,46 @@
 										"branches": [
 											{
 												"required_flag": [
-													"story_first_enter_dark_forest_hallway_03_done"
+													"story_first_enter_dark_forest_hallway_03_done",
+													"story_first_enter_dark_forest_hallway_21_after_mask_man_battle_done"
 												],
 												"required_flag_missing": [
 													"bad_ending_flag",
 													"normal_ending_flag"
+												],
+												"events": [
+													{
+														"type": "portrait",
+														"character": "pizzagom",
+														"emotion": "angry",
+														"text": "넝쿨로 길을 막은 게 당신인가요?"
+													},
+													{
+														"type": "story_dialogue",
+														"name": "얼굴 달린 거목",
+														"text": "뭐, 반은 맞고 반은 틀리다네."
+													},
+													{
+														"type": "story_dialogue",
+														"name": "얼굴 달린 거목",
+														"text": "그리고 내가 워낙 잠을 뒤척여서... 허허..."
+													},
+													{
+														"type": "portrait",
+														"character": "pizzagom",
+														"emotion": "normal",
+														"text": "그럼 넝쿨을 좀 치워주실 수 없을까요?"
+													}
+												]
+											},
+											{
+												"required_flag": [
+													"story_first_enter_dark_forest_hallway_03_done"
+												],
+												"required_flag_missing": [
+													"bad_ending_flag",
+													"normal_ending_flag",
+													"story_first_enter_dark_forest_hallway_21_after_mask_man_battle_done"
 												],
 												"events": [
 													{
@@ -34362,7 +34627,7 @@
 														"type": "portrait",
 														"character": "pizzagom",
 														"emotion": "angry",
-														"text": "넝쿨로 길을 막은 게 너냐?"
+														"text": "넝쿨로 길을 막은 게 당신인가요?"
 													},
 													{
 														"type": "story_dialogue",
@@ -35056,7 +35321,7 @@
 		},
 		"interactions": {},
 		"random_encounter": {
-			"enemy_table": "dark_forest_01",
+			"enemy_table": "dark_forest_02",
 			"event_table": "dark_forest",
 			"chance": 50.0
 		}
@@ -35288,13 +35553,14 @@
 			}
 		},
 		"random_encounter": {
-			"enemy_table": "dark_forest_01",
+			"enemy_table": "dark_forest_02",
 			"event_table": "dark_forest",
 			"chance": 50.0
 		}
 	},
 	"dark_forest_room_12": {
 		"background": "res://imgs/backgrounds/dark_forest_room_08.png",
+		"display_name": "어두운 숲 구역2 · 거대한 구멍",
 		"idle_motion": {
 			"enabled": true,
 			"scale": 1.012,
@@ -35723,39 +35989,6 @@
 										"character": "mask_man",
 										"emotion": "mask",
 										"text": "이 너머가 내 은신처로 가는 길이야."
-									}
-								]
-							},
-							{
-								"required_flag": [
-									"story_first_enter_dark_forest_hallway_03_done",
-									"normal_ending_flag"
-								],
-								"required_flag_missing": [
-									"bad_ending_flag"
-								],
-								"events": [
-									{
-										"type": "text",
-										"text": "길이 막혀있다."
-									},
-									{
-										"type": "portrait",
-										"character": "pizzagom",
-										"emotion": "normal",
-										"text": "이 너머는 동굴로 가는 길이야."
-									},
-									{
-										"type": "portrait",
-										"character": "claire",
-										"emotion": "normal",
-										"text": "거기에 중요한 뭔가 있을까요?"
-									},
-									{
-										"type": "portrait",
-										"character": "isaac",
-										"emotion": "normal",
-										"text": "일단, 넝쿨을 치울 방법부터 찾아보자."
 									}
 								]
 							},
@@ -36299,27 +36532,14 @@
 									"normal_ending_flag"
 								],
 								"required_flag_missing": [
-									"bad_ending_flag",
-									"story_first_enter_dark_forest_hallway_21_done"
+									"bad_ending_flag"
 								],
 								"events": [
 									{
 										"type": "portrait",
 										"character": "pizzagom",
 										"emotion": "normal",
-										"text": "왼쪽 X 표시 끝에 동굴로 통하는 길이 있어."
-									},
-									{
-										"type": "portrait",
-										"character": "claire",
-										"emotion": "normal",
-										"text": "그럼 가까운 네 갈래 길에서 서쪽으로 가면 되겠네요."
-									},
-									{
-										"type": "portrait",
-										"character": "isaac",
-										"emotion": "normal",
-										"text": "갈림길을 지나면 표시에 해당하는 곳을 확인해 보자."
+										"text": "왼쪽 X 표시 끝에는 가지 않는게 좋아."
 									}
 								]
 							},
@@ -36329,15 +36549,20 @@
 									"bad_ending_flag"
 								],
 								"required_flag_missing": [
-									"normal_ending_flag",
-									"story_first_enter_dark_forest_hallway_21_done"
+									"normal_ending_flag"
 								],
 								"events": [
 									{
 										"type": "portrait",
 										"character": "isaac",
 										"emotion": "normal",
-										"text": "왼쪽 X 표시가 신경 쓰이는군. 서쪽 길을 확인해 보자."
+										"text": "왼쪽 X 표시가 신경 쓰이는군."
+									},
+									{
+										"type": "portrait",
+										"character": "isaac",
+										"emotion": "normal",
+										"text": "저쪽 길을 확인해 보자."
 									}
 								]
 							}
@@ -36572,11 +36797,36 @@
 										"branches": [
 											{
 												"required_flag": [
-													"story_first_enter_dark_forest_hallway_03_done"
+													"story_first_enter_dark_forest_hallway_03_done",
+													"story_first_enter_dark_forest_hallway_21_after_mask_man_battle_done"
 												],
 												"required_flag_missing": [
 													"bad_ending_flag",
 													"normal_ending_flag"
+												],
+												"events": [
+													{
+														"type": "portrait",
+														"character": "pizzagom",
+														"emotion": "normal",
+														"text": "누가 잠금장치를 풀어놓은 거 같은데?"
+													},
+													{
+														"type": "portrait",
+														"character": "pizzagom",
+														"emotion": "normal",
+														"text": "일단 안을 확인해 보자."
+													}
+												]
+											},
+											{
+												"required_flag": [
+													"story_first_enter_dark_forest_hallway_03_done"
+												],
+												"required_flag_missing": [
+													"bad_ending_flag",
+													"normal_ending_flag",
+													"story_first_enter_dark_forest_hallway_21_after_mask_man_battle_done"
 												],
 												"events": [
 													{
@@ -36641,7 +36891,13 @@
 														"type": "portrait",
 														"character": "isaac",
 														"emotion": "normal",
-														"text": "잠금장치가 이미 풀려 있군. 안을 확인해 보자."
+														"text": "잠금장치가 이미 풀려 있군."
+													},
+													{
+														"type": "portrait",
+														"character": "isaac",
+														"emotion": "normal",
+														"text": "안을 확인해 보자."
 													}
 												]
 											}
@@ -37186,11 +37442,36 @@
 										"branches": [
 											{
 												"required_flag": [
-													"story_first_enter_dark_forest_hallway_03_done"
+													"story_first_enter_dark_forest_hallway_03_done",
+													"story_first_enter_dark_forest_hallway_21_after_mask_man_battle_done"
 												],
 												"required_flag_missing": [
 													"bad_ending_flag",
 													"normal_ending_flag"
+												],
+												"events": [
+													{
+														"type": "portrait",
+														"character": "pizzagom",
+														"emotion": "annoyed",
+														"text": "..."
+													},
+													{
+														"type": "portrait",
+														"character": "pizzagom",
+														"emotion": "annoyed",
+														"text": "고맙다."
+													}
+												]
+											},
+											{
+												"required_flag": [
+													"story_first_enter_dark_forest_hallway_03_done"
+												],
+												"required_flag_missing": [
+													"bad_ending_flag",
+													"normal_ending_flag",
+													"story_first_enter_dark_forest_hallway_21_after_mask_man_battle_done"
 												],
 												"events": [
 													{
@@ -38460,6 +38741,17 @@
 					"bad_ending_flag",
 					"normal_ending_flag"
 				]
+			},
+			{
+				"event": "first_enter_dark_forest_hallway_21_after_dark_forest_cave",
+				"required_flag": [
+					"story_first_enter_dark_forest_room_21_02_done"
+				],
+				"required_flag_missing": [
+					"story_first_enter_dark_forest_hallway_21_after_dark_forest_cave_done",
+					"bad_ending_flag",
+					"normal_ending_flag"
+				]
 			}
 		],
 		"exits": {
@@ -38502,11 +38794,7 @@
 				]
 			}
 		},
-		"random_encounter": {
-			"enemy_table": "dark_forest_02",
-			"event_table": "dark_forest",
-			"chance": 50.0
-		}
+		"random_encounter": {}
 	},
 	"dark_forest_room_21": {
 		"background": "res://imgs/backgrounds/dark_forest_room_01.png",
@@ -39468,7 +39756,23 @@
 		},
 		"exits": {
 			"up": {
-				"target": "dark_forest_cave_03",
+				"target": "dark_forest_cave_exit_01",
+				"random_targets": [
+					{
+						"target": "dark_forest_cave_08",
+						"weight": 90.0,
+						"required_flag_missing": [
+							"story_first_enter_dark_forest_room_21_02_done"
+						]
+					},
+					{
+						"target": "dark_forest_cave_exit_01",
+						"weight": 10.0,
+						"required_flag_missing": [
+							"story_first_enter_dark_forest_room_21_02_done"
+						]
+					}
+				],
 				"position": [
 					900.0,
 					30.0
@@ -41563,7 +41867,14 @@
 	},
 	"dark_forest_cave_01": {
 		"background": "res://imgs/backgrounds/dark_forest_cave_06.png",
-		"display_name": "dark_forest_cave_01",
+		"background_by_flags": [
+			{
+				"flags": [
+					"got_unknown_eye_dark_forest_room_12"
+				],
+				"path": "res://imgs/backgrounds/dark_forest_cave_01.png"
+			}
+		],
 		"idle_motion": {
 			"enabled": true,
 			"scale": 1.012,
@@ -41629,10 +41940,6 @@
 				],
 				"events": [
 					{
-						"type": "text",
-						"text": "옷가지들이 널브러져 있다."
-					},
-					{
 						"type": "conditional_events",
 						"branches": [
 							{
@@ -41643,7 +41950,11 @@
 								"events": [
 									{
 										"type": "text",
-										"text": "주머니 안에는 무언가가 있었다."
+										"text": "천 쪼가리가 널브러져 있다."
+									},
+									{
+										"type": "text",
+										"text": "안에 무언가 있다."
 									},
 									{
 										"type": "item",
@@ -41660,7 +41971,7 @@
 						"default_events": [
 							{
 								"type": "text",
-								"text": "주머니 안에는 아무것도 없다."
+								"text": "아무것도 없다."
 							}
 						]
 					}
@@ -41670,7 +41981,6 @@
 	},
 	"dark_forest_cave_02": {
 		"background": "res://imgs/backgrounds/dark_forest_cave_03.png",
-		"display_name": "dark_forest_cave_02",
 		"idle_motion": {
 			"enabled": true,
 			"scale": 1.012,
@@ -41767,7 +42077,6 @@
 	},
 	"dark_forest_cave_03": {
 		"background": "res://imgs/backgrounds/dark_forest_cave_01.png",
-		"display_name": "dark_forest_cave_03",
 		"idle_motion": {
 			"enabled": true,
 			"scale": 1.012,
@@ -41846,7 +42155,7 @@
 	},
 	"dark_forest_cave_exit_01": {
 		"background": "res://imgs/backgrounds/dark_forest_cave_exit_01.png",
-		"display_name": "dark_forest_cave_exit_01",
+		"display_name": "깊은 동굴 · 바람이 나가는 구멍",
 		"idle_motion": {
 			"enabled": true,
 			"scale": 1.012,
@@ -41899,7 +42208,7 @@
 				"events": [
 					{
 						"type": "text",
-						"text": "구멍 안쪽에서 바람 소리가 들려온다."
+						"text": "바람이 구멍으로 나가는 소리가 들려온다."
 					}
 				]
 			}
@@ -41907,7 +42216,6 @@
 	},
 	"dark_forest_cave_04": {
 		"background": "res://imgs/backgrounds/dark_forest_cave_02.png",
-		"display_name": "dark_forest_cave_04",
 		"idle_motion": {
 			"enabled": true,
 			"scale": 1.012,
@@ -41986,7 +42294,6 @@
 	},
 	"dark_forest_cave_05": {
 		"background": "res://imgs/backgrounds/dark_forest_cave_01.png",
-		"display_name": "dark_forest_cave_05",
 		"idle_motion": {
 			"enabled": true,
 			"scale": 1.012,
@@ -42065,7 +42372,6 @@
 	},
 	"dark_forest_cave_06": {
 		"background": "res://imgs/backgrounds/dark_forest_cave_02.png",
-		"display_name": "dark_forest_cave_06",
 		"idle_motion": {
 			"enabled": true,
 			"scale": 1.012,
@@ -42144,7 +42450,6 @@
 	},
 	"dark_forest_cave_07": {
 		"background": "res://imgs/backgrounds/dark_forest_cave_01.png",
-		"display_name": "dark_forest_cave_07",
 		"idle_motion": {
 			"enabled": true,
 			"scale": 1.012,
@@ -42223,7 +42528,7 @@
 	},
 	"dark_forest_cave_08": {
 		"background": "res://imgs/backgrounds/dark_forest_cave_02.png",
-		"display_name": "dark_forest_cave_08",
+		"display_name": "깊은 동굴",
 		"idle_motion": {
 			"enabled": true,
 			"scale": 1.012,
@@ -42302,7 +42607,6 @@
 	},
 	"dark_forest_cave_09": {
 		"background": "res://imgs/backgrounds/dark_forest_cave_01.png",
-		"display_name": "dark_forest_cave_09",
 		"idle_motion": {
 			"enabled": true,
 			"scale": 1.012,
@@ -42381,7 +42685,7 @@
 	},
 	"dark_forest_cave_10": {
 		"background": "res://imgs/backgrounds/dark_forest_cave_07.png",
-		"display_name": "dark_forest_cave_10",
+		"display_name": "깊은 동굴 · 달빛이 내려오는 장소",
 		"idle_motion": {
 			"enabled": true,
 			"scale": 1.012,
@@ -42451,12 +42755,28 @@
 						"branches": [
 							{
 								"required_flag": [
-									"test"
+									"classroom_12_coin_payment_01_done",
+									"classroom_12_coin_payment_02_done",
+									"story_first_enter_dark_forest_room_21_02_done"
 								],
 								"required_flag_missing": [
-									"test"
+									"story_first_enter_dark_forest_hallway_21_after_dark_forest_cave_done",
+									"first_told_crow_dark_forest_cave_10"
 								],
 								"events": [
+									{
+										"type": "text",
+										"text": "까마귀 떼가 구멍 위를 날고 있다."
+									},
+									{
+										"type": "text",
+										"name": "나",
+										"text": "!?"
+									},
+									{
+										"type": "text",
+										"text": "까마귀 한 마리가 동굴 쪽으로 내려와 말을 걸었다."
+									},
 									{
 										"type": "sound",
 										"path": "res://sounds/crow.mp3",
@@ -42465,7 +42785,77 @@
 									},
 									{
 										"type": "text",
-										"text": "까악. 까악."
+										"name": "의문의 까마귀",
+										"text": "까악. 전에 반짝이는 거 많이 줬었다."
+									},
+									{
+										"type": "text",
+										"name": "의문의 까마귀",
+										"text": "여긴 위험하다 빨리 도망가라."
+									},
+									{
+										"type": "text",
+										"text": "아마도 전에 금화를 주고 거래를 했던 까마귀들 중에 하나인 것 같다."
+									},
+									{
+										"type": "text",
+										"name": "나",
+										"text": "어디로 가야 되는지 알려줄 수 있어?"
+									},
+									{
+										"type": "text",
+										"name": "은혜 갚은 까마귀",
+										"text": "알았다."
+									},
+									{
+										"type": "text",
+										"name": "은혜 갚은 까마귀",
+										"text": "여기에서 가운데 구멍으로 가서 오른쪽 구멍으로 가라."
+									},
+									{
+										"type": "text",
+										"name": "은혜 갚은 까마귀",
+										"text": "그런 다음 아래로 내려가서 바람이 나가는 방향으로 가라."
+									},
+									{
+										"type": "text",
+										"name": "나",
+										"text": "고마워!"
+									},
+									{
+										"type": "sound",
+										"path": "res://sounds/crow.mp3",
+										"volume_db": 0.0,
+										"wait": false
+									},
+									{
+										"type": "text",
+										"text": "까마귀는 다시 구멍 위로 날아갔다."
+									},
+									{
+										"type": "flag",
+										"flag": "first_told_crow_dark_forest_cave_10"
+									}
+								]
+							},
+							{
+								"required_flag": [
+									"first_told_crow_dark_forest_cave_10"
+								],
+								"events": [
+									{
+										"type": "text",
+										"text": "까마귀가 했던 말을 되짚어 본다."
+									},
+									{
+										"type": "text",
+										"name": "니",
+										"text": "여기에서 가운데 구멍으로 가서 오른쪽 구멍으로 가라."
+									},
+									{
+										"type": "text",
+										"name": "니",
+										"text": "그런 다음 아래로 내려가서 바람이 나가는 방향으로 가라."
 									}
 								]
 							}
@@ -42483,7 +42873,6 @@
 	},
 	"dark_forest_cave_11": {
 		"background": "res://imgs/backgrounds/dark_forest_cave_04.png",
-		"display_name": "dark_forest_cave_11",
 		"idle_motion": {
 			"enabled": true,
 			"scale": 1.012,
@@ -42580,7 +42969,6 @@
 	},
 	"dark_forest_cave_12": {
 		"background": "res://imgs/backgrounds/dark_forest_cave_05.png",
-		"display_name": "dark_forest_cave_12",
 		"idle_motion": {
 			"enabled": true,
 			"scale": 1.012,
