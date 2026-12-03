@@ -1292,6 +1292,9 @@ func start_battle(enemy_id, first_turn = "", battle_context = {}):
 	# 먼저 화면을 완전히 검게 만든다.
 	await show_battle_loading_screen()
 	
+	# 전투 진입 시 모든 스탠딩 이미지 제거
+	await hide_all_story_standings()
+	
 	# 스토리에서 검은 화면 등을 사용했더라도
 	# 전투 씬으로 넘어갈 때는 자동으로 투명하게 초기화한다.
 	reset_story_color_overlay_for_battle()
@@ -5037,7 +5040,10 @@ func run_single_event(event):
 		await run_increase_player_max_hp_event(event)
 		
 	elif event_type == "set_player_hp":
-		player_hp = int(event.get("hp", player_hp))
+		if event.get("full_heal", false) == true:
+			player_hp = get_current_player_max_hp()
+		else:
+			player_hp = int(event.get("hp", player_hp))
 		player_hp = clamp(player_hp, 1, get_current_player_max_hp())
 		update_player_status_ui()
 		
@@ -5724,7 +5730,10 @@ func run_single_story_event(event):
 		await run_increase_player_max_hp_event(event)
 		
 	elif event_type == "set_player_hp":
-		player_hp = int(event.get("hp", player_hp))
+		if event.get("full_heal", false) == true:
+			player_hp = get_current_player_max_hp()
+		else:
+			player_hp = int(event.get("hp", player_hp))
 		player_hp = clamp(player_hp, 1, get_current_player_max_hp())
 		update_player_status_ui()
 			

@@ -39721,7 +39721,7 @@
 	},
 	"dark_forest_hallway_24_02": {
 		"background": "res://imgs/backgrounds/dark_forest_cave_outside_02.png",
-		"display_name": "어두운 숲 구역2 · 동굴 앞",
+		"display_name": "어두운 숲 구역2 · 동굴 바깥",
 		"idle_motion": {
 			"enabled": true,
 			"scale": 1.012,
@@ -39756,7 +39756,7 @@
 		},
 		"exits": {
 			"up": {
-				"target": "dark_forest_cave_exit_01",
+				"target": "dark_forest_cave_03",
 				"random_targets": [
 					{
 						"target": "dark_forest_cave_08",
@@ -39766,7 +39766,7 @@
 						]
 					},
 					{
-						"target": "dark_forest_cave_exit_01",
+						"target": "dark_forest_cave_03",
 						"weight": 10.0,
 						"required_flag_missing": [
 							"story_first_enter_dark_forest_room_21_02_done"
@@ -42180,6 +42180,10 @@
 			"volume_db": -5.0,
 			"loop": true
 		},
+		"atmosphere": {
+			"color": "#00000099",
+			"alpha": 0.3
+		},
 		"exits": {
 			"up": {
 				"target": "dark_forest_hallway_24_02",
@@ -42209,6 +42213,10 @@
 					{
 						"type": "text",
 						"text": "바람이 구멍으로 나가는 소리가 들려온다."
+					},
+					{
+						"type": "text",
+						"text": "위 쪽으로 나가면 출구가 나올 거 같다."
 					}
 				]
 			}

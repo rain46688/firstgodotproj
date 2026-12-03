@@ -4602,12 +4602,12 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "?!?!?",
+				"name": "???",
 				"text": "헤헤.."
 			},
 			{
 				"type": "story_dialogue",
-				"name": "?!!?!!?!!",
+				"name": "???",
 				"text": "헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤헤..헤"
 			},
 			{
@@ -14292,6 +14292,11 @@
 			},
 			{
 				"type": "story_dialogue",
+				"name": "클레어",
+				"text": "이곳엔 사람을 흉내 내는 괴물들이 많으니깐요."
+			},
+			{
+				"type": "story_dialogue",
 				"name": "나",
 				"text": "..."
 			},
@@ -17533,12 +17538,163 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "..."
+				"text": "차가운 바람이 얼굴을 스쳤다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "고개를 들어 올리자 나뭇가지 사이로 희미한 달빛이 보였다."
 			},
 			{
 				"type": "story_dialogue",
 				"name": "나",
-				"text": "..."
+				"text": "하아... 하아..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 몇 걸음 더 걸어 나온 뒤, 근처의 나무에 등을 기대고 주저앉았다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "살았다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "정말로 살아서 나왔다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "불과 얼마 전까지만 해도 이곳에서 벗어나고 싶었는데, 지금은 그 어두컴컴한 숲마저 편안하게 느껴졌다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그저 웃었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "하지만 웃을 때마다 옆구리에 통증이 느껴져 금세 입을 다물었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "온몸이 엉망이었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "옷에는 흙먼지가 잔뜩 묻어 있었고, 손과 팔에는 크고 작은 상처들이 남아 있었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "눈을 감으면 아직도 동굴의 어둠이 떠올랐다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 애써 다른 생각을 하기로 했다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "그 개새끼."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "살았다는 안도감이 조금씩 사라지자, 그 빈자리를 분노가 채우기 시작했다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "필요한 물건이 있으면 가져가라고 했었지."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그렇게까지 친절하게 굴었던 이유가 이제야 이해됐다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "진짜... 사람 보는 눈도 더럽게 없네."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "클레어 씨가 했던 말이 떠올랐다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "사람이라고 안전하다고 생각하지 말라는 말."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "이번에는 정말 할 말이 없었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 나무를 짚고 천천히 몸을 일으켰다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "우선 녀석의 은신처로 돌아가기로 했다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "아직 녀석이 그곳에 있을지는 모르겠지만, 적어도 이 숲에서 내가 위치를 알고 있는 장소 중 하나였다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그리고 솔직히 말하면..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그 녀석의 얼굴을 한 번 보고 싶었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "아니, 그 빌어먹을 가면을."
+			},
+			{
+				"type": "fade"
+			},
+			{
+				"type": "background",
+				"path": "res://imgs/backgrounds/dark_forest_room_inside_01.png"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "은신처에 가까워질수록 익숙한 풍경이 눈에 들어왔다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 걸음을 늦추고 주변을 살폈다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그때였다."
+			},
+			{
+				"type": "sound",
+				"path": "res://sounds/bush_rustling_sound.mp3",
+				"volume_db": 0,
+				"wait": false
+			},
+			{
+				"type": "story_dialogue",
+				"text": "바스락."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 반사적으로 몸을 낮췄다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "무언가 움직이고 있었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "낡은 옷."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "손에 쥔 무기."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그리고 달빛을 받아 희미하게 빛나는 하얀 가면."
 			},
 			{
 				"type": "standing",
@@ -17549,12 +17705,50 @@
 			{
 				"type": "story_dialogue",
 				"name": "나",
-				"text": "..."
+				"text": "찾았다."
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
-				"text": "..."
+				"text": "녀석이었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "가면의 남성은 주변을 살피며 어디론가 이동하고 있었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그 모습을 보자 동굴로 떨어지던 순간이 다시 떠올랐다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "등에 느껴졌던 충격."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "아무것도 붙잡을 수 없었던 순간."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "손에 힘이 들어갔다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "지금 모습을 드러내면 녀석은 분명 도망치거나 무기를 꺼내 들 것이다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 잠시 숨을 죽였다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석의 발소리가 점점 가까워졌다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그리고..."
+			},
+			{
+				"type": "stop_bgm"
 			},
 			{
 				"type": "screen_color",
@@ -17564,19 +17758,513 @@
 				"wait": true
 			},
 			{
-				"type": "show_game_ui"
-			},
-			{
 				"type": "standing_clear"
 			},
 			{
+				"type": "background",
+				"path": "res://imgs/events/slash_01.png"
+			},
+			{
+				"type": "sound",
+				"path": "res://sounds/bush_rustling_sound.mp3",
+				"volume_db": 10,
+				"wait": false
+			},
+			{
+				"type": "story_dialogue",
+				"name": "가면의 남성",
+				"text": "...!?"
+			},
+			{
+				"type": "sound",
+				"path": "res://sounds/parry.mp3",
+				"volume_db": 5,
+				"wait": false
+			},
+			{
 				"type": "screen_color_clear",
-				"duration": 0.5,
+				"duration": 0.1,
+				"wait": false
+			},
+			{
+				"type": "story_dialogue",
+				"text": "쨍!"
+			},
+			{
+				"type": "bgm",
+				"path": "res://sounds/bgm11.mp3",
+				"volume_db": -5,
+				"loop": true
+			},
+			{
+				"type": "story_dialogue",
+				"name": "가면의 남성",
+				"text": "윽!"
+			},
+			{
+				"type": "screen_color",
+				"color": "#000000",
+				"alpha": 1.0,
+				"duration": 0.1,
 				"wait": true
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석은 가까스로 내 공격을 받아내고 뒤로 물러났다"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "가면의 남성",
+				"text": "뭐야, 씨발!"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "오랜만이네."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "가면의 남성",
+				"text": "...?"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석은 무기를 들어 올린 채 나를 바라봤다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "가면의 남성",
+				"text": "너..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "안녕."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "가면의 남성",
+				"text": "너... 그놈?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "그럼 누구겠냐?"
+			},
+			{
+				"type": "sound",
+				"path": "res://sounds/parry.mp3",
+				"volume_db": 5,
+				"wait": false
+			},
+			{
+				"type": "screen_color_clear",
+				"duration": 0.1,
+				"wait": false
+			},
+			{
+				"type": "story_dialogue",
+				"text": "쨍!"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "가면의 남성",
+				"text": "아니, 잠깐만."
+			},
+			{
+				"type": "screen_color",
+				"color": "#000000",
+				"alpha": 1.0,
+				"duration": 0.1,
+				"wait": true
+			},
+			{
+				"type": "story_dialogue",
+				"name": "가면의 남성",
+				"text": "네가 왜 여기에..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "잠깐이고 나발이고 그럼 내가 어디 있어야 하는데?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "가면의 남성",
+				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "동굴 아래?"
+			},
+			{
+				"type": "sound",
+				"path": "res://sounds/parry.mp3",
+				"volume_db": 5,
+				"wait": false
+			},
+			{
+				"type": "screen_color_clear",
+				"duration": 0.1,
+				"wait": false
+			},
+			{
+				"type": "story_dialogue",
+				"text": "쨍!"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석은 한동안 아무런 말도 하지 못했다."
+			},
+			{
+				"type": "screen_color",
+				"color": "#000000",
+				"alpha": 1.0,
+				"duration": 0.1,
+				"wait": true
+			},
+			{
+				"type": "background",
+				"path": "res://imgs/backgrounds/dark_forest_room_inside_01.png"
+			},
+			{
+				"type": "standing",
+				"character": "mask_man",
+				"emotion": "mask",
+				"position": "center"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "가면 때문에 표정은 보이지 않았지만, 저렇게 당황한 모습은 처음이었다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "가면의 남성",
+				"text": "어떻게 나온 거야?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "궁금해?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "가면의 남성",
+				"text": "아니, 거기서 어떻게..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "직접 들어가 보면 알겠지."
+			},
+			{
+				"type": "sound",
+				"path": "res://sounds/parry.mp3",
+				"volume_db": 8,
+				"wait": false
+			},
+			{
+				"type": "screen_color_clear",
+				"duration": 0.1,
+				"wait": false
+			},
+			{
+				"type": "story_dialogue",
+				"text": "쨍!!!"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 다시 무기를 휘둘렀다."
+			},
+			{
+				"type": "screen_color",
+				"color": "#000000",
+				"alpha": 1.0,
+				"duration": 0.1,
+				"wait": true
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석은 급하게 공격을 받아냈다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "처음 만났을 때와는 정반대의 상황이었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그때는 내가 필사적으로 대화를 시도했었지."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "왜?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "이번에는 이야기 좀 해보고 싶냐?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "가면의 남성",
+				"text": "일단 좀 진정해봐!"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "싫은데?"
+			},
+			{
+				"type": "sound",
+				"path": "res://sounds/parry.mp3",
+				"volume_db": 10,
+				"wait": false
+			},
+			{
+				"type": "screen_color_clear",
+				"duration": 0.1,
+				"wait": false
+			},
+			{
+				"type": "story_dialogue",
+				"text": "쨍!!!"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "가면의 남성이 내 무기를 거칠게 밀어냈다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "서로 몇 걸음씩 물러났다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "가면의 남성",
+				"text": "하아..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "하아.."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "가면의 남성",
+				"text": "진짜 살아서 나올 줄은 몰랐는데."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "그게 사람한테 할 소리냐?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "가면의 남성",
+				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "내가 거기서 죽었으면 좋았겠네?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "가면의 남성",
+				"text": "그런 뜻은 아니고..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "그럼 뭔데!"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "내 목소리가 숲속에 크게 울려 퍼졌다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석은 잠시 입을 다물었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그 침묵이 오히려 대답처럼 느껴졌다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "난 널 믿었어."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "근데 뒤에서 사람을 걷어차?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "가면의 남성",
+				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "적어도 왜 그랬는지는 들어야겠다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "가면의 남성",
+				"text": "말해주면 그냥 보내줄 거냐?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "들어보고, 생각할게."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "가면의 남성",
+				"text": "안 되겠네."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "가면의 남성",
+				"text": "그럼 죽어!"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "뭐?"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석이 다시 무기를 고쳐 잡았다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "가면의 남성",
+				"text": "이야기해 봤자 좋게 끝날 것 같지는 않아서."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "하아?"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "기가 막혔다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석은 조금 전까지만 해도 당황한 모습을 보였지만, 어느새 다시 처음 만났을 때와 같은 자세를 취하고 있었다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "끝까지 이러시겠다 이거지?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "가면의 남성",
+				"text": "너도 복수하러 온 거 아니었어?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "가면의 남성",
+				"text": "아니면 서로 적당히 여기서 끝내자."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "넌 참 세상 편하게 사는구나."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "사람을 죽이려고 해놓고, 실패하면 없던 일로 하자고?"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석은 대답하지 않았다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 무기를 들어 올렸다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "몸은 아직도 욱신거렸다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "제대로 싸울 수 있을지도 확신할 수 없었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "하지만 이번만큼은 물러나고 싶지 않았다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "이번에는 제대로 끝내보자."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "두 사람 사이에 침묵이 흘렀다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나뭇잎이 바람에 흔들렸다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석의 무기가 천천히 움직였다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 그 하얀 가면에서 눈을 떼지 않았다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그리고 거의 동시에 서로를 향해 달려들었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "쨍!!!"
+			},
+			{
+				"type": "heal_player",
+				"full": true,
+				"play_sound": false,
+				"flash": false
+			},
+			{
+				"type": "change_room",
+				"room": "dark_forest_hallway_22"
+			},
+			{
+				"type": "auto_save",
+				"slot": 1,
+				"show_message": false,
+				"play_sound": false
+			},
+			{
+				"type": "flag",
+				"flag": "opened_dark_forest_room_21_02"
 			},
 			{
 				"type": "flag",
 				"flag": "story_first_enter_dark_forest_hallway_21_after_dark_forest_cave_done"
+			},
+			{
+				"type": "start_battle",
+				"enemy": "mask_man",
+				"first_turn": "enemy"
 			}
 		]
 	}
