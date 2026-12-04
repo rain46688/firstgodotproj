@@ -8784,7 +8784,7 @@
 						"id": "basic_attack_01",
 						"weight": 30,
 						"priority": 1,
-						"warning_text": "거대한 오른쪽 주먹을 중앙으로 빠르게 휘두른다.",
+						"warning_text": "거대한 오른쪽 팔을 중앙으로 빠르게 휘두른다.",
 						"fire_mode": "parallel",
 						"projectiles": [
 							{
@@ -8879,7 +8879,7 @@
 						"id": "basic_attack_02",
 						"weight": 40,
 						"priority": 1,
-						"warning_text": "거대한 오른쪽 주먹을 오른쪽 부터 사방으로 휘두른다.",
+						"warning_text": "거대한 오른쪽 팔을 오른쪽 부터 사방으로 휘두른다.",
 						"fire_mode": "parallel",
 						"projectiles": [
 							{
@@ -9017,7 +9017,7 @@
 						"id": "basic_attack_03",
 						"weight": 40,
 						"priority": 1,
-						"warning_text": "거대한 왼쪽 주먹을 양쪽으로 휘두른다.",
+						"warning_text": "거대한 왼쪽 팔을 양쪽으로 휘두른다.",
 						"fire_mode": "sequential",
 						"projectiles": [
 							{
@@ -9090,7 +9090,7 @@
 						"id": "basic_attack_04",
 						"weight": 30,
 						"priority": 1,
-						"warning_text": "거대한 왼쪽 주먹을 중앙으로 강하게 마구 휘두른다.",
+						"warning_text": "거대한 왼쪽 팔을 중앙으로 강하게 마구 휘두른다.",
 						"fire_mode": "parallel",
 						"projectiles": [
 							{
@@ -9208,6 +9208,498 @@
 		],
 		"defeat_flags": [
 			"defeated_hammerhead_mansion_master"
+		]
+	},
+	"mask_man": {
+		"name": "가면의 남성",
+		"show_in_credits": true,
+		"max_hp": 500,
+		"battle_bgm": "res://sounds/bgm26.mp3",
+		"battle_bgm_volume_db": 0.0,
+		"battle_bgm_loop": true,
+		"battle_bgm_fade_in": true,
+		"battle_bgm_fade_time": 3.0,
+		"encounter_sound": "res://sounds/enemy_encounter.mp3",
+		"encounter_sound_volume_db": 0.0,
+		"image": "res://imgs/enemies/mask_man.png",
+		"battle_background": "res://imgs/backgrounds/dark_forest_room_inside_01.png",
+		"battle_background_alpha": 0.3,
+		"enemy_size": [
+			550,
+			660
+		],
+		"enemy_position": [
+			650,
+			0
+		],
+		"can_escape": false,
+		"encounter_text": "\"덤벼, 새꺄!\"",
+		"observe_text": "재수 없는 흰색 가면이다.",
+		"weakness_text": "머리를 때려서 가면을 벗겨서 낯짝을 보자.",
+		"patterns": [
+			{
+				"id": "emergency_heal",
+				"weight": 100,
+				"warning_text": "소모품을 사용해서 체력이 회복되었다.",
+				"priority": 2,
+				"max_uses": 1,
+				"hp_condition": {
+					"target": "owner",
+					"lte_percent": 60
+				},
+				"start_effects": [
+					{
+						"type": "heal",
+						"target": "owner",
+						"hp_percent": 20,
+						"text": "소모품을 사용해서 체력이 회복되었다.",
+						"sound": "res://sounds/healing.mp3",
+						"sound_volume_db": -5.0
+					}
+				]
+			},
+			{
+				"id": "basic_attack_01",
+				"weight": 50,
+				"priority": 1,
+				"max_uses": 1,
+				"warning_text": "숨기고 있던 무언가를 빠르게 중앙으로 날린다.\n위험하다!",
+				"fire_mode": "parallel",
+				"turn_condition": {
+					"mode": "interval",
+					"every": 5,
+					"start_turn": 10
+				},
+				"projectiles": [
+					{
+						"projectile": "slash_fast",
+						"start": [
+							800,
+							0
+						],
+						"rotation": 180,
+						"damage": 20,
+						"delay": 0.0,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							820,
+							0
+						],
+						"rotation": 180,
+						"damage": 20,
+						"delay": 0.0,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							840,
+							0
+						],
+						"rotation": 180,
+						"damage": 20,
+						"delay": 0.0,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 20,
+						"delay": 0.0,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							880,
+							0
+						],
+						"rotation": 180,
+						"damage": 20,
+						"delay": 0.0,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							900,
+							0
+						],
+						"rotation": 180,
+						"damage": 20,
+						"delay": 0.0,
+						"danger_type": "parry_only"
+					}
+				]
+			},
+			{
+				"id": "basic_attack_05",
+				"weight": 5,
+				"warning_text": "\"아니, 잠깐만.\"",
+				"fire_mode": "sequential",
+				"projectiles": []
+			},
+			{
+				"id": "basic_attack_06",
+				"weight": 5,
+				"max_uses": 1,
+				"warning_text": "\"씨발!\"",
+				"fire_mode": "sequential",
+				"projectiles": []
+			},
+			{
+				"id": "basic_attack_07",
+				"weight": 5,
+				"max_uses": 1,
+				"warning_text": "\"으윽!\"",
+				"fire_mode": "sequential",
+				"projectiles": []
+			},
+			{
+				"id": "basic_attack_08",
+				"weight": 5,
+				"max_uses": 1,
+				"warning_text": "\"개쌔꺄!\"",
+				"fire_mode": "sequential",
+				"projectiles": []
+			},
+			{
+				"id": "basic_attack_09",
+				"weight": 5,
+				"warning_text": "\"잠깐...\"",
+				"fire_mode": "sequential",
+				"projectiles": []
+			},
+			{
+				"id": "regenerate_left_arm",
+				"weight": 5,
+				"max_uses": 1,
+				"warning_text": "녀석이 슬금슬금 뒤쪽으로 움직였다.",
+				"start_effects": [
+					{
+						"type": "revive_part",
+						"part_id": "left_arm",
+						"hp_percent": 50,
+						"text": "수풀속에서 다시 무기를 찾아 들었다.",
+						"sound": "res://sounds/bush_rustling_sound.mp3",
+						"sound_volume_db": 5.0,
+						"effect_duration": 0.8
+					}
+				]
+			}
+		],
+		"hitbox_base_size": [
+			822,
+			1889
+		],
+		"hitboxes": [
+			{
+				"id": "head",
+				"name": "머리",
+				"rect": [
+					292,
+					2,
+					182,
+					273
+				],
+				"damage_multiplier": 10.0
+			},
+			{
+				"id": "body",
+				"name": "몸통",
+				"rect": [
+					312,
+					322,
+					253,
+					662
+				],
+				"damage_multiplier": 1.0
+			}
+		],
+		"parts": [
+			{
+				"id": "left_arm",
+				"name": "도끼를 들고 있는 왼쪽 팔",
+				"max_hp": 300,
+				"z_index": 1,
+				"image": "res://imgs/enemies/mask_man_axe.png",
+				"observe_text": "공격하면 반격을 당할 수 있으니 조심히 노려야겠다.",
+				"size": [
+					297,
+					436
+				],
+				"position": [
+					120,
+					800
+				],
+				"destroyable": true,
+				"destroy_text": "녀석이 들고 있는 무기를 수풀 쪽으로 날려 버렸다.",
+				"hitbox": {
+					"id": "left_arm",
+					"name": "도끼를 들고 있는 왼쪽 팔",
+					"rect": [
+						190,
+						907,
+						144,
+						331
+					],
+					"damage_multiplier": 1.5
+				},
+				"patterns": [
+					{
+						"id": "basic_attack_02",
+						"weight": 30,
+						"priority": 1,
+						"warning_text": "도끼를 들고 있는 왼쪽 팔을 중앙으로 짧고 빠르게 휘두른다.",
+						"fire_mode": "parallel",
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									850,
+									0
+								],
+								"rotation": 180,
+								"damage": 10,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									850,
+									0
+								],
+								"rotation": 180,
+								"damage": 5,
+								"delay": 1.1,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									850,
+									0
+								],
+								"rotation": 180,
+								"damage": 5,
+								"delay": 1.2,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									850,
+									0
+								],
+								"rotation": 180,
+								"damage": 20,
+								"delay": 1.3,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "basic_attack_03",
+						"weight": 30,
+						"priority": 1,
+						"warning_text": "도끼를 들고 있는 왼쪽 팔을 오른쪽부터 빠르게 휘두른다.",
+						"fire_mode": "parallel",
+						"projectiles": [
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1350,
+									0
+								],
+								"rotation": 180,
+								"damage": 15,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1350,
+									0
+								],
+								"rotation": 180,
+								"damage": 10,
+								"delay": 1.1,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 5,
+								"delay": 2.2
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1350,
+									0
+								],
+								"rotation": 180,
+								"damage": 10,
+								"delay": 3.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1350,
+									0
+								],
+								"rotation": 180,
+								"damage": 10,
+								"delay": 3.1,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 5,
+								"delay": 4.2
+							}
+						]
+					},
+					{
+						"id": "basic_attack_04",
+						"weight": 30,
+						"priority": 1,
+						"warning_text": "도끼를 들고 있는 왼쪽 팔을 왼쪽부터 빠르게 휘두른다.",
+						"fire_mode": "parallel",
+						"projectiles": [
+							{
+								"projectile": "slash_basic",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 15,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 15,
+								"delay": 1.1,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 15,
+								"delay": 1.2,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1350,
+									0
+								],
+								"rotation": 180,
+								"damage": 5,
+								"delay": 2.2
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 10,
+								"delay": 3.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 10,
+								"delay": 3.1,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 10,
+								"delay": 3.2,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1350,
+									0
+								],
+								"rotation": 180,
+								"damage": 5,
+								"delay": 4.2
+							}
+						]
+					},
+					{
+						"id": "damage_reflection",
+						"weight": 30,
+						"priority": 1,
+						"max_uses": 10,
+						"warning_text": "흰색 가면의 남성이 자세를 취했다.",
+						"start_effects": [
+							{
+								"type": "reflect_damage",
+								"target": "owner",
+								"turns": 1,
+								"damage_ratio": 1.0,
+								"text": " 도끼를 들고 있는 왼쪽 팔이 받은 피해를 되돌리는 상태가 되었다.",
+								"sound": "res://sounds/shield.mp3",
+								"sound_volume_db": 3.0,
+								"trigger_sound": "res://sounds/parry.mp3",
+								"trigger_sound_volume_db": 4.0
+							}
+						]
+					}
+				]
+			}
+		],
+		"drops": [],
+		"defeat_flags": [
+			"defeated_mask_man"
 		]
 	},
 	"forest_evil": {

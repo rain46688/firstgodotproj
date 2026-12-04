@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://durylhvw2harv"
-path="res://.godot/imported/mask_man_02.png-266507c76fdc12f3139bd3394cad08ed.ctex"
+uid="uid://wt1qavywj2i"
+path="res://.godot/imported/mask_man_axe.png-34e1199da8cee9d8c3e6dca8623bd111.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://imgs/enemies/mask_man_02.png"
-dest_files=["res://.godot/imported/mask_man_02.png-266507c76fdc12f3139bd3394cad08ed.ctex"]
+source_file="res://imgs/enemies/mask_man_axe.png"
+dest_files=["res://.godot/imported/mask_man_axe.png-34e1199da8cee9d8c3e6dca8623bd111.ctex"]
 
 [params]
 
