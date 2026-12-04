@@ -9213,7 +9213,7 @@
 	"mask_man": {
 		"name": "가면의 남성",
 		"show_in_credits": true,
-		"max_hp": 500,
+		"max_hp": 5,
 		"battle_bgm": "res://sounds/bgm26.mp3",
 		"battle_bgm_volume_db": 0.0,
 		"battle_bgm_loop": true,

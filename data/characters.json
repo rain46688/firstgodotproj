@@ -192,7 +192,8 @@
 			"annoyed": "res://imgs/characters/pizzagom/standing/annoyed.png",
 			"shy": "res://imgs/characters/pizzagom/standing/shy.png",
 			"expressionless": "res://imgs/characters/pizzagom/standing/expressionless.png",
-			"mask": "res://imgs/characters/pizzagom/standing/mask.png"
+			"mask": "res://imgs/characters/pizzagom/standing/mask.png",
+			"normal_02": "res://imgs/characters/pizzagom/standing/normal_02.png"
 		},
 		"standing_layout": {
 			"offsets": {
@@ -218,7 +219,8 @@
 			"mask": "res://imgs/characters/pizzagom/portrait/mask.png"
 		},
 		"standing": {
-			"mask": "res://imgs/characters/pizzagom/standing/mask.png"
+			"mask": "res://imgs/characters/pizzagom/standing/mask.png",
+			"normal_02": "res://imgs/characters/pizzagom/standing/normal_02.png"
 		},
 		"standing_layout": {
 			"offsets": {
