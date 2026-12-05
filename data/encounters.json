@@ -299,7 +299,31 @@
 			"first_turn": ""
 		}
 	],
-	"dark_forest_01": [],
-	"dark_forest_02": [],
-	"dark_forest_03": []
+	"dark_forest_01": [
+		{
+			"enemy": "ghost_03",
+			"weight": 7,
+			"required_flag": "",
+			"missing_flag": "",
+			"first_turn": ""
+		}
+	],
+	"dark_forest_02": [
+		{
+			"enemy": "ghost_03",
+			"weight": 7,
+			"required_flag": "",
+			"missing_flag": "",
+			"first_turn": ""
+		}
+	],
+	"dark_forest_03": [
+		{
+			"enemy": "ghost_03",
+			"weight": 7,
+			"required_flag": "",
+			"missing_flag": "",
+			"first_turn": ""
+		}
+	]
 }

@@ -67,6 +67,7 @@ var items = {}
 var equipped_weapon = null
 var is_observing = false
 var inventory = []
+var duplicate_item_gain_checker: Callable = Callable()
 var is_item_selecting = false
 var battle_consumables = []
 var item_index = 0
@@ -1178,6 +1179,7 @@ func setup_battle(data):
 
 	# 인벤토리는 main.gd와 연결되어야 하므로 duplicate하지 않음
 	inventory = get_setup_array(data, "inventory")
+	duplicate_item_gain_checker = data.get("duplicate_item_gain_checker", Callable())
 	equipped_weapon = get_setup_equipped_weapon(data)
 
 	# 현재 장착 무기의 공격 투사체도
@@ -1901,9 +1903,9 @@ func play_enemy_defeat_fade():
 	await tween.finished
 # 전투 승리 보상 데이터 생성 함수
 func make_battle_win_reward_data():
-	var rewards = calculate_enemy_drops()
+	var rewards = []
 	var reward_flags = calculate_enemy_defeat_flags()
-	var reward_messages = make_reward_messages(rewards)
+	var reward_messages = make_reward_messages(calculate_enemy_drops(), rewards)
 
 	return {
 		"rewards": rewards,
@@ -2468,8 +2470,9 @@ func calculate_enemy_drops():
 
 	return rewards
 # 전투 보상 결과 메시지 생성 함수
-func make_reward_messages(rewards):
+func make_reward_messages(rewards, accepted_rewards):
 	var messages = []
+	var accepted_unique_ids = {}
 
 	for reward in rewards:
 		if reward == null:
@@ -2480,11 +2483,36 @@ func make_reward_messages(rewards):
 
 		var item_id = reward.get("item", "")
 		var count = int(reward.get("count", 1))
+		var item_data = get_item_data_by_id(item_id)
 
-		if get_item_data_by_id(item_id).is_empty():
+		if item_data.is_empty() or count <= 0:
 			continue
 
 		var item_name = get_item_name_by_id(item_id)
+
+		if not bool(item_data.get("stackable", false)):
+			# main.gd의 공통 검사 함수를 그대로 사용한다.
+			var already_owned = false
+			if duplicate_item_gain_checker.is_valid():
+				already_owned = bool(duplicate_item_gain_checker.call(item_id))
+			else:
+				# 전투 씬 단독 테스트용: 최소한 가방은 검사한다.
+				for inventory_item in inventory:
+					if typeof(inventory_item) == TYPE_DICTIONARY and inventory_item.get("id", "") == item_id:
+						already_owned = true
+						break
+
+			if already_owned or accepted_unique_ids.has(item_id):
+				messages.append(item_name + " 은(는) 더 이상 획득할 수 없습니다.")
+				continue
+
+			accepted_unique_ids[item_id] = true
+			count = 1
+
+		# 허용된 보상만 main.gd로 전달한다. once_flag 등 기존 데이터는 유지한다.
+		var accepted_reward = reward.duplicate(true)
+		accepted_reward["count"] = count
+		accepted_rewards.append(accepted_reward)
 		messages.append(item_name + " " + str(count) + "개를 획득하였습니다.")
 
 	return messages

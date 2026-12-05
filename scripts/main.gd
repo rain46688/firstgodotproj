@@ -1341,6 +1341,7 @@ func start_battle(enemy_id, first_turn = "", battle_context = {}):
 		"items": items,
 		"equipped_weapon": equipped_weapon,
 		"inventory": inventory,
+		"duplicate_item_gain_checker": Callable(self, "should_block_duplicate_item_gain"),
 		"projectiles": projectiles,
 		"flags": flags,
 		"first_turn": first_turn,
@@ -5058,28 +5059,25 @@ func run_single_event(event):
 			}
 		])
 
-		var has_reward = false
+		var gained_count = 0
 		var duplicate_blocked = false
 
 		for reward_result in reward_results:
-			if (
-				int(reward_result.get("added", 0)) > 0
-				or int(reward_result.get("remaining", 0)) > 0
-			):
-				has_reward = true
+			gained_count += int(reward_result.get("added", 0))
+			gained_count += int(reward_result.get("remaining", 0))
 
 			if bool(reward_result.get("duplicate_blocked", false)):
 				duplicate_blocked = true
 
 		# 정상 획득 또는 가방 공간 부족으로 정리 화면에 보낸 경우
-		if has_reward:
+		if gained_count > 0:
 			play_battle_result_sound()
 
-			if count > 1:
+			if gained_count > 1:
 				await show_dialogue(
 					get_item_name(item_id)
 					+ " "
-					+ str(count)
+					+ str(gained_count)
 					+ "개"
 					+ MSG_ITEM_GAINED_SUFFIX
 				)
@@ -9391,7 +9389,21 @@ func open_storage(storage_id, initial_items = []):
 		if typeof(initial_items) != TYPE_ARRAY:
 			initial_items = []
 
-		storage_inventories[storage_key] = initial_items.duplicate(true)
+		storage_inventories[storage_key] = []
+
+		for initial_item in initial_items:
+			if typeof(initial_item) != TYPE_DICTIONARY:
+				continue
+
+			var item_id = str(initial_item.get("id", ""))
+			if item_id == "" or should_block_duplicate_item_gain(item_id):
+				continue
+
+			var stored_item = initial_item.duplicate(true)
+			if not is_item_stackable_by_id(item_id) and stored_item.has("count"):
+				stored_item["count"] = 1
+
+			storage_inventories[storage_key].append(stored_item)
 
 	# 혹시 저장 데이터가 깨졌거나 배열이 아닌 경우 안전하게 초기화
 	if typeof(storage_inventories[storage_key]) != TYPE_ARRAY:
@@ -9862,6 +9874,15 @@ func try_buy_shop_product(shop_item):
 
 	var currency_item_id = str(shop_data.get("currency_item", "unknown_coin"))
 	var currency_name = get_item_name(currency_item_id)
+
+	# 창고/임시 전리품까지 포함한 중복 획득 제한 (가방 업그레이드는 기존 전용 플래그 유지)
+	if not is_bag_upgrade and should_block_duplicate_item_gain(item_id):
+		append_shop_purchase_message(
+			get_item_name(item_id) + " 은(는) 더 이상 획득할 수 없습니다.",
+			"#ff7777"
+		)
+		play_one_shot_sfx(SHOP_PURCHASE_FAIL_SOUND_PATH)
+		return
 
 	# 코인 부족: 안내 문구는 추가하지 않고 실패 효과음만 재생
 	if get_inventory_item_count(currency_item_id) < price:
@@ -11328,7 +11349,27 @@ func should_block_duplicate_item_gain(item_id):
 	if is_item_stackable_by_id(item_id):
 		return false
 
-	return has_item(item_id)
+	if has_item(item_id):
+		return true
+
+	if item_list_has_item_id(pending_loot, item_id):
+		return true
+
+	# 모든 창고를 검사한다. 열린 창고는 저장본 대신 현재 화면의 목록을 사용한다.
+	for storage_id in storage_inventories.keys():
+		if is_inventory_arrange_open and inventory_arrange_mode == ARRANGE_MODE_STORAGE and storage_id == current_storage_id:
+			continue
+
+		var stored_items = storage_inventories[storage_id]
+		if typeof(stored_items) == TYPE_ARRAY and item_list_has_item_id(stored_items, item_id):
+			return true
+
+	# 정리 화면의 왼쪽 목록도 검사하되 상점 진열 상품은 소유물이 아니다.
+	if is_inventory_arrange_open and (inventory_arrange_mode == ARRANGE_MODE_STORAGE or inventory_arrange_mode == ARRANGE_MODE_LOOT):
+		if item_list_has_item_id(arrange_left_inventory, item_id):
+			return true
+
+	return false
 # 아이템 추가 함수
 func add_item(item_id, count = 1, show_full_message = true):
 	var item_data = get_item_data_by_id(item_id)
@@ -11343,6 +11384,10 @@ func add_item(item_id, count = 1, show_full_message = true):
 	var added_any = false
 
 	if remaining <= 0:
+		return false
+
+	# 가방 공간 검사보다 중복 획득 제한을 먼저 적용한다.
+	if should_block_duplicate_item_gain(item_id):
 		return false
 
 	# 스택 가능한 아이템은 기존 스택부터 먼저 채움
@@ -12019,28 +12064,21 @@ func give_item_with_pending_loot(item_id, count = 1):
 	if requested_count <= 0:
 		return result
 
+	# 창고나 임시 전리품에 이미 있으면 가방/정리 화면 모두 지급하지 않는다.
+	if should_block_duplicate_item_gain(item_id):
+		result["duplicate_blocked"] = true
+		return result
+
+	# 비중첩 아이템은 한 번의 지급에서도 최대 한 개만 허용한다.
+	var allowed_count = requested_count if is_stackable else 1
 	var before_count = get_inventory_item_count(item_id)
 
-	await add_item(item_id, requested_count, false)
+	await add_item(item_id, allowed_count, false)
 
 	var after_count = get_inventory_item_count(item_id)
 	var added_count = max(after_count - before_count, 0)
-	var remaining_count = requested_count - added_count
-
-	# 비중첩 아이템은 현재 구조상 중복 소지 불가.
-	#
-	# 요청한 수량보다 실제 추가된 수량이 적고,
-	# 획득 처리 후 해당 아이템을 이미 소지하고 있다면
-	# 중복 제한으로 차단된 것으로 처리한다.
-	var duplicate_blocked = (
-		not is_stackable
-		and added_count < requested_count
-		and after_count > 0
-	)
-
-	# 중복 불가 아이템은 인벤토리 정리 화면으로 보내지 않는다.
-	if duplicate_blocked:
-		remaining_count = 0
+	var remaining_count = allowed_count - added_count
+	var duplicate_blocked = not is_stackable and requested_count > allowed_count
 
 	if remaining_count > 0:
 		add_pending_loot(item_id, remaining_count)

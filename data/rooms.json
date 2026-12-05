@@ -39214,6 +39214,7 @@
 					498,
 					218
 				],
+				"required_flag_missing": "defeated_mask_man",
 				"events": [
 					{
 						"type": "text",
@@ -39221,7 +39222,57 @@
 					},
 					{
 						"type": "text",
-						"text": "하얗게 굳은 재만 남았지만, 주변에 남은 흔적들이 이곳에 사람이 머물렀음을 말해준다."
+						"text": "아직 따뜻하다."
+					},
+					{
+						"type": "text",
+						"text": "주변에 남은 흔적들이 이곳에 사람이 머물렀음을 말해준다."
+					}
+				]
+			},
+			"bone_fire_02": {
+				"click_rect": [
+					841,
+					767,
+					498,
+					218
+				],
+				"required_flag": "defeated_mask_man",
+				"events": [
+					{
+						"type": "text",
+						"text": "모닥불 자리다. "
+					},
+					{
+						"type": "text",
+						"text": "아직 따뜻하다."
+					},
+					{
+						"type": "choices",
+						"choices": [
+							{
+								"text": "잠깐 앉아서 휴식을 취한다.",
+								"events": [
+									{
+										"type": "heal_player",
+										"amount": 50.0,
+										"color": "#66ff99",
+										"alpha": 0.22,
+										"fade_in": 0.25,
+										"hold": 0.12,
+										"fade_out": 0.6
+									},
+									{
+										"type": "text",
+										"text": "따뜻한 온기가 몸을 녹인다."
+									}
+								]
+							},
+							{
+								"text": "그만둔다.",
+								"events": []
+							}
+						]
 					}
 				]
 			}
