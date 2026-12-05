@@ -6020,10 +6020,10 @@ func check_room_enter_story():
 		ran_any_story = true
 		safety_count += 1
 
-		# 스토리 이벤트 도중 전투가 시작되면
-		# 같은 room의 다음 enter_story 후보를 지금 검사하면 안 된다.
-		# 전투 종료 후 end_battle()에서 다시 check_room_enter_story()를 호출한다.
-		if battle_scene != null:
+		# 전투 진입 준비 중이거나 전투가 시작된 경우
+		# 후속 스토리 검사를 중단한다.
+		# 전투 종료 후 end_battle()에서 다시 검사한다.
+		if battle_scene != null or is_battle_starting or is_story_playing:
 			break
 
 	if safety_count >= max_chain_count:

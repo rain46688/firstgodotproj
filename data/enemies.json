@@ -9213,7 +9213,7 @@
 	"mask_man": {
 		"name": "가면의 남성",
 		"show_in_credits": true,
-		"max_hp": 5,
+		"max_hp": 500,
 		"battle_bgm": "res://sounds/bgm26.mp3",
 		"battle_bgm_volume_db": 0.0,
 		"battle_bgm_loop": true,
@@ -9251,8 +9251,29 @@
 					{
 						"type": "heal",
 						"target": "owner",
-						"hp_percent": 20,
-						"text": "소모품을 사용해서 체력이 회복되었다.",
+						"hp_percent": 30,
+						"text": "소모품을 사용해서 체력이 많이 회복되었다.",
+						"sound": "res://sounds/healing.mp3",
+						"sound_volume_db": -5.0
+					}
+				]
+			},
+			{
+				"id": "emergency_heal_02",
+				"weight": 1,
+				"warning_text": "소모품을 사용해서 체력이 회복되었다.",
+				"priority": 1,
+				"max_uses": 5,
+				"hp_condition": {
+					"target": "owner",
+					"lte_percent": 10
+				},
+				"start_effects": [
+					{
+						"type": "heal",
+						"target": "owner",
+						"hp_percent": 10,
+						"text": "소모품을 사용해서 체력이 약간 회복되었다.",
 						"sound": "res://sounds/healing.mp3",
 						"sound_volume_db": -5.0
 					}
@@ -9679,7 +9700,7 @@
 						"weight": 30,
 						"priority": 1,
 						"max_uses": 10,
-						"warning_text": "흰색 가면의 남성이 자세를 취했다.",
+						"warning_text": "가면의 남성이 자세를 취했다.",
 						"start_effects": [
 							{
 								"type": "reflect_damage",
@@ -9691,6 +9712,14 @@
 								"sound_volume_db": 3.0,
 								"trigger_sound": "res://sounds/parry.mp3",
 								"trigger_sound_volume_db": 4.0
+							},
+							{
+								"type": "reflect_damage",
+								"target": "hitbox",
+								"hitbox_id": "head",
+								"turns": 1,
+								"damage_ratio": 1.0,
+								"text": "머리를 향하는 공격도 받아칠 준비를 하고 있다."
 							}
 						]
 					}

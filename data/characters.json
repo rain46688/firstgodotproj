@@ -210,7 +210,148 @@
 					0
 				]
 			},
-			"emotion_offsets": {}
+			"emotion_offsets": {
+				"normal": {
+					"left": [
+						-20,
+						0
+					],
+					"center": [
+						-20,
+						0
+					],
+					"right": [
+						-20,
+						0
+					]
+				},
+				"joy": {
+					"left": [
+						4,
+						-4
+					],
+					"center": [
+						4,
+						-4
+					],
+					"right": [
+						4,
+						-4
+					]
+				},
+				"pain": {
+					"left": [
+						2,
+						-4
+					],
+					"center": [
+						2,
+						-4
+					],
+					"right": [
+						2,
+						-4
+					]
+				},
+				"embarrassed": {
+					"left": [
+						4,
+						-2
+					],
+					"center": [
+						4,
+						-2
+					],
+					"right": [
+						4,
+						-2
+					]
+				},
+				"angry": {
+					"left": [
+						-5,
+						-2
+					],
+					"center": [
+						-5,
+						-2
+					],
+					"right": [
+						-5,
+						-2
+					]
+				},
+				"annoyed": {
+					"left": [
+						4,
+						-4
+					],
+					"center": [
+						4,
+						-4
+					],
+					"right": [
+						4,
+						-4
+					]
+				},
+				"shy": {
+					"left": [
+						-10,
+						-4
+					],
+					"center": [
+						-10,
+						-4
+					],
+					"right": [
+						-10,
+						-4
+					]
+				},
+				"expressionless": {
+					"left": [
+						10,
+						-4
+					],
+					"center": [
+						10,
+						-4
+					],
+					"right": [
+						10,
+						-4
+					]
+				},
+				"mask": {
+					"left": [
+						-3,
+						0
+					],
+					"center": [
+						-3,
+						0
+					],
+					"right": [
+						-3,
+						0
+					]
+				},
+				"normal_02": {
+					"left": [
+						-3,
+						-6
+					],
+					"center": [
+						-3,
+						-6
+					],
+					"right": [
+						-3,
+						-6
+					]
+				}
+			}
 		}
 	},
 	"mask_man": {
@@ -237,7 +378,36 @@
 					0
 				]
 			},
-			"emotion_offsets": {}
+			"emotion_offsets": {
+				"mask": {
+					"left": [
+						-3,
+						0
+					],
+					"center": [
+						-3,
+						0
+					],
+					"right": [
+						-3,
+						0
+					]
+				},
+				"normal_02": {
+					"left": [
+						-3,
+						-6
+					],
+					"center": [
+						-3,
+						-6
+					],
+					"right": [
+						-3,
+						-6
+					]
+				}
+			}
 		}
 	}
 }

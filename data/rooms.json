@@ -38772,6 +38772,18 @@
 					"bad_ending_flag",
 					"normal_ending_flag"
 				]
+			},
+			{
+				"event": "defeated_mask_man",
+				"required_flag": [
+					"story_first_enter_dark_forest_hallway_21_after_dark_forest_cave_done",
+					"defeated_mask_man"
+				],
+				"required_flag_missing": [
+					"story_defeated_mask_man_done",
+					"bad_ending_flag",
+					"normal_ending_flag"
+				]
 			}
 		],
 		"exits": {
@@ -39164,6 +39176,7 @@
 					458,
 					299
 				],
+				"required_flag_missing": "defeated_mask_man",
 				"events": [
 					{
 						"type": "text",
@@ -39172,6 +39185,25 @@
 					{
 						"type": "text",
 						"text": "시야가 닿지 않는 아래쪽으로 깊게 이어져 있다."
+					}
+				]
+			},
+			"hole_02": {
+				"click_rect": [
+					883,
+					196,
+					458,
+					299
+				],
+				"required_flag": "defeated_mask_man",
+				"events": [
+					{
+						"type": "text",
+						"text": "구멍은 철제 판자로 막혀있다."
+					},
+					{
+						"type": "text",
+						"text": "어두워서 멀리서는 제대로 보이진 않지만 떨어질 걱정은 없어 보인다."
 					}
 				]
 			},

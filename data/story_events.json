@@ -7252,13 +7252,13 @@
 				"type": "standing_clear"
 			},
 			{
+				"type": "flag",
+				"flag": "story_defeated_combined_candle_students_done"
+			},
+			{
 				"type": "screen_color_clear",
 				"duration": 0.5,
 				"wait": true
-			},
-			{
-				"type": "flag",
-				"flag": "story_defeated_combined_candle_students_done"
 			},
 			{
 				"type": "auto_save",
@@ -12810,13 +12810,13 @@
 				"type": "standing_clear"
 			},
 			{
+				"type": "flag",
+				"flag": "story_defeated_hammerhead_mansion_master_done"
+			},
+			{
 				"type": "screen_color_clear",
 				"duration": 0.5,
 				"wait": true
-			},
-			{
-				"type": "flag",
-				"flag": "story_defeated_hammerhead_mansion_master_done"
 			},
 			{
 				"type": "auto_save",
@@ -17541,7 +17541,7 @@
 			},
 			{
 				"type": "background",
-				"path": "res://imgs/backgrounds/dark_forest_hallway_01.png"
+				"path": "res://imgs/backgrounds/dark_forest_hallway_07.png"
 			},
 			{
 				"type": "screen_color_clear",
@@ -17645,7 +17645,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "아직 녀석이 그곳에 있을지는 모르겠지만, 적어도 이 숲에서 내가 위치를 알고 있는 장소 중 하나였다."
+				"text": "아직 녀석이 그곳에 있을지는 모르겠지만..."
 			},
 			{
 				"type": "story_dialogue",
@@ -17653,7 +17653,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "그 녀석의 얼굴을 한 번 보고 싶었다."
+				"text": "그 녀석의 낯짝을 한 번 보고 싶었다."
 			},
 			{
 				"type": "story_dialogue",
@@ -17668,7 +17668,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "은신처에 가까워질수록 익숙한 풍경이 눈에 들어왔다."
+				"text": "녀석의 은신처에 가까워질수록 익숙한 풍경이 눈에 들어왔다."
 			},
 			{
 				"type": "story_dialogue",
@@ -17698,11 +17698,11 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "낡은 옷."
+				"text": "노랗게 염색한 머리카락."
 			},
 			{
 				"type": "story_dialogue",
-				"text": "손에 쥔 무기."
+				"text": "옷 위에 입고 있는 누더기 같은 천."
 			},
 			{
 				"type": "story_dialogue",
@@ -17779,7 +17779,7 @@
 			{
 				"type": "sound",
 				"path": "res://sounds/bush_rustling_sound.mp3",
-				"volume_db": 10,
+				"volume_db": 15,
 				"wait": false
 			},
 			{
@@ -17790,17 +17790,13 @@
 			{
 				"type": "sound",
 				"path": "res://sounds/parry.mp3",
-				"volume_db": 5,
+				"volume_db": 15,
 				"wait": false
 			},
 			{
 				"type": "screen_color_clear",
 				"duration": 0.1,
 				"wait": false
-			},
-			{
-				"type": "story_dialogue",
-				"text": "쨍!"
 			},
 			{
 				"type": "bgm",
@@ -17810,8 +17806,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
-				"text": "윽!"
+				"text": "쨍!"
 			},
 			{
 				"type": "screen_color",
@@ -17822,12 +17817,17 @@
 			},
 			{
 				"type": "story_dialogue",
+				"name": "가면의 남성",
+				"text": "윽!"
+			},
+			{
+				"type": "story_dialogue",
 				"text": "녀석은 가까스로 내 공격을 받아내고 뒤로 물러났다"
 			},
 			{
 				"type": "story_dialogue",
 				"name": "가면의 남성",
-				"text": "뭐야, 씨발!"
+				"text": "!!!!"
 			},
 			{
 				"type": "story_dialogue",
@@ -17866,7 +17866,7 @@
 			{
 				"type": "sound",
 				"path": "res://sounds/parry.mp3",
-				"volume_db": 5,
+				"volume_db": 10,
 				"wait": false
 			},
 			{
@@ -17879,16 +17879,16 @@
 				"text": "쨍!"
 			},
 			{
-				"type": "story_dialogue",
-				"name": "가면의 남성",
-				"text": "아니, 잠깐만."
-			},
-			{
 				"type": "screen_color",
 				"color": "#000000",
 				"alpha": 1.0,
 				"duration": 0.1,
 				"wait": true
+			},
+			{
+				"type": "story_dialogue",
+				"name": "가면의 남성",
+				"text": "아니, 잠깐만."
 			},
 			{
 				"type": "story_dialogue",
@@ -17913,7 +17913,7 @@
 			{
 				"type": "sound",
 				"path": "res://sounds/parry.mp3",
-				"volume_db": 5,
+				"volume_db": 10,
 				"wait": false
 			},
 			{
@@ -17926,15 +17926,15 @@
 				"text": "쨍!"
 			},
 			{
-				"type": "story_dialogue",
-				"text": "녀석은 한동안 아무런 말도 하지 못했다."
-			},
-			{
 				"type": "screen_color",
 				"color": "#000000",
 				"alpha": 1.0,
 				"duration": 0.1,
 				"wait": true
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석은 한동안 아무런 말도 하지 못했다."
 			},
 			{
 				"type": "background",
@@ -17973,7 +17973,7 @@
 			{
 				"type": "sound",
 				"path": "res://sounds/parry.mp3",
-				"volume_db": 8,
+				"volume_db": 15,
 				"wait": false
 			},
 			{
@@ -17986,15 +17986,15 @@
 				"text": "쨍!!!"
 			},
 			{
-				"type": "story_dialogue",
-				"text": "나는 다시 무기를 휘둘렀다."
-			},
-			{
 				"type": "screen_color",
 				"color": "#000000",
 				"alpha": 1.0,
 				"duration": 0.1,
 				"wait": true
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 다시 무기를 휘둘렀다."
 			},
 			{
 				"type": "story_dialogue",
@@ -18035,13 +18035,13 @@
 				"wait": false
 			},
 			{
+				"type": "story_dialogue",
+				"text": "쨍!!!"
+			},
+			{
 				"type": "screen_color_clear",
 				"duration": 0.1,
 				"wait": false
-			},
-			{
-				"type": "story_dialogue",
-				"text": "쨍!!!"
 			},
 			{
 				"type": "story_dialogue",
@@ -18246,8 +18246,21 @@
 				"text": "그리고 거의 동시에 서로를 향해 달려들었다."
 			},
 			{
+				"type": "sound",
+				"path": "res://sounds/parry.mp3",
+				"volume_db": 20,
+				"wait": false
+			},
+			{
+				"type": "screen_color",
+				"color": "#000000",
+				"alpha": 1.0,
+				"duration": 0.1,
+				"wait": true
+			},
+			{
 				"type": "story_dialogue",
-				"text": "쨍!!!"
+				"text": "쨍!!!!"
 			},
 			{
 				"type": "heal_player",
@@ -18267,11 +18280,11 @@
 			},
 			{
 				"type": "flag",
-				"flag": "opened_dark_forest_room_21_02"
+				"flag": "story_first_enter_dark_forest_hallway_21_after_dark_forest_cave_done"
 			},
 			{
-				"type": "flag",
-				"flag": "story_first_enter_dark_forest_hallway_21_after_dark_forest_cave_done"
+				"type": "change_room",
+				"room": "dark_forest_hallway_21"
 			},
 			{
 				"type": "start_battle",
@@ -18303,12 +18316,24 @@
 				"wait": true
 			},
 			{
+				"type": "sound",
+				"path": "res://sounds/hit_normal.mp3",
+				"volume_db": 0,
+				"wait": false
+			},
+			{
 				"type": "story_dialogue",
 				"text": "퍽!"
 			},
 			{
 				"type": "story_dialogue",
 				"text": "나는 무기를 넣고 주먹으로 내려쳤다."
+			},
+			{
+				"type": "sound",
+				"path": "res://sounds/hit_normal.mp3",
+				"volume_db": 0,
+				"wait": false
 			},
 			{
 				"type": "portrait",
@@ -18334,6 +18359,12 @@
 				"text": "이야아아앗!"
 			},
 			{
+				"type": "sound",
+				"path": "res://sounds/hit_normal.mp3",
+				"volume_db": 0,
+				"wait": false
+			},
+			{
 				"type": "story_dialogue",
 				"text": "퍽!"
 			},
@@ -18341,7 +18372,16 @@
 				"type": "portrait",
 				"character": "mask_man",
 				"emotion": "mask",
-				"text": "그만!"
+				"text": "잠깐!"
+			},
+			{
+				"type": "stop_bgm"
+			},
+			{
+				"type": "sound",
+				"path": "res://sounds/fall_down.mp3",
+				"volume_db": 5,
+				"wait": false
 			},
 			{
 				"type": "story_dialogue",
@@ -18366,14 +18406,17 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "주먹 무기마저 무겁게 느껴졌다."
+				"text": "주먹마저 무겁게 느껴졌다."
 			},
 			{
 				"type": "background",
 				"path": "res://imgs/events/mask_man_03.png"
 			},
 			{
-				"type": "stop_bgm"
+				"type": "bgm",
+				"path": "res://sounds/bgm15.mp3",
+				"volume_db": -10,
+				"loop": true
 			},
 			{
 				"type": "screen_color_clear",
@@ -18386,7 +18429,8 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "..."
+				"name": "의문의 남성",
+				"text": "으윽..."
 			},
 			{
 				"type": "story_dialogue",
@@ -18398,15 +18442,11 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "눈 밑에는 짙은 다크서클이 내려앉아 있었다."
-			},
-			{
-				"type": "story_dialogue",
 				"text": "괴물의 얼굴도, 끔찍하게 일그러진 얼굴도 아니었다."
 			},
 			{
 				"type": "story_dialogue",
-				"text": "오히려 나보다 어려 보이는 남자아이의 얼굴이었다."
+				"text": "오히려 나보다 어려 보이는 남성의 얼굴이었다."
 			},
 			{
 				"type": "story_dialogue",
@@ -18415,11 +18455,11 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "이상하게도 그 얼굴을 보는 순간 기분이 더 나빠졌다."
+				"text": "이상하게도 그 얼굴을 보는 순간 기분이 더 역겨워졌다."
 			},
 			{
 				"type": "story_dialogue",
-				"text": "차라리 가면 아래에 괴물이 있었다면 이해하기 편했을 텐데."
+				"text": "차라리 가면 아래에 괴물의 얼굴이 있었다면 이해하기 편했을 텐데."
 			},
 			{
 				"type": "story_dialogue",
@@ -18428,7 +18468,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "으으..."
 			},
 			{
@@ -18448,12 +18488,6 @@
 				"path": "res://sounds/fall_down.mp3",
 				"volume_db": 0,
 				"wait": false
-			},
-			{
-				"type": "bgm",
-				"path": "res://sounds/bgm15.mp3",
-				"volume_db": -10,
-				"loop": true
 			},
 			{
 				"type": "background",
@@ -18489,7 +18523,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "..."
 			},
 			{
@@ -18507,7 +18541,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "알았어..."
 			},
 			{
@@ -18517,7 +18551,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "..."
 			},
 			{
@@ -18527,7 +18561,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "아니."
 			},
 			{
@@ -18537,7 +18571,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "아니..."
 			},
 			{
@@ -18555,7 +18589,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "살아남기 위해서야..."
 			},
 			{
@@ -18565,7 +18599,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "물품들이 필요했어..."
 			},
 			{
@@ -18575,7 +18609,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "어."
 			},
 			{
@@ -18590,7 +18624,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "내가 직접 주워 온 건 아니야."
 			},
 			{
@@ -18606,7 +18640,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "여기 말하는 까마귀들 돌아다니는 거 봤지?"
 			},
 			{
@@ -18616,12 +18650,12 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "걔들은 우리들이 못 가는 곳까지 돌아다녀."
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "그러면서 쓸 만한 물건들을 주워 오지."
 			},
 			{
@@ -18631,17 +18665,17 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "사람들이 저 동굴에 들어가면..."
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "얼마 뒤에 까마귀들이 그 안에 있던 물건들을 주워 왔어."
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "난 그걸 받아서 쓰고 있었고."
 			},
 			{
@@ -18681,7 +18715,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "기...기억 안 나..."
 			},
 			{
@@ -18691,8 +18725,8 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
-				"text": "기...기억 안 나..."
+				"name": "의문의 남성",
+				"text": "기억 안 난다고."
 			},
 			{
 				"type": "story_dialogue",
@@ -18704,8 +18738,8 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
-				"text": "진짜 잘 기억이 안 나."
+				"name": "의문의 남성",
+				"text": "..."
 			},
 			{
 				"type": "story_dialogue",
@@ -18713,12 +18747,12 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "모르겠어."
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "돌아온 사람은 없었어."
 			},
 			{
@@ -18728,7 +18762,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "너 말고는..."
 			},
 			{
@@ -18742,16 +18776,11 @@
 			{
 				"type": "story_dialogue",
 				"name": "나",
-				"text": "너도 여기 끌려온 사람이잖아."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "나",
 				"text": "그 사람들도 너랑 똑같이 여기서 살아남으려고 했을 거 아니야."
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "알아."
 			},
 			{
@@ -18761,22 +18790,22 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "..."
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "처음에는 나도 이런 짓까지 할 생각은 없었어."
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "혼자 돌아다니면서 물건을 찾고, 도망치고..."
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "그러다 우연히 쉬운 방법을 알아버린 거지."
 			},
 			{
@@ -18786,7 +18815,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "...그래."
 			},
 			{
@@ -18795,27 +18824,27 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "한 번 하고 나니까 두 번째는 좀 쉬웠어."
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "그다음에는 더 쉬웠고."
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "나중에는 그냥 물건부터 보이더라."
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "저 사람이 뭘 가지고 있을까."
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "그냥 재미로 한 경우도 있었고."
 			},
 			{
@@ -18824,17 +18853,17 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "지금 생각해 보면..."
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "진짜 미친 쓰레기 짓인데."
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "이전까지 그렇게 이상하게 느껴지지도 않았어."
 			},
 			{
@@ -18868,7 +18897,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "미안해."
 			},
 			{
@@ -18878,7 +18907,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "정말 미안해."
 			},
 			{
@@ -18892,11 +18921,11 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "분명 아까까지만 해도 이런 태도가 아니었"
+				"text": "분명 아까까지만 해도 이런 태도가 아니었다."
 			},
 			{
 				"type": "story_dialogue",
-				"text": "내가 동굴에서 돌아온 것을 보고도 사과할 생각은커녕 다시 무기부터 들었던 녀석이다."
+				"text": "내가 살아 돌아온 것을 보고도 사과할 생각은커녕 다시 무기부터 들었던 녀석이다."
 			},
 			{
 				"type": "story_dialogue",
@@ -18909,7 +18938,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "응?"
 			},
 			{
@@ -18919,7 +18948,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "뭐?"
 			},
 			{
@@ -18934,7 +18963,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "그러게."
 			},
 			{
@@ -18948,7 +18977,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "좀 이상하네."
 			},
 			{
@@ -18958,12 +18987,12 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "어."
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "뭔가 깨끗해진 느낌이야."
 			},
 			{
@@ -18973,7 +19002,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "그런가..."
 			},
 			{
@@ -18990,7 +19019,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "..."
 			},
 			{
@@ -19003,13 +19032,13 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "가자..."
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
-				"text": "은신처 쪽에 물가가 있어 얼굴 좀 씻자."
+				"name": "의문의 남성",
+				"text": "저 쪽에 물가가 있어 얼굴 좀 씻어야겠다."
 			},
 			{
 				"type": "screen_color",
@@ -19028,6 +19057,9 @@
 				"wait": false
 			},
 			{
+				"type": "stop_bgm"
+			},
+			{
 				"type": "screen_color_clear",
 				"duration": 0.5,
 				"wait": true
@@ -19035,15 +19067,20 @@
 			{
 				"type": "story_dialogue",
 				"name": "나",
-				"text": "그거 안 챙겨?"
+				"text": "야."
 			},
 			{
 				"type": "story_dialogue",
-				"text": "나는 수풀 쪽으로 등을 돌리고 걸어가고 있는 녀석에게 말했다."
+				"name": "나",
+				"text": "네 가면 안 챙겨?"
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"text": "나는 등을 돌리고 은신처 쪽으로 걸어가고 있는 녀석에게 말했다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "의문의 남성",
 				"text": "됐어."
 			},
 			{
@@ -19053,17 +19090,17 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "그냥..."
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
-				"text": "안 쓰고 싶네."
+				"name": "의문의 남성",
+				"text": "이제 필요 없어."
 			},
 			{
 				"type": "story_dialogue",
-				"text": "나는 천천히 무기를 내렸다."
+				"text": "나는 천천히 무기를 넣었다."
 			},
 			{
 				"type": "story_dialogue",
@@ -19071,7 +19108,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "지금도 화가 났고, 녀석이 한 말들을 전부 믿을 수도 없었다."
+				"text": "지금도 녀석이 한 말들을 전부 믿을 수도 없었다."
 			},
 			{
 				"type": "story_dialogue",
@@ -19079,7 +19116,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "안 죽이냐?"
 			},
 			{
@@ -19093,17 +19130,17 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "아니."
 			},
 			{
 				"type": "story_dialogue",
 				"name": "나",
-				"text": "그럼 조용히 해."
+				"text": "그럼 조용히 가기나 해."
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "알았어."
 			},
 			{
@@ -19118,12 +19155,9 @@
 				"path": "res://imgs/backgrounds/dark_forest_cave_outside_03.png"
 			},
 			{
-				"type": "stop_bgm"
-			},
-			{
 				"type": "bgm",
 				"path": "res://sounds/bgm10.mp3",
-				"volume_db": -15,
+				"volume_db": -20,
 				"loop": true
 			},
 			{
@@ -19148,8 +19182,8 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
-				"text": "어..."
+				"name": "의문의 남성",
+				"text": "... 맘대로 해."
 			},
 			{
 				"type": "story_dialogue",
@@ -19158,8 +19192,32 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "안해!"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그 이후 녀석은 밖에서 넓은 쇠 판자를 가져오더니."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "뚫려있던 구멍을 단단하게 고정시켜서 막았다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 상자 더미 뒤 내가 굴러떨어졌던 장소를 멀리서 바라보며."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "잠시 동안 멍하니 있었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "어두워서 멀리서 보면 구멍이 막힌 건지 아닌 건지 딱히 구분은 안 간다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "뭐 그래도 없는 것보다는 낫겠지."
 			},
 			{
 				"type": "standing",
@@ -19169,17 +19227,17 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "아, 그리고..."
 			},
 			{
 				"type": "story_dialogue",
 				"name": "나",
-				"text": "왜 또."
+				"text": "왜 또?"
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "이제 가면이라고 부르지 마."
 			},
 			{
@@ -19189,7 +19247,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "가면의 남성",
+				"name": "의문의 남성",
 				"text": "피자곰이라고 불러."
 			},
 			{
@@ -19298,7 +19356,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "녀석은 잠시 생각하는 듯하더니 나를 손가락으로 가리켰다."
+				"text": "녀석은 잠시 생각하는 듯하더니 무릎을 탁 쳤다."
 			},
 			{
 				"type": "standing",
@@ -19314,7 +19372,12 @@
 			{
 				"type": "story_dialogue",
 				"name": "나",
-				"text": "맞아, 레인 형님이라고 불러 임마."
+				"text": "맞아."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "그리고 레인 형님이라고 불러 임마."
 			},
 			{
 				"type": "story_dialogue",
@@ -19326,6 +19389,11 @@
 				"character": "pizzagom",
 				"emotion": "shy",
 				"position": "center"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "흐흠..."
 			},
 			{
 				"type": "story_dialogue",
@@ -19397,7 +19465,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "피자곰",
-				"text": "...어."
+				"text": "응..."
 			},
 			{
 				"type": "story_dialogue",
@@ -19406,13 +19474,8 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "피자곰",
-				"text": "너 말고 다른 사람들도 있어?"
-			},
-			{
-				"type": "story_dialogue",
 				"name": "나",
-				"text": "클레어 씨랑 아이작 씨."
+				"text": "나 말고 다른 사람들도 있어."
 			},
 			{
 				"type": "story_dialogue",
@@ -19422,12 +19485,17 @@
 			{
 				"type": "story_dialogue",
 				"name": "나",
-				"text": "둘 다 방송실에 있어."
+				"text": "클레어 씨랑 아이작 씨."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "둘 다 전에 말한 학교 방송실에 있어."
 			},
 			{
 				"type": "story_dialogue",
 				"name": "피자곰",
-				"text": "설마 그 사람들이 전부..."
+				"text": "설마 여태까지 내가 했었던..."
 			},
 			{
 				"type": "story_dialogue",
@@ -19437,17 +19505,32 @@
 			{
 				"type": "story_dialogue",
 				"name": "나",
-				"text": "우리보다 먼저 끌려온 녀석들도 있을거고."
+				"text": "우리보다 먼저 이 장소에 끌려온 녀석들도 있을 거고."
 			},
 			{
 				"type": "story_dialogue",
 				"name": "피자곰",
-				"text": "미친..."
+				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "암튼 존나 반갑다 레인!"
 			},
 			{
 				"type": "story_dialogue",
 				"name": "나",
-				"text": "그러니깐 죽은 녀석들한테 미안하지 않게 똑바로 살아."
+				"text": "형님이라 부르라고..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "여튼 죽은 녀석들한테 미안하지 않게 앞으로 똑바로 살아."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "또다시 헛튼짓하면 내가 널 가만히 안 둘 거야."
 			},
 			{
 				"type": "standing",
@@ -19458,7 +19541,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "피자곰",
-				"text": "알았어..."
+				"text": "어, 알았어..."
 			},
 			{
 				"type": "story_dialogue",
@@ -19481,7 +19564,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "우리는 한동안 지금까지 겪었던 일을 공유했다."
+				"text": "우린 그 이후로 한참 동안 이 알 수 없는 공간에 대해 서로 조사했던 내용을 공유했다."
 			},
 			{
 				"type": "story_dialogue",
@@ -19489,7 +19572,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "심장과 거대한 문에 대해..."
+				"text": "그리고 심장과 거대한 문에 대해..."
 			},
 			{
 				"type": "story_dialogue",
@@ -19517,6 +19600,10 @@
 			},
 			{
 				"type": "story_dialogue",
+				"text": "그리고... 중요한건."
+			},
+			{
+				"type": "story_dialogue",
 				"text": "이번에는 서로의 이름을 알고 있었다."
 			},
 			{
@@ -19536,13 +19623,21 @@
 				"type": "standing_clear"
 			},
 			{
-				"type": "screen_color_clear",
-				"duration": 0.5,
-				"wait": true
+				"type": "change_room",
+				"room": "dark_forest_room_21_02"
+			},
+			{
+				"type": "flag",
+				"flag": "opened_dark_forest_room_21_02"
 			},
 			{
 				"type": "flag",
 				"flag": "story_defeated_mask_man_done"
+			},
+			{
+				"type": "screen_color_clear",
+				"duration": 0.5,
+				"wait": true
 			},
 			{
 				"type": "auto_save",

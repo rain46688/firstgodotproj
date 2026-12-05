@@ -2151,6 +2151,19 @@ func make_body_observe_text(target_name):
 	if reflect_text != "":
 		text += "\n" + reflect_text
 
+	# 본체 관찰 화면에 개별 히트박스의 반사 상태도 표시한다.
+	for hitbox in get_current_enemy_body_hitboxes():
+		if not is_valid_body_hitbox_data(hitbox):
+			continue
+
+		var hitbox_id = str(hitbox.get("id", ""))
+		if hitbox_id == "":
+			continue
+
+		var hitbox_reflect_text = get_enemy_reflect_observe_text("hitbox", hitbox_id)
+		if hitbox_reflect_text != "":
+			text += "\n" + str(hitbox.get("name", hitbox_id)) + " " + hitbox_reflect_text
+
 	return text
 # 적 파츠 관찰 텍스트 생성 함수
 func make_part_observe_text(target_id, target_name):
@@ -4640,6 +4653,29 @@ func resolve_enemy_target_data(target, owner_type, owner_id, part_id = ""):
 		"target_type": target_type,
 		"target_id": target_id
 	}
+# 피해 반사 전용 대상 해석 함수 (기존 회복/HP 조건 대상은 변경하지 않는다.)
+func resolve_enemy_reflect_target_data(effect, owner_type, owner_id):
+	if str(effect.get("target", "owner")) == "hitbox":
+		var hitbox_id = str(effect.get("hitbox_id", ""))
+		if hitbox_id == "":
+			return {}
+
+		# get_body_hitbox_by_id()는 ID 불일치 시 다른 히트박스를 반환하므로
+		# 반사 대상은 반드시 정확한 ID로 검사한다.
+		for hitbox in get_current_enemy_body_hitboxes():
+			if not is_valid_body_hitbox_data(hitbox):
+				continue
+			if str(hitbox.get("id", "")) == hitbox_id:
+				return {"target_type": "hitbox", "target_id": hitbox_id}
+
+		return {}
+
+	return resolve_enemy_target_data(
+		effect.get("target", "owner"),
+		owner_type,
+		owner_id,
+		effect.get("part_id", "")
+	)
 # 적 패턴 HP 조건 만족 여부 확인 함수
 func is_enemy_pattern_hp_condition_met(pattern):
 	var condition = pattern.get("hp_condition", {})
@@ -4701,7 +4737,8 @@ func is_enemy_effect_target_active(target_data):
 	var target_type = str(target_data.get("target_type", ""))
 	var target_id = str(target_data.get("target_id", ""))
 
-	if target_type == "body":
+	if target_type == "body" or target_type == "hitbox":
+		# 히트박스는 독립 HP 없이 본체 HP를 공유한다.
 		return enemy_hp > 0
 
 	if target_type == "part":
@@ -4763,11 +4800,10 @@ func is_enemy_pattern_start_effect_available(effect, pattern):
 		return can_heal_enemy_effect_target(effect, pattern)
 
 	if effect_type == "reflect_damage":
-		var reflect_target = resolve_enemy_target_data(
-			effect.get("target", "owner"),
+		var reflect_target = resolve_enemy_reflect_target_data(
+			effect,
 			pattern.get("owner_type", "body"),
-			pattern.get("owner_id", ""),
-			effect.get("part_id", "")
+			pattern.get("owner_id", "")
 		)
 		return is_enemy_effect_target_active(reflect_target)
 
@@ -4789,11 +4825,10 @@ func are_enemy_pattern_start_effects_available(pattern):
 			# 앞선 revive_part로 활성화될 부위라면
 			# reflect_damage 사용을 허용
 			if effect_type == "reflect_damage":
-				var target_data = resolve_enemy_target_data(
-					effect.get("target", "owner"),
+				var target_data = resolve_enemy_reflect_target_data(
+					effect,
 					pattern.get("owner_type", "body"),
-					pattern.get("owner_id", ""),
-					effect.get("part_id", "")
+					pattern.get("owner_id", "")
 				)
 
 				var target_type = str(target_data.get("target_type", ""))
@@ -6258,6 +6293,9 @@ func get_enemy_reflect_target_key(target_type, target_id = ""):
 	if target_type == "part":
 		return "part:" + str(target_id)
 
+	if target_type == "hitbox":
+		return "hitbox:" + str(target_id)
+
 	return "body"
 # 관찰 대상의 피해 반사 상태 문구 생성 함수
 func get_enemy_reflect_observe_text(
@@ -6301,11 +6339,10 @@ func get_enemy_reflect_observe_text(
 	)
 # 적 피해 반사 상태 등록 함수
 func apply_enemy_reflect_effect(effect):
-	var target_data = resolve_enemy_target_data(
-		effect.get("target", "owner"),
+	var target_data = resolve_enemy_reflect_target_data(
+		effect,
 		current_enemy_pattern.get("owner_type", "body"),
-		current_enemy_pattern.get("owner_id", ""),
-		effect.get("part_id", "")
+		current_enemy_pattern.get("owner_id", "")
 	)
 
 	if not is_enemy_effect_target_active(target_data):
@@ -6410,11 +6447,18 @@ func apply_current_enemy_pattern_player_hit_effects(actual_player_damage):
 		if str(effect.get("type", "")) == "life_drain":
 			apply_enemy_life_drain_effect(effect, actual_player_damage)
 # 직접 공격 피해 반사 예약 함수
-func record_pending_reflected_damage(target_type, target_id, damage):
+func record_pending_reflected_damage(target_type, target_id, damage, hitbox_id = ""):
 	if damage <= 0:
 		return
 
 	var target_key = get_enemy_reflect_target_key(target_type, target_id)
+
+	# 본체의 개별 히트박스 반사가 있다면 우선 적용하고 중복 반사는 하지 않는다.
+	# 개별 반사가 없으면 기존 본체 전체 반사를 그대로 적용한다.
+	if target_type == "body" and str(hitbox_id) != "":
+		var hitbox_key = get_enemy_reflect_target_key("hitbox", hitbox_id)
+		if enemy_damage_reflect_states.has(hitbox_key):
+			target_key = hitbox_key
 
 	if not enemy_damage_reflect_states.has(target_key):
 		return
@@ -7455,7 +7499,7 @@ func apply_player_attack_hit(hitbox):
 
 	play_player_attack_hit_sound(is_weak, is_critical, is_no_damage)
 	var actual_damage = apply_player_attack_damage_to_body(damage)
-	record_pending_reflected_damage("body", "", actual_damage)
+	record_pending_reflected_damage("body", "", actual_damage, str(hitbox.get("id", "")))
 
 	play_player_attack_hit_feedback(
 		damage,
