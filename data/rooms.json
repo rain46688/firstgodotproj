@@ -10056,70 +10056,12 @@
 				],
 				"events": [
 					{
-						"type": "conditional_events",
-						"branches": [
-							{
-								"required_flag_missing": [
-									"grail_filled_unknown_hall_03_done"
-								],
-								"events": [
-									{
-										"type": "text",
-										"text": "잡동사니를 넣을 수 있는 박스다."
-									},
-									{
-										"type": "text",
-										"text": "특별한 건 없다."
-									}
-								]
-							},
-							{
-								"required_flag": [
-									"grail_filled_unknown_hall_03_done",
-									"open_storage_system"
-								],
-								"events": [
-									{
-										"type": "text",
-										"text": "잡동사니를 넣을 수 있는 박스다."
-									},
-									{
-										"type": "open_storage",
-										"storage_id": "broadcasting_room_01_box_01"
-									}
-								]
-							}
-						],
-						"default_events": [
-							{
-								"type": "text",
-								"text": "잡동사니를 넣을 수 있는 박스다."
-							},
-							{
-								"type": "text",
-								"text": "메모가 붙어있다."
-							},
-							{
-								"type": "portrait",
-								"character": "isaac",
-								"emotion": "expressionless",
-								"text": "이 상자 네가 사용해."
-							},
-							{
-								"type": "portrait",
-								"character": "isaac",
-								"emotion": "expressionless",
-								"text": "가방에 다 들고 다닐 수는 없으니깐 당장 필요 없는 건 거기에 넣어둬."
-							},
-							{
-								"type": "flag",
-								"flag": "open_storage_system"
-							},
-							{
-								"type": "open_storage",
-								"storage_id": "broadcasting_room_01_box_01"
-							}
-						]
+						"type": "text",
+						"text": "잡동사니를 넣을 수 있는 박스다."
+					},
+					{
+						"type": "text",
+						"text": "특별한 건 없다."
 					}
 				]
 			}
@@ -10508,12 +10450,171 @@
 			}
 		},
 		"interactions": {
+			"floor": {
+				"click_rect": [
+					19,
+					823,
+					1873,
+					250
+				],
+				"events": [
+					{
+						"type": "conditional_events",
+						"branches": [
+							{
+								"required_flag_missing": [
+									"grail_filled_unknown_hall_03_done"
+								],
+								"events": [
+									{
+										"type": "text",
+										"text": "엄청난 양의 쌓인 금화, 빛을 받아 작은 별처럼 반짝이고 있다."
+									}
+								]
+							},
+							{
+								"required_flag": [
+									"grail_filled_unknown_hall_03_done",
+									"open_storage_system"
+								],
+								"events": [
+									{
+										"type": "text",
+										"text": "엄청난 양의 쌓인 금화, 빛을 받아 작은 별처럼 반짝이고 있다."
+									},
+									{
+										"type": "open_storage",
+										"storage_id": "albus_room_01_box_01"
+									}
+								]
+							}
+						],
+						"default_events": [
+							{
+								"type": "text",
+								"text": "여전히 엄청난 양의 쌓인 금화, 빛을 받아 작은 별처럼 반짝이고 있다."
+							},
+							{
+								"type": "choices",
+								"choices": [
+									{
+										"text": "넓은 공간을 혼자 사용하고 있는 거에 대해 불평한다.",
+										"events": [
+											{
+												"type": "text",
+												"name": "나",
+												"text": "저기, 이렇게 넓은 공간을 혼자 사용하고 있는 거 좀 불공평하지 않나요?"
+											},
+											{
+												"type": "portrait",
+												"character": "albus",
+												"emotion": "expressionless",
+												"text": "..."
+											},
+											{
+												"type": "portrait",
+												"character": "albus",
+												"emotion": "embarrassed",
+												"text": "하하하!."
+											},
+											{
+												"type": "portrait",
+												"character": "albus",
+												"emotion": "normal",
+												"text": "배짱 한번 두둑하고만."
+											},
+											{
+												"type": "portrait",
+												"character": "albus",
+												"emotion": "normal",
+												"text": "좋다, 이곳에 네 물건들을 보관하는 걸 허용해 준다."
+											},
+											{
+												"type": "portrait",
+												"character": "albus",
+												"emotion": "normal",
+												"text": "단 내 보물들과 섞이지 않게 구석에다 잘 놔둬라."
+											},
+											{
+												"type": "flag",
+												"flag": "open_storage_system"
+											},
+											{
+												"type": "open_storage",
+												"storage_id": "albus_room_01_box_01"
+											}
+										]
+									},
+									{
+										"text": "이 보물들을 어떻게 옮겨온 건지 물어본다.",
+										"events": [
+											{
+												"type": "text",
+												"name": "나",
+												"text": "그런데 이 많은 보물들을 대체 어떻게 여기까지 옮긴 거예요?"
+											},
+											{
+												"type": "portrait",
+												"character": "albus",
+												"emotion": "normal",
+												"text": "어떻게 옮기긴, 하나씩 가져왔지."
+											},
+											{
+												"type": "text",
+												"name": "나",
+												"text": "이걸 전부요...?"
+											},
+											{
+												"type": "portrait",
+												"character": "albus",
+												"emotion": "normal",
+												"text": "물론 나 혼자 가져온 건 아니다. 부지런한 작은 녀석들이 제법 도와줬거든."
+											},
+											{
+												"type": "portrait",
+												"character": "albus",
+												"emotion": "normal",
+												"text": "하나를 가져오고, 또 하나를 가져오고... 그러다 보니 어느새 이렇게 되었군."
+											},
+											{
+												"type": "text",
+												"name": "나",
+												"text": "도대체 얼마나 오랫동안 모으신 거예요?"
+											},
+											{
+												"type": "portrait",
+												"character": "albus",
+												"emotion": "expressionless",
+												"text": "글쎄다..."
+											},
+											{
+												"type": "portrait",
+												"character": "albus",
+												"emotion": "normal",
+												"text": "금화의 개수를 세는 것도, 지나간 시간을 세는 것도 그만둔 지 오래라서 말이지."
+											},
+											{
+												"type": "text",
+												"text": "알버스는 만족스러운 듯 쌓여 있는 보물더미를 바라보았다."
+											}
+										]
+									},
+									{
+										"text": "그만둔다.",
+										"events": []
+									}
+								]
+							}
+						]
+					}
+				]
+			},
 			"albus_interaction": {
 				"click_rect": [
-					548.0,
-					47.0,
-					781.0,
-					815.0
+					533,
+					33,
+					1159,
+					774
 				],
 				"events": [
 					{
@@ -10521,47 +10622,10 @@
 						"branches": [
 							{
 								"required_flag": [
-									"classroom_12_coin_payment_01_done",
-									"classroom_12_coin_payment_02_done",
-									"dark_forest_river_01_coin_payment_01_done",
-									"dark_forest_river_01_coin_payment_02_done",
-									"dark_forest_room_12_coin_payment_01_done",
-									"dark_forest_room_12_coin_payment_02_done"
-								],
-								"required_flag_missing": [
-									"got_holy_sword_albus_room_01"
-								],
-								"events": [
-									{
-										"type": "portrait",
-										"character": "albus",
-										"emotion": "normal",
-										"text": "내 눈들이 원하는 걸 다 들어줬구나."
-									},
-									{
-										"type": "portrait",
-										"character": "albus",
-										"emotion": "embarrassed",
-										"text": "그대여 이걸 받아라. 내 발톱이며 검이다."
-									},
-									{
-										"type": "item",
-										"item": "holy_sword",
-										"count": 1.0
-									},
-									{
-										"type": "flag",
-										"flag": "got_holy_sword_albus_room_01"
-									}
-								]
-							},
-							{
-								"required_flag": [
 									"got_craw_classroom_39_02"
 								],
 								"required_flag_missing": [
-									"classroom_12_coin_payment_02_done",
-									"swimming_pool_10_coin_payment_02_done"
+									"grail_filled_unknown_hall_03_done"
 								],
 								"events": [
 									{
@@ -10575,12 +10639,43 @@
 										"character": "albus",
 										"emotion": "angry",
 										"text": "썩 꺼져라!"
+									}
+								]
+							},
+							{
+								"required_flag": [
+									"classroom_12_coin_payment_01_done",
+									"classroom_12_coin_payment_02_done",
+									"dark_forest_river_01_coin_payment_01_done",
+									"dark_forest_river_01_coin_payment_02_done",
+									"dark_forest_room_12_coin_payment_01_done",
+									"dark_forest_room_12_coin_payment_02_done"
+								],
+								"required_flag_missing": [
+									"got_holy_sword_albus_room_01",
+									"got_craw_classroom_39_02"
+								],
+								"events": [
+									{
+										"type": "portrait",
+										"character": "albus",
+										"emotion": "normal",
+										"text": "내 눈들이 원하는 걸 다 들어줬구나."
 									},
 									{
 										"type": "portrait",
 										"character": "albus",
-										"emotion": "angry",
-										"text": "이 불경한!"
+										"emotion": "embarrassed",
+										"text": "이걸 받아라. 내 발톱이며 검이다."
+									},
+									{
+										"type": "item",
+										"item": "holy_sword",
+										"count": 1.0
+									},
+									{
+										"type": "flag",
+										"flag": "got_holy_sword_albus_room_01"
 									}
 								]
 							}
@@ -10702,7 +10797,7 @@
 																				"type": "portrait",
 																				"character": "albus",
 																				"emotion": "normal",
-																				"text": "명심해라. 문을 여는 것과 이곳을 빠져나가는 것은 다른 일이다."
+																				"text": "명심해라. 문을 여는 것과 이 공간을 빠져나가는 것은 다른 일이다."
 																			},
 																			{
 																				"type": "portrait",
@@ -10719,7 +10814,7 @@
 																				"type": "portrait",
 																				"character": "claire",
 																				"emotion": "normal",
-																				"text": "이곳이 어디인지 알고 있어요?"
+																				"text": "이 공간이 어디인지 알고 있어요?"
 																			},
 																			{
 																				"type": "portrait",
@@ -10755,13 +10850,13 @@
 																				"type": "portrait",
 																				"character": "albus",
 																				"emotion": "normal",
-																				"text": "이곳에 오래 머물수록 정신이 흐려진다."
+																				"text": "이 공간에 오래 머물수록 정신이 흐려진다."
 																			},
 																			{
 																				"type": "portrait",
 																				"character": "albus",
 																				"emotion": "normal",
-																				"text": "결국에는 이곳을 떠도는 것들과 다르지 않게 되겠지."
+																				"text": "결국에는 이 공간을 떠도는 것들과 다르지 않게 되겠지."
 																			},
 																			{
 																				"type": "portrait",
@@ -10778,7 +10873,7 @@
 																				"type": "portrait",
 																				"character": "isaac",
 																				"emotion": "normal",
-																				"text": "당신은 이곳의 괴물들과는 다른 것 같은데."
+																				"text": "당신은 이 공간의 괴물들과는 다른 것 같은데."
 																			},
 																			{
 																				"type": "portrait",
@@ -10888,21 +10983,28 @@
 																"text": "그렇게 듣고 싶으면 그렇게 들어라."
 															},
 															{
-																"type": "text",
-																"name": "나",
-																"text": "..."
-															},
-															{
-																"type": "portrait",
-																"character": "albus",
-																"emotion": "expressionless",
-																"text": "그런데 이상하군."
-															},
-															{
-																"type": "portrait",
-																"character": "albus",
-																"emotion": "expressionless",
-																"text": "첫 번째 잔을 채웠을 때보다 표정이 좋지 않지?"
+																"type": "conditional_events",
+																"branches": [
+																	{
+																		"required_flag_missing": [
+																			"got_craw_classroom_39_02"
+																		],
+																		"events": [
+																			{
+																				"type": "portrait",
+																				"character": "albus",
+																				"emotion": "expressionless",
+																				"text": "그런데 이상하군."
+																			},
+																			{
+																				"type": "portrait",
+																				"character": "albus",
+																				"emotion": "expressionless",
+																				"text": "첫 번째 잔을 채웠을 때보다 표정이 좋지 않지?"
+																			}
+																		]
+																	}
+																]
 															},
 															{
 																"type": "text",
@@ -10917,7 +11019,7 @@
 															{
 																"type": "text",
 																"name": "나",
-																"text": "우리가 이곳에서 만나는 괴물들 중에는 원래 우리와 같은 사람 들이었었다라고요..."
+																"text": "우리가 이 공간에서 만나는 괴물들 중에는 원래 우리와 같은 사람 들이었었다라고요..."
 															},
 															{
 																"type": "portrait",
@@ -15709,7 +15811,7 @@
 				"events": [
 					{
 						"type": "text",
-						"text": "까악. 까악."
+						"text": "까악.."
 					},
 					{
 						"type": "text",
@@ -15760,6 +15862,10 @@
 										"count": 1.0
 									},
 									{
+										"type": "text",
+										"text": "움직이지 못하는 까마귀의 목을 비틀었다."
+									},
+									{
 										"type": "flag",
 										"flag": "got_craw_classroom_39_02"
 									}
@@ -15770,15 +15876,20 @@
 								"events": [
 									{
 										"type": "text",
-										"text": "까악. 까악."
+										"text": "까악.."
 									},
 									{
 										"type": "text",
-										"text": "몸의 물기를 옷으로 닦아주었다."
+										"text": "당신은 까마귀 몸의 물기를 옷으로 닦아주고."
 									},
 									{
 										"type": "text",
-										"text": "까마귀를 안아서 체온을 나눠주었다."
+										"text": "안아서 체온을 나누며 잠시 동안 보살펴 주었다."
+									},
+									{
+										"type": "text",
+										"name": "부상당한 까마귀",
+										"text": "..."
 									},
 									{
 										"type": "flag",
@@ -15791,7 +15902,7 @@
 								"events": [
 									{
 										"type": "text",
-										"text": "까악. 까악."
+										"text": "까악..."
 									}
 								]
 							}
@@ -15816,7 +15927,7 @@
 				"events": [
 					{
 						"type": "text",
-						"text": "까악. 까악."
+						"text": "까악.."
 					},
 					{
 						"type": "text",
@@ -15826,6 +15937,10 @@
 						"type": "text",
 						"name": "부상당한 까마귀",
 						"text": "..."
+					},
+					{
+						"type": "text",
+						"text": "고통에 젖은 눈빛으로 당신을 쳐다보고 있다..."
 					},
 					{
 						"type": "text",
@@ -15851,13 +15966,31 @@
 				],
 				"events": [
 					{
+						"type": "sound",
+						"path": "res://sounds/crow.mp3",
+						"volume_db": -10.0,
+						"wait": false
+					},
+					{
+						"type": "text",
+						"text": "푸드득!"
+					},
+					{
+						"type": "text",
+						"text": "창문 너머에서 날갯짓하는 소리가 들렸다."
+					},
+					{
+						"type": "text",
+						"text": "아마도 다친 까마귀는 기운을 차린 것 같다."
+					},
+					{
 						"type": "text",
 						"text": "교탁 위에 반짝이는 무언가가 놓여있다."
 					},
 					{
 						"type": "item",
 						"item": "unknown_coin",
-						"count": 30.0
+						"count": 50.0
 					},
 					{
 						"type": "flag",
@@ -34850,7 +34983,7 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "이곳의 생명들은 햇빛을 먹고 자라지 않는다. 땅속 깊은 곳에서 흘러나오는 무언가를 먹고 자라지."
+														"text": "이 공간의 생명들은 햇빛을 먹고 자라지 않는다. 땅속 깊은 곳에서 흘러나오는 무언가를 먹고 자라지."
 													},
 													{
 														"type": "story_dialogue",
@@ -37604,7 +37737,7 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "이곳에선 길이 사라지기도 하고, 처음 보는 길이 오래전부터 있었던 것처럼 나타나기도 해."
+														"text": "이 공간에선 길이 사라지기도 하고, 처음 보는 길이 오래전부터 있었던 것처럼 나타나기도 해."
 													},
 													{
 														"type": "story_dialogue",
@@ -37619,11 +37752,6 @@
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
 														"text": "녀석은 길 잃은 자의 넋을 홀려 제 뿌리의 거름으로 삼지. 나무가 붉게 그을린 자국이나 찢어진 고목이 보이면 절대 뒤돌아보지 말고 뛰게나."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "이 이상은 묻지 마라. 나도 꺼림칙하다."
 													}
 												]
 											},
@@ -39226,7 +39354,7 @@
 					},
 					{
 						"type": "text",
-						"text": "주변에 남은 흔적들이 이곳에 사람이 머물렀음을 말해준다."
+						"text": "주변에 남은 흔적들이 사람이 머물렀음을 말해준다."
 					}
 				]
 			},
@@ -42866,8 +42994,7 @@
 						"branches": [
 							{
 								"required_flag": [
-									"classroom_12_coin_payment_01_done",
-									"classroom_12_coin_payment_02_done",
+									"healed_crow_classroom_39_02",
 									"story_first_enter_dark_forest_room_21_02_done"
 								],
 								"required_flag_missing": [
@@ -42897,7 +43024,12 @@
 									{
 										"type": "text",
 										"name": "의문의 까마귀",
-										"text": "까악. 전에 반짝이는 거 많이 줬었다."
+										"text": "까악. 너 전에 다친 나를 도와줬었다."
+									},
+									{
+										"type": "text",
+										"name": "나",
+										"text": "???"
 									},
 									{
 										"type": "text",
@@ -42906,7 +43038,11 @@
 									},
 									{
 										"type": "text",
-										"text": "아마도 전에 금화를 주고 거래를 했던 까마귀들 중에 하나인 것 같다."
+										"text": "아마도 전에 학교에 물에 젖은 채 죽어가고 있었던 까마귀인 것 같다."
+									},
+									{
+										"type": "text",
+										"text": "자세히 기억은 안 나는데, 내가 뭘 도와줬었나?"
 									},
 									{
 										"type": "text",

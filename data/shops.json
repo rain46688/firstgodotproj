@@ -113,8 +113,8 @@
 				"count": 1,
 				"price": 300,
 				"stock": 1,
-				"slot": 5,
-				"page": 1
+				"slot": 0,
+				"page": 2
 			},
 			{
 				"product_id": "scythe",
@@ -122,7 +122,7 @@
 				"count": 1,
 				"price": 300,
 				"stock": 1,
-				"slot": 0,
+				"slot": 1,
 				"page": 2
 			},
 			{
