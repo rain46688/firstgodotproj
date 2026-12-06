@@ -4908,7 +4908,7 @@ func get_conditional_event_branch_events(branch):
 # 처음 조건이 맞는 branch 하나만 실행한다.
 #
 # 조건에 맞는 branch가 없으면 default_events를 실행한다.
-func run_conditional_events(event):
+func run_conditional_events(event, is_story = false):
 	if event == null:
 		return
 
@@ -4927,7 +4927,10 @@ func run_conditional_events(event):
 			)
 
 			if branch_events.size() > 0:
-				await run_events(branch_events)
+				if is_story:
+					await run_story_events(branch_events)
+				else:
+					await run_events(branch_events)
 
 			# 조건이 맞는 첫 번째 branch만 실행
 			return
@@ -4939,7 +4942,10 @@ func run_conditional_events(event):
 		return
 
 	if default_events.size() > 0:
-		await run_events(default_events)
+		if is_story:
+			await run_story_events(default_events)
+		else:
+			await run_events(default_events)
 # 일반 이벤트 1개 실행 함수 (상호작용 이벤트 json 연결 부분)
 func run_single_event(event):
 	if event == null:
@@ -5794,6 +5800,13 @@ func run_single_story_event(event):
 	elif event_type == "clear_flag":
 		clear_flag(event.get("flag", ""))
 		
+	elif event_type == "conditional_events":
+		await run_conditional_events(event, true)
+
+	elif event_type == "text":
+		# 일반 텍스트 출력은 기존 상호작용 처리 로직을 재사용한다.
+		await run_single_event(event)
+
 	else:
 		push_error("알 수 없는 story event type: " + str(event_type))
 # 스토리 events 배열 실행 함수

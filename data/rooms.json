@@ -10468,7 +10468,7 @@
 								"events": [
 									{
 										"type": "text",
-										"text": "엄청난 양의 쌓인 금화, 빛을 받아 작은 별처럼 반짝이고 있다."
+										"text": "엄청난 양의 쌓인 금화, 빛을 받아 반짝이고 있다."
 									}
 								]
 							},
@@ -10480,7 +10480,7 @@
 								"events": [
 									{
 										"type": "text",
-										"text": "엄청난 양의 쌓인 금화, 빛을 받아 작은 별처럼 반짝이고 있다."
+										"text": "엄청난 양의 쌓인 금화, 빛을 받아 반짝이고 있다."
 									},
 									{
 										"type": "open_storage",
@@ -10492,7 +10492,7 @@
 						"default_events": [
 							{
 								"type": "text",
-								"text": "여전히 엄청난 양의 쌓인 금화, 빛을 받아 작은 별처럼 반짝이고 있다."
+								"text": "여전히 엄청난 양의 쌓인 금화, 빛을 받아 반짝이고 있다."
 							},
 							{
 								"type": "choices",
@@ -10515,7 +10515,7 @@
 												"type": "portrait",
 												"character": "albus",
 												"emotion": "embarrassed",
-												"text": "하하하!."
+												"text": "하하하!"
 											},
 											{
 												"type": "portrait",
@@ -10527,7 +10527,7 @@
 												"type": "portrait",
 												"character": "albus",
 												"emotion": "normal",
-												"text": "좋다, 이곳에 네 물건들을 보관하는 걸 허용해 준다."
+												"text": "좋다, 이곳에 네 물건들을 두는 걸 허용해 주겠다."
 											},
 											{
 												"type": "portrait",
@@ -10540,62 +10540,18 @@
 												"flag": "open_storage_system"
 											},
 											{
+												"type": "sound",
+												"path": "res://sounds/result.mp3",
+												"volume_db": -10,
+												"wait": false
+											},
+											{
+												"type": "text",
+												"text": "\"창고 기능이 활성화되었습니다.\""
+											},
+											{
 												"type": "open_storage",
 												"storage_id": "albus_room_01_box_01"
-											}
-										]
-									},
-									{
-										"text": "이 보물들을 어떻게 옮겨온 건지 물어본다.",
-										"events": [
-											{
-												"type": "text",
-												"name": "나",
-												"text": "그런데 이 많은 보물들을 대체 어떻게 여기까지 옮긴 거예요?"
-											},
-											{
-												"type": "portrait",
-												"character": "albus",
-												"emotion": "normal",
-												"text": "어떻게 옮기긴, 하나씩 가져왔지."
-											},
-											{
-												"type": "text",
-												"name": "나",
-												"text": "이걸 전부요...?"
-											},
-											{
-												"type": "portrait",
-												"character": "albus",
-												"emotion": "normal",
-												"text": "물론 나 혼자 가져온 건 아니다. 부지런한 작은 녀석들이 제법 도와줬거든."
-											},
-											{
-												"type": "portrait",
-												"character": "albus",
-												"emotion": "normal",
-												"text": "하나를 가져오고, 또 하나를 가져오고... 그러다 보니 어느새 이렇게 되었군."
-											},
-											{
-												"type": "text",
-												"name": "나",
-												"text": "도대체 얼마나 오랫동안 모으신 거예요?"
-											},
-											{
-												"type": "portrait",
-												"character": "albus",
-												"emotion": "expressionless",
-												"text": "글쎄다..."
-											},
-											{
-												"type": "portrait",
-												"character": "albus",
-												"emotion": "normal",
-												"text": "금화의 개수를 세는 것도, 지나간 시간을 세는 것도 그만둔 지 오래라서 말이지."
-											},
-											{
-												"type": "text",
-												"text": "알버스는 만족스러운 듯 쌓여 있는 보물더미를 바라보았다."
 											}
 										]
 									},
@@ -34875,7 +34831,7 @@
 									{
 										"type": "story_dialogue",
 										"name": "얼굴 달린 거목",
-										"text": "됐다. 넝쿨들을 치워 두었다."
+										"text": "됐다, 넝쿨들을 치워 두었다."
 									},
 									{
 										"type": "story_dialogue",
@@ -34983,7 +34939,7 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "이 공간의 생명들은 햇빛을 먹고 자라지 않는다. 땅속 깊은 곳에서 흘러나오는 무언가를 먹고 자라지."
+														"text": "이 공간의 생명들은 햇빛을 먹고 자라지 않는다, 땅속 깊은 곳에서 흘러나오는 무언가를 먹고 자라지."
 													},
 													{
 														"type": "story_dialogue",
@@ -35029,7 +34985,7 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "나? 보이는 그대로 나무다. 다리가 달려 도망칠 수도 없지."
+														"text": "나? 보이는 그대로 나무다, 다리가 달려 도망칠 수도 없지."
 													},
 													{
 														"type": "story_dialogue",
@@ -35065,7 +35021,7 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "나 말고도 하나가 더 있다. 아주 오래전부터 알고 지낸 녀석이지."
+														"text": "나 말고도 하나가 더 있다, 아주 오래전부터 알고 지낸 녀석이지."
 													},
 													{
 														"type": "story_dialogue",
@@ -35075,7 +35031,7 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "다만 그 녀석도 지금은 깊이 잠들어 있을 게다. 워낙 잠이 많은 녀석이라."
+														"text": "다만 그 녀석도 지금은 깊이 잠들어 있을 게다, 워낙 잠이 많은 녀석이라."
 													},
 													{
 														"type": "story_dialogue",
@@ -37557,7 +37513,7 @@
 											{
 												"type": "story_dialogue",
 												"name": "얼굴 달린 거목",
-												"text": "뭐, 됐다. 굳이 대답하지 않아도 된다."
+												"text": "뭐, 됐다, 굳이 대답하지 않아도 된다."
 											}
 										]
 									},
@@ -37784,7 +37740,7 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "그 녀석 앞에서만 말이 많아지는 거다. 아주 오래 알고 지냈으니까."
+														"text": "그 녀석 앞에서만 말이 많아지는 거다, 아주 오래 알고 지냈으니까."
 													},
 													{
 														"type": "story_dialogue",
@@ -37875,7 +37831,7 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "그리고, 또 와도 괜찮다. 말이 길지만 않다면."
+														"text": "그리고, 또 와도 괜찮다, 말이 길지만 않다면."
 													}
 												]
 											}

@@ -346,7 +346,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "피자곰: 개추! 이거 보고 깼다. 고맙다, 게이야."
+				"text": "피자곰: 개추! 이거 보고 깼다, 고맙다, 게이야."
 			},
 			{
 				"type": "story_dialogue",
@@ -927,7 +927,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "나",
-				"text": "자, 침착하세요. 저는 위협적이지 않습니다."
+				"text": "자, 침착하세요, 저는 위협적이지 않습니다."
 			},
 			{
 				"type": "story_dialogue",
@@ -1057,12 +1057,12 @@
 			{
 				"type": "story_dialogue",
 				"name": "의문의 여성",
-				"text": "안 믿어지겠지만, 진짜 사람이 아닌 무언가였어요. 복도에서 봤는데... 설명하기도 어려워요."
+				"text": "안 믿어지겠지만, 진짜 사람이 아닌 무언가였어요, 복도에서 봤는데... 설명하기도 어려워요."
 			},
 			{
 				"type": "story_dialogue",
 				"name": "의문의 여성",
-				"text": "시력은 그리 좋지 않은 것 같았어요. 대신 소리에는 예민해서, 제가 도망치는 기척을 듣고 따라왔어요."
+				"text": "시력은 그리 좋지 않은 것 같았어요, 대신 소리에는 예민해서, 제가 도망치는 기척을 듣고 따라왔어요."
 			},
 			{
 				"type": "story_dialogue",
@@ -1986,7 +1986,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "의문의 여성",
-				"text": "저는 그냥 클레어라고 불러줘요. 그게 제가 자주 사용하는 닉네임 같은 거예요."
+				"text": "저는 그냥 클레어라고 불러줘요, 그게 제가 자주 사용하는 닉네임 같은 거예요."
 			},
 			{
 				"type": "story_dialogue",
@@ -3140,6 +3140,22 @@
 			{
 				"type": "story_dialogue",
 				"text": "더 이상 비명 소리는 들려오지 않았다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 조심스럽게 교실 문을 열고 바깥을 살폈다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "살면서 본 적이 없는 엄청난 피의 양이었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그녀는 바닥에 쓰러져 있었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "더 이상 움직이지 않았다. 나는 그 침묵을 받아들일 수 없었다."
 			},
 			{
 				"type": "screen_color",
@@ -5371,9 +5387,32 @@
 				"text": "..."
 			},
 			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "클레어... 씨?"
+				"type": "conditional_events",
+				"branches": [
+					{
+						"required_flag": [
+							"story_first_enter_classroom_08_02_before_first_enter_classroom_09_done"
+						],
+						"required_flag_missing": [
+							"story_lose_tutorial_combined_candle_students_done",
+							"story_defeated_tutorial_combined_candle_students_done"
+						],
+						"events": [
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "???"
+							}
+						],
+						"default_events": [
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "클레어... 씨?"
+							}
+						]
+					}
+				]
 			},
 			{
 				"type": "story_dialogue",
@@ -5454,7 +5493,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "클레어",
-				"text": "잠깐만요. 당신...더 이상 가까이 오지 마세요."
+				"text": "잠깐만요, 당신...더 이상 가까이 오지 마세요."
 			},
 			{
 				"type": "sound",
@@ -5467,13 +5506,36 @@
 				"text": "그녀는 주머니에서 커터칼을 꺼내 들었다."
 			},
 			{
-				"type": "story_dialogue",
-				"text": "나는 이 장면과 너무 비슷한 순간을 이미 한 번 겪었다. 그래서 더 아무 말도 할 수 없었다."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "잠깐만요. 저를 기억 못하시나요?"
+				"type": "conditional_events",
+				"branches": [
+					{
+						"required_flag": [
+							"story_first_enter_classroom_08_02_before_first_enter_classroom_09_done"
+						],
+						"required_flag_missing": [
+							"story_lose_tutorial_combined_candle_students_done",
+							"story_defeated_tutorial_combined_candle_students_done"
+						],
+						"events": [
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "잠깐만요, 저를 기억 못하시나요?"
+							}
+						],
+						"default_events": [
+							{
+								"type": "story_dialogue",
+								"text": "나는 이 장면과 너무 비슷한 순간을 이미 한 번 겪었다. 그래서 더 아무 말도 할 수 없었다."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "잠깐만요, 저를 기억 못하시나요?"
+							}
+						]
+					}
+				]
 			},
 			{
 				"type": "story_dialogue",
@@ -5685,7 +5747,43 @@
 			{
 				"type": "story_dialogue",
 				"name": "근육질의 남성",
-				"text": "잠깐 뒤로 물러나 있어."
+				"text": "잠깐 뒤로 물러나 있어, 클레어"
+			},
+			{
+				"type": "conditional_events",
+				"branches": [
+					{
+						"required_flag": [
+							"story_first_enter_classroom_08_02_before_first_enter_classroom_09_done"
+						],
+						"required_flag_missing": [
+							"story_lose_tutorial_combined_candle_students_done",
+							"story_defeated_tutorial_combined_candle_students_done"
+						],
+						"events": [
+							{
+								"type": "story_dialogue",
+								"text": "클레어? 그게 그녀의 이름인가..."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "어디선가 들어본 적 있었다."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "아니, 들어본 정도가 아니었다."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "분명 자주 봤던 닉네임이었다."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "공많갤?"
+							}
+						]
+					}
+				]
 			},
 			{
 				"type": "story_dialogue",
@@ -5848,7 +5946,12 @@
 			{
 				"type": "story_dialogue",
 				"name": "아이작",
-				"text": "...생각보다 평범하게 생겼네."
+				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "아이작",
+				"text": "생각보다 평범하게 생겼네."
 			},
 			{
 				"type": "story_dialogue",
@@ -5883,13 +5986,40 @@
 				"text": "아, 네. 닉네임만 보고는 상상도 못 했네요..."
 			},
 			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "네, 저기 클레어 씨도 거기서 총괄 매니저였잖아요?"
+				"type": "conditional_events",
+				"branches": [
+					{
+						"required_flag": [
+							"story_first_enter_classroom_08_02_before_first_enter_classroom_09_done"
+						],
+						"required_flag_missing": [
+							"story_lose_tutorial_combined_candle_students_done",
+							"story_defeated_tutorial_combined_candle_students_done"
+						],
+						"events": [
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "네, 저기 그쪽은 거기 총괄 매니저 맞죠?"
+							}
+						],
+						"default_events": [
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "네, 저기 클레어 씨도 거기서 총괄 매니저였잖아요?"
+							}
+						]
+					}
+				]
 			},
 			{
 				"type": "story_dialogue",
-				"text": "나는 옆에 앉아 있던 클레어 씨를 바라보며 말을 꺼냈다. 그녀는 여전히 나와 일정한 거리를 두고 있었다."
+				"text": "나는 옆에 앉아 있던 그녀를 바라보며 말을 꺼냈다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "하지만 여전히 나와 일정한 거리를 두고 있었다."
 			},
 			{
 				"type": "standing",
@@ -5910,7 +6040,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "클레어",
-				"text": "처음 문을 열고 들어왔을 때 저를 바로 불렀잖아요?"
+				"text": "처음 문을 열고 들어왔을 때 저한테 막 다가왔잖아요?"
 			},
 			{
 				"type": "story_dialogue",
@@ -5920,7 +6050,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "클레어",
-				"text": "혹시 인터넷에서 제 신상 정보를 캐고 다니거나 했던 건가요?"
+				"text": "혹시 제 신상 정보를 캐고 다니거나 했던 건가요?"
 			},
 			{
 				"type": "story_dialogue",
@@ -6004,7 +6134,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "아이작",
-				"text": "그쪽에서 올라오는 계단은 분명 뭔 짓을 해도 안 열리던 단단한 철문으로 막혀있을 텐데?"
+				"text": "그쪽에서 올라오는 계단은 분명 뭔 짓을 해도 안 열리던 철문으로 막혀있을 텐데?"
 			},
 			{
 				"type": "story_dialogue",
@@ -6044,7 +6174,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "클레어",
-				"text": "네, 그래요. 일단 믿어보죠."
+				"text": "네, 그래요, 일단 믿어보죠."
 			},
 			{
 				"type": "story_dialogue",
@@ -6059,7 +6189,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "아이작",
-				"text": "같은 커뮤니티를 하는 세명이 여기 모이다니 설마..."
+				"text": "같은 커뮤니티를 하는 세명이 여기 모이다니..."
 			},
 			{
 				"type": "story_dialogue",
@@ -6116,7 +6246,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "아이작",
-				"text": "하지만 무언가를 섭취하게 되면 상처 회복도 빨라지고 기운도 나기 때문에 먹을 걸 찾는 건 필수야."
+				"text": "하지만 무언가를 섭취하게 되면 상처 회복도 빨라지고 기운도 나게 돼."
 			},
 			{
 				"type": "standing",
@@ -6127,7 +6257,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "클레어",
-				"text": "저는 어떤 교실에서 눈을 떴어요. 그러다가 아이작 씨를 만났고요."
+				"text": "저는 어떤 교실에서 눈을 떴어요, 그러다가 아이작 씨를 만났고요."
 			},
 			{
 				"type": "story_dialogue",
@@ -6206,7 +6336,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "클레어",
-				"text": "방송실은 이상하게 안전했어요. 밖에 있는 것들이 이 앞 복도를 넘어서려 하지는 않았거든요."
+				"text": "방송실은 이상하게 안전했어요, 밖에 있는 것들이 이 앞 복도를 넘어서려 하지는 않았거든요."
 			},
 			{
 				"type": "story_dialogue",
@@ -6236,7 +6366,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "그녀는 안도한 듯 작게 웃었다. 아주 잠깐이었지만, 그 표정은 내 기억 속의 그녀와 똑같았다."
+				"text": "그녀는 안도한 듯 작게 웃었다."
 			},
 			{
 				"type": "story_dialogue",
@@ -6256,14 +6386,6 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "지금 그 말을 지금 꺼내면, 이 사람들은 나를 미친놈으로 볼 것 같았다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "아니, 그보다."
-			},
-			{
-				"type": "story_dialogue",
 				"text": "자신이 한번 죽었다는 확신도 없는 이야기로 그녀를 더 혼란스럽게 하고 싶지 않았다."
 			},
 			{
@@ -6278,7 +6400,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "나는 고개를 끄덕였다."
+				"text": "나는 말없이 고개를 끄덕였다."
 			},
 			{
 				"type": "story_dialogue",
@@ -6360,7 +6482,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "클레어",
-				"text": "여기 있는 장비들은 이상해요. 채널을 돌리면 여기가 아닌 다른 장소가 가끔씩 보여요."
+				"text": "여기 있는 장비들은 이상해요, 채널을 돌리면 여기가 아닌 다른 장소가 가끔씩 보여요."
 			},
 			{
 				"type": "standing",
@@ -6380,7 +6502,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "클레어",
-				"text": "그래서 저희는 그 화면들을 조사하고 있었어요. 어쩌면 여기서 나갈 수 있는 단서가 있을지도 모르니까요."
+				"text": "그래서 저희는 그 화면들을 조사하고 있었어요, 어쩌면 여기서 나갈 수 있는 단서가 있을지도 모르니까요."
 			},
 			{
 				"type": "story_dialogue",
@@ -6401,7 +6523,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "클레어",
-				"text": "여기는 안전하지만, 식량이 필요한 것도 아니고 잠을 제대로 잘 수 있는 것도 아니니까요. 계속 숨어만 있으면 결국 아무것도 못 해요."
+				"text": "여기는 안전하지만, 식량이 필요한 것도 아니고 잠을 제대로 잘 수 있는 것도 아니니까요, 계속 숨어만 있으면 결국 아무것도 못 해요."
 			},
 			{
 				"type": "story_dialogue",
@@ -7110,7 +7232,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "나",
-				"text": "모르겠어요. 그런데..."
+				"text": "모르겠어요, 그런데..."
 			},
 			{
 				"type": "story_dialogue",
@@ -7134,7 +7256,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "클레어",
-				"text": "그럼. 조심해서 챙겨가요. 이상하면 바로 버리고요."
+				"text": "그럼. 조심해서 챙겨가요, 이상하면 바로 버리고요."
 			},
 			{
 				"type": "story_dialogue",
@@ -7229,7 +7351,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "클레어",
-				"text": "그럼 셋이 같이 가요. 절대 흩어지지 말고요."
+				"text": "그럼 셋이 같이 가요, 절대 흩어지지 말고요."
 			},
 			{
 				"type": "story_dialogue",
@@ -7784,7 +7906,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "클레어",
-				"text": "아니요, 저 문은 계속 잠겨 있었어요. 손잡이도 안 돌아갔고, 밀어도 꿈쩍도 안 했어요."
+				"text": "아니요, 저 문은 계속 잠겨 있었어요, 손잡이도 안 돌아갔고, 밀어도 꿈쩍도 안 했어요."
 			},
 			{
 				"type": "story_dialogue",
@@ -9395,7 +9517,7 @@
 				"type": "portrait",
 				"character": "claire",
 				"emotion": "normal",
-				"text": "그래도 CCTV 영상은 보이고 있어요. 저희 목소리가 제대로 들리면 카메라 쪽을 봐주세요."
+				"text": "그래도 CCTV 영상은 보이고 있어요, 저희 목소리가 제대로 들리면 카메라 쪽을 봐주세요."
 			},
 			{
 				"type": "story_dialogue",
@@ -14187,7 +14309,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "클레어",
-				"text": "아니요. 왜 갑자기 경쟁을 해요?"
+				"text": "아니요, 왜 갑자기 경쟁을 해요?"
 			},
 			{
 				"type": "story_dialogue",
@@ -18314,7 +18436,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "나는 무기를 넣고 주먹으로 내려쳤다."
+				"text": "나는 주먹으로 녀석의 얼굴을 내려쳤다."
 			},
 			{
 				"type": "sound",
@@ -18425,15 +18547,11 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "곳곳에 묻은 흙먼지와 피로에 찌든 얼굴."
-			},
-			{
-				"type": "story_dialogue",
 				"text": "괴물의 얼굴도, 끔찍하게 일그러진 얼굴도 아니었다."
 			},
 			{
 				"type": "story_dialogue",
-				"text": "오히려 나보다 어려 보이는 남성의 얼굴이었다."
+				"text": "오히려 나보다 어려 보이는 얼굴이었다."
 			},
 			{
 				"type": "story_dialogue",
@@ -18442,7 +18560,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "이상하게도 그 얼굴을 보는 순간 기분이 더 역겨워졌다."
+				"text": "하지만 이상하게도 그 얼굴을 보는 순간 기분이 더 역겨워졌다."
 			},
 			{
 				"type": "story_dialogue",
