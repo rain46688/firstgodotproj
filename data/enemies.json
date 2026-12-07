@@ -3501,7 +3501,7 @@
 			},
 			{
 				"item": "iron_skewer",
-				"chance": 10,
+				"chance": 5,
 				"min": 1,
 				"max": 1
 			}
@@ -6258,7 +6258,7 @@
 			{
 				"id": "basic_attack_02",
 				"weight": 40,
-				"warning_text": "검은 무언가가 양쪽으로 솟구쳐 오른다.",
+				"warning_text": "검은 무언가가 양쪽으로 솟구쳐 오른다. 상처를 입으면 체력을 빼앗길 것 같다.",
 				"fire_mode": "parallel",
 				"on_player_hit_effects": [
 					{
@@ -6413,7 +6413,7 @@
 			{
 				"id": "basic_attack_04",
 				"weight": 5,
-				"warning_text": "검은 무언가가 크게 사방으로 쏟아진다.",
+				"warning_text": "검은 무언가가 크게 사방으로 쏟아진다. 상처를 입으면 체력을 빼앗길 것 같다.",
 				"fire_mode": "parallel",
 				"on_player_hit_effects": [
 					{
@@ -9235,7 +9235,7 @@
 		"can_escape": false,
 		"encounter_text": "\"덤벼, 새꺄!\"",
 		"observe_text": "재수 없는 흰색 가면이다.",
-		"weakness_text": "머리를 때려서 가면을 벗겨서 낯짝을 보자.",
+		"weakness_text": "머리를 때려서 가면을 벗겨서 낯짝을 보자. 도끼를 들어 방어 자세를 취하면 받은 피해를 되돌린다.",
 		"patterns": [
 			{
 				"id": "emergency_heal",
@@ -9451,7 +9451,7 @@
 				"max_hp": 300,
 				"z_index": 1,
 				"image": "res://imgs/enemies/mask_man_axe.png",
-				"observe_text": "공격하면 반격을 당할 수 있으니 조심히 노려야겠다.",
+				"observe_text": "이 팔을 무력화하면 위협적인 공격과 머리를 보호하는 방어 자세를 막을 수 있을 것 같다.",
 				"size": [
 					297,
 					436
@@ -9478,7 +9478,7 @@
 						"id": "basic_attack_02",
 						"weight": 30,
 						"priority": 1,
-						"warning_text": "도끼를 들고 있는 왼쪽 팔을 중앙으로 짧고 빠르게 휘두른다.",
+						"warning_text": "도끼를 중앙으로 짧고 빠르게 휘두른다.",
 						"fire_mode": "parallel",
 						"projectiles": [
 							{
@@ -9531,7 +9531,7 @@
 						"id": "basic_attack_03",
 						"weight": 30,
 						"priority": 1,
-						"warning_text": "도끼를 들고 있는 왼쪽 팔을 오른쪽부터 빠르게 휘두른다.",
+						"warning_text": "도끼를 오른쪽부터 빠르게 휘두른다.",
 						"fire_mode": "parallel",
 						"projectiles": [
 							{
@@ -9604,7 +9604,7 @@
 						"id": "basic_attack_04",
 						"weight": 30,
 						"priority": 1,
-						"warning_text": "도끼를 들고 있는 왼쪽 팔을 왼쪽부터 빠르게 휘두른다.",
+						"warning_text": "도끼를 왼쪽부터 빠르게 휘두른다.",
 						"fire_mode": "parallel",
 						"projectiles": [
 							{
@@ -9719,7 +9719,7 @@
 								"hitbox_id": "head",
 								"turns": 1,
 								"damage_ratio": 1.0,
-								"text": "머리를 향하는 공격도 받아칠 준비를 하고 있다."
+								"text": "머리를 향하는 공격이 받은 피해를 되돌리는 상태가 되었다."
 							}
 						]
 					}
@@ -10170,12 +10170,1619 @@
 			"defeated_ghost_03"
 		]
 	},
+	"axe_mask_man": {
+		"name": "도끼를 든 가면의 남성",
+		"show_in_credits": true,
+		"max_hp": 600,
+		"battle_bgm": "res://sounds/bgm28.mp3",
+		"battle_bgm_volume_db": -5.0,
+		"battle_bgm_loop": true,
+		"battle_bgm_fade_in": true,
+		"battle_bgm_fade_time": 3.0,
+		"encounter_sound": "res://sounds/enemy_encounter2.mp3",
+		"encounter_sound_volume_db": 0.0,
+		"image": "res://imgs/enemies/axe_mask_man.png",
+		"battle_background": "",
+		"battle_background_alpha": 0.0,
+		"enemy_size": [
+			550,
+			660
+		],
+		"enemy_position": [
+			650,
+			0
+		],
+		"can_escape": false,
+		"encounter_text": "도끼를 질질 끌던 가면의 남성이 고개를 들어 이쪽으로 다가온다.",
+		"observe_text": "단단한 몸을 가진 남성이다. 가면 너머로 숨소리 하나 들리지 않는다.",
+		"weakness_text": "머리가 약점이지만 도끼를 들어 방어 자세를 취하면 받은 피해를 되돌린다. 도끼를 들고있는 왼쪽 팔을 먼저 무력화하는 것이 좋겠다.",
+		"patterns": [
+			{
+				"id": "fist_attack_01",
+				"weight": 45,
+				"priority": 0,
+				"warning_text": "주먹을 중앙으로 연달아 내려친다.",
+				"fire_mode": "parallel",
+				"projectiles": [
+					{
+						"projectile": "impact_fast",
+						"start": [
+							850,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 0.45,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_fast",
+						"start": [
+							850,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 0.65,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_fast",
+						"start": [
+							850,
+							0
+						],
+						"rotation": 180,
+						"damage": 5,
+						"delay": 0.85,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_fast",
+						"start": [
+							850,
+							0
+						],
+						"rotation": 180,
+						"damage": 5,
+						"delay": 0.95,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_basic",
+						"start": [
+							1060,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 1.3
+					},
+					{
+						"projectile": "impact_fast",
+						"start": [
+							1060,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 1.62,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_fast",
+						"start": [
+							1060,
+							0
+						],
+						"rotation": 180,
+						"damage": 5,
+						"delay": 1.72,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_fast",
+						"start": [
+							1060,
+							0
+						],
+						"rotation": 180,
+						"damage": 5,
+						"delay": 1.82,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_strong",
+						"start": [
+							960,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 2.1,
+						"danger_type": "parry_only"
+					}
+				]
+			},
+			{
+				"id": "fist_attack_02",
+				"weight": 35,
+				"priority": 0,
+				"warning_text": "주먹을 왼쪽부터 사방으로 휘두른다.",
+				"fire_mode": "parallel",
+				"projectiles": [
+					{
+						"projectile": "punch_bullet_small",
+						"start": [
+							480,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 0.45
+					},
+					{
+						"projectile": "impact_fast",
+						"start": [
+							560,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 0.72,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_fast",
+						"start": [
+							560,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 0.94,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "punch_bullet_small",
+						"start": [
+							1280,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 2.1
+					},
+					{
+						"projectile": "impact_fast",
+						"start": [
+							1200,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 2.38,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_fast",
+						"start": [
+							1200,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 2.6,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_strong",
+						"start": [
+							900,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 3.65,
+						"danger_type": "parry_only"
+					}
+				]
+			},
+			{
+				"id": "fist_attack_03",
+				"weight": 20,
+				"priority": 0,
+				"warning_text": "주먹을 꽉 쥔 채 중앙으로 돌진한다. 상처를 입으면 체력을 빼앗길 것 같다.",
+				"fire_mode": "parallel",
+				"projectiles": [
+					{
+						"projectile": "impact_fast",
+						"start": [
+							760,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 0.5,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_fast",
+						"start": [
+							760,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 0.7,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_basic",
+						"start": [
+							1020,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 1.25
+					},
+					{
+						"projectile": "impact_fast",
+						"start": [
+							1020,
+							0
+						],
+						"rotation": 180,
+						"damage": 16,
+						"delay": 1.52,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_fast",
+						"start": [
+							1020,
+							0
+						],
+						"rotation": 180,
+						"damage": 16,
+						"delay": 1.74,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_strong",
+						"start": [
+							900,
+							0
+						],
+						"rotation": 180,
+						"damage": 5,
+						"delay": 2.35,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_strong",
+						"start": [
+							900,
+							0
+						],
+						"rotation": 180,
+						"damage": 5,
+						"delay": 2.45,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_strong",
+						"start": [
+							900,
+							0
+						],
+						"rotation": 180,
+						"damage": 5,
+						"delay": 2.55,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_strong",
+						"start": [
+							900,
+							0
+						],
+						"rotation": 180,
+						"damage": 5,
+						"delay": 2.65,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_strong",
+						"start": [
+							900,
+							0
+						],
+						"rotation": 180,
+						"damage": 5,
+						"delay": 2.75,
+						"danger_type": "parry_only"
+					}
+				],
+				"on_player_hit_effects": [
+					{
+						"type": "life_drain",
+						"target": "body",
+						"damage_ratio": 0.5,
+						"sound": "res://sounds/healing.mp3",
+						"sound_volume_db": 2.0
+					}
+				]
+			}
+		],
+		"hitbox_base_size": [
+			1024,
+			1536
+		],
+		"hitboxes": [
+			{
+				"id": "head",
+				"name": "머리",
+				"rect": [
+					407,
+					20,
+					201,
+					232
+				],
+				"damage_multiplier": 3.0
+			},
+			{
+				"id": "body",
+				"name": "몸통",
+				"rect": [
+					407,
+					286,
+					215,
+					797
+				],
+				"damage_multiplier": 1.0
+			}
+		],
+		"parts": [
+			{
+				"id": "left_arm",
+				"name": "도끼를 들고 있는 왼쪽 팔",
+				"max_hp": 400,
+				"z_index": 10,
+				"image": "res://imgs/enemies/axe_mask_man_left.png",
+				"observe_text": "이 팔을 무력화하면 위협적인 공격과 머리를 보호하는 방어 자세를 막을 수 있을 것 같다.",
+				"size": [
+					376,
+					776
+				],
+				"position": [
+					70,
+					330
+				],
+				"destroyable": true,
+				"destroy_text": "도끼를 쥔 왼쪽 팔이 떨어져 나갔다.",
+				"hitbox": {
+					"id": "left_arm",
+					"name": "도끼를 들고 있는 왼쪽 팔",
+					"rect": [
+						163,
+						570,
+						209,
+						448
+					],
+					"damage_multiplier": 1.0
+				},
+				"patterns": [
+					{
+						"id": "axe_attack_01",
+						"weight": 35,
+						"priority": 1,
+						"warning_text": "도끼를 높이 들어 올린 뒤 중앙으로 짧고 강하게 내리친다.",
+						"fire_mode": "parallel",
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									850,
+									0
+								],
+								"rotation": 180,
+								"damage": 20,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									850,
+									0
+								],
+								"rotation": 180,
+								"damage": 20,
+								"delay": 1.1,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									800,
+									0
+								],
+								"rotation": 180,
+								"damage": 10,
+								"delay": 1.2,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									900,
+									0
+								],
+								"rotation": 180,
+								"damage": 10,
+								"delay": 1.2,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									750,
+									0
+								],
+								"rotation": 180,
+								"damage": 10,
+								"delay": 1.3,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									850,
+									0
+								],
+								"rotation": 180,
+								"damage": 10,
+								"delay": 1.3,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									950,
+									0
+								],
+								"rotation": 180,
+								"damage": 10,
+								"delay": 1.3,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "axe_attack_02",
+						"weight": 30,
+						"priority": 1,
+						"warning_text": "도끼를 크게 휘둘러 양쪽으로 번갈아 베어 낸다.",
+						"fire_mode": "parallel",
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									480,
+									0
+								],
+								"rotation": 180,
+								"damage": 20,
+								"delay": 0.5,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									480,
+									0
+								],
+								"rotation": 180,
+								"damage": 15,
+								"delay": 0.68,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									550,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 1.08
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									1350,
+									0
+								],
+								"rotation": 180,
+								"damage": 20,
+								"delay": 2.5,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									1350,
+									0
+								],
+								"rotation": 180,
+								"damage": 15,
+								"delay": 2.68,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1250,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 3.08
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 22,
+								"delay": 5.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 5.1,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "axe_attack_03",
+						"weight": 20,
+						"priority": 1,
+						"warning_text": "도끼를 중앙으로 마구 휘두른다. 상처를 입으면 체력을 빼앗길 것 같다.",
+						"fire_mode": "parallel",
+						"on_player_hit_effects": [
+							{
+								"type": "life_drain",
+								"target": "body",
+								"damage_ratio": 0.5,
+								"sound": "res://sounds/healing.mp3",
+								"sound_volume_db": 2.0
+							}
+						],
+						"projectiles": [
+							{
+								"projectile": "slash_basic",
+								"start": [
+									660,
+									0
+								],
+								"rotation": 180,
+								"damage": 16,
+								"delay": 0.5
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									900,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 0.85,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									900,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 1.02,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast_fear",
+								"start": [
+									900,
+									0
+								],
+								"rotation": 180,
+								"damage": 20,
+								"delay": 1.2,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1140,
+									0
+								],
+								"rotation": 180,
+								"damage": 16,
+								"delay": 1.65
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									900,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 2.15,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									900,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 2.33,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast_fear",
+								"start": [
+									900,
+									0
+								],
+								"rotation": 180,
+								"damage": 20,
+								"delay": 2.51,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "damage_reflection",
+						"weight": 25,
+						"priority": 1,
+						"warning_text": "도끼를 든 가면의 남성이 자세를 취했다.",
+						"start_effects": [
+							{
+								"type": "reflect_damage",
+								"target": "hitbox",
+								"hitbox_id": "head",
+								"turns": 1,
+								"damage_ratio": 0.3,
+								"text": "머리를 향하는 공격이 받은 피해를 되돌리는 상태가 되었다.",
+								"sound": "res://sounds/shield.mp3",
+								"sound_volume_db": 3.0,
+								"trigger_sound": "res://sounds/parry.mp3",
+								"trigger_sound_volume_db": 4.0
+							}
+						]
+					}
+				]
+			}
+		],
+		"drops": [
+			{
+				"item": "unknown_coin",
+				"chance": 80,
+				"min": 15,
+				"max": 25
+			},
+			{
+				"item": "chocolate_bar_a",
+				"chance": 40,
+				"min": 1,
+				"max": 3
+			},
+			{
+				"item": "tuna_can_a",
+				"chance": 20,
+				"min": 1,
+				"max": 2
+			},
+			{
+				"item": "tranquilizer_a",
+				"chance": 25,
+				"min": 1,
+				"max": 2
+			},
+			{
+				"item": "axe",
+				"chance": 5,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "cross_relic",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "hand_bone_fetish",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			}
+		],
+		"defeat_flags": [
+			"defeated_axe_mask_man"
+		]
+	},
+	"scythe_mask_woman": {
+		"name": "낫을 든 가면의 여성",
+		"show_in_credits": true,
+		"max_hp": 550,
+		"battle_bgm": "res://sounds/bgm28.mp3",
+		"battle_bgm_volume_db": -5.0,
+		"battle_bgm_loop": true,
+		"battle_bgm_fade_in": true,
+		"battle_bgm_fade_time": 3.0,
+		"encounter_sound": "res://sounds/enemy_encounter2.mp3",
+		"encounter_sound_volume_db": 0.0,
+		"image": "res://imgs/enemies/scythe_mask_woman.png",
+		"battle_background": "",
+		"battle_background_alpha": 0.0,
+		"enemy_size": [
+			550,
+			660
+		],
+		"enemy_position": [
+			650,
+			0
+		],
+		"can_escape": false,
+		"encounter_text": "거대한 낫을 든 가면의 여성이 천천히 다가온다.",
+		"observe_text": "낫을 쥔 왼손과 길고 날카로운 손톱이 달린 오른손이 기묘하게 호흡을 맞춘다.",
+		"weakness_text": "머리가 큰 약점이지만 낫을 들어 방어 자세를 취하면 받은 피해를 되돌린다. 오른팔이 상대적으로 약하니 먼저 노리는 것이 좋겠다.",
+		"patterns": [
+			{
+				"id": "idle",
+				"weight": 100,
+				"priority": 0,
+				"warning_text": "아무런 행동을 하지 않고 있다.",
+				"fire_mode": "sequential",
+				"projectiles": []
+			}
+		],
+		"hitbox_base_size": [
+			1086,
+			1448
+		],
+		"hitboxes": [
+			{
+				"id": "head",
+				"name": "머리",
+				"rect": [
+					417,
+					7,
+					240,
+					237
+				],
+				"damage_multiplier": 10.0
+			},
+			{
+				"id": "body",
+				"name": "몸통",
+				"rect": [
+					427,
+					286,
+					233,
+					747
+				],
+				"damage_multiplier": 0.8
+			}
+		],
+		"parts": [
+			{
+				"id": "left_arm",
+				"name": "낫을 들고 있는 왼쪽 팔",
+				"max_hp": 400,
+				"z_index": 10,
+				"image": "res://imgs/enemies/scythe_mask_woman_left.png",
+				"observe_text": "거대한 낫을 들고 있는 팔이다. 외피가 단단해 공격이 잘 통하지 않는다.",
+				"size": [
+					403,
+					944
+				],
+				"position": [
+					33,
+					290
+				],
+				"destroyable": true,
+				"destroy_text": "낫을 들고 있던 왼쪽 팔이 떨어져 나갔다.",
+				"hitbox": {
+					"id": "left_arm",
+					"name": "낫을 들고 있는 왼쪽 팔",
+					"rect": [
+						47,
+						270,
+						355,
+						634
+					],
+					"damage_multiplier": 0.5
+				},
+				"patterns": [
+					{
+						"id": "scythe_attack_01",
+						"weight": 35,
+						"priority": 2,
+						"warning_text": "낫을 중앙으로 끌다가 연속해서 베어 올린다.",
+						"fire_mode": "parallel",
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									900,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 0.35,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									900,
+									0
+								],
+								"rotation": 180,
+								"damage": 15,
+								"delay": 0.51,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									900,
+									0
+								],
+								"rotation": 180,
+								"damage": 15,
+								"delay": 0.67,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									760,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 1.22
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1040,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 1.32
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									900,
+									0
+								],
+								"rotation": 180,
+								"damage": 22,
+								"delay": 1.7,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									900,
+									0
+								],
+								"rotation": 180,
+								"damage": 20,
+								"delay": 1.88,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									900,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 2.06,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "scythe_attack_02",
+						"weight": 30,
+						"priority": 2,
+						"warning_text": "낫을 크게 돌리며 왼쪽부터 사방으로 넓은 참격을 연이어 날린다.",
+						"fire_mode": "parallel",
+						"projectiles": [
+							{
+								"projectile": "slash_scythe",
+								"start": [
+									430,
+									0
+								],
+								"rotation": 180,
+								"damage": 20,
+								"delay": 0.5
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									500,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 1.03,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									500,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 1.21,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_scythe",
+								"start": [
+									1130,
+									0
+								],
+								"rotation": 180,
+								"damage": 20,
+								"delay": 2.65
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 3.18,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 3.36,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_scythe",
+								"start": [
+									750,
+									0
+								],
+								"rotation": 180,
+								"damage": 25,
+								"delay": 4.25
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									950,
+									0
+								],
+								"rotation": 180,
+								"damage": 20,
+								"delay": 4.82,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "scythe_attack_03",
+						"weight": 20,
+						"priority": 2,
+						"warning_text": "낫이 잠시 멈췄다가 중앙으로 눈에 보이지 않을 정도로 빠르게 휘두른다.",
+						"fire_mode": "parallel",
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									820,
+									0
+								],
+								"rotation": 180,
+								"damage": 16,
+								"delay": 0.4,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									820,
+									0
+								],
+								"rotation": 180,
+								"damage": 16,
+								"delay": 0.56,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1120,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 1.05
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									1000,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 1.32,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									1000,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 1.48,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									1000,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 1.64,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast_fear",
+								"start": [
+									900,
+									0
+								],
+								"rotation": 180,
+								"damage": 22,
+								"delay": 2.22,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast_fear",
+								"start": [
+									900,
+									0
+								],
+								"rotation": 180,
+								"damage": 22,
+								"delay": 2.4,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									700,
+									0
+								],
+								"rotation": 180,
+								"damage": 16,
+								"delay": 2.9
+							}
+						]
+					},
+					{
+						"id": "scythe_attack_04",
+						"weight": 15,
+						"priority": 2,
+						"warning_text": "낫을 안쪽으로 당기며 중앙으로 연이어 베어 온다. 상처를 입으면 체력을 빼앗길 것 같다.",
+						"fire_mode": "parallel",
+						"on_player_hit_effects": [
+							{
+								"type": "life_drain",
+								"target": "body",
+								"damage_ratio": 0.75,
+								"sound": "res://sounds/healing.mp3",
+								"sound_volume_db": 2.0
+							}
+						],
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									880,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 0.45,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									880,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 0.63,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									880,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 0.81,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_scythe",
+								"start": [
+									580,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 1.55
+							},
+							{
+								"projectile": "slash_scythe",
+								"start": [
+									880,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 1.55
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									900,
+									0
+								],
+								"rotation": 180,
+								"damage": 22,
+								"delay": 2.05,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									900,
+									0
+								],
+								"rotation": 180,
+								"damage": 22,
+								"delay": 2.23,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast_fear",
+								"start": [
+									900,
+									0
+								],
+								"rotation": 180,
+								"damage": 24,
+								"delay": 2.41,
+								"danger_type": "parry_only"
+							}
+						]
+					}
+				]
+			},
+			{
+				"id": "right_arm",
+				"name": "날카로운 손톱의 오른쪽 팔",
+				"max_hp": 300,
+				"z_index": 10,
+				"image": "res://imgs/enemies/scythe_mask_woman_right.png",
+				"observe_text": "날카로운 손톱이 달린 오른팔이다. 낫을 든 팔보다 약해 보인다. 이 팔을 파괴하면 머리와 낫을 함께 보호하는 자세를 막을 수 있을 것 같다.",
+				"size": [
+					322,
+					301
+				],
+				"position": [
+					720,
+					390
+				],
+				"destroyable": true,
+				"destroy_text": "날카로운 손톱이 달린 오른쪽 팔이 떨어져 나갔다.",
+				"hitbox": {
+					"id": "right_arm",
+					"name": "날카로운 손톱의 오른쪽 팔",
+					"rect": [
+						659,
+						303,
+						349,
+						395
+					],
+					"damage_multiplier": 1.0
+				},
+				"patterns": [
+					{
+						"id": "cross_guard",
+						"weight": 30,
+						"priority": 2,
+						"warning_text": "낫을 든 가면의 여성이 자세를 취했다.",
+						"start_effects": [
+							{
+								"type": "reflect_damage",
+								"target": "part",
+								"part_id": "left_arm",
+								"turns": 1,
+								"damage_ratio": 0.2,
+								"text": "낫을 들고 있는 왼쪽 팔이 받은 피해를 되돌리는 상태가 되었다.",
+								"trigger_sound": "res://sounds/parry.mp3",
+								"trigger_sound_volume_db": 4.0
+							},
+							{
+								"type": "reflect_damage",
+								"target": "hitbox",
+								"hitbox_id": "head",
+								"turns": 1,
+								"damage_ratio": 0.15,
+								"text": "머리를 향하는 공격이 받은 피해를 되돌리는 상태가 되었다.",
+								"sound": "res://sounds/shield.mp3",
+								"sound_volume_db": 3.0,
+								"trigger_sound": "res://sounds/parry.mp3",
+								"trigger_sound_volume_db": 4.0
+							}
+						]
+					},
+					{
+						"id": "claw_attack_01",
+						"weight": 45,
+						"priority": 1,
+						"warning_text": "날카로운 손톱으로 중앙으로 연달아 할퀸다.",
+						"fire_mode": "parallel",
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									900,
+									0
+								],
+								"rotation": 180,
+								"damage": 15,
+								"delay": 0.4,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									900,
+									0
+								],
+								"rotation": 180,
+								"damage": 15,
+								"delay": 0.56,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									900,
+									0
+								],
+								"rotation": 180,
+								"damage": 15,
+								"delay": 0.72,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1100,
+									0
+								],
+								"rotation": 180,
+								"damage": 14,
+								"delay": 1.18
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									1000,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 1.62,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									1000,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 1.8,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "claw_attack_02",
+						"weight": 35,
+						"priority": 1,
+						"warning_text": "몸을 비틀며 날카로운 손톱으로 왼쪽부터 사방으로 거칠게 할퀸다.",
+						"fire_mode": "parallel",
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									520,
+									0
+								],
+								"rotation": 180,
+								"damage": 15,
+								"delay": 0.5,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									520,
+									0
+								],
+								"rotation": 180,
+								"damage": 15,
+								"delay": 0.68,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									700,
+									0
+								],
+								"rotation": 180,
+								"damage": 14,
+								"delay": 1.2
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									1260,
+									0
+								],
+								"rotation": 180,
+								"damage": 15,
+								"delay": 2.45,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									1260,
+									0
+								],
+								"rotation": 180,
+								"damage": 15,
+								"delay": 2.63,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									1000,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 3.5,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast_fear",
+								"start": [
+									1000,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 3.7,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "claw_attack_03",
+						"weight": 20,
+						"priority": 1,
+						"warning_text": "날카로운 손톱을 세워 중앙으로 깊게 찌르고 할퀸다. 상처를 입으면 체력을 빼앗길 것 같다.",
+						"fire_mode": "parallel",
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									820,
+									0
+								],
+								"rotation": 180,
+								"damage": 16,
+								"delay": 0.5,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									820,
+									0
+								],
+								"rotation": 180,
+								"damage": 16,
+								"delay": 0.68,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1020,
+									0
+								],
+								"rotation": 180,
+								"damage": 14,
+								"delay": 1.2
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									1020,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 1.5,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									1020,
+									0
+								],
+								"rotation": 180,
+								"damage": 18,
+								"delay": 1.68,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_fast_lethargy",
+								"start": [
+									900,
+									0
+								],
+								"rotation": 180,
+								"damage": 20,
+								"delay": 2.35,
+								"danger_type": "parry_only"
+							}
+						],
+						"on_player_hit_effects": [
+							{
+								"type": "life_drain",
+								"target": "body",
+								"damage_ratio": 0.75,
+								"sound": "res://sounds/healing.mp3",
+								"sound_volume_db": 2.0
+							}
+						]
+					}
+				]
+			}
+		],
+		"drops": [
+			{
+				"item": "unknown_coin",
+				"chance": 80,
+				"min": 15,
+				"max": 30
+			},
+			{
+				"item": "chocolate_bar_a",
+				"chance": 40,
+				"min": 1,
+				"max": 3
+			},
+			{
+				"item": "tuna_can_a",
+				"chance": 20,
+				"min": 1,
+				"max": 2
+			},
+			{
+				"item": "tranquilizer_b",
+				"chance": 25,
+				"min": 1,
+				"max": 2
+			},
+			{
+				"item": "scythe",
+				"chance": 5,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "small_frame_fetish",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "skull_model_fetish",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			}
+		],
+		"defeat_flags": [
+			"defeated_scythe_mask_woman"
+		]
+	},
 	"forest_evil": {
 		"name": "숲의 괴수",
 		"show_in_credits": true,
 		"max_hp": 1000,
-		"battle_bgm": "res://sounds/bgm28.mp3",
-		"battle_bgm_volume_db": -3.0,
+		"battle_bgm": "res://sounds/bgm27.mp3",
+		"battle_bgm_volume_db": 0.0,
 		"battle_bgm_loop": true,
 		"battle_bgm_fade_in": true,
 		"battle_bgm_fade_time": 3.0,

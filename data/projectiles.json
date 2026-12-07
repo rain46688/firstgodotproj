@@ -208,6 +208,34 @@
 			]
 		}
 	},
+	"slash_fast_despair": {
+		"name": "빠른 절망 참격",
+		"frames_path": "res://imgs/effects/slash/slash_",
+		"frame_count": 9,
+		"frame_time": 0.04,
+		"size": [
+			200,
+			200
+		],
+		"speed": 2000,
+		"life_time": 0.9,
+		"max_distance": 1000,
+		"base_direction": "up",
+		"sound": "slash",
+		"status_effects": [
+			"despair"
+		],
+		"hitbox": {
+			"offset": [
+				55,
+				5
+			],
+			"size": [
+				90,
+				90
+			]
+		}
+	},
 	"slash_lethargy": {
 		"name": "무기력 참격",
 		"frames_path": "res://imgs/effects/slash/slash_",
@@ -233,6 +261,84 @@
 			"size": [
 				90,
 				90
+			]
+		}
+	},
+	"slash_fast_lethargy": {
+		"name": "빠른 무기력 참격",
+		"frames_path": "res://imgs/effects/slash/slash_",
+		"frame_count": 9,
+		"frame_time": 0.04,
+		"size": [
+			200,
+			200
+		],
+		"speed": 2000,
+		"life_time": 0.9,
+		"max_distance": 1000,
+		"base_direction": "up",
+		"sound": "slash",
+		"status_effects": [
+			"lethargy"
+		],
+		"hitbox": {
+			"offset": [
+				55,
+				5
+			],
+			"size": [
+				90,
+				90
+			]
+		}
+	},
+	"slash_scythe": {
+		"name": "낫 참격",
+		"frames_path": "res://imgs/effects/slash_scythe/slash_scythe_",
+		"frame_count": 9,
+		"frame_time": 0.04,
+		"size": [
+			368,
+			250
+		],
+		"speed": 1500,
+		"life_time": 0.9,
+		"max_distance": 1000,
+		"base_direction": "up",
+		"sound": "slash",
+		"hitbox": {
+			"offset": [
+				0,
+				10
+			],
+			"size": [
+				368,
+				250
+			]
+		}
+	},
+	"slash_claw": {
+		"name": "발톱 참격",
+		"frames_path": "res://imgs/effects/slash_claw/slash_claw_",
+		"frame_count": 9,
+		"frame_time": 0.04,
+		"size": [
+			368,
+			250
+		],
+		"speed": 1500,
+		"life_time": 0.9,
+		"max_distance": 1000,
+		"base_direction": "up",
+		"sound": "slash",
+		"hitbox": {
+			"offset": [
+				0,
+				10
+			],
+			"size": [
+				368,
+				250
 			]
 		}
 	},
@@ -271,6 +377,31 @@
 			200
 		],
 		"speed": 1500,
+		"life_time": 0.9,
+		"max_distance": 1000,
+		"base_direction": "up",
+		"sound": "impact",
+		"hitbox": {
+			"offset": [
+				55,
+				5
+			],
+			"size": [
+				90,
+				90
+			]
+		}
+	},
+	"impact_fast": {
+		"name": "빠른 충격",
+		"frames_path": "res://imgs/effects/impact/impact_",
+		"frame_count": 9,
+		"frame_time": 0.04,
+		"size": [
+			200,
+			200
+		],
+		"speed": 2000,
 		"life_time": 0.9,
 		"max_distance": 1000,
 		"base_direction": "up",
@@ -346,6 +477,31 @@
 			200
 		],
 		"speed": 1500,
+		"life_time": 0.9,
+		"max_distance": 1000,
+		"base_direction": "up",
+		"sound": "slash",
+		"hitbox": {
+			"offset": [
+				55,
+				5
+			],
+			"size": [
+				90,
+				90
+			]
+		}
+	},
+	"pierce_fast": {
+		"name": "빠른 관통",
+		"frames_path": "res://imgs/effects/pierce/pierce_",
+		"frame_count": 9,
+		"frame_time": 0.04,
+		"size": [
+			200,
+			200
+		],
+		"speed": 2000,
 		"life_time": 0.9,
 		"max_distance": 1000,
 		"base_direction": "up",
