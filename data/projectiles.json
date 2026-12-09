@@ -301,7 +301,7 @@
 			368,
 			250
 		],
-		"speed": 1500,
+		"speed": 1800,
 		"life_time": 0.9,
 		"max_distance": 1000,
 		"base_direction": "up",
@@ -326,7 +326,7 @@
 			368,
 			250
 		],
-		"speed": 1500,
+		"speed": 1800,
 		"life_time": 0.9,
 		"max_distance": 1000,
 		"base_direction": "up",

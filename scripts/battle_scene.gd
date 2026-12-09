@@ -116,6 +116,14 @@ var enemy_hp_label = null
 var enemy_hp_label_position = Vector2(722, 607)
 var enemy_hp_label_size = Vector2(520, 80)
 var destroyed_parts = []
+# 기존 destroyed_parts는 비활성/제거도 포함한다. 신규 조건은 실제 피해 파괴만 기록한다.
+var damage_destroyed_parts = {}
+var activated_enemy_parts = {}
+# 실제 파괴 시 이벤트를 예약하고 현재 피해 묶음 종료 후 순서대로 처리한다.
+var pending_enemy_part_destroy_events = []
+# 파츠 파괴/시작 효과로 예약한 본체 패턴을 다음 적 행동에서 FIFO 처리한다.
+var pending_forced_enemy_pattern_ids = []
+var enemy_parts_destroy_event_use_counts = {}
 var enemy_visual_base_position = Vector2.ZERO
 var enemy_part_base_positions = {}
 var enemy_shake_tween = null
@@ -213,6 +221,10 @@ var last_enemy_pattern_key = ""
 # 현재 페이즈에서 적이 실제 행동한 턴 수
 # 첫 번째 적 행동은 1턴으로 계산한다.
 var enemy_phase_turn_count = 0
+
+# 페이즈 전환 전의 비동기 공격 흐름이 새 페이즈를 건드리지 않도록 구분한다.
+var enemy_phase_revision = 0
+var enemy_phase_changing = false
 
 # 현재 페이즈의 패턴별 사용 횟수
 var enemy_pattern_use_counts = {}
@@ -798,6 +810,8 @@ func reset_battle_runtime_state():
 	current_player_portrait_key = ""
 	# 전투마다 플레이어 턴 카운트 초기화
 	player_turn_count = 0
+	enemy_phase_revision = 0
+	enemy_phase_changing = false
 
 	# 적 특수 패턴 런타임 상태 초기화
 	reset_enemy_special_pattern_runtime_state()
@@ -1884,6 +1898,7 @@ func play_battle_result_sound():
 		result_sound.play()
 # 전투 승리 상태 준비 함수
 func prepare_battle_win_state():
+	pending_forced_enemy_pattern_ids.clear()
 	battle_ended = true
 	hide_player_action_menu()
 	set_action_buttons_disabled(true)
@@ -1904,8 +1919,9 @@ func play_enemy_defeat_fade():
 # 전투 승리 보상 데이터 생성 함수
 func make_battle_win_reward_data():
 	var rewards = []
-	var reward_flags = calculate_enemy_defeat_flags()
-	var reward_messages = make_reward_messages(calculate_enemy_drops(), rewards)
+	var reward_enemy_data = get_victory_reward_enemy_data()
+	var reward_flags = calculate_enemy_defeat_flags(reward_enemy_data)
+	var reward_messages = make_reward_messages(calculate_enemy_drops(reward_enemy_data), rewards)
 
 	return {
 		"rewards": rewards,
@@ -1957,6 +1973,7 @@ func show_game_over_text():
 	await show_battle_text_for_seconds(make_game_over_text(), 2.0)
 # 게임오버 상태 준비 함수
 func prepare_game_over_state():
+	pending_forced_enemy_pattern_ids.clear()
 	battle_ended = true
 	is_player_turn = false
 	waiting_enemy_attack = false
@@ -2427,9 +2444,9 @@ func use_selected_battle_item():
 
 	await finish_player_turn_and_start_enemy_turn()
 # 전투 드랍 아이템 계산 함수
-func calculate_enemy_drops():
+func calculate_enemy_drops(reward_enemy_data):
 	var rewards = []
-	var drops = enemy_data.get("drops", [])
+	var drops = reward_enemy_data.get("drops", [])
 
 	for drop in drops:
 		var item_id = drop.get("item", "")
@@ -3116,16 +3133,19 @@ func return_to_player_turn_after_enemy_attack():
 	start_player_turn()
 # 적 공격 함수
 func execute_enemy_attack():
+	var phase_revision = enemy_phase_revision
 	prepare_enemy_attack_execution()
 
 	await apply_current_enemy_pattern_start_effects()
 
-	if should_stop_after_enemy_attack():
+	# 시작 효과로 페이즈가 바뀌면 이전 패턴의 탄막을 발사하지 않는다.
+	if should_stop_after_enemy_attack() or phase_revision != enemy_phase_revision:
 		return
 
 	await fire_enemy_projectiles()
 
-	if should_stop_after_enemy_attack():
+	# 패링 반격으로 페이즈가 바뀌면 이전 적 턴에서 플레이어 턴을 시작하지 않는다.
+	if should_stop_after_enemy_attack() or phase_revision != enemy_phase_revision:
 		return
 
 	if await check_player_death_after_enemy_attack():
@@ -4386,6 +4406,9 @@ func process_enemy_turn_parry_counter():
 
 	await get_tree().create_timer(1.0).timeout
 
+	if not await process_pending_enemy_part_destroy_events():
+		return false
+
 	if await check_enemy_defeated_after_parry_counter():
 		return false
 
@@ -4741,6 +4764,67 @@ func is_enemy_pattern_hp_condition_met(pattern):
 			return false
 
 	return true
+# 실제 피해로 파괴되었고 아직 재생되지 않은 파츠인지 확인
+func is_enemy_part_damage_destroyed(part_id):
+	return (
+		enemy_parts.has(part_id)
+		and damage_destroyed_parts.has(part_id)
+		and destroyed_parts.has(part_id)
+		and is_enemy_part_defeated(part_id)
+	)
+# 현재 페이즈에서 한 번이라도 활성화된 파츠 전부가 실제로 파괴되었는지 확인
+func are_all_activated_enemy_parts_destroyed():
+	if activated_enemy_parts.is_empty():
+		return false
+
+	for part_id in activated_enemy_parts.keys():
+		if not is_enemy_part_damage_destroyed(part_id):
+			return false
+
+	return true
+# 패턴 파츠 조건 검사 (여러 키는 AND, destroyed_any 내부만 OR)
+func is_enemy_pattern_parts_condition_met(pattern):
+	if not pattern.has("parts_condition"):
+		return true
+
+	var condition = pattern.get("parts_condition", {})
+	if typeof(condition) != TYPE_DICTIONARY:
+		return false
+
+	for key in condition.keys():
+		if key == "all_destroyed":
+			if typeof(condition[key]) != TYPE_BOOL:
+				return false
+			if are_all_activated_enemy_parts_destroyed() != condition[key]:
+				return false
+			continue
+
+		if key not in ["destroyed", "destroyed_any", "alive"]:
+			return false
+
+		var part_ids = condition[key]
+		if typeof(part_ids) != TYPE_ARRAY or part_ids.is_empty():
+			return false
+
+		var any_destroyed = false
+		for raw_id in part_ids:
+			if typeof(raw_id) != TYPE_STRING or not enemy_parts.has(raw_id):
+				return false
+
+			var part_id = str(raw_id)
+			if key == "alive":
+				if not is_enemy_effect_target_active({"target_type": "part", "target_id": part_id}):
+					return false
+			elif key == "destroyed":
+				if not is_enemy_part_damage_destroyed(part_id):
+					return false
+			elif is_enemy_part_damage_destroyed(part_id):
+				any_destroyed = true
+
+		if key == "destroyed_any" and not any_destroyed:
+			return false
+
+	return true
 # 적 패턴 사용 횟수 가져오기 함수
 func get_enemy_pattern_use_count(pattern):
 	var pattern_key = get_enemy_pattern_key(pattern)
@@ -4811,6 +4895,18 @@ func is_enemy_pattern_start_effect_available(effect, pattern):
 
 	var effect_type = str(effect.get("type", ""))
 
+	if effect_type == "change_phase":
+		return can_change_enemy_phase_by_pattern()
+
+	if effect_type == "self_damage":
+		return can_apply_enemy_self_damage_effect(effect, pattern)
+
+	if effect_type == "damage_player":
+		return player_hp > 0 and get_enemy_direct_player_damage_amount(effect) > 0
+
+	if effect_type == "force_pattern":
+		return can_queue_enemy_forced_pattern(effect)
+
 	if effect_type == "revive_part":
 		var revive_part_id = str(effect.get("part_id", ""))
 		return enemy_parts.has(revive_part_id) and destroyed_parts.has(revive_part_id)
@@ -4850,6 +4946,12 @@ func are_enemy_pattern_start_effects_available(pattern):
 		if typeof(effect) == TYPE_DICTIONARY:
 			var effect_type = str(effect.get("type", ""))
 
+			# 앞선 revive_part로 활성화될 부위도 자체 피해 대상으로 사용할 수 있다.
+			if effect_type == "self_damage":
+				if not can_apply_enemy_self_damage_effect(effect, pattern, revived_part_ids):
+					return false
+				continue
+
 			# 앞선 revive_part로 활성화될 부위라면
 			# reflect_damage 사용을 허용
 			if effect_type == "reflect_damage":
@@ -4883,6 +4985,9 @@ func can_use_enemy_pattern(pattern):
 		return false
 
 	if not is_enemy_pattern_hp_condition_met(pattern):
+		return false
+
+	if not is_enemy_pattern_parts_condition_met(pattern):
 		return false
 
 	if not is_enemy_pattern_use_limit_met(pattern):
@@ -5621,6 +5726,10 @@ func setup_enemy_parts():
 	enemy_parts.clear()
 	enemy_part_hp.clear()
 	destroyed_parts.clear()
+	damage_destroyed_parts.clear()
+	activated_enemy_parts.clear()
+	pending_enemy_part_destroy_events.clear()
+	enemy_parts_destroy_event_use_counts.clear()
 	enemy_part_base_positions.clear()
 
 	var parts = get_current_enemy_parts_data()
@@ -5643,6 +5752,8 @@ func setup_enemy_parts():
 		if not initially_active:
 			enemy_part_hp[part_id] = 0
 			destroyed_parts.append(part_id)
+		else:
+			activated_enemy_parts[part_id] = true
 
 		var part_image_path = get_enemy_part_image_path_from_data(part)
 		var part_texture = load_texture_by_path(
@@ -5818,7 +5929,7 @@ func play_spawned_hit_effect(effect):
 	if effect != null and is_instance_valid(effect):
 		effect.queue_free()
 # 적 파츠 파괴 함수
-func destroy_enemy_part(part_id, custom_text = ""):
+func destroy_enemy_part(part_id, custom_text = "", destroyed_by_damage = true):
 	if destroyed_parts.has(part_id):
 		return
 
@@ -5826,6 +5937,11 @@ func destroy_enemy_part(part_id, custom_text = ""):
 		enemy_part_hp[part_id] = 0
 
 	destroyed_parts.append(part_id)
+	if destroyed_by_damage and enemy_parts.has(part_id):
+		damage_destroyed_parts[part_id] = true
+		queue_enemy_part_destroy_event(part_id)
+	else:
+		damage_destroyed_parts.erase(part_id)
 	enemy_damage_reflect_states.erase(get_enemy_reflect_target_key("part", part_id))
 
 	if enemy_part_sprites.has(part_id):
@@ -5841,9 +5957,121 @@ func destroy_enemy_part(part_id, custom_text = ""):
 
 	update_hitbox_debug()
 	update_debug_hp_labels()
+# 파츠 파괴 이벤트 배열 조회 (기존 적에게 설정이 없으면 아무것도 예약하지 않는다.)
+func get_enemy_parts_destroyed_events():
+	var events = enemy_data.get("on_parts_destroyed_effects", [])
+	if typeof(events) != TYPE_ARRAY:
+		return []
+	return events
+# 실제 파괴된 파츠 기록. 비활성/버프 만료는 이 함수에 도달하지 않는다.
+func queue_enemy_part_destroy_event(part_id):
+	var part = get_enemy_part_data_by_id(part_id)
+	var effects = part.get("on_destroy_effects", [])
+	var has_part_effects = typeof(effects) == TYPE_ARRAY and not effects.is_empty()
+	if has_part_effects or not get_enemy_parts_destroyed_events().is_empty():
+		pending_enemy_part_destroy_events.append(part_id)
+# 파츠 파괴 효과 배열 실행. owner는 파괴된 파츠 또는 본체로 명시한다.
+func apply_enemy_part_destroy_event_effects(effects, owner_type, owner_id):
+	if typeof(effects) != TYPE_ARRAY:
+		return
+	var phase_revision = enemy_phase_revision
+	var owner_context = {"owner_type": owner_type, "owner_id": owner_id}
+	for effect in effects:
+		if should_stop_after_enemy_attack() or phase_revision != enemy_phase_revision:
+			return
+		if is_enemy_body_defeated() or player_hp <= 0:
+			return
+		if typeof(effect) != TYPE_DICTIONARY:
+			continue
+		var effect_type = str(effect.get("type", ""))
+		if effect_type == "self_damage":
+			# 재귀적인 큐 처리와 중복 사망 판정을 막는다. 바깥 피해 흐름에서 처리한다.
+			await apply_enemy_self_damage_effect(effect, owner_context, false)
+		elif effect_type == "change_phase" or effect_type == "damage_player" or effect_type == "force_pattern":
+			await apply_enemy_pattern_start_effect(effect)
+		else:
+			push_warning("지원하지 않는 파츠 파괴 효과: " + effect_type)
+# 현재 조건을 만족하는 본체 단위 파괴 이벤트의 인덱스 조회
+func find_next_enemy_parts_destroyed_event(events, fired_this_batch):
+	for event_index in range(events.size()):
+		if fired_this_batch.has(event_index):
+			continue
+		var event_data = events[event_index]
+		if typeof(event_data) != TYPE_DICTIONARY:
+			continue
+		var condition = event_data.get("parts_condition", {})
+		var effects = event_data.get("effects", [])
+		if typeof(condition) != TYPE_DICTIONARY or condition.is_empty():
+			continue
+		if typeof(effects) != TYPE_ARRAY or effects.is_empty():
+			continue
+		var max_uses = int(event_data.get("max_uses", 1))
+		var used = int(enemy_parts_destroy_event_use_counts.get(event_index, 0))
+		if max_uses > 0 and used >= max_uses:
+			continue
+		if is_enemy_pattern_parts_condition_met(event_data):
+			return event_index
+	return -1
+# 현재 피해 묶음이 끝난 안전한 지점에서 파괴 이벤트를 처리한다.
+# false: 페이즈 전환/전투 종료로 호출자의 이전 턴을 중단해야 한다.
+# true: 정상 진행 또는 본체 사망 (호출자가 기존 사망 판정을 수행한다).
+func process_pending_enemy_part_destroy_events():
+	if pending_enemy_part_destroy_events.is_empty():
+		return true
+	var phase_revision = enemy_phase_revision
+	var fired_this_batch = {}
+	var events = get_enemy_parts_destroyed_events()
+
+	while true:
+		if should_stop_after_enemy_attack() or phase_revision != enemy_phase_revision:
+			return false
+		if is_enemy_body_defeated() or player_hp <= 0:
+			pending_enemy_part_destroy_events.clear()
+			return true
+
+		# 개별 파츠 효과를 파괴 순서대로 처리한다. 연쇄 파괴도 같은 큐에 추가된다.
+		if not pending_enemy_part_destroy_events.is_empty():
+			var part_id = pending_enemy_part_destroy_events.pop_front()
+			var part = get_enemy_part_data_by_id(part_id)
+			await apply_enemy_part_destroy_event_effects(part.get("on_destroy_effects", []), "part", part_id)
+			continue
+
+		# 개별 효과가 모두 끝난 시점의 파츠 상태로 본체 단위 조건을 검사한다.
+		var event_index = find_next_enemy_parts_destroyed_event(events, fired_this_batch)
+		if event_index < 0:
+			return true
+		fired_this_batch[event_index] = true
+		enemy_parts_destroy_event_use_counts[event_index] = int(
+			enemy_parts_destroy_event_use_counts.get(event_index, 0)
+		) + 1
+		await apply_enemy_part_destroy_event_effects(events[event_index].get("effects", []), "body", "")
+
+	return true
+# 페이즈 전환 방식 (옵션 미작성 시 기존 HP 0 전환 유지)
+func get_enemy_phase_transition_mode():
+	var mode = str(enemy_data.get("phase_transition_mode", "on_death"))
+	if mode == "conditional":
+		return "conditional"
+	return "on_death"
+# 적 패턴으로 살아 있는 상태에서 전환할 수 있는지 검사
+func can_change_enemy_phase_by_pattern():
+	if battle_ended or game_over_started or enemy_phase_changing:
+		return false
+	if player_hp <= 0 or is_enemy_body_defeated():
+		return false
+	if get_enemy_phase_transition_mode() != "conditional":
+		return false
+	var next_enemy_id = get_next_phase_enemy_id()
+	if next_enemy_id == "" or next_enemy_id == enemy_id:
+		return false
+	return not get_enemy_data_by_id(next_enemy_id).is_empty()
 # 적 체력 0 이하 처리 함수
 func handle_enemy_defeated():
-	if has_next_enemy_phase():
+	if battle_ended or game_over_started or enemy_phase_changing:
+		return
+
+	# 조건부 전환 적은 본체 HP가 0이면 다음 페이즈를 건너뛰고 승리한다.
+	if get_enemy_phase_transition_mode() == "on_death" and has_next_enemy_phase():
 		var phase_changed = await change_enemy_phase()
 
 		if phase_changed:
@@ -5864,8 +6092,22 @@ func show_phase_transition_text():
 func show_current_enemy_encounter_text():
 	set_battle_text_with_accept(get_current_enemy_encounter_text())
 	await wait_for_accept_input()
+# 새 페이즈의 시작 HP 계산 함수
+func calculate_next_phase_start_hp(hp_mode, previous_hp, previous_max_hp, next_max_hp):
+	# 사망 후 전환은 체력 유지 옵션에 관계없이 기존처럼 최대 체력으로 시작한다.
+	if previous_hp <= 0:
+		return next_max_hp
+	if hp_mode == "keep_current":
+		return clampi(int(previous_hp), 1, int(next_max_hp))
+	if hp_mode == "keep_ratio" and previous_max_hp > 0:
+		var hp_ratio = float(previous_hp) / float(previous_max_hp)
+		return clampi(int(round(hp_ratio * next_max_hp)), 1, int(next_max_hp))
+	return next_max_hp
 # 적 페이즈 전환 함수
 func change_enemy_phase():
+	if battle_ended or game_over_started or enemy_phase_changing:
+		return false
+
 	var next_enemy_id = get_next_phase_enemy_id()
 
 	if next_enemy_id == "":
@@ -5876,6 +6118,17 @@ func change_enemy_phase():
 	if next_enemy_data.is_empty():
 		return false
 
+	# 이전 페이즈의 체력 및 옵션을 데이터 교체 전에 보관한다.
+	var previous_hp = enemy_hp
+	var previous_max_hp = enemy_max_hp
+	var hp_mode = str(enemy_data.get("phase_transition_hp_mode", "full"))
+
+	enemy_phase_changing = true
+	enemy_phase_revision += 1
+	is_player_turn = false
+	end_enemy_attack_wait()
+	reset_player_action_modes()
+	reset_weapon_action_visual()
 	set_action_buttons_disabled(true)
 
 	# 1. 페이즈1 쪽 전환 텍스트 표시
@@ -5892,11 +6145,14 @@ func change_enemy_phase():
 	enemy_data = next_enemy_data
 
 	# 새 페이즈에서는 턴 조건/사용 횟수/반사 상태를 새로 계산한다.
+	clear_current_enemy_pattern()
 	reset_enemy_special_pattern_runtime_state()
 
 	# 페이즈2 적 체력에도 현재 난이도 배율을 적용한다.
 	enemy_max_hp = get_adjusted_enemy_max_hp(enemy_data)
-	enemy_hp = enemy_max_hp
+	enemy_hp = calculate_next_phase_start_hp(
+		hp_mode, previous_hp, previous_max_hp, enemy_max_hp
+	)
 
 	# 5. 페이즈2 BGM 갱신
 	await update_battle_bgm()
@@ -5916,6 +6172,7 @@ func change_enemy_phase():
 	await show_current_enemy_encounter_text()
 
 	# 10. Space를 누른 뒤에야 페이즈2 확정 패턴 경고문 표시
+	enemy_phase_changing = false
 	await start_enemy_turn_with_forced_pattern()
 	
 	return true
@@ -5964,7 +6221,11 @@ func show_current_enemy_pattern_warning_text():
 	show_enemy_pattern_warning_text(current_enemy_pattern)
 # 일반 적 턴 패턴 적용 함수
 func apply_normal_enemy_turn_pattern():
-	var pattern = choose_enemy_pattern()
+	var pattern = pop_next_forced_enemy_pattern()
+	if pattern.is_empty():
+		pattern = choose_enemy_pattern()
+	else:
+		last_enemy_pattern_key = get_enemy_pattern_key(pattern)
 
 	set_current_enemy_pattern(pattern)
 	show_current_enemy_pattern_warning_text()
@@ -6043,11 +6304,55 @@ func get_enemy_pattern_by_id(pattern_id):
 			return pattern.duplicate(true)
 
 	return {}
+# 강제 패턴 예약 가능 여부 (본체 패턴만 참조, 일반 weight/조건과 독립)
+func can_queue_enemy_forced_pattern(effect):
+	if should_stop_after_enemy_attack() or enemy_phase_changing or enemy_hp <= 0 or player_hp <= 0:
+		return false
+	var pattern_id = str(effect.get("pattern_id", ""))
+	var pattern = get_enemy_pattern_by_id(pattern_id)
+	if pattern.is_empty():
+		return false
+	pattern = apply_phase_start_pattern_owner_data(pattern)
+	return is_enemy_pattern_use_limit_met(pattern)
+# 강제 패턴은 현재 행동에서 재귀 호출하지 않고 다음 적 턴에 예약한다.
+func queue_enemy_forced_pattern(effect):
+	if not can_queue_enemy_forced_pattern(effect):
+		return false
+	pending_forced_enemy_pattern_ids.append(str(effect.get("pattern_id", "")))
+	return true
+# FIFO로 적 턴당 한 개 사용. 현재 실행할 수 없는 예약은 버리고 다음 후보를 확인한다.
+func pop_next_forced_enemy_pattern():
+	while not pending_forced_enemy_pattern_ids.is_empty():
+		var pattern_id = pending_forced_enemy_pattern_ids.pop_front()
+		var pattern = get_enemy_pattern_by_id(pattern_id)
+		if pattern.is_empty():
+			continue
+		pattern = apply_phase_start_pattern_owner_data(pattern)
+		# 강제 패턴은 weight, priority, turn/hp/parts 조건을 건너뛴다.
+		# 단, 사용 제한과 시작 효과의 실제 사용 가능 여부는 유지한다.
+		if not is_enemy_pattern_use_limit_met(pattern):
+			continue
+		if not are_enemy_pattern_start_effects_available(pattern):
+			continue
+		return pattern
+	return {}
+# 승리 보상과 플래그를 가져올 적 데이터 (기본값은 현재 페이즈)
+func get_victory_reward_enemy_data():
+	var reward_enemy_id = str(enemy_data.get("victory_reward_enemy_id", ""))
+	if reward_enemy_id == "":
+		return enemy_data
+
+	var reward_enemy_data = get_enemy_data_by_id(reward_enemy_id)
+	if reward_enemy_data.is_empty():
+		push_warning("승리 보상 적 ID가 올바르지 않음: " + reward_enemy_id)
+		return enemy_data
+
+	return reward_enemy_data
 # 적 처치 플래그 계산 함수
-func calculate_enemy_defeat_flags():
+func calculate_enemy_defeat_flags(reward_enemy_data):
 	var result_flags = []
 
-	for flag_id in enemy_data.get("defeat_flags", []):
+	for flag_id in reward_enemy_data.get("defeat_flags", []):
 		if flag_id == "":
 			continue
 
@@ -6076,6 +6381,7 @@ func clamp_enemy_part_hp(part_id):
 	)
 # 적 특수 패턴 런타임 상태 초기화 함수
 func reset_enemy_special_pattern_runtime_state():
+	pending_forced_enemy_pattern_ids.clear()
 	enemy_phase_turn_count = 0
 	enemy_pattern_use_counts.clear()
 	enemy_damage_reflect_states.clear()
@@ -6190,6 +6496,8 @@ func revive_enemy_part(part_id, effect):
 	revive_hp = clamp(revive_hp, 1, part_max_hp)
 	enemy_part_hp[part_id] = revive_hp
 	destroyed_parts.erase(part_id)
+	damage_destroyed_parts.erase(part_id)
+	activated_enemy_parts[part_id] = true
 
 	if enemy_part_sprites.has(part_id):
 		var sprite = enemy_part_sprites[part_id]
@@ -6229,7 +6537,7 @@ func remove_enemy_part_by_pattern(part_id, effect):
 				tween.tween_property(sprite, "modulate:a", 0.0, duration)
 				await tween.finished
 
-	destroy_enemy_part(part_id, str(effect.get("text", "")))
+	destroy_enemy_part(part_id, str(effect.get("text", "")), false)
 
 	var text_duration = max(0.0, float(effect.get("text_duration", 0.9)))
 
@@ -6389,12 +6697,216 @@ func apply_enemy_reflect_effect(effect):
 	)
 	enemy_damage_reflect_states[target_key] = state
 	return true
+# 자체 피해 대상 목록 생성 (복수 대상은 각자의 최대 HP 기준으로 계산)
+func get_enemy_self_damage_targets(effect, pattern):
+	var targets = []
+	var target = str(effect.get("target", "owner"))
+
+	if target == "all" or target == "all_parts":
+		if target == "all":
+			targets.append({"target_type": "body", "target_id": ""})
+		for part_id in enemy_parts.keys():
+			targets.append({"target_type": "part", "target_id": part_id})
+	else:
+		var target_data = resolve_enemy_target_data(
+			target,
+			pattern.get("owner_type", "body"),
+			pattern.get("owner_id", ""),
+			effect.get("part_id", "")
+		)
+		if not target_data.is_empty():
+			targets.append(target_data)
+
+	return targets
+# 자체 피해량 계산 (amount 우선, 난이도 적용된 실제 최대 HP 사용)
+func get_enemy_self_damage_amount(effect, target_data):
+	var hp_data = make_enemy_target_hp_data(
+		target_data.get("target_type", ""),
+		target_data.get("target_id", "")
+	)
+	if hp_data.is_empty():
+		return 0
+
+	var max_hp = int(hp_data.get("max_hp", 0))
+	if effect.has("amount"):
+		var amount = effect["amount"]
+		if typeof(amount) != TYPE_INT and typeof(amount) != TYPE_FLOAT:
+			return 0
+		return int(clampf(float(amount), 0.0, float(max_hp)))
+
+	var hp_percent = effect.get("hp_percent", 0.0)
+	if typeof(hp_percent) != TYPE_INT and typeof(hp_percent) != TYPE_FLOAT:
+		return 0
+	return int(round(float(max_hp) * clampf(float(hp_percent), 0.0, 100.0) / 100.0))
+# 패턴 후보에서 실제 피해 가능한 대상이 있는지 검사
+func can_apply_enemy_self_damage_effect(effect, pattern, revived_part_ids = []):
+	if is_enemy_body_defeated():
+		return false
+
+	for target_data in get_enemy_self_damage_targets(effect, pattern):
+		var will_revive = (
+			target_data.get("target_type", "") == "part"
+			and revived_part_ids.has(target_data.get("target_id", ""))
+		)
+		if not is_enemy_effect_target_active(target_data) and not will_revive:
+			continue
+		if get_enemy_self_damage_amount(effect, target_data) > 0:
+			return true
+
+	return false
+# 본체 또는 파츠에 자체 피해 적용 (공격 배율/치명타/반사 없이 HP만 감소)
+func apply_enemy_self_damage_to_target(effect, target_data):
+	if not is_enemy_effect_target_active(target_data):
+		return 0
+
+	var amount = get_enemy_self_damage_amount(effect, target_data)
+	if amount <= 0:
+		return 0
+
+	var target_type = str(target_data.get("target_type", ""))
+	var target_id = str(target_data.get("target_id", ""))
+	var actual_damage = 0
+	var hitbox = get_enemy_target_popup_hitbox(target_type, target_id)
+
+	if target_type == "body":
+		var before_hp = enemy_hp
+		enemy_hp -= amount
+		clamp_enemy_body_hp()
+		actual_damage = int(before_hp - enemy_hp)
+	elif target_type == "part":
+		var before_hp = int(enemy_part_hp[target_id])
+		enemy_part_hp[target_id] = before_hp - amount
+		clamp_enemy_part_hp(target_id)
+		actual_damage = before_hp - int(enemy_part_hp[target_id])
+
+	if actual_damage <= 0:
+		return 0
+
+	# 파츠가 숨겨지기 전에 팝업/피격 이펙트를 요청한다.
+	if not hitbox.is_empty():
+		if bool(effect.get("show_damage_popup", true)):
+			show_enemy_value_popup(actual_damage, hitbox, "damage", false)
+		if bool(effect.get("hit_effect", true)):
+			spawn_hit_effect_for_hitbox(hitbox)
+
+	if target_type == "part" and is_enemy_part_defeated(target_id):
+		destroy_enemy_part(target_id)
+
+	return actual_damage
+# 자체 피해 패턴 효과 전체 처리 (복수 피해를 모두 반영한 뒤 사망 판정)
+func apply_enemy_self_damage_effect(effect, owner_context = null, process_destroy_events = true):
+	if should_stop_after_enemy_attack() or is_enemy_body_defeated():
+		return
+
+	if owner_context == null:
+		owner_context = current_enemy_pattern
+	var damaged = false
+	for target_data in get_enemy_self_damage_targets(effect, owner_context):
+		if apply_enemy_self_damage_to_target(effect, target_data) > 0:
+			damaged = true
+
+	if not damaged:
+		return
+
+	update_enemy_hp_ui()
+	var sound = play_enemy_pattern_effect_sound(effect)
+	if bool(effect.get("shake", true)):
+		await play_enemy_hit_shake()
+
+	# 짧은 효과음은 흔들림 연출 중 이미 종료되었을 수 있다.
+	if is_instance_valid(sound) and sound.playing:
+		await wait_enemy_pattern_effect_sound_if_needed(effect, sound)
+	await show_enemy_pattern_effect_text(effect)
+
+	# 파츠 이벤트 내부의 자체 피해는 바깥 큐가 연쇄 파괴/사망을 처리한다.
+	if not process_destroy_events:
+		return
+	if not await process_pending_enemy_part_destroy_events():
+		return
+
+	# 다음 시작 효과(회복/전환 포함)나 기존 탄막보다 본체 사망을 우선한다.
+	if is_enemy_body_defeated() and not should_stop_after_enemy_attack():
+		await get_tree().create_timer(0.5).timeout
+		await handle_enemy_defeated()
+# 직접 피해량 계산. amount 우선, hp_percent는 플레이어의 현재 최대 HP 기준.
+func get_enemy_direct_player_damage_amount(effect):
+	if effect.has("amount"):
+		var amount = effect["amount"]
+		if typeof(amount) != TYPE_INT and typeof(amount) != TYPE_FLOAT:
+			return 0
+		return maxi(0, int(amount))
+	var hp_percent = effect.get("hp_percent", 0.0)
+	if typeof(hp_percent) != TYPE_INT and typeof(hp_percent) != TYPE_FLOAT:
+		return 0
+	return maxi(0, int(round(float(player_max_hp) * clampf(float(hp_percent), 0.0, 100.0) / 100.0)))
+# 직접 피해는 탄막 적중/패링/라이프 드레인 없이 기존 적 피해 보정 및 생존 효과만 적용.
+func apply_enemy_direct_player_damage_effect(effect):
+	if should_stop_after_enemy_attack() or enemy_phase_changing or enemy_hp <= 0 or player_hp <= 0:
+		return
+	var amount = get_enemy_direct_player_damage_amount(effect)
+	if amount <= 0:
+		return
+	var damage = maxi(0, get_player_received_damage(amount))
+	var actual_damage = apply_enemy_damage_to_player_hp(damage)
+	update_player_hp_ui()
+
+	var sound = play_enemy_pattern_effect_sound(effect)
+	if actual_damage > 0:
+		if bool(effect.get("hit_flash", true)):
+			play_player_hit_flash()
+		# 별도 효과음이 지정되면 기본 피격음과 중복 재생하지 않는다.
+		if sound == null and bool(effect.get("hit_sound", true)):
+			play_overlap_sound_from_player(hit_normal_sound)
+	await wait_enemy_pattern_effect_sound_if_needed(effect, sound)
+
+	var fallback_text = str(actual_damage) + " 의 피해를 입었다."
+	if actual_damage <= 0:
+		fallback_text = "피해를 견뎌냈다."
+	var text_effect = effect.duplicate(true)
+	if text_effect.has("text"):
+		text_effect["text"] = str(text_effect["text"]).replace("{damage}", str(actual_damage))
+	await show_enemy_pattern_effect_text(text_effect, fallback_text)
+
+	# 치명 피해가 발생하면 다음 효과/탄막/턴 진행을 중단한다.
+	if player_hp <= 0:
+		await start_game_over_flow()
+# 강제 패턴 예약과 예약 시점의 선택적 연출
+func apply_enemy_force_pattern_effect(effect):
+	if not queue_enemy_forced_pattern(effect):
+		return
+	var sound = play_enemy_pattern_effect_sound(effect)
+	await wait_enemy_pattern_effect_sound_if_needed(effect, sound)
+	await show_enemy_pattern_effect_text(effect)
 # 적 패턴 시작 효과 1개 적용 함수
 func apply_enemy_pattern_start_effect(effect):
 	if effect == null or typeof(effect) != TYPE_DICTIONARY:
 		return
 
 	var effect_type = str(effect.get("type", ""))
+
+	if effect_type == "self_damage":
+		await apply_enemy_self_damage_effect(effect)
+		return
+
+	if effect_type == "damage_player":
+		await apply_enemy_direct_player_damage_effect(effect)
+		return
+
+	if effect_type == "force_pattern":
+		await apply_enemy_force_pattern_effect(effect)
+		return
+
+	# 조건부 전환은 별도 처리하고, 성공하면 이전 패턴의 나머지 효과도 중단한다.
+	if effect_type == "change_phase":
+		if not can_change_enemy_phase_by_pattern():
+			return
+		var phase_sound = play_enemy_pattern_effect_sound(effect)
+		await wait_enemy_pattern_effect_sound_if_needed(effect, phase_sound)
+		await show_enemy_pattern_effect_text(effect)
+		if can_change_enemy_phase_by_pattern():
+			await change_enemy_phase()
+		return
+
 	var sound = play_enemy_pattern_effect_sound(effect)
 	var effect_applied = false
 
@@ -6426,11 +6938,15 @@ func apply_enemy_pattern_start_effect(effect):
 		sound.queue_free()
 # 현재 적 패턴 시작 효과 전체 적용 함수
 func apply_current_enemy_pattern_start_effects():
+	var phase_revision = enemy_phase_revision
 	for effect in get_current_enemy_pattern_start_effects():
-		if should_stop_after_enemy_attack():
+		if should_stop_after_enemy_attack() or phase_revision != enemy_phase_revision:
 			return
 
 		await apply_enemy_pattern_start_effect(effect)
+
+		if should_stop_after_enemy_attack() or phase_revision != enemy_phase_revision:
+			return
 # 라이프 드레인 적중 효과 1개 적용 함수
 func apply_enemy_life_drain_effect(effect, actual_player_damage):
 	if actual_player_damage <= 0:
@@ -7570,6 +8086,10 @@ func finish_player_attack_flow():
 	if not await finish_player_turn_special_effects():
 		return
 
+	# 관통 공격 및 예약된 반사 피해까지 모두 처리한 뒤 파괴 이벤트 실행
+	if not await process_pending_enemy_part_destroy_events():
+		return
+
 	if await check_enemy_defeated_after_player_attack():
 		return
 
@@ -8619,8 +9139,8 @@ func get_enemy_projectile_base_damage(projectile_info):
 		return int(projectile_info.get("damage", current_enemy_pattern.get("damage", 1)))
 
 	return int(current_enemy_pattern.get("damage", 1))
-# 플레이어 탄막 피해 적용 함수
-func apply_enemy_projectile_damage_to_player(damage):
+# 적에 의한 HP 피해 공통 처리 (탄막과 직접 피해가 동일한 심장 모형 규칙 사용)
+func apply_enemy_damage_to_player_hp(damage):
 	var before_hp = player_hp
 
 	player_hp -= damage
@@ -8632,7 +9152,10 @@ func apply_enemy_projectile_damage_to_player(damage):
 	if player_hp < 0:
 		player_hp = 0
 
-	var actual_damage = max(0, before_hp - player_hp)
+	return max(0, before_hp - player_hp)
+# 플레이어 탄막 피해 적용 함수 (직접 피해는 이 누적값에 포함하지 않는다.)
+func apply_enemy_projectile_damage_to_player(damage):
+	var actual_damage = apply_enemy_damage_to_player_hp(damage)
 	enemy_turn_total_damage += actual_damage
 
 	return actual_damage
@@ -9264,6 +9787,9 @@ func apply_player_turn_start_relic_effects():
 
 		if damaged_enemy:
 			effect_happened = true
+
+		if not await process_pending_enemy_part_destroy_events():
+			return false
 
 		if await check_enemy_defeated_after_turn_start_effect():
 			return false

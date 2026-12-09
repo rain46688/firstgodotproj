@@ -10394,6 +10394,15 @@
 				"priority": 0,
 				"warning_text": "주먹을 꽉 쥔 채 중앙으로 돌진한다. 상처를 입으면 체력을 빼앗길 것 같다.",
 				"fire_mode": "parallel",
+				"on_player_hit_effects": [
+					{
+						"type": "life_drain",
+						"target": "body",
+						"damage_ratio": 0.5,
+						"sound": "res://sounds/healing.mp3",
+						"sound_volume_db": 2.0
+					}
+				],
 				"projectiles": [
 					{
 						"projectile": "impact_fast",
@@ -10503,15 +10512,6 @@
 						"damage": 5,
 						"delay": 2.75,
 						"danger_type": "parry_only"
-					}
-				],
-				"on_player_hit_effects": [
-					{
-						"type": "life_drain",
-						"target": "body",
-						"damage_ratio": 0.5,
-						"sound": "res://sounds/healing.mp3",
-						"sound_volume_db": 2.0
 					}
 				]
 			}
@@ -11649,6 +11649,15 @@
 						"priority": 1,
 						"warning_text": "날카로운 손톱을 세워 중앙으로 깊게 찌르고 할퀸다. 상처를 입으면 체력을 빼앗길 것 같다.",
 						"fire_mode": "parallel",
+						"on_player_hit_effects": [
+							{
+								"type": "life_drain",
+								"target": "body",
+								"damage_ratio": 0.75,
+								"sound": "res://sounds/healing.mp3",
+								"sound_volume_db": 2.0
+							}
+						],
 						"projectiles": [
 							{
 								"projectile": "slash_fast",
@@ -11714,15 +11723,6 @@
 								"damage": 20,
 								"delay": 2.35,
 								"danger_type": "parry_only"
-							}
-						],
-						"on_player_hit_effects": [
-							{
-								"type": "life_drain",
-								"target": "body",
-								"damage_ratio": 0.75,
-								"sound": "res://sounds/healing.mp3",
-								"sound_volume_db": 2.0
 							}
 						]
 					}
@@ -12316,6 +12316,612 @@
 		"drops": [],
 		"defeat_flags": [
 			"defeated_forest_evil"
+		]
+	},
+	"test_monster_phase_01": {
+		"name": "테스트1",
+		"max_hp": 100,
+		"battle_bgm": "res://sounds/bgm15.mp3",
+		"battle_bgm_volume_db": -5.0,
+		"battle_bgm_loop": true,
+		"battle_bgm_fade_in": true,
+		"battle_bgm_fade_time": 3.0,
+		"encounter_sound": "res://sounds/enemy_encounter2.mp3",
+		"encounter_sound_volume_db": -5.0,
+		"image": "res://imgs/enemies/combined_candle_students_charger.png",
+		"battle_background": "",
+		"battle_background_alpha": 0.2,
+		"next_phase_enemy_id": "test_monster_phase_02",
+		"phase_transition_mode": "conditional",
+		"phase_transition_hp_mode": "keep_current",
+		"victory_reward_enemy_id": "test_monster_phase_02",
+		"phase_transition_text": "[V4] 양팔 파괴. 이전 페이즈에 남은 반격 예약은 취소된다.",
+		"enemy_size": [
+			650,
+			760
+		],
+		"enemy_position": [
+			635,
+			-40
+		],
+		"can_escape": false,
+		"encounter_text": "[V4] 첫 적 턴에 오른팔 자해. 이후 두 반격을 순서대로 시험한다.",
+		"observe_text": "구멍속에서 무언가 꿈틀거리는거같다.",
+		"weakness_text": "",
+		"patterns": [
+			{
+				"id": "v4_destroy_right",
+				"weight": 100,
+				"priority": 100,
+				"max_uses": 1,
+				"turn_condition": {
+					"mode": "exact",
+					"turn": 1
+				},
+				"parts_condition": {
+					"alive": [
+						"right_arm"
+					]
+				},
+				"warning_text": "[V4] 오른팔을 스스로 파괴하려 한다.",
+				"start_effects": [
+					{
+						"type": "self_damage",
+						"target": "part",
+						"part_id": "right_arm",
+						"hp_percent": 100,
+						"text": "[V4] 오른팔 자체 피해."
+					}
+				],
+				"projectiles": []
+			},
+			{
+				"id": "v4_counter_a",
+				"weight": 0,
+				"warning_text": "[V4] 예약 반격 A. 피하거나 패링하라.",
+				"fire_mode": "parallel",
+				"projectiles": [
+					{
+						"projectile": "slash_fast_despair",
+						"start": [
+							850,
+							0
+						],
+						"rotation": 180,
+						"damage": 5,
+						"delay": 0
+					},
+					{
+						"projectile": "slash_fast_despair",
+						"start": [
+							1050,
+							0
+						],
+						"rotation": 180,
+						"damage": 5,
+						"delay": 0.5
+					}
+				],
+				"max_uses": 1
+			},
+			{
+				"id": "v4_counter_b",
+				"weight": 0,
+				"warning_text": "[V4] 예약 반격 B. 시작 효과 직접 피해 후 탄막.",
+				"fire_mode": "parallel",
+				"projectiles": [
+					{
+						"projectile": "slash_fast_despair",
+						"start": [
+							650,
+							0
+						],
+						"rotation": 180,
+						"damage": 5,
+						"delay": 0
+					},
+					{
+						"projectile": "slash_fast_despair",
+						"start": [
+							1150,
+							0
+						],
+						"rotation": 180,
+						"damage": 5,
+						"delay": 0.5
+					}
+				],
+				"max_uses": 1,
+				"start_effects": [
+					{
+						"type": "damage_player",
+						"amount": 5,
+						"text": "[V4] 패턴 시작 직접 피해: {damage}.",
+						"text_duration": 1.2,
+						"hit_flash": false,
+						"hit_sound": false
+					}
+				]
+			},
+			{
+				"id": "v4_cancel_on_phase",
+				"weight": 0,
+				"warning_text": "[V4 오류] 이전 페이즈 반격이 실행되면 안 된다.",
+				"fire_mode": "parallel",
+				"projectiles": [
+					{
+						"projectile": "impact_basic",
+						"start": [
+							900,
+							0
+						],
+						"rotation": 180,
+						"damage": 5,
+						"delay": 0
+					}
+				]
+			},
+			{
+				"id": "basic_attack_04",
+				"weight": 10,
+				"warning_text": "테스트 패턴4",
+				"fire_mode": "parallel",
+				"projectiles": [
+					{
+						"projectile": "punch_bullet_slow",
+						"start": [
+							800,
+							0
+						],
+						"rotation": 180,
+						"damage": 25,
+						"delay": 0.0,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "punch_bullet_slow",
+						"start": [
+							600,
+							0
+						],
+						"rotation": 180,
+						"damage": 25,
+						"delay": 0.2,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "punch_bullet_slow",
+						"start": [
+							400,
+							0
+						],
+						"rotation": 180,
+						"damage": 25,
+						"delay": 0.4,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "punch_bullet_slow",
+						"start": [
+							600,
+							0
+						],
+						"rotation": 180,
+						"damage": 25,
+						"delay": 1.5,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "punch_bullet_slow",
+						"start": [
+							800,
+							0
+						],
+						"rotation": 180,
+						"damage": 25,
+						"delay": 1.7,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "punch_bullet_slow",
+						"start": [
+							1000,
+							0
+						],
+						"rotation": 180,
+						"damage": 25,
+						"delay": 1.9,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "punch_bullet_slow",
+						"start": [
+							800,
+							0
+						],
+						"rotation": 180,
+						"damage": 25,
+						"delay": 2.9,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "punch_bullet_slow",
+						"start": [
+							600,
+							0
+						],
+						"rotation": 180,
+						"damage": 25,
+						"delay": 3.1,
+						"danger_type": "parry_only"
+					}
+				]
+			},
+			{
+				"id": "v4_idle",
+				"weight": 1,
+				"warning_text": "[V4] 대기. 이제 왼팔을 파괴해 페이즈를 전환하라.",
+				"projectiles": []
+			}
+		],
+		"hitbox_base_size": [
+			1023,
+			1537
+		],
+		"hitboxes": [
+			{
+				"id": "head",
+				"name": "머리",
+				"rect": [
+					423,
+					548,
+					157,
+					265
+				]
+			},
+			{
+				"id": "left_body",
+				"name": "왼쪽 몸통",
+				"rect": [
+					251,
+					419,
+					153,
+					420
+				]
+			},
+			{
+				"id": "right_body",
+				"name": "오른쪽 몸통",
+				"rect": [
+					571,
+					412,
+					179,
+					441
+				]
+			}
+		],
+		"parts": [
+			{
+				"id": "right_arm",
+				"name": "망가진 의자를 들고 있는 오른쪽 팔",
+				"max_hp": 10,
+				"z_index": 10,
+				"image": "res://imgs/enemies/combined_candle_students_right.png",
+				"observe_text": "",
+				"size": [
+					324,
+					830
+				],
+				"position": [
+					620,
+					0
+				],
+				"destroyable": true,
+				"destroy_text": "망가진 의자를 들고 있는 오른쪽 팔이 떨어져 나갔다.",
+				"hitbox": {
+					"id": "right_arm",
+					"name": "망가진 의자를 들고 있는 오른쪽 팔",
+					"rect": [
+						720,
+						220,
+						160,
+						550
+					]
+				},
+				"patterns": [],
+				"on_destroy_effects": [
+					{
+						"type": "damage_player",
+						"amount": 10,
+						"text": "[V4] 오른팔 폭발: 실제 피해 {damage}.",
+						"text_duration": 1.2,
+						"sound": "res://sounds/squeeze_sound.mp3"
+					},
+					{
+						"type": "force_pattern",
+						"pattern_id": "v4_counter_a",
+						"text": "[V4] 반격 A 예약."
+					},
+					{
+						"type": "force_pattern",
+						"pattern_id": "v4_counter_b",
+						"text": "[V4] 반격 B 예약."
+					}
+				]
+			},
+			{
+				"id": "left_arm",
+				"name": "구겨진 파이프를 들고 있는 왼쪽 팔",
+				"max_hp": 10,
+				"z_index": 10,
+				"image": "res://imgs/enemies/combined_candle_students_left.png",
+				"observe_text": "이 부위를 먼저 노리는게 좋을거같다.",
+				"size": [
+					296,
+					795
+				],
+				"position": [
+					80,
+					0
+				],
+				"destroyable": true,
+				"destroy_text": "구겨진 파이프를 들고 있는 왼쪽 팔이 떨어져 나갔다.",
+				"hitbox": {
+					"id": "left_arm",
+					"name": "구겨진 파이프를 들고 있는 왼쪽 팔",
+					"rect": [
+						120,
+						220,
+						160,
+						550
+					]
+				},
+				"patterns": [],
+				"on_destroy_effects": [
+					{
+						"type": "damage_player",
+						"amount": 5,
+						"text": "[V4] 왼팔 폭발: 실제 피해 {damage}.",
+						"text_duration": 1.2,
+						"hit_flash": false,
+						"hit_sound": false
+					},
+					{
+						"type": "force_pattern",
+						"pattern_id": "v4_cancel_on_phase"
+					}
+				]
+			}
+		],
+		"drops": [],
+		"defeat_flags": [],
+		"on_parts_destroyed_effects": [
+			{
+				"id": "v4_both_destroyed",
+				"parts_condition": {
+					"all_destroyed": true
+				},
+				"max_uses": 1,
+				"effects": [
+					{
+						"type": "change_phase"
+					}
+				]
+			}
+		]
+	},
+	"test_monster_phase_02": {
+		"name": "테스트2",
+		"max_hp": 100,
+		"battle_bgm": "res://sounds/bgm15.mp3",
+		"battle_bgm_volume_db": -5.0,
+		"battle_bgm_loop": true,
+		"battle_bgm_fade_in": true,
+		"battle_bgm_fade_time": 3.0,
+		"encounter_sound": "res://sounds/enemy_encounter.mp3",
+		"encounter_sound_volume_db": -5.0,
+		"image": "res://imgs/enemies/combined_candle_students_charger.png",
+		"battle_background": "",
+		"battle_background_alpha": 0.2,
+		"enemy_size": [
+			650,
+			760
+		],
+		"enemy_position": [
+			635,
+			-40
+		],
+		"can_escape": true,
+		"encounter_text": "[V4] 2페이즈. 오른팔을 파괴하여 직접 피해와 즉시 다음 적 턴 반격을 시험하라.",
+		"observe_text": "구멍속에서 무언가 꿈틀거리는거같다.",
+		"weakness_text": "",
+		"patterns": [
+			{
+				"id": "v4_phase2_counter",
+				"weight": 0,
+				"warning_text": "[V4] 오른팔 파괴 직후 반격. 피하거나 패링하라.",
+				"fire_mode": "parallel",
+				"projectiles": [
+					{
+						"projectile": "slash_fast_despair",
+						"start": [
+							800,
+							0
+						],
+						"rotation": 180,
+						"damage": 5,
+						"delay": 0
+					},
+					{
+						"projectile": "slash_fast_despair",
+						"start": [
+							1000,
+							0
+						],
+						"rotation": 180,
+						"damage": 5,
+						"delay": 0.5
+					}
+				]
+			},
+			{
+				"id": "v4_idle",
+				"weight": 1,
+				"warning_text": "[V4] 대기. 나머지 팔을 파괴하면 본체 붕괴.",
+				"projectiles": []
+			}
+		],
+		"hitbox_base_size": [
+			1023,
+			1537
+		],
+		"hitboxes": [
+			{
+				"id": "head",
+				"name": "머리",
+				"rect": [
+					423,
+					548,
+					157,
+					265
+				]
+			},
+			{
+				"id": "left_body",
+				"name": "왼쪽 몸통",
+				"rect": [
+					251,
+					419,
+					153,
+					420
+				]
+			},
+			{
+				"id": "right_body",
+				"name": "오른쪽 몸통",
+				"rect": [
+					571,
+					412,
+					179,
+					441
+				]
+			}
+		],
+		"parts": [
+			{
+				"id": "right_arm",
+				"name": "망가진 의자를 들고 있는 오른쪽 팔",
+				"max_hp": 10,
+				"z_index": 10,
+				"image": "res://imgs/enemies/combined_candle_students_right.png",
+				"observe_text": "",
+				"size": [
+					324,
+					830
+				],
+				"position": [
+					620,
+					0
+				],
+				"destroyable": true,
+				"destroy_text": "망가진 의자를 들고 있는 오른쪽 팔이 떨어져 나갔다.",
+				"hitbox": {
+					"id": "right_arm",
+					"name": "망가진 의자를 들고 있는 오른쪽 팔",
+					"rect": [
+						720,
+						220,
+						160,
+						550
+					]
+				},
+				"patterns": [],
+				"on_destroy_effects": [
+					{
+						"type": "damage_player",
+						"amount": 8,
+						"text": "[V4] 2페이즈 오른팔 폭발: 실제 피해 {damage}.",
+						"text_duration": 1.2
+					},
+					{
+						"type": "force_pattern",
+						"pattern_id": "v4_phase2_counter"
+					}
+				]
+			},
+			{
+				"id": "left_arm",
+				"name": "구겨진 파이프를 들고 있는 왼쪽 팔",
+				"max_hp": 10,
+				"z_index": 10,
+				"image": "res://imgs/enemies/combined_candle_students_left.png",
+				"observe_text": "이 부위를 먼저 노리는게 좋을거같다.",
+				"size": [
+					296,
+					795
+				],
+				"position": [
+					80,
+					0
+				],
+				"destroyable": true,
+				"destroy_text": "구겨진 파이프를 들고 있는 왼쪽 팔이 떨어져 나갔다.",
+				"hitbox": {
+					"id": "left_arm",
+					"name": "구겨진 파이프를 들고 있는 왼쪽 팔",
+					"rect": [
+						120,
+						220,
+						160,
+						550
+					]
+				},
+				"patterns": [],
+				"on_destroy_effects": [
+					{
+						"type": "force_pattern",
+						"pattern_id": "v4_phase2_counter"
+					}
+				]
+			}
+		],
+		"drops": [
+			{
+				"item": "unknown_coin",
+				"chance": 100,
+				"min": 5,
+				"max": 10
+			},
+			{
+				"item": "iron_skewer",
+				"chance": 5,
+				"min": 1,
+				"max": 1
+			}
+		],
+		"defeat_flags": [
+			"defeated_test_monster"
+		],
+		"on_parts_destroyed_effects": [
+			{
+				"id": "v4_final_collapse",
+				"parts_condition": {
+					"all_destroyed": true
+				},
+				"max_uses": 1,
+				"effects": [
+					{
+						"type": "self_damage",
+						"target": "body",
+						"hp_percent": 100,
+						"show_damage_popup": false,
+						"hit_effect": false,
+						"shake": true,
+						"text": "[V4] 모든 파츠가 파괴되어 본체가 무너진다. 반격은 취소된다.",
+						"text_duration": 1.5
+					}
+				]
+			}
 		]
 	}
 }
