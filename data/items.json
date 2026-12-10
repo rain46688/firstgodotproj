@@ -46,7 +46,8 @@
 		"width": 1,
 		"height": 1,
 		"type": "key",
-		"stackable": false,
+		"stackable": true,
+		"max_stack": 1,
 		"consumed_on_use": true
 	},
 	"schoolhall_key_a": {
@@ -57,7 +58,8 @@
 		"height": 1,
 		"type": "key",
 		"stackable": false,
-		"consumed_on_use": true
+		"consumed_on_use": true,
+		"discardable": false
 	},
 	"schoolhall_key_b": {
 		"name": "철제키B",
@@ -80,14 +82,15 @@
 		"consumed_on_use": true
 	},
 	"forest_key_a": {
-		"name": "철제키A",
+		"name": "녹슨키A",
 		"description": "어두운 숲 어딘가의 문을 열 수 있는 열쇠인 것 같다.",
 		"image": "res://imgs/items/forest_key180x180.png",
 		"width": 1,
 		"height": 1,
 		"type": "key",
 		"stackable": false,
-		"consumed_on_use": true
+		"consumed_on_use": true,
+		"discardable": false
 	},
 	"fist": {
 		"name": "맨주먹",
@@ -407,7 +410,7 @@
 		"attack_move_range": 380,
 		"attack_swing_speed": 1.5,
 		"weapon_angle_step": 5,
-		"attack_projectile": "slash_basic",
+		"attack_projectile": "impact_strong",
 		"defense_hitbox": {
 			"offset": [
 				-260,
@@ -455,7 +458,7 @@
 		"attack_move_range": 350,
 		"attack_swing_speed": 2.0,
 		"weapon_angle_step": 5,
-		"attack_projectile": "slash_scythe",
+		"attack_projectile": "slash_basic",
 		"defense_hitbox": {
 			"offset": [
 				-300,
@@ -582,7 +585,8 @@
 		"width": 1,
 		"height": 1,
 		"type": "etc",
-		"stackable": false
+		"stackable": false,
+		"discardable": false
 	},
 	"scales_heart": {
 		"name": "비늘 심장",
@@ -591,7 +595,8 @@
 		"width": 1,
 		"height": 1,
 		"type": "etc",
-		"stackable": false
+		"stackable": false,
+		"discardable": false
 	},
 	"craw_body": {
 		"name": "까마귀 시체",
@@ -601,7 +606,8 @@
 		"height": 1,
 		"type": "etc",
 		"stackable": true,
-		"max_stack": 2
+		"max_stack": 2,
+		"discardable": false
 	},
 	"unknown_eye": {
 		"name": "의문의 눈알",
@@ -611,7 +617,8 @@
 		"height": 1,
 		"type": "etc",
 		"stackable": true,
-		"max_stack": 3
+		"max_stack": 3,
+		"discardable": false
 	},
 	"bag_big": {
 		"name": "대용량 가방",

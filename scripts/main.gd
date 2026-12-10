@@ -275,6 +275,12 @@ var arrange_loot_background_texture: Texture2D = null
 # 예: { "school_storage_01": [아이템 목록] }
 var storage_inventories = {}
 var current_storage_id = ""
+# -1은 무제한, 양수는 창고의 최대 페이지 수
+var current_storage_max_pages = -1
+
+# 까마귀 원격 수납: 해금 플래그 및 개발자가 지정한 목적지
+const REMOTE_STORAGE_UNLOCK_FLAG = "open_remote_storage_system"
+const REMOTE_STORAGE_ID = "albus_room_01_box_01"
 
 # 상점 구매 상태
 # 예: 품절된 1회 구매 상품의 남은 재고 등을 저장한다.
@@ -304,6 +310,10 @@ var is_arrange_dragging_item = false
 # 정리 화면 선택 포커스 변수
 var selected_arrange_item = null
 var selected_arrange_source = ""
+# 정리 화면 전용 원격 수납 메뉴 (기존 일반 가방 메뉴와 분리)
+var arrange_remote_storage_button: Button = null
+var arrange_remote_storage_item = null
+var arrange_remote_storage_source = ""
 var equipped_weapon_text_scroll = null
 var selected_item_description_scroll = null
 var arrange_selected_item_text_scroll = null
@@ -1775,7 +1785,13 @@ func _input(event):
 		get_viewport().set_input_as_handled()
 		return
 
+	# 정리 화면의 수납 메뉴 밖을 클릭하면 메뉴만 닫고 기존 입력을 유지한다.
+	if is_inventory_arrange_open:
+		handle_arrange_remote_storage_menu_input(event)
+
 	if not OS.is_debug_build():
+		# 인벤토리 우클릭은 디버그 전용 기능이 아니다.
+		handle_inventory_right_click(event)
 		return
 
 	# 키를 길게 눌러도 한 번만 저장한다.
@@ -1791,6 +1807,66 @@ func _input(event):
 			return
 
 	handle_click_rect_debug_input(event)
+	handle_inventory_right_click(event)
+# 기존 인벤토리 우클릭 입력 처리 함수
+func handle_inventory_right_click(event):
+	if not is_inventory_open:
+		return
+
+	if is_inventory_arrange_open or is_game_paused:
+		return
+
+	if click_rect_debug_enabled:
+		return
+
+	if is_document_popup_open or is_input_prompt_open:
+		return
+
+	if not event is InputEventMouseButton:
+		return
+
+	if event.button_index != MOUSE_BUTTON_RIGHT:
+		return
+
+	get_viewport().set_input_as_handled()
+
+	if not event.pressed:
+		return
+
+	# 드래그 중 우클릭 방지
+	if is_dragging_item or pressed_item != null:
+		return
+
+	# 기존 우클릭 메뉴 닫기
+	close_context_menu()
+
+	# 가방 영역 밖 클릭 방지
+	var local_mouse = inventory_slots.get_local_mouse_position()
+
+	if local_mouse.x < 0 or local_mouse.y < 0:
+		return
+
+	# 마우스 위치 기준 슬롯 찾기
+	var target_slot = get_slot_from_mouse_position()
+
+	if target_slot == -1:
+		return
+
+	# 해당 슬롯의 아이템 찾기
+	var item_index = find_inventory_item_index_at_slot(target_slot)
+
+	if item_index == -1:
+		return
+
+	var inventory_item = inventory[item_index]
+
+	item_sound.play()
+
+	# 아이템 선택 및 UI 갱신
+	select_inventory_item(inventory_item)
+
+	# 새롭게 선택한 아이템의 메뉴 표시
+	open_context_menu(inventory_item)
 # 디버그 즉시 저장 가능 여부 확인
 func can_debug_quick_save():
 	if not OS.is_debug_build():
@@ -2362,6 +2438,18 @@ func get_item_data_by_id(item_id):
 		return {}
 
 	return items[item_id]
+# 플레이어가 직접 버릴 수 있는 아이템인지 확인하는 함수
+# discardable 속성이 없으면 기존과 동일하게 버리기 허용
+func can_discard_item(inventory_item):
+	if inventory_item == null or typeof(inventory_item) != TYPE_DICTIONARY:
+		return false
+
+	var item_data = get_item_data_by_id(inventory_item.get("id", ""))
+
+	if item_data.is_empty():
+		return false
+
+	return bool(item_data.get("discardable", true))
 # item_id 기준으로 아이템 이미지 경로 반환 함수
 func get_item_image_path_by_id(item_id):
 	var item_data = get_item_data_by_id(item_id)
@@ -4999,10 +5087,11 @@ func run_single_event(event):
 		# 이미 한 번 열었던 storage_id라면 기존 저장 내용을 그대로 사용한다.
 		var storage_id = str(event.get("storage_id", ""))
 		var initial_items = event.get("initial_items", event.get("items", []))
+		var max_pages = int(event.get("max_pages", -1))
 
 		var was_arrange_open = is_inventory_arrange_open
 
-		open_storage(storage_id, initial_items)
+		open_storage(storage_id, initial_items, max_pages)
 
 		# 창고가 정상적으로 열렸다면 창고를 닫을 때까지 대기한다.
 		if (
@@ -8441,14 +8530,6 @@ func update_inventory_ui():
 
 							pressed_item = null
 							pressed_item_button = null
-					# 기존 인벤토리 우클릭 이벤트 처리
-					if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
-						item_sound.play()
-						selected_inventory_item = inventory_item
-						show_selected_item_info(inventory_item)
-						update_inventory_ui()
-						open_context_menu(inventory_item)
-						get_viewport().set_input_as_handled()
 		)
 
 		inventory_slots.add_child(item_button)
@@ -8558,8 +8639,8 @@ func stop_drag_item():
 		)
 
 		if not merged:
-			# 스택 병합이 안 되는 1x1 아이템끼리는 자리 교환
-			var swapped = try_swap_inventory_1x1_items(
+			# 스택 병합이 안 되는 아이템은 양쪽 공간이 충분하면 교환
+			var swapped = try_swap_inventory_items(
 				drop_item,
 				target_slot
 			)
@@ -8601,108 +8682,59 @@ func stop_drag_item():
 
 	# 최대 체력 변화 즉시 반영
 	update_player_status_ui()
-# 인벤토리 아이템이 1x1 크기인지 확인하는 함수
-func is_inventory_item_1x1(inventory_item):
-	var item_size = get_inventory_item_grid_size(inventory_item)
-
-	if item_size.x <= 0 or item_size.y <= 0:
-		return false
-
-	return item_size.x == 1 and item_size.y == 1
-# 기존 인벤토리에서 1x1 아이템끼리 자리 교환 가능한지 확인하는 함수
-func can_swap_inventory_1x1_items(source_item, target_slot):
-	if source_item == null:
-		return false
-
-	if typeof(source_item) != TYPE_DICTIONARY:
-		return false
-
-	if target_slot == -1:
-		return false
-
-	if not is_inventory_item_1x1(source_item):
+# 같은 그리드 내 두 아이템의 교환 후 영역이 서로 겹치는지 확인한다.
+func swap_destinations_overlap(source_slot, source_size, target_slot, target_size, cols):
+	var source_slots = get_grid_slots_from_size(target_slot, source_size.x, source_size.y, cols)
+	var target_slots = get_grid_slots_from_size(source_slot, target_size.x, target_size.y, cols)
+	for slot in source_slots:
+		if target_slots.has(slot):
+			return true
+	return false
+# 일반 인벤토리 아이템 교환 가능 여부 (크기 제한 없음)
+func can_swap_inventory_items(source_item, target_slot):
+	if typeof(source_item) != TYPE_DICTIONARY or target_slot < 0:
 		return false
 
 	var target_index = find_inventory_item_index_at_slot(target_slot, source_item)
-
-	if target_index < 0:
-		return false
-
-	if target_index >= inventory.size():
-		return false
-
-	if inventory[target_index] == null:
-		return false
-
-	if typeof(inventory[target_index]) != TYPE_DICTIONARY:
-		return false
-
-	if inventory[target_index] == source_item:
-		return false
-
-	if not is_inventory_item_1x1(inventory[target_index]):
-		return false
-
-	# 스택 병합이 가능한 경우에는 자리 교환보다 병합을 우선함
-	if can_merge_inventory_stack_item(source_item, target_slot):
-		return false
-
-	return true
-# 기존 인벤토리에서 1x1 아이템끼리 자리 교환 실행 함수
-func try_swap_inventory_1x1_items(source_item, target_slot):
-	if not can_swap_inventory_1x1_items(
-		source_item,
-		target_slot
-	):
-		return false
-
-	var target_index = find_inventory_item_index_at_slot(
-		target_slot,
-		source_item
-	)
-
-	if target_index < 0:
-		return false
-
-	if target_index >= inventory.size():
+	if target_index < 0 or target_index >= inventory.size():
 		return false
 
 	var target_item = inventory[target_index]
-
-	if target_item == null:
+	if typeof(target_item) != TYPE_DICTIONARY or is_same(target_item, source_item):
 		return false
 
-	if typeof(target_item) != TYPE_DICTIONARY:
+	# 기존 스택 병합 우선순위 유지.
+	if can_merge_inventory_stack_item(source_item, target_slot):
 		return false
 
-	var source_slot = int(
-		source_item.get(
-			"slot",
-			-1
-		)
-	)
-
-	var target_item_slot = int(
-		target_item.get(
-			"slot",
-			-1
-		)
-	)
-
-	if source_slot < 0:
+	var source_size = get_inventory_item_grid_size(source_item)
+	var target_size = get_inventory_item_grid_size(target_item)
+	var source_slot = int(source_item.get("slot", -1))
+	var target_item_slot = int(target_item.get("slot", -1))
+	if source_size.x <= 0 or source_size.y <= 0 or target_size.x <= 0 or target_size.y <= 0:
 		return false
 
-	if target_item_slot < 0:
+	# 두 기존 아이템을 모두 제외한 상태에서 각자의 새로운 위치를 검사한다.
+	if not can_place_item_at_except(target_item_slot, source_size.x, source_size.y, source_item, target_item):
+		return false
+	if not can_place_item_at_except(source_slot, target_size.x, target_size.y, source_item, target_item):
 		return false
 
-	# 실제 슬롯을 서로 교환한다.
+	# 위 검사만으로는 교환 후 두 아이템끼리 겹치는 경우를 잡을 수 없다.
+	return not swap_destinations_overlap(source_slot, source_size, target_item_slot, target_size, inventory_cols)
+# 일반 인벤토리 아이템 교환 실행
+func try_swap_inventory_items(source_item, target_slot):
+	if not can_swap_inventory_items(source_item, target_slot):
+		return false
+
+	var target_index = find_inventory_item_index_at_slot(target_slot, source_item)
+	var target_item = inventory[target_index]
+	var source_slot = int(source_item.get("slot", -1))
+	var target_item_slot = int(target_item.get("slot", -1))
+
+	# 양쪽 검증이 성공한 뒤에만 위치를 변경한다.
 	source_item["slot"] = target_item_slot
 	target_item["slot"] = source_slot
-
-	# selected_inventory_item은 변경하지 않는다.
-	# 기존에 선택해 둔 장착 무기의 설명을 계속 유지하면서
-	# 성물/주물 위치 변경 결과만 실시간으로 다시 계산하기 위함이다.
-
 	return true
 # 기존 인벤토리에서 스택 합치기 가능 여부 확인 함수
 func can_merge_inventory_stack_item(source_item, target_slot):
@@ -8833,7 +8865,7 @@ func find_inventory_item_index_at_slot(slot, ignored_item = null):
 	for i in range(inventory.size()):
 		var item = inventory[i]
 
-		if item == ignored_item:
+		if is_same(item, ignored_item):
 			continue
 
 		if item == null:
@@ -8862,11 +8894,10 @@ func connect_inventory_context_menu_buttons():
 	if not drop_button.pressed.is_connected(_on_drop_button_pressed):
 		drop_button.pressed.connect(_on_drop_button_pressed)
 
-	var rotate_callable = Callable(self, "_on_rotate_button_pressed")
-
-	if has_method("_on_rotate_button_pressed"):
-		if not rotate_button.pressed.is_connected(rotate_callable):
-			rotate_button.pressed.connect(rotate_callable)
+	# 기존 RotateButton을 회전 대신 원격 수납에 사용한다.
+	rotate_button.text = "수납"
+	if not rotate_button.pressed.is_connected(_on_rotate_button_pressed):
+		rotate_button.pressed.connect(_on_rotate_button_pressed)
 # 장착 무기 효과 텍스트를 ScrollContainer 안에 넣는 함수
 func setup_equipped_weapon_text_scroll():
 	if equipped_weapon_text == null:
@@ -9299,14 +9330,24 @@ func calculate_arrange_left_page_count():
 
 		max_page = max(max_page, get_arrange_item_page(item))
 
-	# 창고는 비어 있어도
-	# 0페이지 + 다음 빈 페이지 1페이지를 항상 제공한다.
-	# 그래서 처음 열 때부터 다음 화살표가 표시된다.
 	if inventory_arrange_mode == ARRANGE_MODE_STORAGE:
+		if current_storage_max_pages > 0:
+			# 이전 세이브의 초과 페이지는 물건을 회수할 수 있도록 유지한다.
+			# 제한을 초과하는 새로운 빈 페이지는 생성하지 않는다.
+			return max(current_storage_max_pages, max_page + 1)
+
+		# 무제한 창고는 기존처럼 마지막 사용 페이지 다음에 빈 페이지를 제공한다.
 		return max_page + 2
 
 	# 전리품 / 상점은 실제 등록된 마지막 페이지만 사용
 	return max_page + 1
+# 제한을 초과한 기존 창고 페이지인지 확인 (회수 전용)
+func is_arrange_storage_page_read_only():
+	return (
+		inventory_arrange_mode == ARRANGE_MODE_STORAGE
+		and current_storage_max_pages > 0
+		and arrange_left_page >= current_storage_max_pages
+	)
 # 현재 페이지가 유효한 범위를 벗어나지 않게 보정
 func refresh_arrange_left_page_state():
 	arrange_left_page_count = calculate_arrange_left_page_count()
@@ -9387,7 +9428,8 @@ func apply_arrange_mode_visuals():
 # 창고 열기
 # storage_id가 같으면 같은 창고 내용을 계속 사용한다.
 # 처음 열 때만 initial_items가 해당 창고의 초기 아이템이 된다.
-func open_storage(storage_id, initial_items = []):
+# max_pages를 생략하면 기존처럼 무제한 창고로 사용한다.
+func open_storage(storage_id, initial_items = [], max_pages = -1):
 	var storage_key = str(storage_id).strip_edges()
 
 	if storage_key == "":
@@ -9423,6 +9465,7 @@ func open_storage(storage_id, initial_items = []):
 		storage_inventories[storage_key] = []
 
 	current_storage_id = storage_key
+	current_storage_max_pages = int(max_pages) if int(max_pages) > 0 else -1
 
 	open_inventory_arrange(
 		ARRANGE_MODE_STORAGE,
@@ -10080,6 +10123,8 @@ func open_shop(shop_id):
 	)
 # 인벤토리 정리 화면 열기 함수
 func open_inventory_arrange(mode, left_items):
+	close_arrange_remote_storage_menu()
+	close_context_menu()
 	is_inventory_arrange_open = true
 	inventory_arrange_mode = mode
 
@@ -10108,12 +10153,6 @@ func open_inventory_arrange(mode, left_items):
 	inventory_arrange_ui.visible = true
 	clear_arrange_selected_item_info()
 	
-	if inventory_arrange_mode == "loot":
-		arrange_discard_notice_label.visible = true
-		arrange_discard_notice_label.text = "※ 왼쪽에 남은 아이템은 버려집니다."
-	else:
-		arrange_discard_notice_label.visible = false
-	
 	update_inventory_arrange_ui()
 	update_arrange_left_page_controls()
 
@@ -10129,10 +10168,43 @@ func normalize_arrange_left_slots():
 
 		item["slot"] = next_slot
 		next_slot += 1
+# 전리품 정리 화면 왼쪽에 버릴 수 없는 아이템이 남아 있는지 확인
+func has_undiscardable_arrange_loot():
+	if inventory_arrange_mode != ARRANGE_MODE_LOOT:
+		return false
+
+	for inventory_item in arrange_left_inventory:
+		if not can_discard_item(inventory_item):
+			return true
+
+	return false
+# 전리품 정리 안내 문구 갱신 함수
+func update_arrange_discard_notice():
+	# 기존 세이브에서 용량을 초과한 창고 페이지는 회수만 가능하다.
+	if is_arrange_storage_page_read_only():
+		arrange_discard_notice_label.visible = true
+		arrange_discard_notice_label.text = "※ 초과 페이지입니다. 물건을 꺼낼 수만 있습니다."
+		return
+
+	arrange_discard_notice_label.visible = inventory_arrange_mode == ARRANGE_MODE_LOOT
+
+	if not arrange_discard_notice_label.visible:
+		return
+
+	if has_undiscardable_arrange_loot():
+		if has_flag(REMOTE_STORAGE_UNLOCK_FLAG):
+			arrange_discard_notice_label.text = "※ 중요 아이템은 가방에 넣거나 수납해야 합니다."
+		else:
+			arrange_discard_notice_label.text = "※ 중요 아이템은 가방에 넣어야 합니다."
+	else:
+		arrange_discard_notice_label.text = "※ 왼쪽에 남은 아이템은 버려집니다."
 # 인벤토리 정리 화면 UI 갱신 함수
 func update_inventory_arrange_ui():
+	# 목록이 재생성되거나 페이지가 바뀌면 이전 수납 메뉴 참조를 폐기한다.
+	close_arrange_remote_storage_menu()
 	# 아이템 이동 후 페이지 수와 현재 페이지를 다시 계산
 	refresh_arrange_left_page_state()
+	update_arrange_discard_notice()
 	
 	for child in arrange_left_items.get_children():
 		child.queue_free()
@@ -10220,6 +10292,12 @@ func create_arrange_item_icon(inventory_item, parent_node, grid_position, grid_c
 	icon.gui_input.connect(
 		func(event):
 			if event is InputEventMouseButton:
+				if event.button_index == MOUSE_BUTTON_RIGHT:
+					if event.pressed:
+						open_arrange_remote_storage_menu(inventory_item, source)
+					icon.accept_event()
+					return
+
 				if event.button_index == MOUSE_BUTTON_LEFT:
 					if event.pressed:
 						arrange_pressed_item = inventory_item
@@ -10254,6 +10332,187 @@ func create_arrange_item_icon(inventory_item, parent_node, grid_position, grid_c
 	parent_node.add_child(icon)
 
 	add_item_count_label(icon, inventory_item)
+# 정리 화면에서 아이템이 실제로 존재하는 위치를 참조 기준으로 검사한다.
+# 좌우 목록에 내용이 같은 Dictionary가 있어도 서로 다른 아이템으로 처리한다.
+func find_arrange_remote_storage_item_index(inventory_item, source):
+	if typeof(inventory_item) != TYPE_DICTIONARY:
+		return -1
+
+	if source != "left" and source != "right":
+		return -1
+
+	var item_list = get_arrange_item_list(source)
+	for i in range(item_list.size()):
+		if is_same(item_list[i], inventory_item):
+			if source == "left" and get_arrange_item_page(inventory_item) != arrange_left_page:
+				return -1
+			return i
+
+	return -1
+# 정리 화면에서 원격 수납 가능한 아이템인지 확인한다.
+func can_remote_store_arrange_item(inventory_item, source):
+	if not is_inventory_arrange_open or not inventory_arrange_ui.is_visible_in_tree():
+		return false
+
+	if not has_flag(REMOTE_STORAGE_UNLOCK_FLAG):
+		return false
+
+	if is_game_paused or battle_scene != null or bag_upgrade_fade != null:
+		return false
+
+	if click_rect_debug_enabled or is_document_popup_open or is_input_prompt_open:
+		return false
+
+	if is_arrange_dragging_item or arrange_pressed_item != null:
+		return false
+
+	if inventory_arrange_mode not in [ARRANGE_MODE_LOOT, ARRANGE_MODE_STORAGE, ARRANGE_MODE_SHOP]:
+		return false
+
+	# 알버스 창고를 직접 이용 중이면 양쪽 모두 원격 수납 금지.
+	if inventory_arrange_mode == ARRANGE_MODE_STORAGE and current_storage_id == REMOTE_STORAGE_ID:
+		return false
+
+	# 구매하지 않은 상품은 전송할 수 없다.
+	if source == "left" and inventory_arrange_mode == ARRANGE_MODE_SHOP:
+		return false
+
+	if find_arrange_remote_storage_item_index(inventory_item, source) < 0:
+		return false
+
+	return not get_item_data_by_id(inventory_item.get("id", "")).is_empty()
+# 정리 화면 전용 수납 버튼 생성 (최초 사용 시 한 번만 생성한다).
+func setup_arrange_remote_storage_button():
+	if is_instance_valid(arrange_remote_storage_button):
+		return
+
+	var button = Button.new()
+	button.name = "ArrangeRemoteStorageButton"
+	button.text = rotate_button.text
+	button.focus_mode = Control.FOCUS_NONE
+	button.mouse_filter = Control.MOUSE_FILTER_STOP
+	button.z_index = 100
+	button.flat = rotate_button.flat
+	button.alignment = rotate_button.alignment
+	button.theme = rotate_button.theme
+	button.theme_type_variation = rotate_button.theme_type_variation
+
+	# 기존 RotateButton의 실제 적용 테마를 사용한다 (상속된 테마 포함).
+	button.add_theme_font_override("font", rotate_button.get_theme_font("font"))
+	button.add_theme_font_size_override("font_size", rotate_button.get_theme_font_size("font_size"))
+	for color_name in ["font_color", "font_hover_color", "font_hover_pressed_color", "font_pressed_color", "font_focus_color", "font_disabled_color", "font_outline_color"]:
+		button.add_theme_color_override(color_name, rotate_button.get_theme_color(color_name))
+	for constant_name in ["outline_size", "h_separation"]:
+		button.add_theme_constant_override(constant_name, rotate_button.get_theme_constant(constant_name))
+	for style_name in ["normal", "hover", "pressed", "hover_pressed", "disabled", "focus"]:
+		button.add_theme_stylebox_override(style_name, rotate_button.get_theme_stylebox(style_name))
+
+	# VBoxContainer에서 적용되는 원래 메뉴 너비 및 버튼 최소 높이를 사용한다.
+	var menu_texts = rotate_button.get_parent() as Control
+	var minimum_size = rotate_button.get_combined_minimum_size()
+	button.custom_minimum_size = Vector2(maxf(menu_texts.size.x, minimum_size.x), minimum_size.y)
+
+	button.hide()
+	inventory_arrange_ui.add_child(button)
+	button.pressed.connect(_on_arrange_remote_storage_pressed)
+	arrange_remote_storage_button = button
+# 정리 화면 아이템 우클릭 메뉴 열기
+func open_arrange_remote_storage_menu(inventory_item, source):
+	close_arrange_remote_storage_menu()
+
+	if not can_remote_store_arrange_item(inventory_item, source):
+		return
+
+	setup_arrange_remote_storage_button()
+	arrange_remote_storage_item = inventory_item
+	arrange_remote_storage_source = source
+
+	# 실제 클릭한 목록을 사용한다. 좌우의 동일한 아이템을 혼동하지 않는다.
+	selected_arrange_item = inventory_item
+	selected_arrange_source = source
+	show_arrange_selected_item_info(inventory_item)
+	update_arrange_selected_focus()
+
+	if item_sound != null:
+		item_sound.play()
+
+	var button = arrange_remote_storage_button
+	button.move_to_front()
+	button.show()
+	button.reset_size()
+
+	# 화면 가장자리에서도 메뉴 전체가 보이도록 위치를 보정한다.
+	var bounds = arrange_background.get_global_rect()
+	var mouse_pos = get_global_mouse_position()
+	var menu_size = button.get_global_rect().size
+	button.global_position = Vector2(
+		clampf(mouse_pos.x, bounds.position.x, maxf(bounds.position.x, bounds.end.x - menu_size.x)),
+		clampf(mouse_pos.y, bounds.position.y, maxf(bounds.position.y, bounds.end.y - menu_size.y))
+	)
+# 정리 화면 수납 메뉴 닫기
+func close_arrange_remote_storage_menu():
+	arrange_remote_storage_item = null
+	arrange_remote_storage_source = ""
+	if is_instance_valid(arrange_remote_storage_button):
+		arrange_remote_storage_button.hide()
+# 메뉴 밖 클릭 시 닫기 (좌클릭, 드래그, 페이지 조작은 기존 방식 유지)
+func handle_arrange_remote_storage_menu_input(event):
+	if not is_instance_valid(arrange_remote_storage_button):
+		return
+
+	if not arrange_remote_storage_button.is_visible_in_tree():
+		return
+
+	if not event is InputEventMouseButton or not event.pressed:
+		return
+
+	if event.button_index == MOUSE_BUTTON_RIGHT or (
+		event.button_index == MOUSE_BUTTON_LEFT
+		and not arrange_remote_storage_button.get_global_rect().has_point(get_global_mouse_position())
+	):
+		close_arrange_remote_storage_menu()
+# 정리 화면 원격 수납 실행 (3단계의 전량 배치 함수 재사용)
+func _on_arrange_remote_storage_pressed():
+	var inventory_item = arrange_remote_storage_item
+	var source = arrange_remote_storage_source
+	close_arrange_remote_storage_menu()
+
+	# 실행 직전에도 해금, 소유권, 페이지와 드래그 상태를 다시 확인한다.
+	if not can_remote_store_arrange_item(inventory_item, source):
+		return
+
+	var source_index = find_arrange_remote_storage_item_index(inventory_item, source)
+	if source_index < 0:
+		return
+
+	# 알버스 창고를 직접 열었을 때는 위 검사에서 차단된다.
+	var stored_items = storage_inventories.get(REMOTE_STORAGE_ID, [])
+
+	var new_storage_items = build_remote_storage_contents(stored_items, inventory_item)
+	if new_storage_items == null:
+		play_one_shot_sfx("res://sounds/fail.mp3")
+		push_warning("정리 화면 원격 수납 실패: " + str(inventory_item.get("id", "")))
+		return
+
+	# 원본의 전량 배치가 검증된 뒤에만 원본을 제거한다. 중간에 await하지 않는다.
+	if source == "right":
+		# 일반 가방에서 사용하는 장착 해제 / 능력치 / 체력 갱신을 재사용한다.
+		if not remove_item(inventory_item):
+			return
+	else:
+		# 전리품 또는 다른 창고의 실제 원본만 제거한다.
+		arrange_left_inventory.remove_at(source_index)
+
+	storage_inventories[REMOTE_STORAGE_ID] = new_storage_items
+
+	selected_arrange_item = null
+	selected_arrange_source = ""
+	clear_arrange_selected_item_info()
+	clear_arrange_slot_highlights()
+	update_inventory_arrange_ui()
+
+	play_one_shot_sfx("res://sounds/crow.mp3")
+	print("정리 화면 원격 수납: " + str(inventory_item.get("id", "")) + " x" + str(inventory_item.get("count", 1)))
 # 인벤토리 정리 화면 아이템 드래그 시작 함수
 func start_arrange_drag_item(inventory_item, item_button, source):
 	# 상점 왼쪽은 상품 목록이므로 드래그 이동 금지
@@ -10290,7 +10549,7 @@ func stop_arrange_drag_item():
 		cancel_arrange_drag_item()
 		return
 		
-	var swapped = try_swap_arrange_1x1_items(
+	var swapped = try_swap_arrange_items(
 		arrange_dragged_item,
 		arrange_dragged_source,
 		target_source,
@@ -10548,8 +10807,13 @@ func can_place_item_at_arrange_grid(
 	cols,
 	rows,
 	ignore_item = null,
-	source = ""
+	source = "",
+	second_ignored_item = null
 ):
+	# 초과 페이지에 일반 이동으로 아이템을 넣지 못하도록 한다.
+	if source == "left" and is_arrange_storage_page_read_only():
+		return false
+
 	if start_slot < 0:
 		return false
 
@@ -10577,7 +10841,7 @@ func can_place_item_at_arrange_grid(
 	)
 
 	for other_item in item_list:
-		if other_item == ignore_item:
+		if is_same(other_item, ignore_item) or is_same(other_item, second_ignored_item):
 			continue
 
 		if other_item == null:
@@ -10622,6 +10886,16 @@ func reset_arrange_drag_state():
 	set_mouse_cursor(MOUSE_CURSOR_BASIC)
 # 인벤토리 정리 화면 닫기 함수 (추후에 창고 만들때 여기서 분리 처리!)
 func close_inventory_arrange():
+	close_arrange_remote_storage_menu()
+	# 중요 아이템이 왼쪽에 남아 있으면 자동 폐기 및 종료를 막는다.
+	# 창고 / 상점은 기존 종료 방식 그대로 유지한다.
+	if has_undiscardable_arrange_loot():
+		if is_arrange_dragging_item:
+			cancel_arrange_drag_item()
+
+		update_arrange_discard_notice()
+		return
+
 	selected_arrange_item = null
 	selected_arrange_source = ""
 	clear_arrange_selected_focus()
@@ -10647,6 +10921,7 @@ func close_inventory_arrange():
 	is_inventory_arrange_open = false
 	inventory_arrange_mode = ""
 	current_storage_id = ""
+	current_storage_max_pages = -1
 	current_shop_id = ""
 	
 	arrange_left_page = 0
@@ -10680,6 +10955,10 @@ func close_inventory_arrange():
 	inventory_arrange_closed.emit(closing_mode)
 # 인벤토리 정리 화면 스택 아이템 병합 시도 함수
 func try_merge_arrange_stack_item(source_item, from_source, to_source, target_slot):
+	# 초과 페이지에는 스택 병합으로도 물건을 추가할 수 없다.
+	if to_source == "left" and is_arrange_storage_page_read_only():
+		return false
+
 	if source_item == null:
 		return false
 
@@ -10732,7 +11011,7 @@ func try_merge_arrange_stack_item(source_item, from_source, to_source, target_sl
 		return false
 
 	# 자기 자신 위에 놓은 경우는 병합 아님
-	if target_item == source_item:
+	if is_same(target_item, source_item):
 		return false
 
 	if target_item.get("id", "") != source_item_id:
@@ -10773,6 +11052,10 @@ func try_merge_arrange_stack_item(source_item, from_source, to_source, target_sl
 	return true
 # 정리 화면 스택 병합 가능 여부 확인 함수
 func can_merge_arrange_stack_item(source_item, to_source, target_slot):
+	# 초과 페이지에는 스택 병합으로도 물건을 추가할 수 없다.
+	if to_source == "left" and is_arrange_storage_page_read_only():
+		return false
+
 	if source_item == null:
 		return false
 
@@ -10821,7 +11104,7 @@ func can_merge_arrange_stack_item(source_item, to_source, target_slot):
 	if typeof(target_item) != TYPE_DICTIONARY:
 		return false
 
-	if target_item == source_item:
+	if is_same(target_item, source_item):
 		return false
 
 	if target_item.get("id", "") != source_item_id:
@@ -10842,7 +11125,7 @@ func get_arrange_item_index_at_slot(source, slot, ignore_item = null):
 	for i in range(item_list.size()):
 		var item = item_list[i]
 
-		if item == ignore_item:
+		if is_same(item, ignore_item):
 			continue
 
 		if item == null:
@@ -10879,70 +11162,58 @@ func get_arrange_item_at_slot(source, slot, ignore_item = null):
 		return null
 
 	return item_list[item_index]
-# 인벤토리 정리 화면 아이템이 1x1 크기인지 확인하는 함수
-func is_arrange_item_1x1(item):
-	var item_size = get_inventory_item_grid_size(item)
-
-	if item_size.x <= 0 or item_size.y <= 0:
+# 정리 화면에서 아이템 교환 가능 여부 (크기 제한 없음)
+func can_swap_arrange_items(source_item, from_source, to_source, target_slot):
+	if typeof(source_item) != TYPE_DICTIONARY or target_slot < 0:
+		return false
+	if from_source not in ["left", "right"] or to_source not in ["left", "right"]:
 		return false
 
-	return item_size.x == 1 and item_size.y == 1
-# 인벤토리 정리 화면에서 1x1 아이템끼리 자리 교환 가능한지 확인하는 함수
-func can_swap_arrange_1x1_items(source_item, from_source, to_source, target_slot):
-	if source_item == null:
+	# 상점 상품 또는 기존 세이브의 초과 창고 페이지에는 교환으로도 넣을 수 없다.
+	if inventory_arrange_mode == ARRANGE_MODE_SHOP and (from_source == "left" or to_source == "left"):
+		return false
+	if is_arrange_storage_page_read_only() and (from_source == "left" or to_source == "left"):
 		return false
 
-	if typeof(source_item) != TYPE_DICTIONARY:
+	if find_arrange_remote_storage_item_index(source_item, from_source) < 0:
 		return false
-
-	if from_source == "":
-		return false
-
-	if to_source == "":
-		return false
-
-	if target_slot == -1:
-		return false
-
-	if not is_arrange_item_1x1(source_item):
-		return false
-
 	var target_list = get_arrange_item_list(to_source)
-	var target_index = get_arrange_item_index_at_slot(to_source, target_slot)
-
-	if target_index < 0:
+	var target_index = get_arrange_item_index_at_slot(to_source, target_slot, source_item)
+	if target_index < 0 or target_index >= target_list.size():
 		return false
-
-	if target_index >= target_list.size():
-		return false
-
 	var target_item = target_list[target_index]
-
-	if target_item == null:
+	if typeof(target_item) != TYPE_DICTIONARY or is_same(target_item, source_item):
 		return false
-
-	if typeof(target_item) != TYPE_DICTIONARY:
-		return false
-
-	if target_item == source_item:
-		return false
-
-	if not is_arrange_item_1x1(target_item):
-		return false
-
-	# 스택 병합이 가능한 경우에는 교환보다 병합을 우선함
 	if can_merge_arrange_stack_item(source_item, to_source, target_slot):
 		return false
 
+	var source_size = get_inventory_item_grid_size(source_item)
+	var target_size = get_inventory_item_grid_size(target_item)
+	var source_slot = int(source_item.get("slot", -1))
+	var target_item_slot = int(target_item.get("slot", -1))
+	if source_size.x <= 0 or source_size.y <= 0 or target_size.x <= 0 or target_size.y <= 0:
+		return false
+
+	var from_list = get_arrange_item_list(from_source)
+	var from_cols = get_arrange_grid_cols(from_source)
+	var to_cols = get_arrange_grid_cols(to_source)
+	# 서로 다른 그리드의 행/열 수 및 왼쪽 현재 페이지를 각각 적용한다.
+	if not can_place_item_at_arrange_grid(target_list, target_item_slot, source_size.x, source_size.y, to_cols, get_arrange_grid_rows(to_source), source_item, to_source, target_item):
+		return false
+	if not can_place_item_at_arrange_grid(from_list, source_slot, target_size.x, target_size.y, from_cols, get_arrange_grid_rows(from_source), source_item, from_source, target_item):
+		return false
+
+	if from_source == to_source and swap_destinations_overlap(source_slot, source_size, target_item_slot, target_size, from_cols):
+		return false
 	return true
-# 인벤토리 정리 화면에서 1x1 아이템끼리 자리 교환 실행 함수
-func try_swap_arrange_1x1_items(source_item, from_source, to_source, target_slot):
-	if not can_swap_arrange_1x1_items(source_item, from_source, to_source, target_slot):
+# 정리 화면 아이템 교환 실행 함수
+func try_swap_arrange_items(source_item, from_source, to_source, target_slot):
+	if not can_swap_arrange_items(source_item, from_source, to_source, target_slot):
 		return false
 
 	var from_list = get_arrange_item_list(from_source)
 	var to_list = get_arrange_item_list(to_source)
-	var target_index = get_arrange_item_index_at_slot(to_source, target_slot)
+	var target_index = get_arrange_item_index_at_slot(to_source, target_slot, source_item)
 
 	if target_index < 0:
 		return false
@@ -10971,11 +11242,12 @@ func try_swap_arrange_1x1_items(source_item, from_source, to_source, target_slot
 		return true
 
 	# 서로 다른 영역이면 실제 목록도 교환
-	if not from_list.has(source_item):
+	var source_index = find_arrange_remote_storage_item_index(source_item, from_source)
+	if source_index < 0:
 		return false
 
-	from_list.erase(source_item)
-	to_list.erase(target_item)
+	from_list.remove_at(source_index)
+	to_list.remove_at(target_index)
 
 	source_item["slot"] = target_item_slot
 	target_item["slot"] = source_slot
@@ -11157,6 +11429,7 @@ func update_arrange_drag_slot_highlight():
 		arrange_slot_highlight_container.visible = false
 		return
 
+	arrange_slot_highlight_container.visible = true
 	var item_width = item_size.x
 	var item_height = item_size.y
 
@@ -11170,7 +11443,7 @@ func update_arrange_drag_slot_highlight():
 		target_slot
 	)
 
-	var can_swap = can_swap_arrange_1x1_items(
+	var can_swap = can_swap_arrange_items(
 		arrange_dragged_item,
 		arrange_dragged_source,
 		target_source,
@@ -11190,8 +11463,15 @@ func update_arrange_drag_slot_highlight():
 
 	var is_valid = can_merge or can_swap or can_place
 
-	var start_col = target_slot % target_cols
-	var start_row = floori(target_slot / float(target_cols))
+	# 실제 교환/병합될 위치의 좌측 상단을 표시한다.
+	var highlight_slot = target_slot
+	if can_swap or can_merge:
+		var target_index = get_arrange_item_index_at_slot(target_source, target_slot, arrange_dragged_item)
+		if target_index >= 0:
+			highlight_slot = int(target_list[target_index].get("slot", target_slot))
+
+	var start_col = highlight_slot % target_cols
+	var start_row = floori(highlight_slot / float(target_cols))
 
 	for y in range(item_height):
 		for x in range(item_width):
@@ -11301,11 +11581,13 @@ func get_real_arrange_item_source(item):
 	if item == null:
 		return ""
 
-	if arrange_left_inventory.has(item):
-		return "left"
+	for left_item in arrange_left_inventory:
+		if is_same(left_item, item):
+			return "left"
 
-	if inventory.has(item):
-		return "right"
+	for right_item in inventory:
+		if is_same(right_item, item):
+			return "right"
 
 	return ""
 # 인벤토리 초상화 출력 함수
@@ -12209,7 +12491,7 @@ func get_slot_from_mouse_position():
 	return slot_y * inventory_cols + slot_x	
 # 특정 아이템을 제외하고 슬롯 배치 가능 여부 확인
 # ignored_item이 null이면 모든 기존 아이템을 검사함
-func can_place_item_at_except(start_slot, item_width, item_height, ignored_item = null):
+func can_place_item_at_except(start_slot, item_width, item_height, ignored_item = null, second_ignored_item = null):
 	if start_slot < 0:
 		return false
 
@@ -12232,7 +12514,7 @@ func can_place_item_at_except(start_slot, item_width, item_height, ignored_item 
 
 	# 기존 아이템들과 겹치는지 확인
 	for item in inventory:
-		if item == ignored_item:
+		if is_same(item, ignored_item) or is_same(item, second_ignored_item):
 			continue
 
 		var occupied_slots = get_inventory_item_occupied_slots(item)
@@ -12272,7 +12554,7 @@ func update_slot_highlight():
 		target_slot
 	)
 
-	var can_swap = can_swap_inventory_1x1_items(
+	var can_swap = can_swap_inventory_items(
 		dragged_item,
 		target_slot
 	)
@@ -12284,8 +12566,15 @@ func update_slot_highlight():
 		dragged_item
 	)
 
-	var col = target_slot % inventory_cols
-	var row = floori(target_slot / float(inventory_cols))
+	# 교환/병합은 대상 아이템의 좌측 상단 슬롯을 기준으로 실행된다.
+	var highlight_slot = target_slot
+	if can_swap or can_merge:
+		var target_index = find_inventory_item_index_at_slot(target_slot, dragged_item)
+		if target_index >= 0:
+			highlight_slot = int(inventory[target_index].get("slot", target_slot))
+
+	var col = highlight_slot % inventory_cols
+	var row = floori(highlight_slot / float(inventory_cols))
 
 	slot_highlight.position = inventory_slots.position + Vector2(
 		col * (inventory_slot_size + inventory_slot_gap),
@@ -12305,9 +12594,10 @@ func update_slot_highlight():
 	slot_highlight.visible = true	
 # 인벤토리 우클릭 메뉴 열기 함수
 func open_context_menu(inventory_item):
-	
-	if inventory_context_menu.visible and context_menu_item == inventory_item:
-		close_context_menu()
+
+	close_context_menu()
+
+	if inventory_item == null:
 		return
 
 	context_menu_item = inventory_item
@@ -12326,11 +12616,13 @@ func open_context_menu(inventory_item):
 	drop_button.visible = false
 	rotate_button.visible = false
 
+	# 이전에 선택한 아이템의 비활성화 상태가 남지 않도록 매번 갱신
+	drop_button.disabled = not can_discard_item(inventory_item)
+
 	# 타입별 메뉴 표시
 	if item_type == "weapon":
 		equip_button.visible = true
 		drop_button.visible = true
-		rotate_button.visible = true
 
 		if equipped_weapon == inventory_item:
 			equip_button.text = "해제"
@@ -12346,6 +12638,10 @@ func open_context_menu(inventory_item):
 
 	else:
 		drop_button.visible = true
+
+	# 아이템 타입과 버리기 가능 여부에 관계없이 해금 후 수납 가능
+	rotate_button.visible = has_flag(REMOTE_STORAGE_UNLOCK_FLAG)
+	rotate_button.disabled = false
 
 	inventory_context_menu.visible = true
 	inventory_context_menu.global_position = get_global_mouse_position()
@@ -12417,11 +12713,141 @@ func consume_item_if_needed(inventory_item):
 	return true
 # 아이템 버리기 버튼 함수
 func _on_drop_button_pressed():
-	if context_menu_item == null:
+	# UI 비활성화와 별개로 실제 버리기 직전에도 확인한다.
+	if not can_discard_item(context_menu_item):
 		return
 
 	item_sound.play()
 	remove_item(context_menu_item)
+# 원격 수납할 아이템 전량을 창고 복사본에 배치한다.
+# 실패하면 null을 반환하며 원래 창고와 가방은 수정하지 않는다.
+# 기존 창고의 페이지별 배치 판정 함수를 재사용한다.
+func build_remote_storage_contents(storage_items, inventory_item):
+	if typeof(storage_items) != TYPE_ARRAY:
+		return null
+
+	if typeof(inventory_item) != TYPE_DICTIONARY:
+		return null
+
+	var item_id = str(inventory_item.get("id", ""))
+	var item_data = get_item_data_by_id(item_id)
+	var item_size = get_inventory_item_grid_size(inventory_item)
+	var remaining = int(inventory_item.get("count", 1))
+
+	if item_data.is_empty() or remaining <= 0:
+		return null
+
+	if item_size.x <= 0 or item_size.y <= 0:
+		return null
+
+	if item_size.x > arrange_left_cols or item_size.y > arrange_left_rows:
+		return null
+
+	var is_stackable = bool(item_data.get("stackable", false))
+	var max_stack = max(int(item_data.get("max_stack", 1)), 1)
+
+	if not is_stackable and remaining != 1:
+		return null
+
+	var result = storage_items.duplicate(true)
+
+	# 기존 스택부터 채운다. 원본 창고가 아니라 복사본만 변경한다.
+	if is_stackable:
+		for stored_item in result:
+			if remaining <= 0:
+				break
+			if typeof(stored_item) != TYPE_DICTIONARY:
+				continue
+			if str(stored_item.get("id", "")) != item_id:
+				continue
+
+			var stored_count = int(stored_item.get("count", 1))
+			if stored_count <= 0 or stored_count >= max_stack:
+				continue
+
+			var move_count = min(remaining, max_stack - stored_count)
+			stored_item["count"] = stored_count + move_count
+			remaining -= move_count
+
+	# 현재 화면의 페이지와 무관하게 창고 전체의 빈 공간을 찾는다.
+	var items_by_page = {}
+	for stored_item in result:
+		if typeof(stored_item) != TYPE_DICTIONARY:
+			continue
+		var stored_page = get_arrange_item_page(stored_item)
+		if not items_by_page.has(stored_page):
+			items_by_page[stored_page] = []
+		items_by_page[stored_page].append(stored_item)
+
+	# 알버스 창고는 무제한이므로 필요한 경우 새 페이지를 사용한다.
+	var page = 0
+	while remaining > 0:
+		if not items_by_page.has(page):
+			items_by_page[page] = []
+
+		var page_items = items_by_page[page]
+		var placed = false
+		for slot in range(arrange_left_cols * arrange_left_rows):
+			# source를 생략: 이미 해당 페이지의 아이템만 전달했으므로
+			# 현재 열려 있는 창고 페이지 제한이나 필터를 적용하지 않는다.
+			if not can_place_item_at_arrange_grid(
+				page_items, slot, item_size.x, item_size.y,
+				arrange_left_cols, arrange_left_rows
+			):
+				continue
+
+			var stored_item = inventory_item.duplicate(true)
+			stored_item["slot"] = slot
+			stored_item["page"] = page
+
+			if is_stackable:
+				var move_count = min(remaining, max_stack)
+				stored_item["count"] = move_count
+				remaining -= move_count
+			else:
+				remaining -= 1
+
+			page_items.append(stored_item)
+			result.append(stored_item)
+			placed = true
+			break
+
+		if not placed:
+			page += 1
+
+	return result
+# 일반 가방 우클릭 수납 버튼 함수 (기존 RotateButton 재사용)
+func _on_rotate_button_pressed():
+	if not has_flag(REMOTE_STORAGE_UNLOCK_FLAG):
+		return
+
+	# 정리 화면의 원격 수납은 전용 처리 함수에서 담당한다.
+	if not is_inventory_open or is_inventory_arrange_open or is_game_paused:
+		return
+
+	if is_dragging_item or pressed_item != null:
+		return
+
+	var inventory_item = context_menu_item
+	if inventory_item == null or not inventory.has(inventory_item):
+		return
+
+	var stored_items = storage_inventories.get(REMOTE_STORAGE_ID, [])
+	var new_storage_items = build_remote_storage_contents(stored_items, inventory_item)
+
+	if new_storage_items == null:
+		play_one_shot_sfx("res://sounds/fail.mp3")
+		push_warning("원격 수납 실패: " + str(inventory_item.get("id", "")))
+		return
+
+	# 두 작업 사이에는 await가 없다. 전량 배치 검증 후에만 이동한다.
+	# remove_item은 장착 해제, 선택/메뉴 초기화, 체력과 능력치 UI 갱신을 수행한다.
+	if not remove_item(inventory_item):
+		return
+
+	storage_inventories[REMOTE_STORAGE_ID] = new_storage_items
+	play_one_shot_sfx("res://sounds/crow.mp3")
+	print("원격 수납: " + str(inventory_item.get("id", "")) + " x" + str(inventory_item.get("count", 1)))
 # 아이템 장착 함수
 func equip_item(inventory_item):
 	if inventory_item == null:
@@ -12748,6 +13174,7 @@ func load_game(slot_index):
 		storage_inventories = {}
 
 	current_storage_id = ""
+	current_storage_max_pages = -1
 	
 	# 상점 세이브 없는 경우 처리 과정
 	shop_states = save_data.get("shop_states", {})

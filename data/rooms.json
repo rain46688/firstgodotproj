@@ -10634,6 +10634,57 @@
 										"flag": "got_holy_sword_albus_room_01"
 									}
 								]
+							},
+							{
+								"required_flag": [
+									"classroom_12_coin_payment_01_done",
+									"dark_forest_river_01_coin_payment_01_done",
+									"dark_forest_room_12_coin_payment_01_done",
+									"open_storage_system"
+								],
+								"required_flag_missing": [
+									"open_remote_storage_system"
+								],
+								"events": [
+									{
+										"type": "portrait",
+										"character": "albus",
+										"emotion": "normal",
+										"text": "내 눈들에게 여러 번 호의를 베풀었다고 들었다."
+									},
+									{
+										"type": "portrait",
+										"character": "albus",
+										"emotion": "normal",
+										"text": "녀석들이 너를 꽤 마음에 들어 하는 모양이더군."
+									},
+									{
+										"type": "portrait",
+										"character": "albus",
+										"emotion": "normal",
+										"text": "앞으로 짐이 많아지면 녀석들에게 맡겨라. 이곳으로 가져오도록 일러두지."
+									},
+									{
+										"type": "portrait",
+										"character": "albus",
+										"emotion": "expressionless",
+										"text": "다만 물건을 다시 가져다 달라고 하지는 마라. 필요한 물건은 네가 직접 가지러 와야 할 테니."
+									},
+									{
+										"type": "flag",
+										"flag": "open_remote_storage_system"
+									},
+									{
+										"type": "sound",
+										"path": "res://sounds/result.mp3",
+										"volume_db": -10,
+										"wait": false
+									},
+									{
+										"type": "text",
+										"text": "\"원격 수납 기능이 활성화되었습니다.\"\n가방에서 아이템을 우클릭하여 수납할 수 있습니다."
+									}
+								]
 							}
 						],
 						"default_events": [
@@ -35010,7 +35061,7 @@
 												]
 											},
 											{
-												"text": "당신이 말한 다른 나무는 뭐지?",
+												"text": "당신이 말한 다른 녀석은 뭐지?",
 												"events": [
 													{
 														"type": "sound",
@@ -35021,7 +35072,7 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "나 말고도 하나가 더 있다, 아주 오래전부터 알고 지낸 녀석이지."
+														"text": "나 말고도 거목이 하나가 더 있다, 아주 오래전부터 알고 지낸 녀석이지."
 													},
 													{
 														"type": "story_dialogue",
@@ -35560,7 +35611,9 @@
 		"background_by_flags": [
 			{
 				"flags": [
-					"defeated_forest_evil"
+					"opened_first_eye_tree_b",
+					"opened_second_eye_tree_b",
+					"first_told_tree_b"
 				],
 				"path": "res://imgs/backgrounds/dark_forest_hallway_01.png"
 			}
@@ -35617,7 +35670,9 @@
 				"move_effect": "enter",
 				"locked": true,
 				"open_flag": [
-					"defeated_forest_evil"
+					"opened_first_eye_tree_b",
+					"opened_second_eye_tree_b",
+					"first_told_tree_b"
 				]
 			}
 		},
@@ -35745,6 +35800,10 @@
 				],
 				"required_flag_missing": "dark_forest_room_12_coin_payment_01_done",
 				"events": [
+					{
+						"type": "text",
+						"text": "바닥이 보이지 않는 거대한 구멍이다."
+					},
 					{
 						"type": "sound",
 						"path": "res://sounds/crow.mp3",
@@ -36382,10 +36441,10 @@
 		"interactions": {
 			"dark_forest_room_14_door": {
 				"click_rect": [
-					1390.0,
-					270.0,
-					300.0,
-					560.0
+					1274,
+					322,
+					591,
+					312
 				],
 				"hide_if_flag": "opened_dark_forest_room_14",
 				"events": [
@@ -37698,7 +37757,7 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "그리고... 오래전 부터 제물을 받지 못해 미쳐버린 산귀신이 저 숲 속에 똬리를 틀고 있거든."
+														"text": "그리고... 나무가 붉게 그을린 자국이나 찢어진 나무들이 보이면 뒤돌아보지 말고 뛰게나."
 													},
 													{
 														"type": "text",
@@ -37707,7 +37766,7 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "녀석은 길 잃은 자의 넋을 홀려 제 뿌리의 거름으로 삼지. 나무가 붉게 그을린 자국이나 찢어진 고목이 보이면 절대 뒤돌아보지 말고 뛰게나."
+														"text": "녀석은 길 잃은 자를 홀려 제 뿌리의 거름으로 삼지..."
 													}
 												]
 											},
@@ -37785,7 +37844,7 @@
 												]
 											},
 											{
-												"text": "넝쿨을 치워 준 건 당신이야?",
+												"text": "넝쿨로 왜 길을 막고 있었지?",
 												"events": [
 													{
 														"type": "sound",
@@ -37796,12 +37855,17 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "그래. 내 뿌리가 닿는 곳에 엉켜 있던 것들을 치웠다."
+														"text": "내가 잠자는 동안 나도 모르게 내 뿌리가 닿는 곳에 엉켜 있었다."
 													},
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "딱히... 보답이라기보다는... 빚을 남겨 두는 게 싫었을 뿐이다."
+														"text": "다시 한번 강조하지만."
+													},
+													{
+														"type": "story_dialogue",
+														"name": "얼굴 달린 거목",
+														"text": "딱히... 특별한 의미는 없고... 빚을 남겨 두는 게 싫었을 뿐이다."
 													},
 													{
 														"type": "text",
@@ -37810,7 +37874,7 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "... 그래도 길을 찾는 데 도움이 됐다면, 다행이고."
+														"text": "... 그래도 도움이 됐다면, 다행이고."
 													}
 												]
 											},
@@ -39220,6 +39284,7 @@
 					{
 						"type": "open_storage",
 						"storage_id": "dark_forest_room_21_02_box_01",
+						"max_pages": 1,
 						"initial_items": [
 							{
 								"id": "chocolate_bar_a",
