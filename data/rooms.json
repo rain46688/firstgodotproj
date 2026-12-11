@@ -4452,7 +4452,7 @@
 										"item": "unknown_coin",
 										"count": 40.0,
 										"success_text": "금화 40개를 바쳤다.",
-										"fail_text": "금화가 부족하다. (알수없는 코인 40개 필요)",
+										"fail_text": "금화가 부족하다. (알 수 없는 코인 40개 필요)",
 										"success_events": [
 											{
 												"type": "item",
@@ -4541,7 +4541,7 @@
 										"item": "unknown_coin",
 										"count": 80.0,
 										"success_text": "금화 80개를 바쳤다.",
-										"fail_text": "금화가 부족하다. (알수없는 코인 80개 필요)",
+										"fail_text": "금화가 부족하다. (알 수 없는 코인 80개 필요)",
 										"success_events": [
 											{
 												"type": "item",
@@ -30248,7 +30248,7 @@
 										"item": "unknown_coin",
 										"count": 100.0,
 										"success_text": "금화 100개를 바쳤다.",
-										"fail_text": "금화가 부족하다. (알수없는 코인 100개 필요)",
+										"fail_text": "금화가 부족하다. (알 수 없는 코인 100개 필요)",
 										"success_events": [
 											{
 												"type": "item",
@@ -30336,7 +30336,7 @@
 										"item": "unknown_coin",
 										"count": 150.0,
 										"success_text": "금화 150개를 바쳤다.",
-										"fail_text": "금화가 부족하다. (알수없는 코인 150개 필요)",
+										"fail_text": "금화가 부족하다. (알 수 없는 코인 150개 필요)",
 										"success_events": [
 											{
 												"type": "item",
@@ -35839,7 +35839,7 @@
 										"item": "unknown_coin",
 										"count": 100.0,
 										"success_text": "금화 100개를 바쳤다.",
-										"fail_text": "금화가 부족하다. (알수없는 코인 100개 필요)",
+										"fail_text": "금화가 부족하다. (알 수 없는 코인 100개 필요)",
 										"success_events": [
 											{
 												"type": "item",
@@ -35901,7 +35901,7 @@
 										"item": "unknown_coin",
 										"count": 200.0,
 										"success_text": "금화 200개를 바쳤다.",
-										"fail_text": "금화가 부족하다. (알수없는 코인 200개 필요)",
+										"fail_text": "금화가 부족하다. (알 수 없는 코인 200개 필요)",
 										"success_events": [
 											{
 												"type": "item",

@@ -569,8 +569,8 @@
 		"consumed_on_use": true
 	},
 	"unknown_coin": {
-		"name": "알수없는 코인",
-		"description": "알수없는 문양이 그려있는 주화낡았지만 은은하게 반짝거린다.",
+		"name": "알 수 없는 코인",
+		"description": "알 수 없는 문양이 그려져있는 금화 은은하게 반짝거린다.",
 		"image": "res://imgs/items/unknown_coin180x180.png",
 		"width": 1,
 		"height": 1,
@@ -622,7 +622,7 @@
 	},
 	"bag_big": {
 		"name": "대용량 가방",
-		"description": "아이템 소지 가능 공간이 한 줄 늘어난다.",
+		"description": "아이템 소지 가능 공간이 늘어난다.",
 		"image": "res://imgs/items/bag_big360x360.png",
 		"width": 2,
 		"height": 2,

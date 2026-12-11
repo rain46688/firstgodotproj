@@ -341,6 +341,9 @@ var held_arrange_icon: TextureButton = null
 var equipped_weapon_text_scroll = null
 var selected_item_description_scroll = null
 var arrange_selected_item_text_scroll = null
+# 상점 구매 실패 안내 (설명창과 독립된 Label)
+var shop_purchase_message_label: Label = null
+var shop_purchase_message_tween: Tween = null
 
 # 스토리 이벤트가 중간에 전투 시작 등으로 현재 events 루프를 멈춰야 하는지 여부
 var story_event_should_stop = false
@@ -479,6 +482,10 @@ const MOVE_ARROW_HITBOX_PADDING = 8
 const SHOP_PURCHASE_SOUND_PATH = "res://sounds/coin.mp3"
 
 const SHOP_PURCHASE_FAIL_SOUND_PATH = "res://sounds/fail.mp3"
+const SHOP_PURCHASE_MESSAGE_HOLD_TIME = 2.5
+const SHOP_PURCHASE_MESSAGE_FADE_TIME = 0.4
+const SHOP_PURCHASE_MESSAGE_POSITION = Vector2(590, 420)
+const SHOP_PURCHASE_MESSAGE_SIZE = Vector2(500, 90)
 
 # 탐색 화면 기본 BGM
 const DEFAULT_ROOM_BGM_PATH = "res://sounds/school.mp3"
@@ -1080,6 +1087,7 @@ func setup_room_name_ui():
 func setup_initial_ui_helpers():
 	setup_equipped_weapon_text_scroll()
 	setup_selected_item_description_scrolls()
+	setup_shop_purchase_message_label()
 	
 	# 방 이름 표시 UI 생성
 	setup_room_name_ui()
@@ -10056,7 +10064,11 @@ func can_add_item_to_item_list(item_list, item_id, count):
 		if add_count_total != 1:
 			return false
 
-		return not item_list_has_item_id(item_list, item_id)
+		if item_list_has_item_id(item_list, item_id):
+			return false
+
+		# 중첩 불가 아이템도 실제 배치 가능한 빈 슬롯이 필요하다.
+		return find_empty_slot_in_item_list(item_list, item_id) != -1
 
 	# 실제 목록에 영향을 주지 않도록 복사본에서 배치 가능 여부를 확인
 	var test_items = item_list.duplicate(true)
@@ -10150,18 +10162,65 @@ func add_item_to_item_list(item_list, item_id, count):
 		item_list.append(new_item)
 
 	return true
-# 상점 중앙 설명창 아래에 결과 메시지 추가
-func append_shop_purchase_message(message, color):
+# 상점 중앙 설명창 위에 구매 실패 전용 안내 Label 생성
+func setup_shop_purchase_message_label():
+	if is_instance_valid(shop_purchase_message_label):
+		return
+
+	var label = Label.new()
+	label.name = "ShopPurchaseMessageLabel"
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_color_override("font_color", Color("#ff7777"))
+	# 변환된 기존 설명창의 실제 폰트와 크기를 그대로 사용한다.
 	if arrange_selected_item_text is RichTextLabel:
-		arrange_selected_item_text.append_text(
-			"\n[color="
-			+ color
-			+ "]"
-			+ escape_rich_text(message)
-			+ "[/color]"
-		)
-	else:
-		arrange_selected_item_text.text += "\n" + message
+		label.add_theme_font_override("font", arrange_selected_item_text.get_theme_font("normal_font"))
+		label.add_theme_font_size_override("font_size", arrange_selected_item_text.get_theme_font_size("normal_font_size"))
+	elif arrange_selected_item_text is Label:
+		label.add_theme_font_override("font", arrange_selected_item_text.get_theme_font("font"))
+		label.add_theme_font_size_override("font_size", arrange_selected_item_text.get_theme_font_size("font_size"))
+	label.position = SHOP_PURCHASE_MESSAGE_POSITION
+	label.size = SHOP_PURCHASE_MESSAGE_SIZE
+	label.z_index = 21
+	label.hide()
+	inventory_arrange_ui.add_child(label)
+	shop_purchase_message_label = label
+# 상점 메시지 및 진행 중인 페이드 제거
+func clear_shop_purchase_message():
+	if shop_purchase_message_tween != null:
+		if shop_purchase_message_tween.is_valid():
+			shop_purchase_message_tween.kill()
+		shop_purchase_message_tween = null
+
+	if is_instance_valid(shop_purchase_message_label):
+		shop_purchase_message_label.hide()
+		shop_purchase_message_label.text = ""
+		shop_purchase_message_label.modulate.a = 1.0
+# 구매 실패 효과음과 별도 안내 메시지 표시 (상점 조작은 차단하지 않음)
+func show_shop_purchase_fail(message):
+	if not is_inventory_arrange_open or inventory_arrange_mode != ARRANGE_MODE_SHOP:
+		return
+
+	clear_shop_purchase_message()
+	play_one_shot_sfx(SHOP_PURCHASE_FAIL_SOUND_PATH)
+
+	if not is_instance_valid(shop_purchase_message_label):
+		setup_shop_purchase_message_label()
+
+	shop_purchase_message_label.text = str(message)
+	shop_purchase_message_label.show()
+
+	shop_purchase_message_tween = create_tween()
+	shop_purchase_message_tween.tween_interval(SHOP_PURCHASE_MESSAGE_HOLD_TIME)
+	shop_purchase_message_tween.tween_property(
+		shop_purchase_message_label, "modulate:a", 0.0, SHOP_PURCHASE_MESSAGE_FADE_TIME
+	)
+	shop_purchase_message_tween.finished.connect(func():
+		shop_purchase_message_tween = null
+		clear_shop_purchase_message()
+	)
 # 상점 상품 구매 실행
 func try_buy_shop_product(shop_item):
 	if held_arrange_item != null:
@@ -10190,16 +10249,11 @@ func try_buy_shop_product(shop_item):
 
 	var is_bag_upgrade = item_id == BAG_UPGRADE_ITEM_ID
 
+	# 이미 구매했거나 품절된 상품은 화면에서 사라지므로 안전 검사만 유지한다.
 	if is_bag_upgrade and has_flag(BAG_UPGRADE_FLAG):
-		append_shop_purchase_message(
-			"이미 대용량 가방을 가지고 있다.",
-			"#ff7777"
-		)
 		return
 
-	# 혹시 화면 갱신 직전 품절된 경우 안전 처리
 	if stock == 0:
-		append_shop_purchase_message("이미 품절된 상품이다.", "#ff7777")
 		return
 
 	var shop_data = get_shop_data_by_id(current_shop_id, false)
@@ -10212,16 +10266,14 @@ func try_buy_shop_product(shop_item):
 
 	# 창고/임시 전리품까지 포함한 중복 획득 제한 (가방 업그레이드는 기존 전용 플래그 유지)
 	if not is_bag_upgrade and should_block_duplicate_item_gain(item_id):
-		append_shop_purchase_message(
-			get_item_name(item_id) + " 은(는) 더 이상 획득할 수 없습니다.",
-			"#ff7777"
+		show_shop_purchase_fail(
+			get_item_name(item_id) + " 은(는) 더 이상 획득할 수 없습니다."
 		)
-		play_one_shot_sfx(SHOP_PURCHASE_FAIL_SOUND_PATH)
 		return
 
-	# 코인 부족: 안내 문구는 추가하지 않고 실패 효과음만 재생
+	# 코인 부족
 	if get_inventory_item_count(currency_item_id) < price:
-		play_one_shot_sfx(SHOP_PURCHASE_FAIL_SOUND_PATH)
+		show_shop_purchase_fail("충분한 금화를 가지고 있지 않다.")
 		return
 
 	# 코인을 먼저 차감한 상태를 가정해 가방 공간을 검사한다.
@@ -10235,22 +10287,16 @@ func try_buy_shop_product(shop_item):
 	)
 
 	if test_removed_count != price:
-		append_shop_purchase_message("결제 처리에 실패했다.", "#ff7777")
+		show_shop_purchase_fail("결제 처리에 실패했다.")
 		return
 
 	if not is_bag_upgrade and not can_add_item_to_item_list(test_inventory, item_id, product_count):
 		var item_data = get_item_data_by_id(item_id)
 
 		if not bool(item_data.get("stackable", false)) and has_item(item_id):
-			append_shop_purchase_message(
-				"이미 가지고 있는 아이템이다.",
-				"#ff7777"
-			)
+			show_shop_purchase_fail("이미 가지고 있는 아이템이다.")
 		else:
-			append_shop_purchase_message(
-				"가방에 공간이 부족하다.",
-				"#ff7777"
-			)
+			show_shop_purchase_fail("가방에 공간이 부족하다.")
 
 		return
 
@@ -10262,7 +10308,7 @@ func try_buy_shop_product(shop_item):
 	)
 
 	if removed_count != price:
-		append_shop_purchase_message("결제 처리에 실패했다.", "#ff7777")
+		show_shop_purchase_fail("결제 처리에 실패했다.")
 		return
 
 	# 실제 아이템 지급 또는 가방 업그레이드
@@ -10276,7 +10322,7 @@ func try_buy_shop_product(shop_item):
 		if not add_item_to_item_list(inventory, item_id, product_count):
 			add_item_to_item_list(inventory, currency_item_id, removed_count)
 
-			append_shop_purchase_message("구매 처리에 실패했다.", "#ff7777")
+			show_shop_purchase_fail("구매 처리에 실패했다.")
 			return
 
 	# 유한 재고만 1 감소
@@ -12019,6 +12065,7 @@ func make_discarded_item_messages(discarded_items):
 	return messages
 # 인벤토리 정리 화면 선택 아이템 정보 표시
 func show_arrange_selected_item_info(inventory_item):
+	clear_shop_purchase_message()
 	show_item_info_ui(
 		inventory_item,
 		arrange_selected_item_image,
@@ -12085,6 +12132,7 @@ func show_arrange_selected_item_info(inventory_item):
 			)
 # 인벤토리 정리 화면 선택 아이템 정보 제거 함수
 func clear_arrange_selected_item_info():
+	clear_shop_purchase_message()
 	clear_item_info_ui(
 		arrange_selected_item_image,
 		arrange_selected_item_text
