@@ -164,9 +164,19 @@ var dragged_item = null
 var dragged_item_button = null
 var dragged_item_original_position = Vector2.ZERO
 var is_dragging_item = false
+# 일반 가방 연속 교환: 실제 인벤토리는 마지막 배치 전까지 변경하지 않는다.
+var inventory_exchange_items = []
+var inventory_exchange_original = []
+var inventory_exchange_refs = []
+var held_inventory_index = -1
+var held_inventory_icon: TextureButton = null
 var pressed_item = null
 var pressed_item_button = null
 var pressed_mouse_position = Vector2.ZERO
+# 동일한 소지품을 실제로 두 번 클릭한 경우에만 장착/해제한다.
+var last_weapon_click_item = null
+var last_weapon_click_source = ""
+var weapon_double_click_pending = false
 var context_menu_item = null
 var equipped_weapon = null
 var player_hp = 100
@@ -314,6 +324,20 @@ var selected_arrange_source = ""
 var arrange_remote_storage_button: Button = null
 var arrange_remote_storage_item = null
 var arrange_remote_storage_source = ""
+
+# 정리 화면 연속 교환: 실제 좌우 목록은 마지막 배치까지 변경하지 않는다.
+var arrange_exchange_left_items = []
+var arrange_exchange_right_items = []
+var arrange_exchange_records = []
+var arrange_exchange_left_refs = []
+var arrange_exchange_right_refs = []
+var arrange_exchange_mode = ""
+var arrange_exchange_storage_id = ""
+var arrange_exchange_shop_id = ""
+var arrange_exchange_page = -1
+var arrange_exchange_max_pages = -1
+var held_arrange_item = null
+var held_arrange_icon: TextureButton = null
 var equipped_weapon_text_scroll = null
 var selected_item_description_scroll = null
 var arrange_selected_item_text_scroll = null
@@ -544,6 +568,32 @@ func _process(delta):
 	if is_play_time_tracking:
 		total_play_time_seconds += delta
 
+	# 연속 교환은 일반 가방 입력보다 우선 처리한다.
+	if held_inventory_index >= 0:
+		if (not is_inventory_open or not inventory_ui.is_visible_in_tree()
+			or is_inventory_arrange_open or is_game_paused or battle_scene != null
+			or is_story_playing or bag_upgrade_fade != null):
+			cancel_inventory_exchange()
+			return
+		if Input.is_action_just_pressed("esc") or Input.is_action_just_pressed("ui_cancel"):
+			cancel_inventory_exchange()
+			return
+		update_held_inventory_icon_position()
+		update_slot_highlight()
+		return
+
+	# 정리 화면 연속 교환은 페이지/ESC/일반 드래그보다 먼저 처리한다.
+	if held_arrange_item != null:
+		if not is_arrange_exchange_context_valid():
+			cancel_arrange_exchange()
+			return
+		if Input.is_action_just_pressed("esc") or Input.is_action_just_pressed("ui_cancel"):
+			cancel_arrange_exchange()
+			return
+		update_held_arrange_icon_position()
+		update_arrange_drag_slot_highlight()
+		return
+
 	# 가방 구매 암전 중에는 키보드/드래그 등의 일반 조작 차단
 	if bag_upgrade_fade != null:
 		return
@@ -654,7 +704,7 @@ func _process(delta):
 		if is_arrange_dragging_item and arrange_dragged_button != null:
 			arrange_dragged_button.global_position = (
 				get_global_mouse_position()
-				- arrange_dragged_button.size / 2
+				- Vector2.ONE * arrange_slot_size / 2.0
 			)
 
 			update_arrange_drag_slot_highlight()
@@ -678,7 +728,7 @@ func _process(delta):
 				if distance > 12:
 					start_drag_item(pressed_item, pressed_item_button)
 		if is_dragging_item and dragged_item_button != null:
-			dragged_item_button.global_position = get_global_mouse_position() - dragged_item_button.size / 2
+			dragged_item_button.global_position = get_global_mouse_position() - Vector2.ONE * inventory_slot_size / 2.0
 			update_slot_highlight()
 
 		if Input.is_action_just_pressed("esc"):
@@ -1780,10 +1830,24 @@ func get_debug_start_item_ids():
 			return []
 # 디버그 입력 처리 함수
 func _input(event):
+	if held_arrange_item != null:
+		handle_held_arrange_input(event)
+		return
+
+	# 연속 교환 중에는 GUI/디버그 입력으로 전달하지 않는다.
+	if held_inventory_index >= 0:
+		handle_held_inventory_input(event)
+		return
+
 	# 가방 구매 암전 중에는 GUI 및 디버그 입력도 차단
 	if bag_upgrade_fade != null:
 		get_viewport().set_input_as_handled()
 		return
+
+	# 다른 클릭(우클릭 포함)은 이전 장착 더블클릭 후보를 무효화한다.
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index != MOUSE_BUTTON_LEFT or not event.double_click:
+			clear_weapon_click_state()
 
 	# 정리 화면의 수납 메뉴 밖을 클릭하면 메뉴만 닫고 기존 입력을 유지한다.
 	if is_inventory_arrange_open:
@@ -1810,6 +1874,8 @@ func _input(event):
 	handle_inventory_right_click(event)
 # 기존 인벤토리 우클릭 입력 처리 함수
 func handle_inventory_right_click(event):
+	if held_inventory_index >= 0:
+		return
 	if not is_inventory_open:
 		return
 
@@ -8375,6 +8441,7 @@ func get_exit_target_room(exit_data):
 
 # 인벤토리 드래그 종료 상태 정리 함수
 func finish_inventory_drag_state():
+	clear_weapon_click_state()
 	is_dragging_item = false
 	dragged_item = null
 	dragged_item_button = null
@@ -8400,6 +8467,9 @@ func _on_bag_button_pressed():
 		open_inventory()
 # 인벤토리 열기 함수
 func open_inventory():
+	clear_weapon_click_state()
+	if held_arrange_item != null:
+		return
 	if is_moving or is_interacting or is_dialogue_showing or is_choosing:
 		return
 
@@ -8422,6 +8492,10 @@ func open_inventory():
 	set_interaction_buttons_disabled(true)
 # 인벤토리 닫기 함수
 func close_inventory():
+	clear_weapon_click_state()
+	if held_inventory_index >= 0:
+		cancel_inventory_exchange()
+
 	is_inventory_open = false
 	inventory_ui.visible = false
 	bag_open_sound.play()
@@ -8447,12 +8521,16 @@ func close_inventory():
 # 인벤토리 UI 아이템 표시 갱신 함수
 func update_inventory_ui():
 
-	# 기존에 표시된 아이템 이미지 제거
+	# 이전 아이콘이 같은 프레임에 입력을 받지 않도록 먼저 숨긴다.
 	for child in inventory_slots.get_children():
+		if child is Control:
+			child.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			child.hide()
 		child.queue_free()
 
-	# 현재 가진 아이템을 슬롯 위치 기준으로 표시
-	for inventory_item in inventory:
+	# 연속 교환 중에는 임시 배치만 표시한다. 실제 능력치 계산은 기존 inventory를 사용한다.
+	var display_items = inventory_exchange_items if held_inventory_index >= 0 else inventory
+	for inventory_item in display_items:
 
 		if inventory_item == null:
 			continue
@@ -8475,7 +8553,7 @@ func update_inventory_ui():
 
 		var start_slot = int(inventory_item.get("slot", -1))
 
-		if start_slot < 0:
+		if start_slot < 0 or int(inventory_item.get("count", 1)) <= 0:
 			continue
 
 		var item_width = item_size.x
@@ -8507,8 +8585,13 @@ func update_inventory_ui():
 		item_button.modulate = Color(1.0, 1.0, 1.0, 1.0)
 		item_button.z_index = 10
 		
+		if held_inventory_index >= 0:
+			item_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
 		item_button.gui_input.connect(
 			func(event):
+				if held_inventory_index >= 0:
+					return
 
 				# 마우스 버튼 이벤트만 처리
 				if event is InputEventMouseButton:
@@ -8521,12 +8604,16 @@ func update_inventory_ui():
 							pressed_item = inventory_item
 							pressed_item_button = item_button
 							pressed_mouse_position = get_global_mouse_position()
+							begin_weapon_click(inventory_item, "inventory", event.double_click)
 						else:
 							if is_dragging_item:
 								stop_drag_item()
-							else:
-								item_sound.play()
+							elif is_same(pressed_item, inventory_item) and pressed_item_button == item_button:
+								if not finish_weapon_click(inventory_item, "inventory"):
+									item_sound.play()
 								select_inventory_item(inventory_item)
+							else:
+								clear_weapon_click_state()
 
 							pressed_item = null
 							pressed_item_button = null
@@ -8535,7 +8622,7 @@ func update_inventory_ui():
 		inventory_slots.add_child(item_button)
 		add_item_count_label(item_button, inventory_item)
 
-		if selected_inventory_item == inventory_item:
+		if held_inventory_index < 0 and is_same(selected_inventory_item, inventory_item):
 			create_inventory_selected_focus(start_slot, item_width, item_height)
 # 인벤토리 가방에 넣지 못한 아이템을 임시 보관함에 추가하는 함수
 func add_pending_loot(item_id, count = 1):
@@ -8598,6 +8685,7 @@ func get_occupied_slots(inventory_item):
 	return get_inventory_item_occupied_slots(inventory_item)
 # 아이템 드래그 시작 함수
 func start_drag_item(inventory_item, item_button):
+	clear_weapon_click_state()
 	is_dragging_item = true
 	dragged_item = inventory_item
 	dragged_item_button = item_button
@@ -8609,78 +8697,33 @@ func start_drag_item(inventory_item, item_button):
 	set_mouse_cursor(MOUSE_CURSOR_HOLD)
 # 아이템 드래그 종료 함수
 func stop_drag_item():
-	if dragged_item == null or dragged_item_button == null:
+	if dragged_item == null or not is_instance_valid(dragged_item_button):
 		finish_inventory_drag_state()
 		update_inventory_ui()
 		return
 
 	var drop_item = dragged_item
-	var dragged_button_ref = dragged_item_button
-
-	var item_size = get_inventory_item_grid_size(drop_item)
-
-	if item_size.x <= 0 or item_size.y <= 0:
-		dragged_button_ref.position = dragged_item_original_position
-		dragged_button_ref.z_index = 0
-
-		finish_inventory_drag_state()
-		update_inventory_ui()
-		return
-
-	var item_width = item_size.x
-	var item_height = item_size.y
 	var target_slot = get_slot_from_mouse_position()
+	var plan = get_inventory_drop_plan(drop_item, target_slot, inventory, true)
+	var kind = plan.get("kind", "invalid")
 
-	# 스택 아이템이면 먼저 합치기 시도
-	if target_slot != -1:
-		var merged = try_merge_inventory_stack_item(
-			drop_item,
-			target_slot
-		)
+	if kind == "displace":
+		# 임시 목록에 첫 배치를 적용하고 밀려난 아이템을 계속 들고 있는다.
+		if begin_inventory_exchange(drop_item, target_slot, int(plan["index"])):
+			return
+	elif kind == "merge":
+		try_merge_inventory_stack_item(drop_item, int(inventory[int(plan["index"])]["slot"]))
+	elif kind == "swap":
+		if try_swap_inventory_items(drop_item, target_slot):
+			item_sound.play()
+	elif kind == "place":
+		drop_item["slot"] = target_slot
+		item_sound.play()
 
-		if not merged:
-			# 스택 병합이 안 되는 아이템은 양쪽 공간이 충분하면 교환
-			var swapped = try_swap_inventory_items(
-				drop_item,
-				target_slot
-			)
-
-			if swapped:
-				if item_sound != null:
-					item_sound.play()
-
-			else:
-				# 정상 슬롯이고 배치 가능하면 이동
-				if can_place_item_at_except(
-					target_slot,
-					item_width,
-					item_height,
-					drop_item
-				):
-					drop_item["slot"] = target_slot
-
-					if item_sound != null:
-						item_sound.play()
-
-				# 놓을 수 없는 위치면 원래 자리 복귀
-				else:
-					dragged_button_ref.position = dragged_item_original_position
-
-	# 가방 밖이면 원래 자리 복귀
-	else:
-		dragged_button_ref.position = dragged_item_original_position
-
-	dragged_button_ref.z_index = 0
-
+	# 실패한 배치도 실제 목록은 그대로이므로 UI를 재생성하면 원래 자리로 복귀한다.
 	finish_inventory_drag_state()
-
-	# 선택 포커스/하이라이트까지 확실히 지우기 위해 항상 UI 갱신
 	update_inventory_ui()
-
-	# 장착 무기 아래 적용 효과 목록 갱신
 	update_equipped_weapon_ui()
-
-	# 최대 체력 변화 즉시 반영
 	update_player_status_ui()
 # 같은 그리드 내 두 아이템의 교환 후 영역이 서로 겹치는지 확인한다.
 func swap_destinations_overlap(source_slot, source_size, target_slot, target_size, cols):
@@ -8690,38 +8733,10 @@ func swap_destinations_overlap(source_slot, source_size, target_slot, target_siz
 		if target_slots.has(slot):
 			return true
 	return false
-# 일반 인벤토리 아이템 교환 가능 여부 (크기 제한 없음)
+# 일반 인벤토리 즉시 교환 가능 여부 (1x1 전용)
 func can_swap_inventory_items(source_item, target_slot):
-	if typeof(source_item) != TYPE_DICTIONARY or target_slot < 0:
-		return false
-
-	var target_index = find_inventory_item_index_at_slot(target_slot, source_item)
-	if target_index < 0 or target_index >= inventory.size():
-		return false
-
-	var target_item = inventory[target_index]
-	if typeof(target_item) != TYPE_DICTIONARY or is_same(target_item, source_item):
-		return false
-
-	# 기존 스택 병합 우선순위 유지.
-	if can_merge_inventory_stack_item(source_item, target_slot):
-		return false
-
-	var source_size = get_inventory_item_grid_size(source_item)
-	var target_size = get_inventory_item_grid_size(target_item)
-	var source_slot = int(source_item.get("slot", -1))
-	var target_item_slot = int(target_item.get("slot", -1))
-	if source_size.x <= 0 or source_size.y <= 0 or target_size.x <= 0 or target_size.y <= 0:
-		return false
-
-	# 두 기존 아이템을 모두 제외한 상태에서 각자의 새로운 위치를 검사한다.
-	if not can_place_item_at_except(target_item_slot, source_size.x, source_size.y, source_item, target_item):
-		return false
-	if not can_place_item_at_except(source_slot, target_size.x, target_size.y, source_item, target_item):
-		return false
-
-	# 위 검사만으로는 교환 후 두 아이템끼리 겹치는 경우를 잡을 수 없다.
-	return not swap_destinations_overlap(source_slot, source_size, target_item_slot, target_size, inventory_cols)
+	# 기존 1x1 즉시 교환만 유지. 다중 슬롯은 별도 연속 교환으로 처리한다.
+	return get_inventory_drop_plan(source_item, target_slot, inventory, true).get("kind", "") == "swap"
 # 일반 인벤토리 아이템 교환 실행
 func try_swap_inventory_items(source_item, target_slot):
 	if not can_swap_inventory_items(source_item, target_slot):
@@ -8736,6 +8751,267 @@ func try_swap_inventory_items(source_item, target_slot):
 	source_item["slot"] = target_item_slot
 	target_item["slot"] = source_slot
 	return true
+# 실제 배치 영역 전체를 검사한다. 마우스가 가리키는 칸은 좌측 상단 기준이다.
+# 일반 드래그와 연속 교환의 하이라이트/실행에서 같은 판정 결과를 사용한다.
+func get_inventory_drop_plan(source_item, target_slot, item_list, allow_immediate_swap = false):
+	var invalid = {"kind": "invalid"}
+	var item_size = get_inventory_item_grid_size(source_item)
+	if item_size.x <= 0 or item_size.y <= 0:
+		return invalid
+	if target_slot < 0 or target_slot >= inventory_cols * inventory_rows:
+		return invalid
+	if target_slot % inventory_cols + item_size.x > inventory_cols:
+		return invalid
+	if floori(target_slot / float(inventory_cols)) + item_size.y > inventory_rows:
+		return invalid
+
+	var target_slots = get_grid_slots_from_size(target_slot, item_size.x, item_size.y, inventory_cols)
+	var collision_index = -1
+	for i in range(item_list.size()):
+		var other = item_list[i]
+		if typeof(other) != TYPE_DICTIONARY or is_same(other, source_item):
+			continue
+		if int(other.get("slot", -1)) < 0 or int(other.get("count", 1)) <= 0:
+			continue
+		var occupied_slots = get_inventory_item_occupied_slots(other)
+		for slot in target_slots:
+			if occupied_slots.has(slot):
+				# 두 개 이상의 아이템에 걸치면 교환 불가.
+				if collision_index != -1:
+					return invalid
+				collision_index = i
+				break
+
+	if collision_index == -1:
+		return {"kind": "place"}
+
+	var target_item = item_list[collision_index]
+	var target_size = get_inventory_item_grid_size(target_item)
+	var item_data = get_item_data_by_id(source_item.get("id", ""))
+	var max_stack = max(int(item_data.get("max_stack", 1)), 1)
+	if (source_item.get("id", "") == target_item.get("id", "")
+		and bool(item_data.get("stackable", false)) and max_stack > 1
+		and int(target_item.get("count", 1)) < max_stack
+		and int(source_item.get("count", 1)) > 0):
+		return {"kind": "merge", "index": collision_index}
+
+	if allow_immediate_swap and item_size == Vector2i.ONE and target_size == Vector2i.ONE:
+		# 기존 소형 아이템 즉시 교환. 일반 드래그의 원래 슬롯은 아직 존재한다.
+		var source_slot = int(source_item.get("slot", -1))
+		if can_place_item_at_except(source_slot, 1, 1, source_item, target_item):
+			return {"kind": "swap", "index": collision_index}
+		return invalid
+
+	return {"kind": "displace", "index": collision_index}
+# 일반 가방 연속 교환 시작: 원본 Dictionary 참조는 그대로 보존한다.
+func begin_inventory_exchange(source_item, target_slot, target_index):
+	if held_inventory_index >= 0 or target_index < 0 or target_index >= inventory.size():
+		return false
+	var source_index = -1
+	for i in range(inventory.size()):
+		if is_same(inventory[i], source_item):
+			source_index = i
+			break
+	if source_index == -1 or source_index == target_index:
+		return false
+
+	inventory_exchange_refs = inventory.duplicate()
+	inventory_exchange_original = inventory.duplicate(true)
+	inventory_exchange_items = inventory.duplicate(true)
+	inventory_exchange_items[source_index]["slot"] = target_slot
+	inventory_exchange_items[target_index]["slot"] = -1
+	held_inventory_index = target_index
+	close_context_menu()
+	finish_inventory_drag_state()
+	update_inventory_ui()
+	rebuild_held_inventory_icon()
+	item_sound.play()
+	update_slot_highlight()
+	return true
+# 임시 배치 도중 외부에서 실제 가방을 변경했다면 덮어쓰지 않는다.
+func inventory_exchange_source_is_unchanged():
+	if inventory.size() != inventory_exchange_refs.size():
+		return false
+	for i in range(inventory.size()):
+		if not is_same(inventory[i], inventory_exchange_refs[i]) or inventory[i] != inventory_exchange_original[i]:
+			return false
+	return true
+# 들고 있는 아이콘은 inventory_slots 밖에 둔다. UI 재생성 시 제거되지 않도록 한다.
+func rebuild_held_inventory_icon():
+	clear_held_inventory_icon()
+	if held_inventory_index < 0:
+		return
+	var held_item = inventory_exchange_items[held_inventory_index]
+	var item_size = get_inventory_item_grid_size(held_item)
+	var icon = TextureButton.new()
+	icon.name = "HeldInventoryIcon"
+	icon.focus_mode = Control.FOCUS_NONE
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.ignore_texture_size = true
+	icon.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+	var image_path = get_item_image_path_from_inventory_item(held_item)
+	if image_path != "":
+		icon.texture_normal = load(image_path)
+	icon.size = Vector2(
+		inventory_slot_size * item_size.x + inventory_slot_gap * (item_size.x - 1),
+		inventory_slot_size * item_size.y + inventory_slot_gap * (item_size.y - 1)
+	)
+	icon.z_index = 110
+	inventory_ui.add_child(icon)
+	add_item_count_label(icon, held_item)
+	held_inventory_icon = icon
+	update_held_inventory_icon_position()
+	set_mouse_cursor(MOUSE_CURSOR_HOLD)
+func clear_held_inventory_icon():
+	if is_instance_valid(held_inventory_icon):
+		held_inventory_icon.hide()
+		held_inventory_icon.queue_free()
+	held_inventory_icon = null
+func update_held_inventory_icon_position():
+	if is_instance_valid(held_inventory_icon):
+		held_inventory_icon.global_position = get_global_mouse_position() - Vector2.ONE * inventory_slot_size / 2.0
+# GUI보다 먼저 좌클릭을 소비한다. 처음 교환을 만든 드롭은 이미 GUI에서 끝난 상태다.
+func handle_held_inventory_input(event):
+	get_viewport().set_input_as_handled()
+	if not event is InputEventMouseButton:
+		return
+	if event.button_index != MOUSE_BUTTON_LEFT or event.pressed:
+		return
+	if (not is_inventory_open or not inventory_ui.is_visible_in_tree()
+		or is_inventory_arrange_open or is_game_paused or battle_scene != null
+		or is_story_playing or bag_upgrade_fade != null):
+		cancel_inventory_exchange()
+		return
+	# 가방 버튼을 눌러 닫을 때에는 진행 중인 교환을 취소한다.
+	if bag_button.is_visible_in_tree() and Rect2(Vector2.ZERO, bag_button.size).has_point(bag_button.get_local_mouse_position()):
+		close_inventory()
+		return
+	place_held_inventory_item(get_slot_from_mouse_position())
+# 밀려난 아이템을 빈 공간/다른 아이템 위에 배치한다.
+func place_held_inventory_item(target_slot):
+	if held_inventory_index < 0:
+		return
+	if not inventory_exchange_source_is_unchanged():
+		cancel_inventory_exchange()
+		return
+	var held_item = inventory_exchange_items[held_inventory_index]
+	var plan = get_inventory_drop_plan(held_item, target_slot, inventory_exchange_items)
+	var kind = plan.get("kind", "invalid")
+	if kind == "invalid":
+		# 잘못된 위치에서는 들고 있는 상태를 유지한다.
+		return
+
+	if kind == "place":
+		held_item["slot"] = target_slot
+		commit_inventory_exchange()
+		return
+	elif kind == "merge":
+		var target_item = inventory_exchange_items[int(plan["index"])]
+		var item_data = get_item_data_by_id(held_item.get("id", ""))
+		var max_stack = max(int(item_data.get("max_stack", 1)), 1)
+		var move_count = min(int(held_item.get("count", 1)), max_stack - int(target_item.get("count", 1)))
+		target_item["count"] = int(target_item.get("count", 1)) + move_count
+		held_item["count"] = int(held_item.get("count", 1)) - move_count
+		if int(held_item["count"]) <= 0:
+			commit_inventory_exchange()
+			return
+	elif kind == "displace":
+		var target_index = int(plan["index"])
+		held_item["slot"] = target_slot
+		inventory_exchange_items[target_index]["slot"] = -1
+		held_inventory_index = target_index
+	else:
+		return
+
+	update_inventory_ui()
+	rebuild_held_inventory_icon()
+	item_sound.play()
+	update_slot_highlight()
+# 마지막 아이템까지 내려놓은 뒤에만 실제 가방에 반영한다.
+func commit_inventory_exchange():
+	if held_inventory_index < 0:
+		return
+	if not inventory_exchange_source_is_unchanged():
+		cancel_inventory_exchange()
+		return
+	# 정리 화면과 동일하게 최종 수량 보존도 검사한다.
+	if inventory_exchange_items.size() != inventory_exchange_original.size():
+		cancel_inventory_exchange()
+		return
+	var before_counts = {}
+	var after_counts = {}
+	for i in range(inventory_exchange_items.size()):
+		var original = inventory_exchange_original[i]
+		var preview = inventory_exchange_items[i]
+		if typeof(original) != TYPE_DICTIONARY or typeof(preview) != TYPE_DICTIONARY:
+			cancel_inventory_exchange()
+			return
+		var item_id = str(original.get("id", ""))
+		var count = int(preview.get("count", 1))
+		if str(preview.get("id", "")) != item_id or count < 0:
+			cancel_inventory_exchange()
+			return
+		before_counts[item_id] = int(before_counts.get(item_id, 0)) + int(original.get("count", 1))
+		after_counts[item_id] = int(after_counts.get(item_id, 0)) + count
+	if before_counts != after_counts:
+		push_warning("일반 가방 연속 교환 취소: 아이템 수량 검증 실패")
+		cancel_inventory_exchange()
+		return
+	# 모든 생존 아이템이 정상 배치되었는지 최종 검사한다.
+	var occupied = []
+	for preview in inventory_exchange_items:
+		if typeof(preview) != TYPE_DICTIONARY:
+			cancel_inventory_exchange()
+			return
+		if int(preview.get("count", 1)) <= 0:
+			continue
+		var item_size = get_inventory_item_grid_size(preview)
+		var slot = int(preview.get("slot", -1))
+		if (slot < 0 or item_size.x <= 0 or item_size.y <= 0
+			or slot % inventory_cols + item_size.x > inventory_cols
+			or floori(slot / float(inventory_cols)) + item_size.y > inventory_rows):
+			cancel_inventory_exchange()
+			return
+		for cell in get_grid_slots_from_size(slot, item_size.x, item_size.y, inventory_cols):
+			if occupied.has(cell):
+				cancel_inventory_exchange()
+				return
+			occupied.append(cell)
+
+	# Dictionary 자체를 교체하지 않아 장착 무기와 선택 아이템의 참조가 유지된다.
+	for i in range(inventory_exchange_items.size() - 1, -1, -1):
+		var preview = inventory_exchange_items[i]
+		var original = inventory[i]
+		if int(preview.get("count", 1)) <= 0:
+			if is_same(equipped_weapon, original):
+				equipped_weapon = null
+			if is_same(selected_inventory_item, original):
+				selected_inventory_item = null
+			inventory.remove_at(i)
+		else:
+			original["slot"] = preview["slot"]
+			if preview.has("count"):
+				original["count"] = preview["count"]
+
+	clear_inventory_exchange_state()
+	update_inventory_ui()
+	update_equipped_weapon_ui()
+	update_player_status_ui()
+	item_sound.play()
+# 취소 시 실제 가방은 처음부터 변경되지 않았으므로 별도의 복원/체력 계산이 필요 없다.
+func cancel_inventory_exchange():
+	if held_inventory_index < 0:
+		return
+	clear_inventory_exchange_state()
+	update_inventory_ui()
+func clear_inventory_exchange_state():
+	held_inventory_index = -1
+	inventory_exchange_items.clear()
+	inventory_exchange_original.clear()
+	inventory_exchange_refs.clear()
+	clear_held_inventory_icon()
+	finish_inventory_drag_state()
+	close_context_menu()
 # 기존 인벤토리에서 스택 합치기 가능 여부 확인 함수
 func can_merge_inventory_stack_item(source_item, target_slot):
 	if source_item == null:
@@ -9170,7 +9446,7 @@ func handle_arrange_page_keyboard_input():
 		return false
 
 	# 아이템을 클릭하거나 드래그하는 도중에는 페이지를 바꾸지 않는다.
-	if is_arrange_dragging_item:
+	if is_arrange_dragging_item or held_arrange_item != null:
 		return false
 
 	if arrange_pressed_item != null:
@@ -9263,7 +9539,7 @@ func _on_arrange_left_page_prev_button_pressed():
 		return
 
 	# 아이템을 들고 있는 도중 페이지 이동 방지
-	if is_arrange_dragging_item:
+	if is_arrange_dragging_item or held_arrange_item != null:
 		return
 
 	if arrange_left_page <= 0:
@@ -9288,7 +9564,7 @@ func _on_arrange_left_page_next_button_pressed():
 		return
 
 	# 아이템을 들고 있는 도중 페이지 이동 방지
-	if is_arrange_dragging_item:
+	if is_arrange_dragging_item or held_arrange_item != null:
 		return
 
 	if arrange_left_page >= arrange_left_page_count - 1:
@@ -9377,8 +9653,8 @@ func update_arrange_left_page_controls():
 	if not can_change_page:
 		return
 
-	arrange_left_page_prev_button.disabled = arrange_left_page <= 0
-	arrange_left_page_next_button.disabled = arrange_left_page >= arrange_left_page_count - 1
+	arrange_left_page_prev_button.disabled = held_arrange_item != null or arrange_left_page <= 0
+	arrange_left_page_next_button.disabled = held_arrange_item != null or arrange_left_page >= arrange_left_page_count - 1
 
 # ============================================================
 # 창고 기능
@@ -9888,6 +10164,9 @@ func append_shop_purchase_message(message, color):
 		arrange_selected_item_text.text += "\n" + message
 # 상점 상품 구매 실행
 func try_buy_shop_product(shop_item):
+	if held_arrange_item != null:
+		return
+
 	if bag_upgrade_fade != null:
 		return
 
@@ -10123,6 +10402,11 @@ func open_shop(shop_id):
 	)
 # 인벤토리 정리 화면 열기 함수
 func open_inventory_arrange(mode, left_items):
+	clear_weapon_click_state()
+	if held_arrange_item != null:
+		cancel_arrange_exchange()
+	if held_inventory_index >= 0:
+		cancel_inventory_exchange()
 	close_arrange_remote_storage_menu()
 	close_context_menu()
 	is_inventory_arrange_open = true
@@ -10180,6 +10464,11 @@ func has_undiscardable_arrange_loot():
 	return false
 # 전리품 정리 안내 문구 갱신 함수
 func update_arrange_discard_notice():
+	if held_arrange_item != null:
+		arrange_discard_notice_label.visible = true
+		arrange_discard_notice_label.text = "※ 아이템 배치 또는 ESC로 취소"
+		return
+
 	# 기존 세이브에서 용량을 초과한 창고 페이지는 회수만 가능하다.
 	if is_arrange_storage_page_read_only():
 		arrange_discard_notice_label.visible = true
@@ -10203,16 +10492,21 @@ func update_inventory_arrange_ui():
 	# 목록이 재생성되거나 페이지가 바뀌면 이전 수납 메뉴 참조를 폐기한다.
 	close_arrange_remote_storage_menu()
 	# 아이템 이동 후 페이지 수와 현재 페이지를 다시 계산
-	refresh_arrange_left_page_state()
+	if held_arrange_item == null:
+		refresh_arrange_left_page_state()
 	update_arrange_discard_notice()
 	
-	for child in arrange_left_items.get_children():
-		child.queue_free()
+	# 이전 아이콘이 같은 프레임에 입력을 받지 않도록 숨긴 뒤 제거한다.
+	for container in [arrange_left_items, arrange_right_items]:
+		for child in container.get_children():
+			if child is Control:
+				child.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				child.hide()
+			child.queue_free()
 
-	for child in arrange_right_items.get_children():
-		child.queue_free()
-
-	for item in arrange_left_inventory:
+	var display_left = arrange_exchange_left_items if held_arrange_item != null else arrange_left_inventory
+	var display_right = arrange_exchange_right_items if held_arrange_item != null else inventory
+	for item in display_left:
 		# 현재 선택된 왼쪽 페이지에 속한 아이템만 화면에 표시한다.
 		# page 값이 없는 전리품은 0페이지로 처리된다.
 		if get_arrange_item_page(item) != arrange_left_page:
@@ -10226,7 +10520,7 @@ func update_inventory_arrange_ui():
 			"left"
 		)
 
-	for item in inventory:
+	for item in display_right:
 		create_arrange_item_icon(
 			item,
 			arrange_right_items,
@@ -10286,11 +10580,13 @@ func create_arrange_item_icon(inventory_item, parent_node, grid_position, grid_c
 		item_height * arrange_slot_size + (item_height - 1) * arrange_slot_gap
 	)
 
-	icon.mouse_filter = Control.MOUSE_FILTER_STOP
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE if held_arrange_item != null else Control.MOUSE_FILTER_STOP
 	icon.z_index = 10
 
 	icon.gui_input.connect(
 		func(event):
+			if held_arrange_item != null:
+				return
 			if event is InputEventMouseButton:
 				if event.button_index == MOUSE_BUTTON_RIGHT:
 					if event.pressed:
@@ -10304,25 +10600,33 @@ func create_arrange_item_icon(inventory_item, parent_node, grid_position, grid_c
 						arrange_pressed_button = icon
 						arrange_pressed_source = source
 						arrange_pressed_mouse_position = get_global_mouse_position()
+						if source == "right":
+							begin_weapon_click(inventory_item, "arrange_right", event.double_click)
+						else:
+							clear_weapon_click_state()
 					else:
 						if is_arrange_dragging_item:
 							stop_arrange_drag_item()
-						else:
-							# 상점 왼쪽 상품은
-							# 첫 클릭: 설명 / 가격 / 재고 확인
-							# 같은 상품 두 번째 클릭: 구매
-							if (
-								inventory_arrange_mode == ARRANGE_MODE_SHOP
-								and source == "left"
-								and selected_arrange_item == inventory_item
-								and selected_arrange_source == "left"
-							):
-								try_buy_shop_product(inventory_item)
-							else:
-								if item_sound != null:
-									item_sound.play()
-
+						elif (is_same(arrange_pressed_item, inventory_item)
+							and arrange_pressed_button == icon and arrange_pressed_source == source):
+							if source == "right" and finish_weapon_click(inventory_item, "arrange_right"):
 								select_arrange_item(inventory_item, source)
+							else:
+								# 상점 왼쪽 상품은 기존 두 번째 클릭 구매 유지.
+								if (
+									inventory_arrange_mode == ARRANGE_MODE_SHOP
+									and source == "left"
+									and is_same(selected_arrange_item, inventory_item)
+									and selected_arrange_source == "left"
+								):
+									try_buy_shop_product(inventory_item)
+								else:
+									if item_sound != null:
+										item_sound.play()
+
+									select_arrange_item(inventory_item, source)
+						else:
+							clear_weapon_click_state()
 
 						arrange_pressed_item = null
 						arrange_pressed_button = null
@@ -10351,6 +10655,9 @@ func find_arrange_remote_storage_item_index(inventory_item, source):
 	return -1
 # 정리 화면에서 원격 수납 가능한 아이템인지 확인한다.
 func can_remote_store_arrange_item(inventory_item, source):
+	if held_arrange_item != null:
+		return false
+
 	if not is_inventory_arrange_open or not inventory_arrange_ui.is_visible_in_tree():
 		return false
 
@@ -10515,10 +10822,14 @@ func _on_arrange_remote_storage_pressed():
 	print("정리 화면 원격 수납: " + str(inventory_item.get("id", "")) + " x" + str(inventory_item.get("count", 1)))
 # 인벤토리 정리 화면 아이템 드래그 시작 함수
 func start_arrange_drag_item(inventory_item, item_button, source):
+	if held_arrange_item != null:
+		return
+
 	# 상점 왼쪽은 상품 목록이므로 드래그 이동 금지
 	if inventory_arrange_mode == ARRANGE_MODE_SHOP and source == "left":
 		return
 		
+	clear_weapon_click_state()
 	is_arrange_dragging_item = true
 
 	arrange_dragged_item = inventory_item
@@ -10549,7 +10860,21 @@ func stop_arrange_drag_item():
 		cancel_arrange_drag_item()
 		return
 		
-	var swapped = try_swap_arrange_items(
+	var plan = get_arrange_drop_plan(
+		arrange_dragged_item, arrange_dragged_source, target_source, target_slot,
+		get_arrange_item_list(target_source), true
+	)
+	var kind = plan.get("kind", "invalid")
+	if kind == "displace":
+		if begin_arrange_exchange(arrange_dragged_item, arrange_dragged_source, target_source, target_slot, int(plan["index"])):
+			return
+		cancel_arrange_drag_item()
+		return
+	if kind == "invalid":
+		cancel_arrange_drag_item()
+		return
+
+	var swapped = kind == "swap" and try_swap_arrange_items(
 		arrange_dragged_item,
 		arrange_dragged_source,
 		target_source,
@@ -10574,11 +10899,11 @@ func stop_arrange_drag_item():
 		clear_arrange_slot_highlights()
 		return
 
-	var merged = try_merge_arrange_stack_item(
+	var merged = kind == "merge" and try_merge_arrange_stack_item(
 		arrange_dragged_item,
 		arrange_dragged_source,
 		target_source,
-		target_slot
+		int(get_arrange_item_list(target_source)[int(plan.get("index", 0))].get("slot", target_slot))
 	)
 
 	if merged:
@@ -10591,6 +10916,8 @@ func stop_arrange_drag_item():
 		reset_arrange_drag_state()
 		clear_arrange_selected_focus()
 		update_inventory_arrange_ui()
+		update_equipped_weapon_ui()
+		update_player_status_ui()
 
 		if merged_source_item != null and int(merged_source_item.get("count", 0)) > 0:
 			select_arrange_item(merged_source_item, merged_source)
@@ -10603,7 +10930,7 @@ func stop_arrange_drag_item():
 		clear_arrange_slot_highlights()
 		return
 
-	var moved = move_arrange_item_to_grid(
+	var moved = kind == "place" and move_arrange_item_to_grid(
 		arrange_dragged_item,
 		arrange_dragged_source,
 		target_source,
@@ -10623,10 +10950,397 @@ func stop_arrange_drag_item():
 	reset_arrange_drag_state()
 	clear_arrange_selected_focus()
 	update_inventory_arrange_ui()
+	update_equipped_weapon_ui()
+	update_player_status_ui()
 
 	select_arrange_item(moved_item, moved_target_source)
 
 	clear_arrange_slot_highlights()
+# 정리 화면 배치 판정: 마우스가 가리키는 슬롯은 좌측 상단이다.
+# 첫 드래그는 기존 스택 병합 / 1x1 즉시 교환을 유지한다.
+func get_arrange_drop_plan(source_item, from_source, to_source, target_slot, target_list, allow_immediate_swap = false):
+	var invalid = {"kind": "invalid"}
+	if to_source not in ["left", "right"]:
+		return invalid
+	if inventory_arrange_mode == ARRANGE_MODE_SHOP and (to_source == "left" or from_source == "left"):
+		return invalid
+	if to_source == "left" and is_arrange_storage_page_read_only():
+		return invalid
+	var cols = get_arrange_grid_cols(to_source)
+	var rows = get_arrange_grid_rows(to_source)
+	var item_size = get_inventory_item_grid_size(source_item)
+	if item_size.x <= 0 or item_size.y <= 0 or cols <= 0 or rows <= 0:
+		return invalid
+	if target_slot < 0 or target_slot >= cols * rows:
+		return invalid
+	if target_slot % cols + item_size.x > cols or floori(target_slot / float(cols)) + item_size.y > rows:
+		return invalid
+
+	var target_slots = get_grid_slots_from_size(target_slot, item_size.x, item_size.y, cols)
+	var collision_index = -1
+	for i in range(target_list.size()):
+		var other = target_list[i]
+		if typeof(other) != TYPE_DICTIONARY or is_same(other, source_item):
+			continue
+		if int(other.get("slot", -1)) < 0 or int(other.get("count", 1)) <= 0:
+			continue
+		if to_source == "left" and get_arrange_item_page(other) != arrange_left_page:
+			continue
+		var occupied = get_arrange_occupied_slots(other, cols)
+		for slot in target_slots:
+			if occupied.has(slot):
+				if collision_index != -1:
+					return invalid
+				collision_index = i
+				break
+
+	if collision_index == -1:
+		return {"kind": "place"}
+	var target_item = target_list[collision_index]
+	var target_size = get_inventory_item_grid_size(target_item)
+	var item_data = get_item_data_by_id(source_item.get("id", ""))
+	var max_stack = max(int(item_data.get("max_stack", 1)), 1)
+	if (source_item.get("id", "") == target_item.get("id", "")
+		and bool(item_data.get("stackable", false)) and max_stack > 1
+		and int(target_item.get("count", 1)) < max_stack
+		and int(source_item.get("count", 1)) > 0):
+		return {"kind": "merge", "index": collision_index}
+
+	# 초과 페이지에서 가방으로 꺼내기는 허용하지만 기존대로 교환은 금지한다.
+	if from_source == "left" and is_arrange_storage_page_read_only():
+		return invalid
+	if allow_immediate_swap and item_size == Vector2i.ONE and target_size == Vector2i.ONE:
+		if can_swap_arrange_items(source_item, from_source, to_source, target_slot):
+			return {"kind": "swap", "index": collision_index}
+		return invalid
+	return {"kind": "displace", "index": collision_index}
+
+# 실제 목록 또는 임시 배치 목록을 UI/판정에서 공통으로 사용한다.
+func get_arrange_exchange_display_list(source):
+	if held_arrange_item != null:
+		return arrange_exchange_left_items if source == "left" else arrange_exchange_right_items
+	return get_arrange_item_list(source)
+
+# 정리 화면/페이지/대상 창고가 바뀌면 진행 중인 임시 교환을 폐기한다.
+func is_arrange_exchange_context_valid():
+	return (is_inventory_arrange_open and inventory_arrange_ui.is_visible_in_tree()
+		and not is_game_paused and battle_scene == null and bag_upgrade_fade == null
+		and not is_story_playing and not is_dialogue_showing and not is_choosing
+		and not is_document_popup_open and not is_input_prompt_open
+		and inventory_arrange_mode == arrange_exchange_mode
+		and current_storage_id == arrange_exchange_storage_id
+		and current_shop_id == arrange_exchange_shop_id
+		and current_storage_max_pages == arrange_exchange_max_pages
+		and arrange_left_page == arrange_exchange_page)
+
+# 원본과 복사본을 참조 기준으로 연결한다. 동일 ID/수량 아이템도 구분한다.
+func make_arrange_exchange_preview(item_list, source):
+	var result = []
+	for item in item_list:
+		var preview = item.duplicate(true)
+		arrange_exchange_records.append({"ref": item, "original": item.duplicate(true), "preview": preview, "source": source})
+		result.append(preview)
+	return result
+
+func arrange_exchange_source_is_unchanged():
+	if not is_arrange_exchange_context_valid():
+		return false
+	if arrange_left_inventory.size() != arrange_exchange_left_refs.size() or inventory.size() != arrange_exchange_right_refs.size():
+		return false
+	for i in range(arrange_left_inventory.size()):
+		if not is_same(arrange_left_inventory[i], arrange_exchange_left_refs[i]):
+			return false
+	for i in range(inventory.size()):
+		if not is_same(inventory[i], arrange_exchange_right_refs[i]):
+			return false
+	for record in arrange_exchange_records:
+		if record["ref"] != record["original"]:
+			return false
+	return true
+
+func set_arrange_exchange_preview_position(item, source, slot):
+	item["slot"] = slot
+	if source == "left":
+		item["page"] = arrange_exchange_page
+	elif item.has("page"):
+		item.erase("page")
+
+# 첫 교체를 임시 좌우 목록에만 적용한다.
+func begin_arrange_exchange(source_item, from_source, to_source, target_slot, target_index):
+	if held_arrange_item != null:
+		return false
+	var source_index = find_arrange_remote_storage_item_index(source_item, from_source)
+	if source_index < 0:
+		return false
+	var target_list = get_arrange_item_list(to_source)
+	var plan = get_arrange_drop_plan(source_item, from_source, to_source, target_slot, target_list, true)
+	if plan.get("kind", "") != "displace" or int(plan.get("index", -1)) != target_index:
+		return false
+	# 잘못된 데이터는 교환 시작 전에 거부한다.
+	for item in arrange_left_inventory + inventory:
+		if typeof(item) != TYPE_DICTIONARY:
+			return false
+	arrange_exchange_mode = inventory_arrange_mode
+	arrange_exchange_storage_id = current_storage_id
+	arrange_exchange_shop_id = current_shop_id
+	arrange_exchange_page = arrange_left_page
+	arrange_exchange_max_pages = current_storage_max_pages
+	arrange_exchange_left_refs = arrange_left_inventory.duplicate()
+	arrange_exchange_right_refs = inventory.duplicate()
+	arrange_exchange_records.clear()
+	arrange_exchange_left_items = make_arrange_exchange_preview(arrange_left_inventory, "left")
+	arrange_exchange_right_items = make_arrange_exchange_preview(inventory, "right")
+	var from_list = arrange_exchange_left_items if from_source == "left" else arrange_exchange_right_items
+	var to_list = arrange_exchange_left_items if to_source == "left" else arrange_exchange_right_items
+	var preview = from_list[source_index]
+	held_arrange_item = to_list[target_index]
+	# 같은 목록이면 먼저 큰 index를 제거해 index 변동을 방지한다.
+	if from_source == to_source:
+		from_list.remove_at(max(source_index, target_index))
+		from_list.remove_at(min(source_index, target_index))
+	else:
+		from_list.remove_at(source_index)
+		to_list.remove_at(target_index)
+	set_arrange_exchange_preview_position(preview, to_source, target_slot)
+	to_list.append(preview)
+	held_arrange_item["slot"] = -1
+	close_arrange_remote_storage_menu()
+	reset_arrange_drag_state()
+	selected_arrange_item = null
+	selected_arrange_source = ""
+	clear_arrange_selected_item_info()
+	refresh_arrange_exchange_preview()
+	return true
+
+func refresh_arrange_exchange_preview():
+	update_inventory_arrange_ui()
+	rebuild_held_arrange_icon()
+	update_arrange_drag_slot_highlight()
+	if item_sound != null:
+		item_sound.play()
+
+# 독립 아이콘으로 관리해 좌우 목록 재생성 시 제거되지 않게 한다.
+func rebuild_held_arrange_icon():
+	clear_held_arrange_icon()
+	if held_arrange_item == null:
+		return
+	var item_size = get_inventory_item_grid_size(held_arrange_item)
+	var icon = TextureButton.new()
+	icon.name = "HeldArrangeIcon"
+	icon.focus_mode = Control.FOCUS_NONE
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.ignore_texture_size = true
+	icon.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+	var image_path = get_item_image_path_from_inventory_item(held_arrange_item)
+	if image_path != "":
+		icon.texture_normal = load(image_path)
+	icon.size = Vector2(
+		arrange_slot_size * item_size.x + arrange_slot_gap * (item_size.x - 1),
+		arrange_slot_size * item_size.y + arrange_slot_gap * (item_size.y - 1)
+	)
+	icon.z_index = 110
+	inventory_arrange_ui.add_child(icon)
+	add_item_count_label(icon, held_arrange_item)
+	held_arrange_icon = icon
+	update_held_arrange_icon_position()
+	set_mouse_cursor(MOUSE_CURSOR_HOLD)
+
+func clear_held_arrange_icon():
+	if is_instance_valid(held_arrange_icon):
+		held_arrange_icon.hide()
+		held_arrange_icon.queue_free()
+	held_arrange_icon = null
+
+func update_held_arrange_icon_position():
+	if is_instance_valid(held_arrange_icon):
+		held_arrange_icon.global_position = get_global_mouse_position() - Vector2.ONE * arrange_slot_size / 2.0
+
+# GUI보다 먼저 좌클릭을 소비한다. 페이지 변경/구매/원격 수납 입력은 막는다.
+func handle_held_arrange_input(event):
+	get_viewport().set_input_as_handled()
+	if not event is InputEventMouseButton:
+		return
+	if event.button_index != MOUSE_BUTTON_LEFT or event.pressed:
+		return
+	if not arrange_exchange_source_is_unchanged():
+		cancel_arrange_exchange()
+		return
+	var mouse_pos = get_global_mouse_position()
+	var target_source = get_arrange_drop_target_source(mouse_pos)
+	if target_source == "":
+		return
+	place_held_arrange_item(target_source, get_arrange_slot_from_global_position(mouse_pos, target_source))
+
+# 연속 교환 중에는 1x1도 즉시 교환하지 않고 다음 아이템을 집는다.
+func place_held_arrange_item(target_source, target_slot):
+	if held_arrange_item == null:
+		return
+	if not arrange_exchange_source_is_unchanged():
+		cancel_arrange_exchange()
+		return
+	var target_list = get_arrange_exchange_display_list(target_source)
+	var plan = get_arrange_drop_plan(held_arrange_item, "", target_source, target_slot, target_list)
+	var kind = plan.get("kind", "invalid")
+	if kind == "place":
+		set_arrange_exchange_preview_position(held_arrange_item, target_source, target_slot)
+		target_list.append(held_arrange_item)
+		commit_arrange_exchange()
+		return
+	elif kind == "merge":
+		var target = target_list[int(plan["index"])]
+		var item_data = get_item_data_by_id(held_arrange_item.get("id", ""))
+		var max_stack = max(int(item_data.get("max_stack", 1)), 1)
+		var move_count = min(int(held_arrange_item.get("count", 1)), max_stack - int(target.get("count", 1)))
+		target["count"] = int(target.get("count", 1)) + move_count
+		held_arrange_item["count"] = int(held_arrange_item.get("count", 1)) - move_count
+		if int(held_arrange_item["count"]) <= 0:
+			commit_arrange_exchange()
+			return
+	elif kind == "displace":
+		var index = int(plan["index"])
+		var displaced = target_list[index]
+		set_arrange_exchange_preview_position(held_arrange_item, target_source, target_slot)
+		target_list[index] = held_arrange_item
+		held_arrange_item = displaced
+		held_arrange_item["slot"] = -1
+	else:
+		return
+	refresh_arrange_exchange_preview()
+
+# 최종 검증: 모든 원본에 대응하는 임시 아이템이 정확히 한 곳에 있거나 병합 완료되었다.
+# 다른 페이지/기존 전리품 초기 배치는 수정하지 않는다. 새 위치는 매 배치마다 검사한다.
+func validate_arrange_exchange_contents():
+	var before_counts = {}
+	var after_counts = {}
+	var all_preview = arrange_exchange_left_items + arrange_exchange_right_items
+	for record in arrange_exchange_records:
+		var original = record["original"]
+		var preview = record["preview"]
+		var id = str(original.get("id", ""))
+		before_counts[id] = int(before_counts.get(id, 0)) + int(original.get("count", 1))
+		var copies = 0
+		for item in all_preview:
+			if is_same(item, preview):
+				copies += 1
+		var count = int(preview.get("count", 1))
+		if count < 0 or (count == 0 and copies != 0) or (count > 0 and copies != 1):
+			return false
+		if copies == 1:
+			after_counts[id] = int(after_counts.get(id, 0)) + count
+			var source = "right"
+			for left_item in arrange_exchange_left_items:
+				if is_same(left_item, preview):
+					source = "left"
+					break
+			# 기존의 다른 창고 페이지 및 초기 전리품 배치 오류까지 강제로 고치지 않는다.
+			# 가방 전체와 이번에 위치가 변경된 왼쪽 아이템만 최종 공간 검사.
+			var position_changed = (source != record["source"]
+				or preview.get("slot", -1) != original.get("slot", -1)
+				or get_arrange_item_page(preview) != get_arrange_item_page(original))
+			if source == "right" or position_changed:
+				if source == "left" and get_arrange_item_page(preview) != arrange_exchange_page:
+					return false
+				var dest_list = arrange_exchange_left_items if source == "left" else arrange_exchange_right_items
+				var plan = get_arrange_drop_plan(preview, "", source, int(preview.get("slot", -1)), dest_list)
+				if plan.get("kind", "invalid") != "place":
+					return false
+	for item in all_preview:
+		var found = false
+		for record in arrange_exchange_records:
+			if is_same(record["preview"], item):
+				found = true
+				break
+		if not found:
+			return false
+	if before_counts != after_counts:
+		return false
+	# 상점 상품과 회수 전용 페이지는 연속 교환에서 수정하지 않는다.
+	if inventory_arrange_mode == ARRANGE_MODE_SHOP or is_arrange_storage_page_read_only():
+		if arrange_exchange_left_items != arrange_left_inventory:
+			return false
+	return true
+
+# 임시 목록의 순서/위치를 원본 Dictionary 참조로 변환한다.
+func get_arrange_exchange_original_list(previews):
+	var result = []
+	for preview in previews:
+		for record in arrange_exchange_records:
+			if is_same(preview, record["preview"]):
+				result.append(record["ref"])
+				break
+	return result
+
+func commit_arrange_exchange():
+	if held_arrange_item == null:
+		return
+	if not arrange_exchange_source_is_unchanged() or not validate_arrange_exchange_contents():
+		push_warning("정리 화면 연속 교환 취소: 원본 또는 최종 배치 검증 실패")
+		cancel_arrange_exchange()
+		return
+	var new_left = get_arrange_exchange_original_list(arrange_exchange_left_items)
+	var new_right = get_arrange_exchange_original_list(arrange_exchange_right_items)
+	# 장착/선택 참조를 보존하며 슬롯, 페이지, 수량만 확정한다.
+	for record in arrange_exchange_records:
+		var original = record["ref"]
+		var preview = record["preview"]
+		if int(preview.get("count", 1)) <= 0:
+			continue
+		if preview.has("slot"):
+			original["slot"] = preview["slot"]
+		if preview.has("count"):
+			original["count"] = preview["count"]
+		if preview.has("page"):
+			original["page"] = preview["page"]
+		elif original.has("page"):
+			original.erase("page")
+	arrange_left_inventory.clear()
+	arrange_left_inventory.append_array(new_left)
+	inventory.clear()
+	inventory.append_array(new_right)
+	# 가방 밖으로 나간 장착 무기만 해제한다. 중간 교환 중에는 능력치 갱신 금지.
+	var equipped_still_in_bag = false
+	var selected_still_in_bag = false
+	for item in inventory:
+		if is_same(item, equipped_weapon):
+			equipped_still_in_bag = true
+		if is_same(item, selected_inventory_item):
+			selected_still_in_bag = true
+	if not equipped_still_in_bag:
+		equipped_weapon = null
+	if not selected_still_in_bag:
+		selected_inventory_item = null
+	clear_arrange_exchange_state()
+	update_inventory_arrange_ui()
+	update_inventory_ui()
+	update_equipped_weapon_ui()
+	update_player_status_ui()
+	if item_sound != null:
+		item_sound.play()
+
+func cancel_arrange_exchange():
+	if held_arrange_item == null:
+		return
+	clear_arrange_exchange_state()
+	if is_inventory_arrange_open:
+		update_inventory_arrange_ui()
+
+func clear_arrange_exchange_state():
+	held_arrange_item = null
+	arrange_exchange_left_items.clear()
+	arrange_exchange_right_items.clear()
+	arrange_exchange_records.clear()
+	arrange_exchange_left_refs.clear()
+	arrange_exchange_right_refs.clear()
+	arrange_exchange_mode = ""
+	arrange_exchange_storage_id = ""
+	arrange_exchange_shop_id = ""
+	arrange_exchange_page = -1
+	arrange_exchange_max_pages = -1
+	clear_held_arrange_icon()
+	reset_arrange_drag_state()
+	clear_arrange_slot_highlights()
+	close_arrange_remote_storage_menu()
+
 # 인벤토리 정리 화면 드롭 위치가 왼쪽/오른쪽 중 어디인지 반환
 func get_arrange_drop_target_source(global_pos):
 	var left_rect = Rect2(
@@ -10650,7 +11364,7 @@ func get_arrange_drop_target_source(global_pos):
 	# 상점에서는 가방 ↔ 상품 목록 이동 금지
 	# 오른쪽 가방 내부 정리만 허용한다.
 	if inventory_arrange_mode == ARRANGE_MODE_SHOP:
-		if target_source != "" and target_source != arrange_dragged_source:
+		if target_source == "left" or (held_arrange_item == null and arrange_dragged_source != "right"):
 			return ""
 
 	return target_source
@@ -10771,8 +11485,10 @@ func get_arrange_grid_rows(source):
 func remove_arrange_item_from_source(item, source):
 	var target_list = get_arrange_item_list(source)
 
-	if target_list.has(item):
-		target_list.erase(item)
+	for i in range(target_list.size()):
+		if is_same(target_list[i], item):
+			target_list.remove_at(i)
+			return
 # 인벤토리 정리 화면 아이템이 차지하는 슬롯 목록 반환 함수
 func get_arrange_occupied_slots(item, cols):
 	if item == null:
@@ -10872,6 +11588,7 @@ func cancel_arrange_drag_item():
 	clear_arrange_slot_highlights()
 # 인벤토리 정리 화면 드래그 상태 초기화 함수
 func reset_arrange_drag_state():
+	clear_weapon_click_state()
 	is_arrange_dragging_item = false
 	arrange_dragged_item = null
 	arrange_dragged_button = null
@@ -10886,6 +11603,9 @@ func reset_arrange_drag_state():
 	set_mouse_cursor(MOUSE_CURSOR_BASIC)
 # 인벤토리 정리 화면 닫기 함수 (추후에 창고 만들때 여기서 분리 처리!)
 func close_inventory_arrange():
+	clear_weapon_click_state()
+	if held_arrange_item != null:
+		cancel_arrange_exchange()
 	close_arrange_remote_storage_menu()
 	# 중요 아이템이 왼쪽에 남아 있으면 자동 폐기 및 종료를 막는다.
 	# 창고 / 상점은 기존 종료 방식 그대로 유지한다.
@@ -10903,6 +11623,8 @@ func close_inventory_arrange():
 
 	if is_arrange_dragging_item:
 		cancel_arrange_drag_item()
+	else:
+		reset_arrange_drag_state()
 		
 	var closing_mode = inventory_arrange_mode
 	var closing_storage_id = current_storage_id
@@ -11191,7 +11913,7 @@ func can_swap_arrange_items(source_item, from_source, to_source, target_slot):
 	var target_size = get_inventory_item_grid_size(target_item)
 	var source_slot = int(source_item.get("slot", -1))
 	var target_item_slot = int(target_item.get("slot", -1))
-	if source_size.x <= 0 or source_size.y <= 0 or target_size.x <= 0 or target_size.y <= 0:
+	if source_size != Vector2i.ONE or target_size != Vector2i.ONE:
 		return false
 
 	var from_list = get_arrange_item_list(from_source)
@@ -11406,88 +12128,36 @@ func get_arrange_slot_position(source, slot):
 func update_arrange_drag_slot_highlight():
 	clear_arrange_slot_highlights()
 
-	if not is_arrange_dragging_item:
-		return
-
-	if arrange_dragged_item == null:
+	var source_item = held_arrange_item if held_arrange_item != null else arrange_dragged_item
+	if source_item == null or (held_arrange_item == null and not is_arrange_dragging_item):
 		return
 
 	var mouse_pos = get_global_mouse_position()
 	var target_source = get_arrange_drop_target_source(mouse_pos)
-
 	if target_source == "":
 		return
-
 	var target_slot = get_arrange_slot_from_global_position(mouse_pos, target_source)
-
-	if target_slot == -1:
+	if target_slot < 0:
 		return
-
-	var item_size = get_inventory_item_grid_size(arrange_dragged_item)
-
+	var item_size = get_inventory_item_grid_size(source_item)
 	if item_size.x <= 0 or item_size.y <= 0:
-		arrange_slot_highlight_container.visible = false
 		return
 
 	arrange_slot_highlight_container.visible = true
-	var item_width = item_size.x
-	var item_height = item_size.y
-
-	var target_list = get_arrange_item_list(target_source)
+	var target_list = get_arrange_exchange_display_list(target_source)
+	var plan = get_arrange_drop_plan(source_item, arrange_dragged_source, target_source, target_slot, target_list, held_arrange_item == null)
+	var is_valid = plan.get("kind", "invalid") != "invalid"
 	var target_cols = get_arrange_grid_cols(target_source)
 	var target_rows = get_arrange_grid_rows(target_source)
-
-	var can_merge = can_merge_arrange_stack_item(
-		arrange_dragged_item,
-		target_source,
-		target_slot
-	)
-
-	var can_swap = can_swap_arrange_items(
-		arrange_dragged_item,
-		arrange_dragged_source,
-		target_source,
-		target_slot
-	)
-
-	var can_place = can_place_item_at_arrange_grid(
-		target_list,
-		target_slot,
-		item_width,
-		item_height,
-		target_cols,
-		target_rows,
-		arrange_dragged_item,
-		target_source
-	)
-
-	var is_valid = can_merge or can_swap or can_place
-
-	# 실제 교환/병합될 위치의 좌측 상단을 표시한다.
-	var highlight_slot = target_slot
-	if can_swap or can_merge:
-		var target_index = get_arrange_item_index_at_slot(target_source, target_slot, arrange_dragged_item)
-		if target_index >= 0:
-			highlight_slot = int(target_list[target_index].get("slot", target_slot))
-
-	var start_col = highlight_slot % target_cols
-	var start_row = floori(highlight_slot / float(target_cols))
-
-	for y in range(item_height):
-		for x in range(item_width):
+	var start_col = target_slot % target_cols
+	var start_row = floori(target_slot / float(target_cols))
+	for y in range(item_size.y):
+		for x in range(item_size.x):
 			var col = start_col + x
 			var row = start_row + y
-
-			if col < 0 or col >= target_cols:
+			if col >= target_cols or row >= target_rows:
 				continue
-
-			if row < 0 or row >= target_rows:
-				continue
-
-			var slot = row * target_cols + col
-			var slot_position = get_arrange_slot_position(target_source, slot)
-
-			create_arrange_slot_highlight(slot_position, is_valid)
+			create_arrange_slot_highlight(get_arrange_slot_position(target_source, row * target_cols + col), is_valid)
 # 인벤토리 정리 화면 선택 포커스 제거 함수
 func clear_arrange_selected_focus():
 	for child in arrange_selected_focus_container.get_children():
@@ -11565,15 +12235,12 @@ func unequip_item_if_moved_out_from_inventory(item):
 	if item == null:
 		return
 
-	if equipped_weapon == item:
+	if is_same(equipped_weapon, item):
 		equipped_weapon = null
-		update_equipped_weapon_ui()
-		clamp_player_hp_to_current_max()
-		update_player_status_ui()
-
-		if selected_inventory_item == item:
+		# 능력치/UI는 이동·병합·교환이 완료된 뒤 호출자가 갱신한다.
+		# 중간 배치 상태로 체력이 먼저 감소하는 것을 방지한다.
+		if is_same(selected_inventory_item, item):
 			selected_inventory_item = null
-			clear_selected_item_info()
 
 		print("장착 중인 아이템이 가방 밖으로 이동되어 장착 해제됨")
 # 인벤토리 정리 화면 아이템이 실제로 어느 쪽 목록에 있는지 찾는 함수
@@ -12081,15 +12748,8 @@ func is_selected_item_current_equipped_weapon(inventory_item):
 	if typeof(equipped_weapon) != TYPE_DICTIONARY:
 		return false
 
-	if inventory_item == equipped_weapon:
-		return true
-
-	return (
-		str(inventory_item.get("id", ""))
-		== str(equipped_weapon.get("id", ""))
-		and int(inventory_item.get("slot", -1))
-		== int(equipped_weapon.get("slot", -1))
-	)
+	# 창고/전리품/상품과 가방의 슬롯 번호가 같아도 같은 장착 무기가 아니다.
+	return is_same(inventory_item, get_equipped_weapon_inventory_item())
 # 소수 표시 정리 함수
 func format_stat_float(value, digit_count = 2):
 	var format_text = "%." + str(digit_count) + "f"
@@ -12477,6 +13137,8 @@ func can_place_item_at(start_slot, item_width, item_height):
 func get_slot_from_mouse_position():
 	
 	var local_mouse = inventory_slots.get_local_mouse_position()
+	if local_mouse.x < 0 or local_mouse.y < 0:
+		return -1
 
 	var slot_x = int(local_mouse.x / (inventory_slot_size + inventory_slot_gap))
 	var slot_y = int(local_mouse.y / (inventory_slot_size + inventory_slot_gap))
@@ -12526,74 +13188,43 @@ func can_place_item_at_except(start_slot, item_width, item_height, ignored_item 
 	return true
 # 드래그 중 아이템을 놓을 위치 하이라이트 갱신 함수
 func update_slot_highlight():
-	if not is_dragging_item:
-		slot_highlight.visible = false
-		return
-
-	if dragged_item == null:
+	var active_item = dragged_item
+	var item_list = inventory
+	var allow_immediate_swap = true
+	if held_inventory_index >= 0:
+		active_item = inventory_exchange_items[held_inventory_index]
+		item_list = inventory_exchange_items
+		allow_immediate_swap = false
+	elif not is_dragging_item:
 		slot_highlight.visible = false
 		return
 
 	var target_slot = get_slot_from_mouse_position()
-
-	if target_slot == -1:
+	var item_size = get_inventory_item_grid_size(active_item)
+	if target_slot == -1 or item_size.x <= 0 or item_size.y <= 0:
 		slot_highlight.visible = false
 		return
 
-	var item_size = get_inventory_item_grid_size(dragged_item)
-
-	if item_size.x <= 0 or item_size.y <= 0:
-		slot_highlight.visible = false
-		return
-
-	var item_width = item_size.x
-	var item_height = item_size.y
-
-	var can_merge = can_merge_inventory_stack_item(
-		dragged_item,
-		target_slot
-	)
-
-	var can_swap = can_swap_inventory_items(
-		dragged_item,
-		target_slot
-	)
-
-	var can_place = can_merge or can_swap or can_place_item_at_except(
-		target_slot,
-		item_width,
-		item_height,
-		dragged_item
-	)
-
-	# 교환/병합은 대상 아이템의 좌측 상단 슬롯을 기준으로 실행된다.
-	var highlight_slot = target_slot
-	if can_swap or can_merge:
-		var target_index = find_inventory_item_index_at_slot(target_slot, dragged_item)
-		if target_index >= 0:
-			highlight_slot = int(inventory[target_index].get("slot", target_slot))
-
-	var col = highlight_slot % inventory_cols
-	var row = floori(highlight_slot / float(inventory_cols))
-
+	var plan = get_inventory_drop_plan(active_item, target_slot, item_list, allow_immediate_swap)
+	var col = target_slot % inventory_cols
+	var row = floori(target_slot / float(inventory_cols))
 	slot_highlight.position = inventory_slots.position + Vector2(
 		col * (inventory_slot_size + inventory_slot_gap),
 		row * (inventory_slot_size + inventory_slot_gap)
 	)
-
 	slot_highlight.size = Vector2(
-		(inventory_slot_size * item_width) + (inventory_slot_gap * (item_width - 1)),
-		(inventory_slot_size * item_height) + (inventory_slot_gap * (item_height - 1))
+		inventory_slot_size * item_size.x + inventory_slot_gap * (item_size.x - 1),
+		inventory_slot_size * item_size.y + inventory_slot_gap * (item_size.y - 1)
 	)
-
-	if can_place:
+	if plan.get("kind", "invalid") != "invalid":
 		slot_highlight.color = Color(0, 1, 0, 0.025)
 	else:
 		slot_highlight.color = Color(1, 0, 0, 0.025)
-
-	slot_highlight.visible = true	
+	slot_highlight.visible = true
 # 인벤토리 우클릭 메뉴 열기 함수
 func open_context_menu(inventory_item):
+	if held_inventory_index >= 0:
+		return
 
 	close_context_menu()
 
@@ -12713,6 +13344,8 @@ func consume_item_if_needed(inventory_item):
 	return true
 # 아이템 버리기 버튼 함수
 func _on_drop_button_pressed():
+	if held_inventory_index >= 0:
+		return
 	# UI 비활성화와 별개로 실제 버리기 직전에도 확인한다.
 	if not can_discard_item(context_menu_item):
 		return
@@ -12818,6 +13451,8 @@ func build_remote_storage_contents(storage_items, inventory_item):
 	return result
 # 일반 가방 우클릭 수납 버튼 함수 (기존 RotateButton 재사용)
 func _on_rotate_button_pressed():
+	if held_inventory_index >= 0:
+		return
 	if not has_flag(REMOTE_STORAGE_UNLOCK_FLAG):
 		return
 
@@ -12848,37 +13483,82 @@ func _on_rotate_button_pressed():
 	storage_inventories[REMOTE_STORAGE_ID] = new_storage_items
 	play_one_shot_sfx("res://sounds/crow.mp3")
 	print("원격 수납: " + str(inventory_item.get("id", "")) + " x" + str(inventory_item.get("count", 1)))
-# 아이템 장착 함수
+# 장착 더블클릭 상태 초기화 (드래그, 화면 전환, 다른 클릭 시 호출).
+func clear_weapon_click_state():
+	last_weapon_click_item = null
+	last_weapon_click_source = ""
+	weapon_double_click_pending = false
+
+# 실제 가방에 들어 있는 장착 가능 무기인지 참조 기준으로 검사한다.
+func can_equip_owned_weapon(inventory_item):
+	if typeof(inventory_item) != TYPE_DICTIONARY:
+		return false
+	if int(inventory_item.get("count", 1)) <= 0:
+		return false
+	if get_item_data_by_id(inventory_item.get("id", "")).get("type", "") != "weapon":
+		return false
+	for item in inventory:
+		if is_same(item, inventory_item):
+			return true
+	return false
+
+# Godot의 double_click 판정은 press에서 읽고, 실제 장착은 release에서 실행한다.
+# 아이콘이 재생성되어도 아이템 Dictionary 참조를 기준으로 첫 클릭을 확인한다.
+func begin_weapon_click(inventory_item, source, is_double_click):
+	var same_click = (is_double_click and last_weapon_click_source == source
+		and is_same(last_weapon_click_item, inventory_item))
+	clear_weapon_click_state()
+	weapon_double_click_pending = same_click and can_equip_owned_weapon(inventory_item)
+
+func finish_weapon_click(inventory_item, source):
+	var should_equip = weapon_double_click_pending
+	clear_weapon_click_state()
+	if not can_equip_owned_weapon(inventory_item):
+		return false
+	if should_equip:
+		return equip_item(inventory_item)
+	last_weapon_click_item = inventory_item
+	last_weapon_click_source = source
+	return false
+
+# 우클릭 장착과 더블클릭이 동일한 장착/해제 함수를 사용한다.
 func equip_item(inventory_item):
-	if inventory_item == null:
-		return
+	if held_inventory_index >= 0 or held_arrange_item != null:
+		return false
+	if is_dragging_item or is_arrange_dragging_item:
+		return false
+	if is_game_paused or battle_scene != null or is_story_playing or bag_upgrade_fade != null:
+		return false
+	if is_dialogue_showing or is_choosing or is_document_popup_open or is_input_prompt_open:
+		return false
+	if is_inventory_arrange_open:
+		if not inventory_arrange_ui.is_visible_in_tree():
+			return false
+	elif not is_inventory_open or not inventory_ui.is_visible_in_tree():
+		return false
+	if not can_equip_owned_weapon(inventory_item):
+		return false
 
 	var item_id = inventory_item.get("id", "")
-	var item_data = get_item_data_by_id(item_id)
-
-	if item_data.is_empty():
-		return
-
-	if item_data.get("type", "") != "weapon":
-		return
-
-	if equipped_weapon == inventory_item:
+	if is_same(equipped_weapon, inventory_item):
 		equipped_weapon = null
 		print(get_item_name(item_id) + " 해제")
 	else:
 		equipped_weapon = inventory_item
 		print(get_item_name(item_id) + " 장착")
 
+	if equip_sound != null:
+		equip_sound.play()
 	update_equipped_weapon_ui()
 	clamp_player_hp_to_current_max()
 	update_player_status_ui()
 	close_context_menu()
+	return true
 # 아이템 장착 버튼 함수
 func _on_equip_button_pressed():
-	if context_menu_item == null:
+	clear_weapon_click_state()
+	if not is_inventory_open or is_inventory_arrange_open:
 		return
-
-	equip_sound.play()
 	equip_item(context_menu_item)
 # 장착 무기 UI 갱신 함수
 func update_equipped_weapon_ui():
@@ -13008,6 +13688,8 @@ func use_item(inventory_item):
 	close_context_menu()	
 # 아이템 사용 버튼 함수
 func _on_use_button_pressed():
+	if held_inventory_index >= 0:
+		return
 	if context_menu_item == null:
 		return
 
@@ -13056,6 +13738,8 @@ func get_save_path(slot_index):
 	return "user://save_slot_" + str(slot_index) + ".json"
 # 게임 저장 함수
 func save_game(slot_index):
+	if held_inventory_index >= 0 or held_arrange_item != null:
+		return false
 	var save_data = get_save_data()
 	var json_text = JSON.stringify(save_data, "\t")
 	var path = get_save_path(slot_index)
@@ -13094,6 +13778,9 @@ func run_save_point():
 		save_ui_close_sound.play()	
 # 게임 불러오기 함수
 func load_game(slot_index):
+	if held_arrange_item != null:
+		cancel_arrange_exchange()
+		return false
 	var path = get_save_path(slot_index)
 
 	if not FileAccess.file_exists(path):
@@ -13117,6 +13804,8 @@ func load_game(slot_index):
 		return false
 
 	var save_data = json.data
+	if held_inventory_index >= 0:
+		cancel_inventory_exchange()
 
 	var system_data = save_data.get("system", {})
 	var statistics_data = save_data.get("statistics", {})

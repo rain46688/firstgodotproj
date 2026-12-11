@@ -1219,7 +1219,7 @@
 			635,
 			0
 		],
-		"can_escape": false,
+		"can_escape": true,
 		"encounter_text": "머리에 알수없는걸 뒤집어쓴 여학생이 비틀거리며 다가온다.",
 		"observe_text": "굳어 붙은 밀랍이 들러붙어 있는 것 같다. 머리 위의 작은 양초가 희미하게 흔들린다.",
 		"weakness_text": "머리의 양초가 약점인 것 같다.",
@@ -1233,18 +1233,18 @@
 			}
 		],
 		"hitbox_base_size": [
-			556,
-			1000
+			943,
+			1668
 		],
 		"hitboxes": [
 			{
 				"id": "head",
 				"name": "머리",
 				"rect": [
-					197,
-					5,
-					92,
-					178
+					297,
+					8,
+					217,
+					254
 				],
 				"damage_multiplier": 10.0
 			},
@@ -1252,10 +1252,10 @@
 				"id": "body",
 				"name": "몸통",
 				"rect": [
-					199,
-					320,
-					89,
-					284
+					301,
+					322,
+					209,
+					690
 				]
 			}
 		],
@@ -1268,12 +1268,12 @@
 				"image": "res://imgs/enemies/candle_student_woman_right.png",
 				"observe_text": "",
 				"size": [
-					317,
-					552
+					319,
+					889
 				],
 				"position": [
-					220,
-					330
+					520,
+					600
 				],
 				"destroyable": true,
 				"destroy_text": "망가진 의자를 들고 있는 오른쪽 팔이 떨어져 나갔다.",
@@ -1281,10 +1281,10 @@
 					"id": "right_arm",
 					"name": "망가진 의자를 들고 있는 오른쪽 팔",
 					"rect": [
-						288,
-						218,
-						86,
-						306
+						512,
+						391,
+						253,
+						1017
 					]
 				},
 				"patterns": [
@@ -1327,12 +1327,12 @@
 				"image": "res://imgs/enemies/candle_student_woman_left.png",
 				"observe_text": "이 부위를 먼저 노리는게 좋을거같다.",
 				"size": [
-					193,
-					306
+					189,
+					378
 				],
 				"position": [
-					50,
-					332
+					140,
+					660
 				],
 				"destroyable": true,
 				"destroy_text": "날카로운 커터 칼을 들고 있는 왼쪽 팔이 떨어져 나갔다.",
@@ -1340,10 +1340,10 @@
 					"id": "left_arm",
 					"name": "날카로운 커터 칼을 들고 있는 왼쪽 팔",
 					"rect": [
-						122,
-						367,
-						64,
-						226
+						158,
+						314,
+						112,
+						709
 					]
 				},
 				"patterns": [
