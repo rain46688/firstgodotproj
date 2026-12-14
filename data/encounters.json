@@ -310,15 +310,22 @@
 	],
 	"dark_forest_02": [
 		{
+			"enemy": "unicorn_woman_phase_01",
+			"weight": 400,
+			"required_flag": "",
+			"missing_flag": "",
+			"first_turn": ""
+		},
+		{
 			"enemy": "axe_mask_man",
-			"weight": 40,
+			"weight": 4,
 			"required_flag": "",
 			"missing_flag": "",
 			"first_turn": ""
 		},
 		{
 			"enemy": "scythe_mask_woman",
-			"weight": 30,
+			"weight": 3,
 			"required_flag": "",
 			"missing_flag": "",
 			"first_turn": ""

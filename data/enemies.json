@@ -10958,7 +10958,7 @@
 		"weakness_text": "머리가 큰 약점이지만 낫을 들어 방어 자세를 취하면 받은 피해를 되돌린다. 오른팔이 상대적으로 약하니 먼저 노리는 것이 좋겠다.",
 		"patterns": [
 			{
-				"id": "idle",
+				"id": "basic_attack_01",
 				"weight": 100,
 				"priority": 0,
 				"warning_text": "아무런 행동을 하지 않고 있다.",
@@ -11775,6 +11775,386 @@
 		],
 		"defeat_flags": [
 			"defeated_scythe_mask_woman"
+		]
+	},
+	"unicorn_woman_phase_01": {
+		"name": "뿔 달린 말머리 여성",
+		"max_hp": 800,
+		"battle_bgm": "res://sounds/bgm28.mp3",
+		"battle_bgm_volume_db": -5.0,
+		"battle_bgm_loop": true,
+		"battle_bgm_fade_in": true,
+		"battle_bgm_fade_time": 3.0,
+		"encounter_sound": "res://sounds/enemy_encounter2.mp3",
+		"encounter_sound_volume_db": -5.0,
+		"image": "res://imgs/enemies/unicorn_woman_phase_01.png",
+		"battle_background": "",
+		"battle_background_alpha": 0.2,
+		"next_phase_enemy_id": "unicorn_woman_phase_02",
+		"phase_transition_mode": "conditional",
+		"phase_transition_hp_mode": "keep_current",
+		"victory_reward_enemy_id": "unicorn_woman_phase_02",
+		"phase_transition_text": "몸을 묶고 있던 구속 벨트가 떨어져 나갔다.",
+		"enemy_size": [
+			550,
+			660
+		],
+		"enemy_position": [
+			650,
+			0
+		],
+		"can_escape": false,
+		"encounter_text": "뿔 달린 말머리 여성이 흐느끼며 다가온다.",
+		"observe_text": "묶고 있는 벨트는 건드리지 않는 게 좋을 것 같다.",
+		"weakness_text": "머리가 약점인 것 같다.",
+		"patterns": [
+			{
+				"id": "destroy_restraint_belt",
+				"weight": 100,
+				"priority": 100,
+				"max_uses": 1,
+				"turn_condition": {
+					"mode": "exact",
+					"turn": 10
+				},
+				"parts_condition": {
+					"alive": [
+						"restraint_belt"
+					]
+				},
+				"warning_text": "몸을 묶고 있던 구속 벨트가 헐거워진 것 같다.",
+				"start_effects": [
+					{
+						"type": "self_damage",
+						"target": "part",
+						"part_id": "restraint_belt",
+						"hp_percent": 100,
+						"show_damage_popup": true,
+						"hit_effect": true,
+						"shake": true,
+						"hit_sound": true,
+						"text": "몸을 묶고 있던 구속 벨트가 떨어져 나갔다."
+					}
+				],
+				"projectiles": []
+			},
+			{
+				"id": "destroy_restraint_belt_02",
+				"weight": 30,
+				"priority": 1,
+				"max_uses": 4,
+				"parts_condition": {
+					"alive": [
+						"restraint_belt"
+					]
+				},
+				"warning_text": "몸을 나무에 부딪혀서 몸을 비비고 있다.",
+				"start_effects": [
+					{
+						"type": "self_damage",
+						"target": "part",
+						"part_id": "restraint_belt",
+						"hp_percent": 25,
+						"show_damage_popup": true,
+						"hit_effect": true,
+						"shake": true,
+						"hit_sound": true,
+						"text": "몸을 묶고 있던 구속 벨트가 헐거워졌다."
+					}
+				],
+				"projectiles": []
+			},
+			{
+				"id": "basic_attack_01",
+				"weight": 10,
+				"priority": 1,
+				"warning_text": "아무런 행동을 하지 않고 있다.",
+				"fire_mode": "sequential",
+				"projectiles": []
+			}
+		],
+		"hitbox_base_size": [
+			1024,
+			1535
+		],
+		"hitboxes": [
+			{
+				"id": "head",
+				"name": "머리",
+				"rect": [
+					431,
+					177,
+					169,
+					241
+				],
+				"damage_multiplier": 10.0
+			}
+		],
+		"parts": [
+			{
+				"id": "restraint_belt",
+				"name": "구속 벨트",
+				"max_hp": 500,
+				"z_index": 0,
+				"image": "",
+				"observe_text": "몸을 구속하는 목적으로 만들어진 벨트다, 하지만 금방 풀어질 것 같다.",
+				"size": [
+					324,
+					830
+				],
+				"position": [
+					620,
+					0
+				],
+				"destroyable": true,
+				"destroy_text": "몸을 묶고 있던 구속 벨트가 떨어져 나갔다.",
+				"hitbox": {
+					"id": "restraint_belt",
+					"name": "구속 벨트",
+					"rect": [
+						419,
+						466,
+						167,
+						380
+					],
+					"damage_multiplier": 20.0
+				},
+				"patterns": [
+					{
+						"id": "basic_attack_02",
+						"weight": 40,
+						"priority": 1,
+						"warning_text": "구속된 팔을 흔들면서 왼쪽으로 달려든다.",
+						"fire_mode": "parallel",
+						"projectiles": []
+					},
+					{
+						"id": "basic_attack_02",
+						"weight": 30,
+						"priority": 1,
+						"warning_text": "구속된 팔을 흔들면서 오른쪽으로 달려든다.",
+						"fire_mode": "parallel",
+						"projectiles": []
+					}
+				]
+			}
+		],
+		"drops": [],
+		"defeat_flags": [
+			"defeated_unicorn_woman"
+		],
+		"on_parts_destroyed_effects": [
+			{
+				"id": "restraint_belt_destroyed",
+				"parts_condition": {
+					"all_destroyed": true
+				},
+				"max_uses": 1,
+				"effects": [
+					{
+						"type": "change_phase"
+					}
+				]
+			}
+		]
+	},
+	"unicorn_woman_phase_02": {
+		"name": "뿔 달린 말머리 여성",
+		"max_hp": 800,
+		"battle_bgm": "res://sounds/bgm23.mp3",
+		"battle_bgm_volume_db": 0.0,
+		"battle_bgm_loop": true,
+		"battle_bgm_fade_in": true,
+		"battle_bgm_fade_time": 3.0,
+		"encounter_sound": "res://sounds/enemy_encounter.mp3",
+		"encounter_sound_volume_db": -5.0,
+		"image": "res://imgs/enemies/unicorn_woman_phase_02.png",
+		"battle_background": "",
+		"battle_background_alpha": 0.2,
+		"enemy_size": [
+			550,
+			660
+		],
+		"enemy_position": [
+			650,
+			0
+		],
+		"can_escape": true,
+		"encounter_text": "잠시 동안 풀린 구속 벨트를 바라보다 다시 이쪽을 향해 고개를 돌린다.",
+		"observe_text": "뿔 달린 말머리 여성이 천천히 다가온다.",
+		"weakness_text": "",
+		"patterns": [
+			{
+				"id": "basic_attack_01",
+				"weight": 30,
+				"priority": 1,
+				"parts_condition": {
+					"alive": [
+						"head"
+					]
+				},
+				"warning_text": "여성이 중앙으로 빠르게 달려온다.",
+				"fire_mode": "parallel",
+				"projectiles": []
+			},
+			{
+				"id": "basic_attack_02",
+				"weight": 40,
+				"priority": 1,
+				"parts_condition": {
+					"alive": [
+						"head"
+					]
+				},
+				"warning_text": "여성이 소리를 지르며 오른쪽 부터 사방으로 날뛴다.",
+				"fire_mode": "parallel",
+				"projectiles": []
+			},
+			{
+				"id": "basic_attack_03",
+				"weight": 40,
+				"priority": 1,
+				"parts_condition": {
+					"alive": [
+						"head"
+					]
+				},
+				"warning_text": "여성이 소리를 지르며 왼쪽 부터 사방으로 날뛴다.",
+				"fire_mode": "parallel",
+				"projectiles": []
+			},
+			{
+				"id": "basic_attack_05",
+				"weight": 40,
+				"priority": 1,
+				"parts_condition": {
+					"destroyed": [
+						"head"
+					]
+				},
+				"warning_text": "머리를 잃은 여성이 고통스러워하며 사방으로 날뛴다.",
+				"fire_mode": "parallel",
+				"projectiles": []
+			},
+			{
+				"id": "basic_attack_06",
+				"weight": 40,
+				"priority": 1,
+				"parts_condition": {
+					"destroyed": [
+						"head"
+					]
+				},
+				"warning_text": "머리를 잃은 여성이 고통스러워하며 사방으로 날뛴다!",
+				"fire_mode": "parallel",
+				"projectiles": []
+			}
+		],
+		"hitbox_base_size": [
+			1023,
+			1537
+		],
+		"hitboxes": [
+			{
+				"id": "body",
+				"name": "몸통",
+				"rect": [
+					413,
+					467,
+					157,
+					588
+				]
+			},
+			{
+				"id": "left_arm",
+				"name": "왼쪽 팔",
+				"rect": [
+					353,
+					436,
+					50,
+					429
+				]
+			},
+			{
+				"id": "right_arm",
+				"name": "오른쪽 팔",
+				"rect": [
+					576,
+					454,
+					70,
+					578
+				]
+			}
+		],
+		"parts": [
+			{
+				"id": "head",
+				"name": "머리",
+				"max_hp": 250,
+				"z_index": 10,
+				"image": "res://imgs/enemies/unicorn_woman_phase_02_head.png",
+				"observe_text": "머리가 약점인 것 같다.",
+				"size": [
+					394,
+					557
+				],
+				"position": [
+					300,
+					0
+				],
+				"destroyable": true,
+				"destroy_text": "머리가 떨어져 나갔다.",
+				"hitbox": {
+					"id": "head",
+					"name": "머리",
+					"rect": [
+						431,
+						177,
+						169,
+						241
+					],
+					"damage_multiplier": 10.0
+				},
+				"patterns": [
+					{
+						"id": "basic_attack_04",
+						"weight": 20,
+						"priority": 1,
+						"warning_text": "여성이 머리의 뾰족한 뿔을 양쪽으로 찌른다.",
+						"fire_mode": "parallel",
+						"projectiles": []
+					}
+				]
+			}
+		],
+		"drops": [
+			{
+				"item": "unknown_coin",
+				"chance": 80,
+				"min": 20,
+				"max": 40
+			},
+			{
+				"item": "tuna_can_a",
+				"chance": 40,
+				"min": 1,
+				"max": 3
+			},
+			{
+				"item": "dumbbell_fetish",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "sandbag_fetish",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			}
+		],
+		"defeat_flags": [
+			"defeated_unicorn_woman"
 		]
 	},
 	"forest_evil": {
