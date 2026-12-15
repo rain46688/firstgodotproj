@@ -5454,7 +5454,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "클레어",
+				"name": "???",
 				"text": "... 누구시죠?"
 			},
 			{
@@ -5462,9 +5462,32 @@
 				"text": "그녀는 깜짝 놀란 듯이 눈이 동그랗게 뜨며 뒤로 물러섰다."
 			},
 			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "네? 클레어 씨 저예요 저."
+				"type": "conditional_events",
+				"branches": [
+					{
+						"required_flag": [
+							"story_first_enter_classroom_08_02_before_first_enter_classroom_09_done"
+						],
+						"required_flag_missing": [
+							"story_lose_tutorial_combined_candle_students_done",
+							"story_defeated_tutorial_combined_candle_students_done"
+						],
+						"events": [
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "네? 저..."
+							}
+						],
+						"default_events": [
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "네? 클레어 씨 저예요 저..."
+							}
+						]
+					}
+				]
 			},
 			{
 				"type": "story_dialogue",
@@ -5472,7 +5495,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "클레어",
+				"name": "???",
 				"text": "누구세요? 그리고... 저를 아시나요?"
 			},
 			{
@@ -5492,7 +5515,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "클레어",
+				"name": "당황한 여성",
 				"text": "잠깐만요, 당신...더 이상 가까이 오지 마세요."
 			},
 			{
@@ -5539,7 +5562,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "클레어",
+				"name": "당황한 여성",
 				"text": "아니, 기억이고 자시고, 처음 보는 사람이 갑자기 다가오면 당연히 수상하죠!"
 			},
 			{
@@ -5594,7 +5617,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "클레어",
+				"name": "당황한 여성",
 				"text": "아래층... 방송...?"
 			},
 			{
@@ -5735,7 +5758,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "클레어",
+				"name": "당황한 여성",
 				"text": "아이작 씨, 잠깐만요."
 			},
 			{

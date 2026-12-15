@@ -518,7 +518,7 @@
 		"height": 1,
 		"type": "consumable",
 		"stackable": true,
-		"max_stack": 3,
+		"max_stack": 10,
 		"clear_status_effects": [
 			"fear"
 		],
@@ -532,7 +532,7 @@
 		"height": 1,
 		"type": "consumable",
 		"stackable": true,
-		"max_stack": 3,
+		"max_stack": 10,
 		"clear_status_effects": [
 			"lethargy"
 		],
@@ -546,7 +546,7 @@
 		"height": 1,
 		"type": "consumable",
 		"stackable": true,
-		"max_stack": 3,
+		"max_stack": 10,
 		"clear_status_effects": [
 			"despair"
 		],
@@ -560,7 +560,7 @@
 		"height": 1,
 		"type": "consumable",
 		"stackable": true,
-		"max_stack": 5,
+		"max_stack": 10,
 		"clear_status_effects": [
 			"fear",
 			"lethargy",

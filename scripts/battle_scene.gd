@@ -6232,6 +6232,7 @@ func apply_normal_enemy_turn_pattern():
 # 적 패턴 경고 텍스트 표시 함수
 func show_enemy_pattern_warning_text(pattern):
 	set_battle_text_with_accept(get_enemy_pattern_warning_text(pattern))
+	play_enemy_pattern_effect_sound(pattern)
 # 페이즈 시작 강제 패턴 ID 가져오기 함수
 func get_phase_start_pattern_id():
 	if enemy_data.is_empty():
