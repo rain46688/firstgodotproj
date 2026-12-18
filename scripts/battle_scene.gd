@@ -1885,7 +1885,7 @@ func finish_battle(result_data):
 	emit_signal("battle_finished", result_data)
 # 적 처치 텍스트 생성 함수
 func make_enemy_defeated_text():
-	return enemy_data.get("name", "적") + "을 쓰러뜨렸다."
+	return enemy_data.get("name", "적") + " 을(를) 쓰러뜨렸다."
 # 전투 승리 텍스트 표시 함수
 func show_battle_win_text():
 	# 전투 종료시 정상 상태로 돌아옴.
@@ -2393,7 +2393,7 @@ func show_battle_item_used_text(item_id):
 func make_battle_item_used_text(item_id):
 	var item_name = get_item_name_by_id(item_id)
 
-	return item_name + " 을 사용했다."
+	return item_name + " 을(를) 사용했다."
 # 아이템 사용 함수
 func use_selected_battle_item():
 	if battle_consumables.size() == 0:

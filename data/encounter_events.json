@@ -86,6 +86,7 @@
 		}
 	},
 	"swimming_pool": {
+		"escape_choice_chance": 40,
 		"start_texts": [
 			"복도 끝에서 무언가 내 쪽으로 다가오고 있는 게 느껴진다.",
 			"저 멀리서 소리가 들려온다.",
@@ -174,6 +175,7 @@
 		}
 	},
 	"swimming_pool_02": {
+		"escape_choice_chance": 40,
 		"start_texts": [
 			"복도 끝에서 무언가 내 쪽으로 다가오고 있는 게 느껴진다.",
 			"저 멀리서 소리가 들려온다.",
@@ -262,6 +264,7 @@
 		}
 	},
 	"ghost_events": {
+		"escape_choice_chance": 40,
 		"start_texts": [
 			"구석에서 작은 유령이 울고 있다.",
 			"작은 유령이 혼자서 놀고 있다.",
@@ -312,6 +315,7 @@
 		}
 	},
 	"dark_forest": {
+		"escape_choice_chance": 30,
 		"start_texts": [
 			"어두운 숲속에서 무언가 내 쪽으로 다가오고 있는 게 느껴진다.",
 			"근처 수풀에서 소리가 들려온다.",

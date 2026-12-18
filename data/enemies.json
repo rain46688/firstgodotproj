@@ -1491,7 +1491,7 @@
 		"can_escape": true,
 		"encounter_text": "밀랍 덩어리가 이쪽으로 천천히 기어온다.",
 		"observe_text": "안에서 손의 형태가 튀어나와있다 하지만 사람의 손은 아닌 것 같다.",
-		"weakness_text": "몸체가 약점인 것 같다.",
+		"weakness_text": "몸통이 약점인 것 같다.",
 		"patterns": [
 			{
 				"id": "basic_attack_01",
@@ -1688,7 +1688,7 @@
 		"can_escape": true,
 		"encounter_text": "밀랍 덩어리가 이쪽으로 천천히 기어온다.",
 		"observe_text": "가운데 방패 부위는 외피가 두꺼운 것 같다.",
-		"weakness_text": "몸체가 약점인 것 같다.",
+		"weakness_text": "몸통이 약점인 것 같다.",
 		"patterns": [
 			{
 				"id": "basic_attack_01",
@@ -4021,14 +4021,14 @@
 			-55
 		],
 		"can_escape": false,
-		"encounter_text": "달이 당신의 부름에 응답하였다.",
-		"observe_text": "달은 하늘에 있고, 사람이 이길 수 없다.",
+		"encounter_text": "???가 이쪽으로 점점 다가온다.",
+		"observe_text": "???는 하늘에 있고, 사람이 이길 수 없다.",
 		"weakness_text": "",
 		"patterns": [
 			{
 				"id": "basic_attack_01",
 				"weight": 40,
-				"warning_text": "달빛이 중앙으로 쏟아진다.",
+				"warning_text": "빛이 중앙으로 쏟아진다.",
 				"fire_mode": "parallel",
 				"projectiles": [
 					{
@@ -4227,7 +4227,7 @@
 						"danger_type": "parry_only"
 					},
 					{
-						"projectile": "pierce_basic",
+						"projectile": "pierce_fast",
 						"start": [
 							1250,
 							0
@@ -4238,7 +4238,7 @@
 						"danger_type": "parry_only"
 					},
 					{
-						"projectile": "pierce_basic",
+						"projectile": "pierce_fast",
 						"start": [
 							1200,
 							0
@@ -4260,7 +4260,7 @@
 						"danger_type": "parry_only"
 					},
 					{
-						"projectile": "pierce_basic",
+						"projectile": "pierce_fast",
 						"start": [
 							950,
 							0
@@ -4271,7 +4271,7 @@
 						"danger_type": "parry_only"
 					},
 					{
-						"projectile": "pierce_basic",
+						"projectile": "pierce_fast",
 						"start": [
 							900,
 							0
@@ -4293,7 +4293,7 @@
 						"danger_type": "parry_only"
 					},
 					{
-						"projectile": "pierce_basic",
+						"projectile": "pierce_fast",
 						"start": [
 							650,
 							0
@@ -4304,7 +4304,7 @@
 						"danger_type": "parry_only"
 					},
 					{
-						"projectile": "pierce_basic",
+						"projectile": "pierce_fast",
 						"start": [
 							600,
 							0
@@ -4319,7 +4319,7 @@
 			{
 				"id": "basic_attack_03",
 				"weight": 40,
-				"warning_text": "달의 심판",
+				"warning_text": "심판",
 				"fire_mode": "parallel",
 				"projectiles": [
 					{
@@ -4563,7 +4563,7 @@
 				"id": "basic_attack_05",
 				"weight": 50,
 				"priority": 1,
-				"warning_text": "달은 당신을 내려보면서 웃고 있다.",
+				"warning_text": "???는 중앙을 내려보면서 웃고 있다.",
 				"fire_mode": "parallel",
 				"turn_condition": {
 					"mode": "interval",
@@ -4592,7 +4592,7 @@
 		"hitboxes": [
 			{
 				"id": "head",
-				"name": "달",
+				"name": "???",
 				"rect": [
 					112,
 					98,
@@ -10812,7 +10812,7 @@
 				"item": "unknown_coin",
 				"chance": 80,
 				"min": 15,
-				"max": 25
+				"max": 30
 			},
 			{
 				"item": "chocolate_bar_a",
@@ -11704,8 +11704,8 @@
 			650,
 			0
 		],
-		"can_escape": false,
-		"encounter_text": "뿔 달린 말머리 여성이 흐느끼며 다가온다.",
+		"can_escape": true,
+		"encounter_text": "뿔 달린 말머리 여성이 흐느끼며 천천히 다가온다.",
 		"observe_text": "묶여 있는 팔을 움직일 때마다 몸을 옥죄고 있는 벨트가 흔들린다. 저 벨트가 풀리면 더 위험해질 것 같다.",
 		"weakness_text": "머리가 약점인 것 같다.",
 		"patterns": [
@@ -12086,7 +12086,7 @@
 			650,
 			0
 		],
-		"can_escape": true,
+		"can_escape": false,
 		"encounter_text": "잠시 동안 풀린 구속 벨트를 바라보다 다시 이쪽을 향해 고개를 돌린다.",
 		"observe_text": "구속에서 벗어난 여성은 아까보다 훨씬 빠르게 움직인다. 아직은 고개를 돌리는 방향을 통해 움직임을 예측할 수 있을 것 같다.",
 		"weakness_text": "",
@@ -12227,8 +12227,6 @@
 				},
 				"warning_text": "여성이 소리를 지르며 오른쪽부터 사방으로 날뛴다.",
 				"fire_mode": "parallel",
-				"sound": "res://sounds/jump_scare.mp3",
-				"sound_volume_db": 10.0,
 				"projectiles": [
 					{
 						"projectile": "slash_fast",
@@ -12350,8 +12348,6 @@
 				},
 				"warning_text": "여성이 소리를 지르며 왼쪽부터 사방으로 날뛴다.",
 				"fire_mode": "parallel",
-				"sound": "res://sounds/jump_scare.mp3",
-				"sound_volume_db": 10.0,
 				"projectiles": [
 					{
 						"projectile": "slash_slow",
@@ -12618,7 +12614,7 @@
 					{
 						"type": "life_drain",
 						"target": "owner",
-						"damage_ratio": 1.0,
+						"damage_ratio": 1.5,
 						"sound": "res://sounds/healing.mp3",
 						"sound_volume_db": 1.0
 					}
@@ -12845,7 +12841,7 @@
 						190,
 						172
 					],
-					"damage_multiplier": 20.0
+					"damage_multiplier": 10.0
 				},
 				"patterns": [
 					{
@@ -12952,6 +12948,7252 @@
 		],
 		"defeat_flags": [
 			"defeated_unicorn_woman"
+		]
+	},
+	"parasite_head_man": {
+		"name": "기생하는 머리",
+		"show_in_credits": true,
+		"max_hp": 999,
+		"battle_bgm": "res://sounds/bgm24.mp3",
+		"battle_bgm_volume_db": 5.0,
+		"battle_bgm_loop": true,
+		"battle_bgm_fade_in": true,
+		"battle_bgm_fade_time": 3.0,
+		"encounter_sound": "res://sounds/enemy_encounter2.mp3",
+		"encounter_sound_volume_db": 0.0,
+		"image": "res://imgs/enemies/parasite_head_man.png",
+		"battle_background": "",
+		"battle_background_alpha": 0.2,
+		"enemy_size": [
+			550,
+			550
+		],
+		"enemy_position": [
+			700,
+			135
+		],
+		"can_escape": true,
+		"encounter_text": "기괴한 형체의 무언가가 다가왔다.",
+		"observe_text": "남성의 얼굴 뒤에 구멍이 여러 개 뚫려있어서 기괴하다.",
+		"weakness_text": "얼굴은 공격해도 소용없을 것 같다.",
+		"patterns": [
+			{
+				"id": "bug_born_09",
+				"weight": 50,
+				"priority": 4,
+				"warning_text": "무언가 여러 구멍 안에서 나오려고 한다.",
+				"turn_condition": {
+					"mode": "interval",
+					"every": 1,
+					"start_turn": 6
+				},
+				"start_effects": [
+					{
+						"type": "revive_part",
+						"part_id": "bug_01",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "revive_part",
+						"part_id": "bug_02",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "revive_part",
+						"part_id": "bug_03",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "revive_part",
+						"part_id": "bug_04",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "self_damage",
+						"target": "body",
+						"hp_percent": 50,
+						"show_damage_popup": true,
+						"hit_effect": true,
+						"shake": true,
+						"hit_sound": true,
+						"text": "비집고 나온 구멍 안에서 무언가 쏟아져 내렸다.",
+						"sound": "res://sounds/hit_normal.mp3"
+					}
+				],
+				"projectiles": []
+			},
+			{
+				"id": "bug_born_05",
+				"weight": 50,
+				"priority": 3,
+				"warning_text": "무언가 여러 구멍 안에서 나오려고 한다.",
+				"turn_condition": {
+					"mode": "interval",
+					"every": 1,
+					"start_turn": 6
+				},
+				"start_effects": [
+					{
+						"type": "revive_part",
+						"part_id": "bug_01",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "revive_part",
+						"part_id": "bug_02",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "self_damage",
+						"target": "body",
+						"hp_percent": 15,
+						"show_damage_popup": true,
+						"hit_effect": true,
+						"shake": true,
+						"hit_sound": true,
+						"text": "비집고 나온 구멍 안에서 무언가 쏟아져 내렸다.",
+						"sound": "res://sounds/hit_normal.mp3"
+					}
+				],
+				"projectiles": []
+			},
+			{
+				"id": "bug_born_06",
+				"weight": 50,
+				"priority": 3,
+				"warning_text": "무언가 여러 구멍 안에서 나오려고 한다.",
+				"turn_condition": {
+					"mode": "interval",
+					"every": 1,
+					"start_turn": 6
+				},
+				"start_effects": [
+					{
+						"type": "revive_part",
+						"part_id": "bug_03",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "revive_part",
+						"part_id": "bug_04",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "self_damage",
+						"target": "body",
+						"hp_percent": 15,
+						"show_damage_popup": true,
+						"hit_effect": true,
+						"shake": true,
+						"hit_sound": true,
+						"text": "비집고 나온 구멍 안에서 무언가 쏟아져 내렸다.",
+						"sound": "res://sounds/hit_normal.mp3"
+					}
+				],
+				"projectiles": []
+			},
+			{
+				"id": "bug_born_07",
+				"weight": 50,
+				"priority": 3,
+				"warning_text": "무언가 여러 구멍 안에서 나오려고 한다.",
+				"turn_condition": {
+					"mode": "interval",
+					"every": 1,
+					"start_turn": 6
+				},
+				"start_effects": [
+					{
+						"type": "revive_part",
+						"part_id": "bug_01",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "revive_part",
+						"part_id": "bug_04",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "self_damage",
+						"target": "body",
+						"hp_percent": 15,
+						"show_damage_popup": true,
+						"hit_effect": true,
+						"shake": true,
+						"hit_sound": true,
+						"text": "비집고 나온 구멍 안에서 무언가 쏟아져 내렸다.",
+						"sound": "res://sounds/hit_normal.mp3"
+					}
+				],
+				"projectiles": []
+			},
+			{
+				"id": "bug_born_08",
+				"weight": 50,
+				"priority": 3,
+				"warning_text": "무언가 여러 구멍 안에서 나오려고 한다.",
+				"turn_condition": {
+					"mode": "interval",
+					"every": 1,
+					"start_turn": 6
+				},
+				"start_effects": [
+					{
+						"type": "revive_part",
+						"part_id": "bug_02",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "revive_part",
+						"part_id": "bug_03",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "self_damage",
+						"target": "body",
+						"hp_percent": 15,
+						"show_damage_popup": true,
+						"hit_effect": true,
+						"shake": true,
+						"hit_sound": true,
+						"text": "비집고 나온 구멍 안에서 무언가 쏟아져 내렸다.",
+						"sound": "res://sounds/hit_normal.mp3"
+					}
+				],
+				"projectiles": []
+			},
+			{
+				"id": "basic_attack_01",
+				"weight": 10,
+				"priority": 1,
+				"max_uses": 3,
+				"warning_text": "아무런 행동을 하지 않고 있다.",
+				"fire_mode": "sequential",
+				"projectiles": []
+			},
+			{
+				"id": "bug_born_01",
+				"weight": 50,
+				"priority": 1,
+				"warning_text": "무언가 구멍 안에서 나오려고 한다.",
+				"turn_condition": {
+					"mode": "interval",
+					"every": 1,
+					"start_turn": 2
+				},
+				"start_effects": [
+					{
+						"type": "revive_part",
+						"part_id": "bug_01",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "self_damage",
+						"target": "body",
+						"hp_percent": 10,
+						"show_damage_popup": true,
+						"hit_effect": true,
+						"shake": true,
+						"hit_sound": true,
+						"text": "비집고 나온 구멍 안에서 무언가 쏟아져 내렸다.",
+						"sound": "res://sounds/hit_normal.mp3"
+					}
+				],
+				"projectiles": []
+			},
+			{
+				"id": "bug_born_02",
+				"weight": 50,
+				"priority": 1,
+				"warning_text": "무언가 구멍 안에서 나오려고 한다.",
+				"turn_condition": {
+					"mode": "interval",
+					"every": 1,
+					"start_turn": 3
+				},
+				"start_effects": [
+					{
+						"type": "revive_part",
+						"part_id": "bug_02",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "self_damage",
+						"target": "body",
+						"hp_percent": 10,
+						"show_damage_popup": true,
+						"hit_effect": true,
+						"shake": true,
+						"hit_sound": true,
+						"text": "비집고 나온 구멍 안에서 무언가 쏟아져 내렸다.",
+						"sound": "res://sounds/hit_normal.mp3"
+					}
+				],
+				"projectiles": []
+			},
+			{
+				"id": "bug_born_03",
+				"weight": 50,
+				"priority": 2,
+				"warning_text": "무언가 구멍 안에서 나오려고 한다.",
+				"turn_condition": {
+					"mode": "interval",
+					"every": 1,
+					"start_turn": 4
+				},
+				"start_effects": [
+					{
+						"type": "revive_part",
+						"part_id": "bug_03",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "self_damage",
+						"target": "body",
+						"hp_percent": 10,
+						"show_damage_popup": true,
+						"hit_effect": true,
+						"shake": true,
+						"hit_sound": true,
+						"text": "비집고 나온 구멍 안에서 무언가 쏟아져 내렸다.",
+						"sound": "res://sounds/hit_normal.mp3"
+					}
+				],
+				"projectiles": []
+			},
+			{
+				"id": "bug_born_04",
+				"weight": 50,
+				"priority": 3,
+				"warning_text": "무언가 구멍 안에서 나오려고 한다.",
+				"turn_condition": {
+					"mode": "interval",
+					"every": 1,
+					"start_turn": 5
+				},
+				"start_effects": [
+					{
+						"type": "revive_part",
+						"part_id": "bug_04",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "self_damage",
+						"target": "body",
+						"hp_percent": 10,
+						"show_damage_popup": true,
+						"hit_effect": true,
+						"shake": true,
+						"hit_sound": true,
+						"text": "비집고 나온 구멍 안에서 무언가 쏟아져 내렸다.",
+						"sound": "res://sounds/hit_normal.mp3"
+					}
+				],
+				"projectiles": []
+			}
+		],
+		"hitbox_base_size": [
+			1254,
+			1254
+		],
+		"hitboxes": [
+			{
+				"id": "body",
+				"name": "얼굴",
+				"rect": [
+					187,
+					372,
+					835,
+					498
+				],
+				"damage_multiplier": 0.3
+			}
+		],
+		"parts": [
+			{
+				"id": "bug_01",
+				"name": "날개를 달고 있는 무언가 (첫째)",
+				"max_hp": 80,
+				"initially_active": false,
+				"z_index": 10,
+				"image": "res://imgs/enemies/parasite_head_bug.png",
+				"observe_text": "",
+				"size": [
+					308,
+					320
+				],
+				"position": [
+					-200,
+					200
+				],
+				"destroyable": true,
+				"destroy_text": "날개를 달고 있는 무언가 힘을 잃고 떨어졌다.",
+				"hitbox": {
+					"id": "bug_01",
+					"name": "날개를 달고 있는 무언가",
+					"rect": [
+						-150,
+						250,
+						250,
+						250
+					],
+					"damage_multiplier": 0.7
+				},
+				"patterns": [
+					{
+						"id": "bug_01_attack_01",
+						"weight": 50,
+						"priority": 1,
+						"warning_text": "첫번째 날개를 달고 있는 무언가가 왼쪽으로 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_01"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							}
+						]
+					},
+					{
+						"id": "bug_01_attack_02",
+						"weight": 50,
+						"priority": 2,
+						"warning_text": "첫번째 날개를 달고 있는 무언가를 중심으로 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_01",
+								"bug_02"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_01_attack_03",
+						"weight": 50,
+						"priority": 3,
+						"warning_text": "첫번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_01",
+								"bug_02",
+								"bug_03"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_01_attack_04",
+						"weight": 50,
+						"priority": 3,
+						"warning_text": "첫번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_01",
+								"bug_02",
+								"bug_04"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_01_attack_05",
+						"weight": 50,
+						"priority": 3,
+						"warning_text": "첫번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_01",
+								"bug_03",
+								"bug_04"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_01_attack_06",
+						"weight": 50,
+						"priority": 4,
+						"warning_text": "첫번째 날개를 달고 있는 무언가를 중심으로 더욱 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_01",
+								"bug_02",
+								"bug_03",
+								"bug_04"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					}
+				]
+			},
+			{
+				"id": "bug_02",
+				"name": "날개를 달고 있는 무언가 (둘째)",
+				"max_hp": 80,
+				"initially_active": false,
+				"z_index": 10,
+				"image": "res://imgs/enemies/parasite_head_bug.png",
+				"observe_text": "",
+				"size": [
+					308,
+					320
+				],
+				"position": [
+					250,
+					-250
+				],
+				"destroyable": true,
+				"destroy_text": "날개를 달고 있는 무언가 힘을 잃고 떨어졌다.",
+				"hitbox": {
+					"id": "bug_02",
+					"name": "날개를 달고 있는 무언가",
+					"rect": [
+						277,
+						-200,
+						250,
+						250
+					],
+					"damage_multiplier": 0.7
+				},
+				"patterns": [
+					{
+						"id": "bug_02_attack_01",
+						"weight": 50,
+						"priority": 1,
+						"warning_text": "두번째 날개를 달고 있는 무언가가 오른쪽으로 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_02"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_02_attack_02",
+						"weight": 50,
+						"priority": 2,
+						"warning_text": "두번째 날개를 달고 있는 무언가를 중심으로 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_01",
+								"bug_02"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_02_attack_03",
+						"weight": 50,
+						"priority": 3,
+						"warning_text": "두번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_02",
+								"bug_03",
+								"bug_04"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_02_attack_04",
+						"weight": 50,
+						"priority": 3,
+						"warning_text": "두번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_02",
+								"bug_03",
+								"bug_01"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_02_attack_05",
+						"weight": 50,
+						"priority": 3,
+						"warning_text": "두번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_02",
+								"bug_01",
+								"bug_04"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_02_attack_06",
+						"weight": 50,
+						"priority": 4,
+						"warning_text": "두번째 날개를 달고 있는 무언가를 중심으로 더욱 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_01",
+								"bug_02",
+								"bug_03",
+								"bug_04"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					}
+				]
+			},
+			{
+				"id": "bug_03",
+				"name": "날개를 달고 있는 무언가 (셋째)",
+				"max_hp": 80,
+				"initially_active": false,
+				"z_index": 10,
+				"image": "res://imgs/enemies/parasite_head_bug.png",
+				"observe_text": "",
+				"size": [
+					308,
+					320
+				],
+				"position": [
+					1200,
+					250
+				],
+				"destroyable": true,
+				"destroy_text": "날개를 달고 있는 무언가 힘을 잃고 떨어졌다.",
+				"hitbox": {
+					"id": "bug_03",
+					"name": "날개를 달고 있는 무언가",
+					"rect": [
+						1200,
+						300,
+						250,
+						250
+					],
+					"damage_multiplier": 0.7
+				},
+				"patterns": [
+					{
+						"id": "bug_03_attack_01",
+						"weight": 50,
+						"priority": 1,
+						"warning_text": "세번째 날개를 달고 있는 무언가가 왼쪽으로 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_03"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							}
+						]
+					},
+					{
+						"id": "bug_03_attack_02",
+						"weight": 50,
+						"priority": 2,
+						"warning_text": "세번째 날개를 달고 있는 무언가를 중심으로 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_03",
+								"bug_04"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_03_attack_03",
+						"weight": 50,
+						"priority": 3,
+						"warning_text": "세번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_03",
+								"bug_04",
+								"bug_01"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_03_attack_04",
+						"weight": 50,
+						"priority": 3,
+						"warning_text": "세번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_03",
+								"bug_04",
+								"bug_02"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_03_attack_05",
+						"weight": 50,
+						"priority": 3,
+						"warning_text": "세번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_03",
+								"bug_01",
+								"bug_02"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_03_attack_04",
+						"weight": 50,
+						"priority": 4,
+						"warning_text": "세번째 날개를 달고 있는 무언가를 중심으로 더욱 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_01",
+								"bug_02",
+								"bug_03",
+								"bug_04"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					}
+				]
+			},
+			{
+				"id": "bug_04",
+				"name": "날개를 달고 있는 무언가 (넷째)",
+				"max_hp": 80,
+				"initially_active": false,
+				"z_index": 10,
+				"image": "res://imgs/enemies/parasite_head_bug.png",
+				"observe_text": "",
+				"size": [
+					308,
+					320
+				],
+				"position": [
+					1000,
+					-250
+				],
+				"destroyable": true,
+				"destroy_text": "날개를 달고 있는 무언가 힘을 잃고 떨어졌다.",
+				"hitbox": {
+					"id": "bug_04",
+					"name": "날개를 달고 있는 무언가",
+					"rect": [
+						1000,
+						-200,
+						250,
+						250
+					],
+					"damage_multiplier": 0.7
+				},
+				"patterns": [
+					{
+						"id": "bug_04_attack_01",
+						"weight": 50,
+						"priority": 1,
+						"warning_text": "네번째 날개를 달고 있는 무언가가 오른쪽으로 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_04"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_04_attack_02",
+						"weight": 50,
+						"priority": 2,
+						"warning_text": "네번째 날개를 달고 있는 무언가를 중심으로 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_03",
+								"bug_04"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_04_attack_03",
+						"weight": 50,
+						"priority": 3,
+						"warning_text": "네번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_04",
+								"bug_01",
+								"bug_02"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_04_attack_04",
+						"weight": 50,
+						"priority": 3,
+						"warning_text": "네번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_04",
+								"bug_01",
+								"bug_03"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_04_attack_05",
+						"weight": 50,
+						"priority": 3,
+						"warning_text": "네번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_04",
+								"bug_02",
+								"bug_03"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_04_attack_04",
+						"weight": 50,
+						"priority": 4,
+						"warning_text": "네번째 날개를 달고 있는 무언가를 중심으로 더욱 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_01",
+								"bug_02",
+								"bug_03",
+								"bug_04"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					}
+				]
+			}
+		],
+		"drops": [
+			{
+				"item": "unknown_coin",
+				"chance": 80,
+				"min": 20,
+				"max": 40
+			},
+			{
+				"item": "tuna_can_a",
+				"chance": 30,
+				"min": 1,
+				"max": 3
+			},
+			{
+				"item": "chocolate_bar_a",
+				"chance": 10,
+				"min": 1,
+				"max": 5
+			},
+			{
+				"item": "hand_bone_fetish",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			}
+		],
+		"defeat_flags": [
+			"defeated_parasite_head_man"
+		]
+	},
+	"parasite_head_woman": {
+		"name": "기생하는 머리",
+		"show_in_credits": true,
+		"max_hp": 999,
+		"battle_bgm": "res://sounds/bgm24.mp3",
+		"battle_bgm_volume_db": 5.0,
+		"battle_bgm_loop": true,
+		"battle_bgm_fade_in": true,
+		"battle_bgm_fade_time": 3.0,
+		"encounter_sound": "res://sounds/enemy_encounter2.mp3",
+		"encounter_sound_volume_db": 0.0,
+		"image": "res://imgs/enemies/parasite_head_woman.png",
+		"battle_background": "",
+		"battle_background_alpha": 0.2,
+		"enemy_size": [
+			550,
+			550
+		],
+		"enemy_position": [
+			700,
+			135
+		],
+		"can_escape": true,
+		"encounter_text": "기괴한 형체의 무언가가 다가왔다.",
+		"observe_text": "여성의 얼굴 뒤에 구멍이 여러 개 뚫려있어서 기괴하다.",
+		"weakness_text": "얼굴은 공격해도 소용없을 것 같다.",
+		"patterns": [
+			{
+				"id": "bug_born_09",
+				"weight": 50,
+				"priority": 4,
+				"warning_text": "무언가 여러 구멍 안에서 나오려고 한다.",
+				"turn_condition": {
+					"mode": "interval",
+					"every": 1,
+					"start_turn": 6
+				},
+				"start_effects": [
+					{
+						"type": "revive_part",
+						"part_id": "bug_01",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "revive_part",
+						"part_id": "bug_02",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "revive_part",
+						"part_id": "bug_03",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "revive_part",
+						"part_id": "bug_04",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "self_damage",
+						"target": "body",
+						"hp_percent": 50,
+						"show_damage_popup": true,
+						"hit_effect": true,
+						"shake": true,
+						"hit_sound": true,
+						"text": "비집고 나온 구멍 안에서 무언가 쏟아져 내렸다.",
+						"sound": "res://sounds/hit_normal.mp3"
+					}
+				],
+				"projectiles": []
+			},
+			{
+				"id": "bug_born_05",
+				"weight": 50,
+				"priority": 3,
+				"warning_text": "무언가 여러 구멍 안에서 나오려고 한다.",
+				"turn_condition": {
+					"mode": "interval",
+					"every": 1,
+					"start_turn": 6
+				},
+				"start_effects": [
+					{
+						"type": "revive_part",
+						"part_id": "bug_01",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "revive_part",
+						"part_id": "bug_02",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "self_damage",
+						"target": "body",
+						"hp_percent": 15,
+						"show_damage_popup": true,
+						"hit_effect": true,
+						"shake": true,
+						"hit_sound": true,
+						"text": "비집고 나온 구멍 안에서 무언가 쏟아져 내렸다.",
+						"sound": "res://sounds/hit_normal.mp3"
+					}
+				],
+				"projectiles": []
+			},
+			{
+				"id": "bug_born_06",
+				"weight": 50,
+				"priority": 3,
+				"warning_text": "무언가 여러 구멍 안에서 나오려고 한다.",
+				"turn_condition": {
+					"mode": "interval",
+					"every": 1,
+					"start_turn": 6
+				},
+				"start_effects": [
+					{
+						"type": "revive_part",
+						"part_id": "bug_03",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "revive_part",
+						"part_id": "bug_04",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "self_damage",
+						"target": "body",
+						"hp_percent": 15,
+						"show_damage_popup": true,
+						"hit_effect": true,
+						"shake": true,
+						"hit_sound": true,
+						"text": "비집고 나온 구멍 안에서 무언가 쏟아져 내렸다.",
+						"sound": "res://sounds/hit_normal.mp3"
+					}
+				],
+				"projectiles": []
+			},
+			{
+				"id": "bug_born_07",
+				"weight": 50,
+				"priority": 3,
+				"warning_text": "무언가 여러 구멍 안에서 나오려고 한다.",
+				"turn_condition": {
+					"mode": "interval",
+					"every": 1,
+					"start_turn": 6
+				},
+				"start_effects": [
+					{
+						"type": "revive_part",
+						"part_id": "bug_01",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "revive_part",
+						"part_id": "bug_04",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "self_damage",
+						"target": "body",
+						"hp_percent": 15,
+						"show_damage_popup": true,
+						"hit_effect": true,
+						"shake": true,
+						"hit_sound": true,
+						"text": "비집고 나온 구멍 안에서 무언가 쏟아져 내렸다.",
+						"sound": "res://sounds/hit_normal.mp3"
+					}
+				],
+				"projectiles": []
+			},
+			{
+				"id": "bug_born_08",
+				"weight": 50,
+				"priority": 3,
+				"warning_text": "무언가 여러 구멍 안에서 나오려고 한다.",
+				"turn_condition": {
+					"mode": "interval",
+					"every": 1,
+					"start_turn": 6
+				},
+				"start_effects": [
+					{
+						"type": "revive_part",
+						"part_id": "bug_02",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "revive_part",
+						"part_id": "bug_03",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "self_damage",
+						"target": "body",
+						"hp_percent": 15,
+						"show_damage_popup": true,
+						"hit_effect": true,
+						"shake": true,
+						"hit_sound": true,
+						"text": "비집고 나온 구멍 안에서 무언가 쏟아져 내렸다.",
+						"sound": "res://sounds/hit_normal.mp3"
+					}
+				],
+				"projectiles": []
+			},
+			{
+				"id": "basic_attack_01",
+				"weight": 10,
+				"priority": 1,
+				"max_uses": 3,
+				"warning_text": "아무런 행동을 하지 않고 있다.",
+				"fire_mode": "sequential",
+				"projectiles": []
+			},
+			{
+				"id": "bug_born_01",
+				"weight": 50,
+				"priority": 1,
+				"warning_text": "무언가 구멍 안에서 나오려고 한다.",
+				"turn_condition": {
+					"mode": "interval",
+					"every": 1,
+					"start_turn": 2
+				},
+				"start_effects": [
+					{
+						"type": "revive_part",
+						"part_id": "bug_01",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "self_damage",
+						"target": "body",
+						"hp_percent": 10,
+						"show_damage_popup": true,
+						"hit_effect": true,
+						"shake": true,
+						"hit_sound": true,
+						"text": "비집고 나온 구멍 안에서 무언가 쏟아져 내렸다.",
+						"sound": "res://sounds/hit_normal.mp3"
+					}
+				],
+				"projectiles": []
+			},
+			{
+				"id": "bug_born_02",
+				"weight": 50,
+				"priority": 1,
+				"warning_text": "무언가 구멍 안에서 나오려고 한다.",
+				"turn_condition": {
+					"mode": "interval",
+					"every": 1,
+					"start_turn": 3
+				},
+				"start_effects": [
+					{
+						"type": "revive_part",
+						"part_id": "bug_02",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "self_damage",
+						"target": "body",
+						"hp_percent": 10,
+						"show_damage_popup": true,
+						"hit_effect": true,
+						"shake": true,
+						"hit_sound": true,
+						"text": "비집고 나온 구멍 안에서 무언가 쏟아져 내렸다.",
+						"sound": "res://sounds/hit_normal.mp3"
+					}
+				],
+				"projectiles": []
+			},
+			{
+				"id": "bug_born_03",
+				"weight": 50,
+				"priority": 2,
+				"warning_text": "무언가 구멍 안에서 나오려고 한다.",
+				"turn_condition": {
+					"mode": "interval",
+					"every": 1,
+					"start_turn": 4
+				},
+				"start_effects": [
+					{
+						"type": "revive_part",
+						"part_id": "bug_03",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "self_damage",
+						"target": "body",
+						"hp_percent": 10,
+						"show_damage_popup": true,
+						"hit_effect": true,
+						"shake": true,
+						"hit_sound": true,
+						"text": "비집고 나온 구멍 안에서 무언가 쏟아져 내렸다.",
+						"sound": "res://sounds/hit_normal.mp3"
+					}
+				],
+				"projectiles": []
+			},
+			{
+				"id": "bug_born_04",
+				"weight": 50,
+				"priority": 3,
+				"warning_text": "무언가 구멍 안에서 나오려고 한다.",
+				"turn_condition": {
+					"mode": "interval",
+					"every": 1,
+					"start_turn": 5
+				},
+				"start_effects": [
+					{
+						"type": "revive_part",
+						"part_id": "bug_04",
+						"hp_percent": 100,
+						"text": "날개를 달고 있는 무언가가 태어났다.",
+						"sound": "res://sounds/bug_born.mp3",
+						"sound_volume_db": 10.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "self_damage",
+						"target": "body",
+						"hp_percent": 10,
+						"show_damage_popup": true,
+						"hit_effect": true,
+						"shake": true,
+						"hit_sound": true,
+						"text": "비집고 나온 구멍 안에서 무언가 쏟아져 내렸다.",
+						"sound": "res://sounds/hit_normal.mp3"
+					}
+				],
+				"projectiles": []
+			}
+		],
+		"hitbox_base_size": [
+			1254,
+			1254
+		],
+		"hitboxes": [
+			{
+				"id": "body",
+				"name": "얼굴",
+				"rect": [
+					218,
+					372,
+					846,
+					487
+				],
+				"damage_multiplier": 0.5
+			}
+		],
+		"parts": [
+			{
+				"id": "bug_01",
+				"name": "날개를 달고 있는 무언가 (첫째)",
+				"max_hp": 80,
+				"initially_active": false,
+				"z_index": 10,
+				"image": "res://imgs/enemies/parasite_head_bug.png",
+				"observe_text": "투명한 몸 안에서 무언가 끓고 있다.",
+				"size": [
+					308,
+					320
+				],
+				"position": [
+					-200,
+					200
+				],
+				"destroyable": true,
+				"destroy_text": "날개를 달고 있는 무언가 힘을 잃고 떨어졌다.",
+				"hitbox": {
+					"id": "bug_01",
+					"name": "날개를 달고 있는 무언가",
+					"rect": [
+						-150,
+						250,
+						250,
+						250
+					],
+					"damage_multiplier": 0.7
+				},
+				"patterns": [
+					{
+						"id": "bug_01_attack_01",
+						"weight": 50,
+						"priority": 1,
+						"warning_text": "첫번째 날개를 달고 있는 무언가가 왼쪽으로 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_01"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							}
+						]
+					},
+					{
+						"id": "bug_01_attack_02",
+						"weight": 50,
+						"priority": 2,
+						"warning_text": "첫번째 날개를 달고 있는 무언가를 중심으로 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_01",
+								"bug_02"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_01_attack_03",
+						"weight": 50,
+						"priority": 3,
+						"warning_text": "첫번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_01",
+								"bug_02",
+								"bug_03"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_01_attack_04",
+						"weight": 50,
+						"priority": 3,
+						"warning_text": "첫번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_01",
+								"bug_02",
+								"bug_04"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_01_attack_05",
+						"weight": 50,
+						"priority": 3,
+						"warning_text": "첫번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_01",
+								"bug_03",
+								"bug_04"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_01_attack_06",
+						"weight": 50,
+						"priority": 4,
+						"warning_text": "첫번째 날개를 달고 있는 무언가를 중심으로 더욱 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_01",
+								"bug_02",
+								"bug_03",
+								"bug_04"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					}
+				],
+				"on_destroy_effects": [
+					{
+						"type": "damage_player",
+						"amount": 10,
+						"text": "날개를 달고 있는 무언가가 폭발했다! {damage} 피해를 입었다.",
+						"text_duration": 1.5,
+						"sound": "res://sounds/acid_effect_02.mp3"
+					}
+				]
+			},
+			{
+				"id": "bug_02",
+				"name": "날개를 달고 있는 무언가 (둘째)",
+				"max_hp": 80,
+				"initially_active": false,
+				"z_index": 10,
+				"image": "res://imgs/enemies/parasite_head_bug.png",
+				"observe_text": "투명한 몸 안에서 무언가 끓고 있다.",
+				"size": [
+					308,
+					320
+				],
+				"position": [
+					250,
+					-250
+				],
+				"destroyable": true,
+				"destroy_text": "날개를 달고 있는 무언가 힘을 잃고 떨어졌다.",
+				"hitbox": {
+					"id": "bug_02",
+					"name": "날개를 달고 있는 무언가",
+					"rect": [
+						277,
+						-200,
+						250,
+						250
+					],
+					"damage_multiplier": 0.7
+				},
+				"patterns": [
+					{
+						"id": "bug_02_attack_01",
+						"weight": 50,
+						"priority": 1,
+						"warning_text": "두번째 날개를 달고 있는 무언가가 오른쪽으로 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_02"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_02_attack_02",
+						"weight": 50,
+						"priority": 2,
+						"warning_text": "두번째 날개를 달고 있는 무언가를 중심으로 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_01",
+								"bug_02"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_02_attack_03",
+						"weight": 50,
+						"priority": 3,
+						"warning_text": "두번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_02",
+								"bug_03",
+								"bug_04"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_02_attack_04",
+						"weight": 50,
+						"priority": 3,
+						"warning_text": "두번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_02",
+								"bug_03",
+								"bug_01"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_02_attack_05",
+						"weight": 50,
+						"priority": 3,
+						"warning_text": "두번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_02",
+								"bug_01",
+								"bug_04"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_02_attack_06",
+						"weight": 50,
+						"priority": 4,
+						"warning_text": "두번째 날개를 달고 있는 무언가를 중심으로 더욱 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_01",
+								"bug_02",
+								"bug_03",
+								"bug_04"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					}
+				],
+				"on_destroy_effects": [
+					{
+						"type": "damage_player",
+						"amount": 10,
+						"text": "날개를 달고 있는 무언가가 폭발했다! {damage} 피해를 입었다.",
+						"text_duration": 1.5,
+						"sound": "res://sounds/acid_effect_02.mp3"
+					}
+				]
+			},
+			{
+				"id": "bug_03",
+				"name": "날개를 달고 있는 무언가 (셋째)",
+				"max_hp": 80,
+				"initially_active": false,
+				"z_index": 10,
+				"image": "res://imgs/enemies/parasite_head_bug.png",
+				"observe_text": "투명한 몸 안에서 무언가 끓고 있다.",
+				"size": [
+					308,
+					320
+				],
+				"position": [
+					1200,
+					250
+				],
+				"destroyable": true,
+				"destroy_text": "날개를 달고 있는 무언가 힘을 잃고 떨어졌다.",
+				"hitbox": {
+					"id": "bug_03",
+					"name": "날개를 달고 있는 무언가",
+					"rect": [
+						1200,
+						300,
+						250,
+						250
+					],
+					"damage_multiplier": 0.7
+				},
+				"patterns": [
+					{
+						"id": "bug_03_attack_01",
+						"weight": 50,
+						"priority": 1,
+						"warning_text": "세번째 날개를 달고 있는 무언가가 왼쪽으로 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_03"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							}
+						]
+					},
+					{
+						"id": "bug_03_attack_02",
+						"weight": 50,
+						"priority": 2,
+						"warning_text": "세번째 날개를 달고 있는 무언가를 중심으로 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_03",
+								"bug_04"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_03_attack_03",
+						"weight": 50,
+						"priority": 3,
+						"warning_text": "세번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_03",
+								"bug_04",
+								"bug_01"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_03_attack_04",
+						"weight": 50,
+						"priority": 3,
+						"warning_text": "세번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_03",
+								"bug_04",
+								"bug_02"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_03_attack_05",
+						"weight": 50,
+						"priority": 3,
+						"warning_text": "세번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_03",
+								"bug_01",
+								"bug_02"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_03_attack_04",
+						"weight": 50,
+						"priority": 4,
+						"warning_text": "세번째 날개를 달고 있는 무언가를 중심으로 더욱 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_01",
+								"bug_02",
+								"bug_03",
+								"bug_04"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					}
+				],
+				"on_destroy_effects": [
+					{
+						"type": "damage_player",
+						"amount": 10,
+						"text": "날개를 달고 있는 무언가가 폭발했다! {damage} 피해를 입었다.",
+						"text_duration": 1.5,
+						"sound": "res://sounds/acid_effect_02.mp3"
+					}
+				]
+			},
+			{
+				"id": "bug_04",
+				"name": "날개를 달고 있는 무언가 (넷째)",
+				"max_hp": 80,
+				"initially_active": false,
+				"z_index": 10,
+				"image": "res://imgs/enemies/parasite_head_bug.png",
+				"observe_text": "투명한 몸 안에서 무언가 끓고 있다.",
+				"size": [
+					308,
+					320
+				],
+				"position": [
+					1000,
+					-250
+				],
+				"destroyable": true,
+				"destroy_text": "날개를 달고 있는 무언가 힘을 잃고 떨어졌다.",
+				"hitbox": {
+					"id": "bug_04",
+					"name": "날개를 달고 있는 무언가",
+					"rect": [
+						1000,
+						-200,
+						250,
+						250
+					],
+					"damage_multiplier": 0.7
+				},
+				"patterns": [
+					{
+						"id": "bug_04_attack_01",
+						"weight": 50,
+						"priority": 1,
+						"warning_text": "네번째 날개를 달고 있는 무언가가 오른쪽으로 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_04"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_04_attack_02",
+						"weight": 50,
+						"priority": 2,
+						"warning_text": "네번째 날개를 달고 있는 무언가를 중심으로 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_03",
+								"bug_04"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_04_attack_03",
+						"weight": 50,
+						"priority": 3,
+						"warning_text": "네번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_04",
+								"bug_01",
+								"bug_02"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_04_attack_04",
+						"weight": 50,
+						"priority": 3,
+						"warning_text": "네번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_04",
+								"bug_01",
+								"bug_03"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_04_attack_05",
+						"weight": 50,
+						"priority": 3,
+						"warning_text": "네번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_04",
+								"bug_02",
+								"bug_03"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "bug_04_attack_04",
+						"weight": 50,
+						"priority": 4,
+						"warning_text": "네번째 날개를 달고 있는 무언가를 중심으로 더욱 격렬하게 양쪽에서 돌진해온다.",
+						"fire_mode": "parallel",
+						"parts_condition": {
+							"alive": [
+								"bug_01",
+								"bug_02",
+								"bug_03",
+								"bug_04"
+							]
+						},
+						"projectiles": [
+							{
+								"projectile": "slash_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									350,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9,
+								"danger_type": "pierce_fast"
+							},
+							{
+								"projectile": "slash_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									450,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.9
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1300,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.0
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.3
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 3,
+								"delay": 1.6
+							},
+							{
+								"projectile": "slash_basic",
+								"start": [
+									1400,
+									0
+								],
+								"rotation": 180,
+								"damage": 33,
+								"delay": 1.9,
+								"danger_type": "parry_only"
+							}
+						]
+					}
+				],
+				"on_destroy_effects": [
+					{
+						"type": "damage_player",
+						"amount": 10,
+						"text": "날개를 달고 있는 무언가가 폭발했다! {damage} 피해를 입었다.",
+						"text_duration": 1.5,
+						"sound": "res://sounds/acid_effect_02.mp3"
+					}
+				]
+			}
+		],
+		"drops": [
+			{
+				"item": "unknown_coin",
+				"chance": 80,
+				"min": 30,
+				"max": 40
+			},
+			{
+				"item": "tuna_can_a",
+				"chance": 30,
+				"min": 1,
+				"max": 3
+			},
+			{
+				"item": "chocolate_bar_a",
+				"chance": 10,
+				"min": 1,
+				"max": 5
+			},
+			{
+				"item": "hand_bone_fetish",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			}
+		],
+		"defeat_flags": [
+			"defeated_parasite_head_woman"
 		]
 	},
 	"forest_evil": {

@@ -310,6 +310,13 @@
 	],
 	"dark_forest_02": [
 		{
+			"enemy": "parasite_head_woman",
+			"weight": 4,
+			"required_flag": "",
+			"missing_flag": "",
+			"first_turn": ""
+		},
+		{
 			"enemy": "unicorn_woman_phase_01",
 			"weight": 400,
 			"required_flag": "",
