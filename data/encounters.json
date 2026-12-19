@@ -311,28 +311,35 @@
 	"dark_forest_02": [
 		{
 			"enemy": "parasite_head_woman",
-			"weight": 400,
+			"weight": 40,
+			"required_flag": "",
+			"missing_flag": "",
+			"first_turn": ""
+		},
+		{
+			"enemy": "parasite_head_man",
+			"weight": 40,
 			"required_flag": "",
 			"missing_flag": "",
 			"first_turn": ""
 		},
 		{
 			"enemy": "unicorn_woman_phase_01",
-			"weight": 4,
+			"weight": 40,
 			"required_flag": "",
 			"missing_flag": "",
 			"first_turn": ""
 		},
 		{
 			"enemy": "axe_mask_man",
-			"weight": 4,
+			"weight": 40,
 			"required_flag": "",
 			"missing_flag": "",
 			"first_turn": ""
 		},
 		{
 			"enemy": "scythe_mask_woman",
-			"weight": 3,
+			"weight": 40,
 			"required_flag": "",
 			"missing_flag": "",
 			"first_turn": ""

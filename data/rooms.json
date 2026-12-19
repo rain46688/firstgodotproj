@@ -4457,7 +4457,8 @@
 											{
 												"type": "item",
 												"item": "old_water_ball",
-												"count": 1.0
+												"count": 1.0,
+												"fallback_pool": "crow_consumable_rewards"
 											},
 											{
 												"type": "flag",
@@ -4546,7 +4547,8 @@
 											{
 												"type": "item",
 												"item": "cube_relic",
-												"count": 1.0
+												"count": 1.0,
+												"fallback_pool": "crow_consumable_rewards"
 											},
 											{
 												"type": "flag",
@@ -30253,7 +30255,8 @@
 											{
 												"type": "item",
 												"item": "torn_eyepatch",
-												"count": 1.0
+												"count": 1.0,
+												"fallback_pool": "crow_consumable_rewards"
 											},
 											{
 												"type": "flag",
@@ -30341,7 +30344,8 @@
 											{
 												"type": "item",
 												"item": "bible_fetish",
-												"count": 1.0
+												"count": 1.0,
+												"fallback_pool": "crow_consumable_rewards"
 											},
 											{
 												"type": "flag",
@@ -35844,7 +35848,8 @@
 											{
 												"type": "item",
 												"item": "rosary_fetish",
-												"count": 1.0
+												"count": 1.0,
+												"fallback_pool": "crow_consumable_rewards"
 											},
 											{
 												"type": "flag",
@@ -35906,7 +35911,8 @@
 											{
 												"type": "item",
 												"item": "lung_model_fetish",
-												"count": 1.0
+												"count": 1.0,
+												"fallback_pool": "crow_consumable_rewards"
 											},
 											{
 												"type": "flag",

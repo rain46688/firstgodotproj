@@ -932,6 +932,12 @@
 				"chance": 5,
 				"min": 1,
 				"max": 1
+			},
+			{
+				"item": "old_water_ball",
+				"chance": 1,
+				"min": 1,
+				"max": 1
 			}
 		],
 		"defeat_flags": [
@@ -1460,6 +1466,12 @@
 				"chance": 5,
 				"min": 1,
 				"max": 1
+			},
+			{
+				"item": "cube_relic",
+				"chance": 1,
+				"min": 1,
+				"max": 1
 			}
 		],
 		"defeat_flags": [
@@ -1655,6 +1667,12 @@
 			{
 				"item": "tranquilizer_a",
 				"chance": 10,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "dice_relic",
+				"chance": 1,
 				"min": 1,
 				"max": 1
 			}
@@ -1961,6 +1979,12 @@
 			},
 			{
 				"item": "iron_skewer",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "dice_relic",
 				"chance": 1,
 				"min": 1,
 				"max": 1
@@ -2990,6 +3014,12 @@
 				"chance": 5,
 				"min": 1,
 				"max": 1
+			},
+			{
+				"item": "old_abacus",
+				"chance": 1,
+				"min": 1,
+				"max": 1
 			}
 		],
 		"defeat_flags": [
@@ -3502,6 +3532,12 @@
 			{
 				"item": "iron_skewer",
 				"chance": 5,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "old_abacus",
+				"chance": 1,
 				"min": 1,
 				"max": 1
 			}
@@ -6978,7 +7014,7 @@
 				"max": 1
 			},
 			{
-				"item": "old_abacus",
+				"item": "torn_eyepatch",
 				"chance": 1,
 				"count": 1
 			}
@@ -7432,7 +7468,7 @@
 				"max": 1
 			},
 			{
-				"item": "old_abacus",
+				"item": "torn_eyepatch",
 				"chance": 1,
 				"count": 1
 			}
@@ -7949,7 +7985,7 @@
 				"max": 1
 			},
 			{
-				"item": "old_abacus",
+				"item": "torn_eyepatch",
 				"chance": 1,
 				"count": 1
 			}
@@ -12480,7 +12516,7 @@
 					{
 						"type": "life_drain",
 						"target": "owner",
-						"damage_ratio": 1.0,
+						"damage_ratio": 1.3,
 						"sound": "res://sounds/healing.mp3",
 						"sound_volume_db": 1.0
 					}
@@ -12990,7 +13026,7 @@
 			700,
 			135
 		],
-		"can_escape": true,
+		"can_escape": false,
 		"encounter_text": "기괴한 형체의 무언가가 다가왔다.",
 		"observe_text": "남성의 얼굴 뒤에 구멍이 여러 개 뚫려있어서 기괴하다.",
 		"weakness_text": "얼굴은 공격해도 소용없을 것 같다.",
@@ -12999,7 +13035,7 @@
 				"id": "bug_born_09",
 				"weight": 50,
 				"priority": 4,
-				"warning_text": "무언가 여러 구멍 안에서 나오려고 한다.",
+				"warning_text": "여러 개의 구멍 안에서 무언가 나오려고 한다.",
 				"turn_condition": {
 					"mode": "interval",
 					"every": 1,
@@ -13045,12 +13081,12 @@
 					{
 						"type": "self_damage",
 						"target": "body",
-						"hp_percent": 50,
+						"hp_percent": 60,
 						"show_damage_popup": true,
 						"hit_effect": true,
 						"shake": true,
 						"hit_sound": true,
-						"text": "비집고 나온 구멍 안에서 무언가 쏟아져 내렸다.",
+						"text": "여러 구멍들 안에서 무언가 한 번에 쏟아져 스스로 무너져내렸다.",
 						"text_duration": 2.0,
 						"sound": "res://sounds/hit_normal.mp3"
 					}
@@ -13061,7 +13097,7 @@
 				"id": "bug_born_05",
 				"weight": 50,
 				"priority": 3,
-				"warning_text": "무언가 여러 구멍 안에서 나오려고 한다.",
+				"warning_text": "여러 개의 구멍 안에서 무언가 나오려고 한다.",
 				"turn_condition": {
 					"mode": "interval",
 					"every": 1,
@@ -13105,7 +13141,7 @@
 				"id": "bug_born_06",
 				"weight": 50,
 				"priority": 3,
-				"warning_text": "무언가 여러 구멍 안에서 나오려고 한다.",
+				"warning_text": "여러 개의 구멍 안에서 무언가 나오려고 한다.",
 				"turn_condition": {
 					"mode": "interval",
 					"every": 1,
@@ -13149,7 +13185,7 @@
 				"id": "bug_born_07",
 				"weight": 50,
 				"priority": 3,
-				"warning_text": "무언가 여러 구멍 안에서 나오려고 한다.",
+				"warning_text": "여러 개의 구멍 안에서 무언가 나오려고 한다.",
 				"turn_condition": {
 					"mode": "interval",
 					"every": 1,
@@ -13193,7 +13229,7 @@
 				"id": "bug_born_08",
 				"weight": 50,
 				"priority": 3,
-				"warning_text": "무언가 여러 구멍 안에서 나오려고 한다.",
+				"warning_text": "여러 개의 구멍 안에서 무언가 나오려고 한다.",
 				"turn_condition": {
 					"mode": "interval",
 					"every": 1,
@@ -13246,7 +13282,7 @@
 				"id": "bug_born_01",
 				"weight": 50,
 				"priority": 1,
-				"warning_text": "무언가 구멍 안에서 나오려고 한다.",
+				"warning_text": "구멍 안에서 무언가 나오려고 한다.",
 				"turn_condition": {
 					"mode": "interval",
 					"every": 1,
@@ -13281,7 +13317,7 @@
 				"id": "bug_born_02",
 				"weight": 50,
 				"priority": 1,
-				"warning_text": "무언가 구멍 안에서 나오려고 한다.",
+				"warning_text": "구멍 안에서 무언가 나오려고 한다.",
 				"turn_condition": {
 					"mode": "interval",
 					"every": 1,
@@ -13316,7 +13352,7 @@
 				"id": "bug_born_03",
 				"weight": 50,
 				"priority": 2,
-				"warning_text": "무언가 구멍 안에서 나오려고 한다.",
+				"warning_text": "구멍 안에서 무언가 나오려고 한다.",
 				"turn_condition": {
 					"mode": "interval",
 					"every": 1,
@@ -13351,7 +13387,7 @@
 				"id": "bug_born_04",
 				"weight": 50,
 				"priority": 3,
-				"warning_text": "무언가 구멍 안에서 나오려고 한다.",
+				"warning_text": "구멍 안에서 무언가 나오려고 한다.",
 				"turn_condition": {
 					"mode": "interval",
 					"every": 1,
@@ -16604,7 +16640,7 @@
 			700,
 			135
 		],
-		"can_escape": true,
+		"can_escape": false,
 		"encounter_text": "기괴한 형체의 무언가가 다가왔다.",
 		"observe_text": "여성의 얼굴 뒤에 구멍이 여러 개 뚫려있어서 기괴하다.",
 		"weakness_text": "얼굴은 공격해도 소용없을 것 같다.",
@@ -16613,7 +16649,7 @@
 				"id": "bug_born_09",
 				"weight": 50,
 				"priority": 4,
-				"warning_text": "무언가 여러 구멍 안에서 나오려고 한다.",
+				"warning_text": "여러 개의 구멍 안에서 무언가 나오려고 한다.",
 				"turn_condition": {
 					"mode": "interval",
 					"every": 1,
@@ -16659,12 +16695,12 @@
 					{
 						"type": "self_damage",
 						"target": "body",
-						"hp_percent": 50,
+						"hp_percent": 60,
 						"show_damage_popup": true,
 						"hit_effect": true,
 						"shake": true,
 						"hit_sound": true,
-						"text": "비집고 나온 구멍 안에서 무언가 쏟아져 내렸다.",
+						"text": "여러 구멍들 안에서 무언가 한 번에 쏟아져 스스로 무너져내렸다.",
 						"text_duration": 2.0,
 						"sound": "res://sounds/hit_normal.mp3"
 					}
@@ -16675,7 +16711,7 @@
 				"id": "bug_born_05",
 				"weight": 50,
 				"priority": 3,
-				"warning_text": "무언가 여러 구멍 안에서 나오려고 한다.",
+				"warning_text": "여러 개의 구멍 안에서 무언가 나오려고 한다.",
 				"turn_condition": {
 					"mode": "interval",
 					"every": 1,
@@ -16719,7 +16755,7 @@
 				"id": "bug_born_06",
 				"weight": 50,
 				"priority": 3,
-				"warning_text": "무언가 여러 구멍 안에서 나오려고 한다.",
+				"warning_text": "여러 개의 구멍 안에서 무언가 나오려고 한다.",
 				"turn_condition": {
 					"mode": "interval",
 					"every": 1,
@@ -16763,7 +16799,7 @@
 				"id": "bug_born_07",
 				"weight": 50,
 				"priority": 3,
-				"warning_text": "무언가 여러 구멍 안에서 나오려고 한다.",
+				"warning_text": "여러 개의 구멍 안에서 무언가 나오려고 한다.",
 				"turn_condition": {
 					"mode": "interval",
 					"every": 1,
@@ -16807,7 +16843,7 @@
 				"id": "bug_born_08",
 				"weight": 50,
 				"priority": 3,
-				"warning_text": "무언가 여러 구멍 안에서 나오려고 한다.",
+				"warning_text": "여러 개의 구멍 안에서 무언가 나오려고 한다.",
 				"turn_condition": {
 					"mode": "interval",
 					"every": 1,
@@ -16860,7 +16896,7 @@
 				"id": "bug_born_01",
 				"weight": 50,
 				"priority": 1,
-				"warning_text": "무언가 구멍 안에서 나오려고 한다.",
+				"warning_text": "구멍 안에서 무언가 나오려고 한다.",
 				"turn_condition": {
 					"mode": "interval",
 					"every": 1,
@@ -16895,7 +16931,7 @@
 				"id": "bug_born_02",
 				"weight": 50,
 				"priority": 1,
-				"warning_text": "무언가 구멍 안에서 나오려고 한다.",
+				"warning_text": "구멍 안에서 무언가 나오려고 한다.",
 				"turn_condition": {
 					"mode": "interval",
 					"every": 1,
@@ -16930,7 +16966,7 @@
 				"id": "bug_born_03",
 				"weight": 50,
 				"priority": 2,
-				"warning_text": "무언가 구멍 안에서 나오려고 한다.",
+				"warning_text": "구멍 안에서 무언가 나오려고 한다.",
 				"turn_condition": {
 					"mode": "interval",
 					"every": 1,
@@ -16965,7 +17001,7 @@
 				"id": "bug_born_04",
 				"weight": 50,
 				"priority": 3,
-				"warning_text": "무언가 구멍 안에서 나오려고 한다.",
+				"warning_text": "구멍 안에서 무언가 나오려고 한다.",
 				"turn_condition": {
 					"mode": "interval",
 					"every": 1,
@@ -17021,7 +17057,7 @@
 				"max_hp": 80,
 				"initially_active": false,
 				"z_index": 10,
-				"image": "res://imgs/enemies/parasite_head_bug.png",
+				"image": "res://imgs/enemies/parasite_head_bug_02.png",
 				"observe_text": "투명한 몸 안에서 무언가 끓고 있다.",
 				"size": [
 					308,
@@ -17818,7 +17854,7 @@
 				"max_hp": 80,
 				"initially_active": false,
 				"z_index": 10,
-				"image": "res://imgs/enemies/parasite_head_bug.png",
+				"image": "res://imgs/enemies/parasite_head_bug_02.png",
 				"observe_text": "투명한 몸 안에서 무언가 끓고 있다.",
 				"size": [
 					308,
@@ -18614,7 +18650,7 @@
 				"max_hp": 80,
 				"initially_active": false,
 				"z_index": 10,
-				"image": "res://imgs/enemies/parasite_head_bug.png",
+				"image": "res://imgs/enemies/parasite_head_bug_02.png",
 				"observe_text": "투명한 몸 안에서 무언가 끓고 있다.",
 				"size": [
 					308,
@@ -19411,7 +19447,7 @@
 				"max_hp": 80,
 				"initially_active": false,
 				"z_index": 10,
-				"image": "res://imgs/enemies/parasite_head_bug.png",
+				"image": "res://imgs/enemies/parasite_head_bug_02.png",
 				"observe_text": "투명한 몸 안에서 무언가 끓고 있다.",
 				"size": [
 					308,

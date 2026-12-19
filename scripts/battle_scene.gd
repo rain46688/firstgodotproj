@@ -57,6 +57,10 @@ signal battle_finished(result_data)
 # 일반 변수 모음
 var player_hp = 0
 var player_max_hp = 0
+# 전투 종료까지 유지되는 소모품 버프 (상태이상과는 완전히 별개)
+var active_consumable_buffs = {}
+var permanent_max_hp_gain = 0
+var revival_notice_pending = false
 var enemy_id = ""
 var enemy_data = {}
 var is_player_turn = true
@@ -790,6 +794,9 @@ func _ready():
 	update_action_button_focus()
 # 전투 시작 시 상태 변수 초기화 함수 - 전투 상태 초기화 함수
 func reset_battle_runtime_state():
+	active_consumable_buffs.clear()
+	permanent_max_hp_gain = 0
+	revival_notice_pending = false
 	clear_current_weapon_data_cache()
 	clear_enemy_projectile_runtime_cache()
 
@@ -1864,6 +1871,7 @@ func make_battle_finish_result(result_type):
 		"result": result_type,
 		"enemy_id": enemy_id,
 		"player_hp": player_hp,
+		"permanent_max_hp_gain": permanent_max_hp_gain,
 		"inventory": inventory
 	}
 # 전투 승리 결과 데이터 생성 함수
@@ -2395,54 +2403,132 @@ func make_battle_item_used_text(item_id):
 
 	return item_name + " 을(를) 사용했다."
 # 아이템 사용 함수
-func use_selected_battle_item():
-	if battle_consumables.size() == 0:
+# 활성 버프는 중첩 사용하지 않는다. 축복받은 깃털은 발동 후 재사용 가능.
+func is_consumable_buff_active(item_data):
+	var buff_id = str(item_data.get("battle_buff", ""))
+	return buff_id != "" and active_consumable_buffs.has(buff_id)
+# 해당 전투의 시작 시점 성물/주물 능력치 스냅샷을 유지한다.
+# 영약만 기본 최대 체력을 올리며, 최저 HP 보정과 심장 모형 조건을 재검사한다.
+func apply_permanent_max_hp_consumable(amount):
+	if amount <= 0:
 		return
-
-	if item_index < 0 or item_index >= battle_consumables.size():
+	permanent_max_hp_gain += amount
+	var raw_max_hp = int(player_effective_stats.get("max_hp_unclamped", player_max_hp)) + amount
+	player_effective_stats["max_hp_unclamped"] = raw_max_hp
+	player_effective_stats["max_hp_base"] = int(player_effective_stats.get("max_hp_base", player_max_hp)) + amount
+	player_max_hp = maxi(1, raw_max_hp)
+	player_effective_stats["max_hp"] = player_max_hp
+	player_effective_stats["cannot_die"] = (
+		player_effective_stats.get("applied_relic_ids", []).has("heart_model_fetish")
+		and raw_max_hp <= 30
+	)
+# 버프는 별도 사전에 저장하므로 진정제로 해제되지 않고 초상화도 변경하지 않는다.
+func get_consumable_buff_value(buff_id, key, default_value):
+	var buff_data = active_consumable_buffs.get(buff_id, {})
+	return buff_data.get(key, default_value)
+# 기존 전투 회복 사운드와 플래시 노드를 초록색으로 재활용
+func play_consumable_heal_feedback():
+	if status_effect_flash_tween != null and status_effect_flash_tween.is_valid():
+		status_effect_flash_tween.kill()
+	if status_effect_flash != null:
+		status_effect_flash.color = Color(0.4, 1.0, 0.6, 0.45)
+		status_effect_flash_tween = create_tween()
+		status_effect_flash_tween.tween_property(status_effect_flash, "color:a", 0.0, 0.65)
+	if healing_sound != null:
+		healing_sound.play()
+# 부활은 사망 판정/게임오버 시작 전에 동기적으로 적용한다.
+# 실제 피격 피해량은 회복 전에 별도로 계산해야 라이프 드레인 등이 정상 동작한다.
+func try_consumable_revival():
+	if player_hp > 0 or not bool(get_consumable_buff_value("revival", "revive_full", false)):
+		return false
+	active_consumable_buffs.erase("revival")
+	player_hp = player_max_hp
+	revival_notice_pending = true
+	play_consumable_heal_feedback()
+	update_player_hp_ui()
+	return true
+# 대기형/즉시형 소모품 사용 (아이템 사용 자체는 기존과 같이 한 턴 소모)
+func use_selected_battle_item():
+	if battle_consumables.is_empty() or item_index < 0 or item_index >= battle_consumables.size():
+		return
+	if not can_start_battle_input_process() or not is_player_turn or not is_item_selecting:
 		return
 
 	var inventory_item = battle_consumables[item_index]
-
-	if inventory_item == null:
+	if typeof(inventory_item) != TYPE_DICTIONARY or not inventory.has(inventory_item):
 		return
-
-	if typeof(inventory_item) != TYPE_DICTIONARY:
-		return
-
 	var item_id = inventory_item.get("id", "")
 	var item_data = get_item_data_by_id(item_id)
-
 	if item_data.is_empty():
 		return
-	
-	if item_data.has("heal"):
-		player_hp += int(item_data["heal"])
 
-		if player_hp > player_max_hp:
-			player_hp = player_max_hp
-			
-	if item_data.has("clear_status_effects"):
-		clear_selected_player_status_effects(item_data.get("clear_status_effects", []))
+	lock_battle_input_process()
+	end_battle_item_select_mode()
+	# 중복 버프는 아이템이나 턴을 소모하지 않는다.
+	if is_consumable_buff_active(item_data):
+		is_player_turn = false
+		await show_battle_text_for_seconds("이미 해당 아이템의 효과가 적용되어 있다.", 1.0)
+		is_player_turn = true
+		start_battle_item_select_mode()
+		unlock_battle_input_process()
+		return
 
-	if healing_sound != null:
-		healing_sound.play()
+	is_player_turn = false
+	var buff_id = str(item_data.get("battle_buff", ""))
+	if buff_id != "":
+		active_consumable_buffs[buff_id] = item_data.duplicate(true)
 
-	update_player_hp_ui()
-
+	# 기존 소모품과 같은 방식으로 공유 인벤토리에서 한 개만 제거
 	if inventory_item.has("count"):
 		inventory_item["count"] -= 1
-
 		if inventory_item["count"] <= 0:
 			inventory.erase(inventory_item)
 	else:
 		inventory.erase(inventory_item)
 
-	end_battle_item_select_mode()
+	apply_permanent_max_hp_consumable(int(item_data.get("increase_max_hp", 0)))
+	if bool(item_data.get("heal_full", false)):
+		player_hp = player_max_hp
+	elif item_data.has("heal"):
+		player_hp = mini(player_hp + int(item_data["heal"]), player_max_hp)
+	if bool(item_data.get("clear_all_status_effects", false)):
+		clear_player_status_effects()
+	elif item_data.has("clear_status_effects"):
+		clear_selected_player_status_effects(item_data.get("clear_status_effects", []))
 
+	# 회복/상태 변화의 효과음과 플래시만 재활용 (초상화 변경 없음)
+	match str(item_data.get("use_feedback", "")):
+		"heal":
+			play_consumable_heal_feedback()
+		"status":
+			play_status_effect_flash()
+		_:
+			if healing_sound != null:
+				healing_sound.play()
+
+	update_player_hp_ui()
 	await show_battle_item_used_text(item_id)
-
-	await finish_player_turn_and_start_enemy_turn()
+	# 모래시계 주물의 즉시 피해/파츠 파괴 처리 재사용
+	var all_damage = maxi(0, int(item_data.get("enemy_all_damage", 0)))
+	if all_damage > 0:
+		var phase_revision = enemy_phase_revision
+		apply_turn_start_enemy_damage_effect(all_damage)
+		if not await finish_player_turn_special_effects():
+			unlock_battle_input_process()
+			return
+		if not await process_pending_enemy_part_destroy_events():
+			unlock_battle_input_process()
+			return
+		if battle_ended or game_over_started or phase_revision != enemy_phase_revision:
+			unlock_battle_input_process()
+			return
+		if await check_enemy_defeated_after_turn_start_effect():
+			unlock_battle_input_process()
+			return
+		start_enemy_turn()
+	else:
+		await finish_player_turn_and_start_enemy_turn()
+	unlock_battle_input_process()
 # 전투 드랍 아이템 계산 함수
 func calculate_enemy_drops(reward_enemy_data):
 	var rewards = []
@@ -2559,6 +2645,8 @@ func ensure_key_action(action_name, physical_keycode):
 	InputMap.action_add_event(action_name, key_event)
 # 전투 아이템 선택 모드 입력 처리 함수
 func update_battle_item_select_input():
+	if not can_start_battle_input_process():
+		return
 	if Input.is_action_just_pressed("ui_down") or Input.is_action_just_pressed("battle_item_down"):
 		move_battle_item_selection(1)
 
@@ -2567,6 +2655,7 @@ func update_battle_item_select_input():
 
 	if Input.is_action_just_pressed("ui_accept"):
 		await use_selected_battle_item()
+		return
 
 	if Input.is_action_just_pressed("esc"):
 		cancel_battle_item_select_mode()
@@ -6867,6 +6956,7 @@ func apply_enemy_direct_player_damage_effect(effect):
 	if text_effect.has("text"):
 		text_effect["text"] = str(text_effect["text"]).replace("{damage}", str(actual_damage))
 	await show_enemy_pattern_effect_text(text_effect, fallback_text)
+	await show_pending_consumable_revival_notice()
 
 	# 치명 피해가 발생하면 다음 효과/탄막/턴 진행을 중단한다.
 	if player_hp <= 0:
@@ -7039,6 +7129,7 @@ func apply_reflected_damage_to_player(damage):
 	# 직접 공격을 선택한 대가로 받은 반사 피해는 0 HP까지 내려갈 수 있다.
 	clamp_battle_player_hp()
 	var actual_damage = max(0, before_hp - player_hp)
+	try_consumable_revival()
 
 	play_player_hit_flash()
 	play_overlap_sound_from_player(hit_normal_sound)
@@ -7067,6 +7158,7 @@ func apply_pending_reflected_damage():
 	else:
 		await show_battle_text_for_seconds("반사된 피해를 견뎌냈다.", 0.9)
 
+	await show_pending_consumable_revival_notice()
 	if player_hp <= 0:
 		await start_game_over_flow()
 		return false
@@ -7180,7 +7272,8 @@ func get_player_attack_damage():
 	if min_damage > max_damage:
 		max_damage = min_damage
 
-	return randi_range(min_damage, max_damage)
+	var bonus = int(get_consumable_buff_value("attack", "attack_bonus", 0))
+	return randi_range(min_damage + bonus, max_damage + bonus)
 # 플레이어 공격 치명타 판정 함수
 func is_player_attack_critical():
 	var weapon_data = get_current_weapon_data()
@@ -9123,6 +9216,12 @@ func make_enemy_turn_player_result_text():
 		lines.append(status_text)
 
 	return "\n".join(lines)
+# 탄막 도중에는 텍스트/입력 흐름을 건드리지 않고 방어 종료 후 표시한다.
+func show_pending_consumable_revival_notice():
+	if not revival_notice_pending or game_over_started:
+		return
+	revival_notice_pending = false
+	await show_battle_text_for_seconds("축복받은 깃털의 힘으로 체력이 모두 회복되었다.", 1.0)
 # 적 턴 플레이어 피해 결과 표시 함수
 func show_enemy_turn_player_damage_result():
 	if game_over_started:
@@ -9130,10 +9229,9 @@ func show_enemy_turn_player_damage_result():
 
 	var result_text = make_enemy_turn_player_result_text()
 
-	if result_text == "":
-		return
-
-	await show_battle_text_for_seconds(result_text, 1.0)
+	if result_text != "":
+		await show_battle_text_for_seconds(result_text, 1.0)
+	await show_pending_consumable_revival_notice()
 # 적 탄막 기본 피해량 가져오기 함수
 func get_enemy_projectile_base_damage(projectile_info):
 	if projectile_info != null and typeof(projectile_info) == TYPE_DICTIONARY:
@@ -9153,7 +9251,9 @@ func apply_enemy_damage_to_player_hp(damage):
 	if player_hp < 0:
 		player_hp = 0
 
-	return max(0, before_hp - player_hp)
+	var actual_damage = max(0, before_hp - player_hp)
+	try_consumable_revival()
+	return actual_damage
 # 플레이어 탄막 피해 적용 함수 (직접 피해는 이 누적값에 포함하지 않는다.)
 func apply_enemy_projectile_damage_to_player(damage):
 	var actual_damage = apply_enemy_damage_to_player_hp(damage)
@@ -9204,6 +9304,7 @@ func get_player_received_damage(base_damage):
 	var damage = float(base_damage)
 	# 플레이어 받는 피해 증가 및 감소 옵션 적용을 위한 기반
 	damage *= float(player_effective_stats.get("damage_taken_multiplier", 1.0))
+	damage *= float(get_consumable_buff_value("damage_reduction", "damage_taken_multiplier", 1.0))
 
 	if has_player_status_effect("despair"):
 		damage *= 1.5
@@ -9215,6 +9316,7 @@ func has_player_status_effect(effect_id):
 # 플레이어 상태이상 적용 방어 이동속도 함수
 func get_defense_move_speed_with_status(weapon_data):
 	var move_speed = float(weapon_data.get("defense_move_speed", 500))
+	move_speed *= float(get_consumable_buff_value("defense_speed", "defense_speed_multiplier", 1.0))
 
 	if has_player_status_effect("lethargy"):
 		move_speed *= 0.7
@@ -9375,6 +9477,17 @@ func make_player_status_description_lines():
 	if has_player_status_effect("despair"):
 		lines.append(make_status_effect_description_text("despair"))
 
+	# 초상화 우클릭으로 현재 소모품 버프도 확인할 수 있다.
+	if active_consumable_buffs.has("attack"):
+		lines.append("각성제 : 공격력 +" + str(get_consumable_buff_value("attack", "attack_bonus", 0)))
+	if active_consumable_buffs.has("defense_speed"):
+		var percent = int(round((float(get_consumable_buff_value("defense_speed", "defense_speed_multiplier", 1.0)) - 1.0) * 100.0))
+		lines.append("주사기 : 방어 이동 속도 +" + str(percent) + "%")
+	if active_consumable_buffs.has("damage_reduction"):
+		var percent = int(round((1.0 - float(get_consumable_buff_value("damage_reduction", "damage_taken_multiplier", 1.0))) * 100.0))
+		lines.append("검은 깃털 : 적 피해 -" + str(percent) + "%")
+	if active_consumable_buffs.has("revival"):
+		lines.append("축복받은 깃털 : 부활 대기")
 	return lines
 # 상태이상 설명 텍스트 생성 함수
 func make_status_effect_description_text(effect_id):
@@ -9578,6 +9691,7 @@ func apply_turn_start_player_damage_effect(player_damage):
 	clamp_battle_player_hp()
 
 	var player_was_damaged = before_hp > player_hp
+	try_consumable_revival()
 
 	if player_was_damaged:
 		play_player_hit_flash()
@@ -9772,6 +9886,7 @@ func apply_player_turn_start_relic_effects():
 	# 1. 먼저 플레이어 피해 효과 적용
 	if player_damage > 0:
 		player_was_damaged = apply_turn_start_player_damage_effect(player_damage)
+		await show_pending_consumable_revival_notice()
 
 		if player_was_damaged:
 			effect_happened = true

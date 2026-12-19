@@ -1,0 +1,36 @@
+{
+	"crow_consumable_rewards": [
+		{
+			"item": "concentrated_heal",
+			"weight": 20
+		},
+		{
+			"item": "special_tranquilizer",
+			"weight": 20
+		},
+		{
+			"item": "mysterious_stimulant",
+			"weight": 15
+		},
+		{
+			"item": "steroid_syringe",
+			"weight": 15
+		},
+		{
+			"item": "black_feather",
+			"weight": 10
+		},
+		{
+			"item": "broken_hourglass",
+			"weight": 10
+		},
+		{
+			"item": "blessed_feather",
+			"weight": 7
+		},
+		{
+			"item": "mysterious_elixir",
+			"weight": 3
+		}
+	]
+}

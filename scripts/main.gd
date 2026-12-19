@@ -153,6 +153,8 @@ var flags = {}
 var arrow_base_positions = {}
 var is_inventory_open = false
 var items = {}
+var reward_pools = {}
+var rare_item_flash_active = false
 var shops = {}
 # 기존 인벤토리 변수
 var inventory_slot_size = 150
@@ -409,7 +411,7 @@ const DEBUG_OPEN_SHOP_TEST = false
 const DEBUG_START_BATTLE_TEST = false
 const DEBUG_TEST_BATTLE_ENEMY_ID = "ghost"
 const DEBUG_BATTLE_START_DELAY = 1.0
-const DEBUG_START_ITEM_PRESET = "consumable_test"
+const DEBUG_START_ITEM_PRESET = "rare_consumable_test"
 # 이벤트 json 연결 부분 <-- 검색용
 
 # 랜덤 인카운터 발생 시 콘솔에 선택된 적 / 확률 정보 출력
@@ -1253,6 +1255,10 @@ func load_startup_game_data():
 			"error": "아이템 데이터 로드 실패로 게임 초기화 중단"
 		},
 		{
+			"loader": Callable(self, "load_reward_pools"),
+			"error": "보상 풀 데이터 로드 실패로 게임 초기화 중단"
+		},
+		{
 			"loader": Callable(self, "load_shops"),
 			"error": "상점 데이터 로드 실패로 게임 초기화 중단"
 		},
@@ -1443,8 +1449,13 @@ func process_battle_result(result_data):
 	is_moving = false
 	is_interacting = false
 
-	# 전투 종료 시 플레이어 체력은 항상 반영한다.
+	# 전투 중 영약으로 증가한 기본 최대 체력만 영구 반영한다.
+	# 전투 스냅샷의 성물/주물 보정치나 임시 버프는 전달하지 않는다.
+	var permanent_gain = maxi(0, int(result_data.get("permanent_max_hp_gain", 0)))
+	player_max_hp += permanent_gain
 	player_hp = result_data.get("player_hp", player_hp)
+	if permanent_gain > 0:
+		clamp_player_hp_to_current_max()
 
 	print("전투 종료 결과: " + result_type)
 
@@ -1707,6 +1718,38 @@ func run_debug_before_room_update_flow():
 				{
 					"id": "tranquilizer_a",
 					"count": 2
+				},
+				{
+					"id": "concentrated_heal",
+					"count": 1
+				},
+				{
+					"id": "mysterious_elixir",
+					"count": 1
+				},
+				{
+					"id": "special_tranquilizer",
+					"count": 2
+				},
+				{
+					"id": "mysterious_stimulant",
+					"count": 2
+				},
+				{
+					"id": "steroid_syringe",
+					"count": 2
+				},
+				{
+					"id": "black_feather",
+					"count": 2
+				},
+				{
+					"id": "broken_hourglass",
+					"count": 2
+				},
+				{
+					"id": "blessed_feather",
+					"count": 2
 				}
 			]
 		)
@@ -1804,6 +1847,26 @@ func get_debug_start_item_ids():
 				"razor",
 				"razor",
 				#"cutter_knife"
+			]
+
+		# 신규 소모품 및 중복 버프 테스트용 (기존 기본 프리셋은 변경하지 않음)
+		"rare_consumable_test":
+			return [
+				"razor",
+				"concentrated_heal",
+				"special_tranquilizer",
+				"special_tranquilizer",
+				"mysterious_stimulant",
+				"mysterious_stimulant",
+				"steroid_syringe",
+				"steroid_syringe",
+				"black_feather",
+				"black_feather",
+				"broken_hourglass",
+				"broken_hourglass",
+				"blessed_feather",
+				"blessed_feather",
+				"mysterious_elixir"
 			]
 
 		"weapon_count_test":
@@ -2196,6 +2259,8 @@ func get_player_effective_stats():
 	# 이렇게 해야 심장 모형보다 뒤에서 모래주머니, 손 뼈 모형,
 	# 해골 모형 등이 최대 체력을 낮춰도 죽지 않음 효과가 정상 발동한다.
 	apply_heart_model_cannot_die_condition(stats)
+	# 최저 1로 보정되기 전 값도 보관해 영약 사용 시 정확하게 재계산한다.
+	stats["max_hp_unclamped"] = int(stats["max_hp"])
 
 	return clamp_player_effective_stats(stats)
 # 심장 모형 죽지 않음 조건 최종 계산 함수
@@ -2772,6 +2837,13 @@ func load_items():
 
 	items = data
 	print("items.json 로드 성공")
+	return true
+# 공통 랜덤 보상 풀 데이터 로드 (다른 지역에서도 재사용 가능)
+func load_reward_pools():
+	var data = load_json_dictionary("res://data/reward_pools.json", "reward_pools.json")
+	if data == null:
+		return false
+	reward_pools = data
 	return true
 # 상점 데이터 로드 함수
 func load_shops():
@@ -5221,6 +5293,15 @@ func run_single_event(event):
 		var item_id = event.get("item", "")
 		var count = int(event.get("count", 1))
 
+		# 명시적으로 대체 보상 풀이 지정된 경우에만 중복 보상을 교체한다.
+		var pool_id = str(event.get("fallback_pool", ""))
+		if pool_id != "" and not get_item_data_by_id(item_id).is_empty() and should_block_duplicate_item_gain(item_id):
+			var fallback_id = roll_weighted_reward(pool_id)
+			if fallback_id != "":
+				await show_dialogue(str(event.get("fallback_text", "이미 같은 보물을 가지고 있다. 대신 다른 것을 받았다.")))
+				item_id = fallback_id
+				count = 1
+
 		var reward_results = await give_items_with_pending_loot([
 			{
 				"item": item_id,
@@ -5292,6 +5373,54 @@ func run_single_event(event):
 
 	else:
 		push_error("알 수 없는 event type: " + str(event_type))
+# 풀 데이터 검증: 잘못된 아이템 ID나 가중치로 금화만 소모되는 상황 방지
+func get_valid_weighted_reward_entries(pool_id):
+	var pool = reward_pools.get(pool_id, [])
+	if typeof(pool) != TYPE_ARRAY or pool.is_empty():
+		return []
+	for entry in pool:
+		if typeof(entry) != TYPE_DICTIONARY:
+			return []
+		var reward_id = str(entry.get("item", ""))
+		var reward_data = get_item_data_by_id(reward_id)
+		var weight = entry.get("weight", 0)
+		if reward_data.is_empty() or reward_data.get("type", "") != "consumable":
+			return []
+		if not bool(reward_data.get("stackable", false)):
+			return []
+		if typeof(weight) != TYPE_INT and typeof(weight) != TYPE_FLOAT:
+			return []
+		if not is_finite(float(weight)) or float(weight) <= 0.0:
+			return []
+	return pool
+# 가중치 합을 기준으로 아이템 하나를 추첨한다. 가중치는 합계 100일 필요가 없다.
+func roll_weighted_reward(pool_id):
+	var entries = get_valid_weighted_reward_entries(pool_id)
+	if entries.is_empty():
+		push_error("잘못된 보상 풀: " + str(pool_id))
+		return ""
+	var total = 0.0
+	for entry in entries:
+		total += float(entry["weight"])
+	var roll = randf() * total
+	for entry in entries:
+		roll -= float(entry["weight"])
+		if roll < 0.0:
+			return str(entry["item"])
+	return str(entries.back()["item"])
+# 금화 소모 전에 직접 연결된 대체 보상 이벤트의 데이터 검증
+func validate_payment_fallback_rewards(events):
+	if typeof(events) != TYPE_ARRAY:
+		return true
+	for reward in events:
+		if typeof(reward) != TYPE_DICTIONARY or reward.get("type", "") != "item":
+			continue
+		var pool_id = str(reward.get("fallback_pool", ""))
+		if pool_id == "":
+			continue
+		if get_item_data_by_id(str(reward.get("item", ""))).is_empty() or get_valid_weighted_reward_entries(pool_id).is_empty():
+			return false
+	return true
 # 아이템 지불 이벤트에서 요구 아이템 ID 가져오기
 func get_item_payment_item_id(event):
 	return str(event.get("item", event.get("item_id", "")))
@@ -5345,6 +5474,12 @@ func run_item_payment_event(event):
 		else:
 			await show_dialogue(make_item_payment_fail_text(event, item_id, required_count))
 
+		return
+
+	# 보상 풀 설정 오류가 발생했다면 거래를 완료하거나 금화를 차감하지 않는다.
+	if not validate_payment_fallback_rewards(event.get("success_events", [])):
+		push_error("item_payment 대체 보상 설정 오류")
+		await show_dialogue("지금은 거래할 수 없다.")
 		return
 
 	# 아이템 충분함: 요구 개수만큼 제거
@@ -13309,7 +13444,8 @@ func open_context_menu(inventory_item):
 			equip_button.text = "장착"
 
 	elif item_type == "consumable":
-		use_button.visible = true
+		# 전투 전용 아이템은 탐색 화면에서 사용할 수 없다.
+		use_button.visible = not bool(item_data.get("battle_only", false))
 		drop_button.visible = true
 
 	elif item_type == "key":
@@ -13699,50 +13835,67 @@ func show_equipped_weapon_info():
 		equipped_weapon_text_scroll.scroll_vertical = 0
 # 아이템 사용 함수
 func use_item(inventory_item):
-	if inventory_item == null:
+	if inventory_item == null or not inventory.has(inventory_item) or rare_item_flash_active:
 		return
 
 	var item_id = inventory_item.get("id", "")
 	var item_data = get_item_data_by_id(item_id)
 
-	if item_data.is_empty():
+	if item_data.is_empty() or item_data.get("type", "") != "consumable":
 		return
 
-	var item_type = item_data.get("type", "")
-
-	if item_type != "consumable":
+	# UI에서 숨겨도 직접 호출에 대비해 한 번 더 검사한다.
+	if bool(item_data.get("battle_only", false)):
 		return
-		
-	# 이렇게 해야 최대 체력이 100 이상 올라갔을 때도 소모품 회복이 제대로 적용
-	if item_data.has("heal"):
-		var current_max_hp = get_current_player_max_hp()
 
-		player_hp += int(item_data["heal"])
+	var permanent_gain = maxi(0, int(item_data.get("increase_max_hp", 0)))
+	var full_heal = bool(item_data.get("heal_full", false))
+	var rare_heal_feedback = item_data.get("use_feedback", "") == "heal"
 
-		if player_hp > current_max_hp:
-			player_hp = current_max_hp
+	# 영약은 실제 소모된 뒤 기본 최대 HP를 증가시킨다.
+	# 폐 모형 효과(소모품 수량)에 따른 최종 최대 HP도 소모 이후 다시 계산한다.
+	if full_heal or permanent_gain > 0:
+		if not consume_item_if_needed(inventory_item):
+			return
+		player_max_hp += permanent_gain
+		if full_heal:
+			player_hp = get_current_player_max_hp()
+		else:
+			player_hp += int(item_data.get("heal", 0))
+	else:
+		# 기존 일반 회복제 동작 유지
+		if item_data.has("heal"):
+			player_hp = mini(player_hp + int(item_data["heal"]), get_current_player_max_hp())
+		consume_item_if_needed(inventory_item)
 
-		print("현재 체력: " + str(int(player_hp)))
-
-	consume_item_if_needed(inventory_item)
+	if healing_sound != null:
+		healing_sound.play()
 	clamp_player_hp_to_current_max()
 	update_inventory_ui()
-	# 아이템 사용 횟수 즉시 반영
+
 	if selected_inventory_item != null and inventory.has(selected_inventory_item):
 		show_selected_item_info(selected_inventory_item)
 	else:
 		clear_selected_item_info()
 	update_player_status_ui()
-	close_context_menu()	
+	update_equipped_weapon_ui()
+	close_context_menu()
+
+	# 신규 회복 아이템은 기존 초록색 화면 플래시를 인벤토리 위에 재생한다.
+	if rare_heal_feedback:
+		rare_item_flash_active = true
+		setup_story_color_overlay()
+		var old_z = story_color_overlay.z_index
+		story_color_overlay.z_index = 31
+		await run_screen_flash("#66ff99", 0.22, 0.15, 0.08, 0.45, true)
+		story_color_overlay.z_index = old_z
+		rare_item_flash_active = false
 # 아이템 사용 버튼 함수
 func _on_use_button_pressed():
-	if held_inventory_index >= 0:
-		return
-	if context_menu_item == null:
+	if held_inventory_index >= 0 or context_menu_item == null:
 		return
 
-	healing_sound.play()
-	use_item(context_menu_item)
+	await use_item(context_menu_item)
 
 # ============================================================
 # 저장 함수 모음
