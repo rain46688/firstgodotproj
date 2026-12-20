@@ -35,27 +35,26 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "???",
 				"text": "어둠 속에서, 누군가의 목소리가 희미하게 들려왔다."
 			},
 			{
 				"type": "story_dialogue",
-				"name": "???",
+				"name": "의문의 여성",
 				"text": "살려줘..."
 			},
 			{
 				"type": "story_dialogue",
-				"name": "???",
+				"name": "의문의 여성",
 				"text": "...줘."
 			},
 			{
 				"type": "story_dialogue",
-				"name": "???",
+				"name": "의문의 여성",
 				"text": "살려주세요..."
 			},
 			{
 				"type": "story_dialogue",
-				"name": "???",
+				"name": "의문의 여성",
 				"text": "제발..."
 			},
 			{
@@ -1635,7 +1634,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "그 순간 처음에는 아무것도 들리지 않았지만, 귀를 기울이자 복도 저편에서 낮고 불규칙한 발소리가 들렸다."
+				"text": "그 순간, 처음에는 아무것도 들리지 않았지만, 귀를 기울이자 복도 저편에서 낮고 불규칙한 발소리가 들렸다."
 			},
 			{
 				"type": "screen_color",
@@ -2395,7 +2394,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "그 순간이었다."
+				"text": "그 순간."
 			},
 			{
 				"type": "story_dialogue",
@@ -2492,6 +2491,17 @@
 			{
 				"type": "story_dialogue",
 				"text": "그녀는 공포에 질린 채 온몸을 떨고 있었다. 평소의 말투도, 날카로운 눈빛도 어디에도 없었다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "이쪽으로."
+			},
+			{
+				"type": "portrait",
+				"character": "claire",
+				"emotion": "embarrassed",
+				"text": "앗...!"
 			},
 			{
 				"type": "story_dialogue",
@@ -2862,7 +2872,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "그 순간이었다."
+				"text": "그 순간."
 			},
 			{
 				"type": "story_dialogue",
@@ -2910,15 +2920,11 @@
 			{
 				"type": "story_dialogue",
 				"name": "나",
-				"text": "으...윽... 젠장!"
+				"text": "으...윽...!"
 			},
 			{
 				"type": "story_dialogue",
 				"text": "그 순간."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "복도 쪽에서 찢어질 듯한 비명이 들렸다."
 			},
 			{
 				"type": "story_dialogue",
@@ -2927,15 +2933,19 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "사람...? 여자...? 이 공간에 나 말고 다른 누군가가 있는 건가?"
+				"text": "복도 쪽에서 찢어질 듯한 비명이 들렸다."
 			},
 			{
 				"type": "story_dialogue",
-				"text": "머릿속을 스친 생각보다 몸이 먼저 움직였다. 나는 비틀거리며 복도로 나갔다."
+				"text": "사람...? 이 공간에 나 말고 다른 누군가가 있는 건가?"
 			},
 			{
 				"type": "story_dialogue",
-				"text": "나는 빠르게 복도로 나갔다."
+				"text": "머릿속을 스친 생각보다 몸이 먼저 움직였다. "
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 비틀거리며 복도 문을 열고 바깥을 확인했다."
 			},
 			{
 				"type": "screen_color",
@@ -2962,13 +2972,339 @@
 				"path": "res://sounds/bgm12.mp3",
 				"volume_db": -5,
 				"loop": true
+			},	
+			{
+				"type": "screen_color_clear",
+				"duration": 0.5,
+				"wait": true
+			},
+			{
+				"type": "story_dialogue",
+				"text": "누군가가 있었다."
+			},		
+			{
+				"type": "portrait",
+				"character": "unknown_woman",
+				"emotion": "embarrassed",
+				"text": "끼야아아악!!"
+			},	
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "이쪽으로 뛰어요!"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 복도 서랍장 뒤에 숨어있는 여성을 향해 손짓하며 불렀다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "의문의 여성",
+				"text": "!!!"
+			},
+			{
+				"type": "screen_color",
+				"color": "#000000",
+				"alpha": 1.0,
+				"duration": 0.1,
+				"wait": true
+			},
+			{
+				"type": "background",
+				"path": "res://imgs/backgrounds/classroom_ladder_01.png"
+			},
+			{
+				"type": "standing_clear"
+			},
+			{
+				"type": "screen_color_clear",
+				"duration": 0.5,
+				"wait": true
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그녀가 교실 안으로 들어오는 걸 확인하고 문을 책상으로 막았다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그녀는 공포에 질린 채 온몸을 떨고 있었다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "자, 이제 안전해요."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "저도 이 이상한 공간으로 끌려온 사람이에요, 당신도 마찬가지죠?"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그제야 그녀는 긴장이 풀린 듯 내게 말을 걸었다."
+			},
+			{
+				"type": "standing",
+				"character": "claire",
+				"emotion": "shy",
+				"position": "center"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "의문의 여성",
+				"text": "네, 감사합니다..."
+			},	
+			{
+				"type": "story_dialogue",
+				"name": "의문의 여성",
+				"text": "구해주셔서..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그녀는 내 또래로 보였다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "단정한 셔츠에는 먼지가 묻어 있었고, 검은 트랙 재킷 소매는 군데군데 구겨져 있었다. 찢어진 청바지와 하얀 운동화는 이 공간과 너무 어울리지 않았다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "누가 봐도 평범한 일상에서 갑자기 끌려온 사람처럼 보였다. 나도 아마 똑같이 보였겠지만."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그때였다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "창문 바깥에서, 거대한 무언가가 교실 안을 더듬듯 살피는 기척이 느껴졌다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "이쪽으로."
+			},
+			{
+				"type": "portrait",
+				"character": "unknown_woman",
+				"emotion": "embarrassed",
+				"text": "앗...!"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 그녀의 손을 붙잡아 가까운 벽 쪽으로 끌어당겼다. 손끝이 얼음장처럼 차가웠다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "우리는 복도와 교실 사이의 기둥 벽을 등지고 쪼그리고 앉았다. 벽 하나가 우리를 숨겨 줄 거라고 믿고 싶었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "지금 사다리를 오르려고 하는 순간 바깥의 녀석에게 들킬 것 같았다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "잠깐의 정적. 그 짧은 시간이 끝나지 않을 것처럼 길게 늘어났다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그 순간."
+			},
+			{
+				"type": "wait",
+				"time": 1.0
+			},
+			{
+				"type": "sound",
+				"path": "res://sounds/break_wall.mp3",
+				"volume_db": 10,
+				"wait": false
+			},
+			{
+				"type": "sound",
+				"path": "res://sounds/jump_scare.mp3",
+				"volume_db": 5,
+				"wait": false
+			},
+			{
+				"type": "screen_color",
+				"color": "#FF0000",
+				"alpha": 0.8,
+				"duration": 1.0,
+				"wait": true
+			},
+			{
+				"type": "screen_color_clear",
+				"duration": 0.5,
+				"wait": true
+			},
+			{
+				"type": "stop_bgm"
+			},
+			{
+				"type": "bgm",
+				"path": "res://sounds/heartbeats.mp3",
+				"volume_db": 5,
+				"loop": true
+			},	
+			{
+				"type": "story_dialogue",
+				"text": "안전할 거라는 나의 말이 무색하게."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "거대한 무언가가 굉음과 함께 벽을 무너뜨리고 들어왔다. 교실의 공기가 한꺼번에 흔들렸다."
+			},
+			{
+				"type": "portrait",
+				"character": "unknown_woman",
+				"emotion": "pain",
+				"text": "끼야아아악!!"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "으윽..."
+			},
+			{
+				"type": "screen_color",
+				"color": "#FF0000",
+				"alpha": 0.8,
+				"duration": 1.0,
+				"wait": true
+			},
+			{
+				"type": "screen_color_clear",
+				"duration": 0.5,
+				"wait": true
+			},
+			{
+				"type": "story_dialogue",
+				"text": "벽에서 떨어진 먼지와 파편이 사방으로 튀었다. 귀가 멍해지고, 머릿속까지 아팠다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "아마 튀어 오른 파편에 머리를 맞은 거겠지."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "우리는 무슨 일이 일어났는지 바로 판단할 수 없었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "이건 마치 무슨 군용 수류탄이라도 터진 것 같았다."
+			},
+			{
+				"type": "screen_color",
+				"color": "#FF0000",
+				"alpha": 0.8,
+				"duration": 1.0,
+				"wait": true
+			},
+			{
+				"type": "screen_color_clear",
+				"duration": 0.5,
+				"wait": true
+			},
+			{
+				"type": "portrait",
+				"character": "unknown_woman",
+				"emotion": "pain",
+				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그녀는 옆 교실 바닥에 쓰러져 있었다. 움직임은 보이지 않았고, 나는 앞에 있는 무언가를 제대로 바라볼 용기가 나지 않았다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "본능적으로 깨달았다. 저건 정면으로 맞설 수 있는 상대가 아니다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "거대한 형상이 시야를 가득 채우자 온몸이 떨리기 시작했다. 머릿속의 생각이 하나씩 지워졌다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그것은 여러 사람의 형체를 억지로 한데 뭉쳐 놓은 듯한, 설명하기 어려운 모습이었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "우린 여기서 끝날지도 모른다. 그 생각이 너무 자연스럽게 떠올라서 더 무서웠다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "온몸이 무겁고 감각이 흐릿했다. 팔다리는 내 것이 아닌 것처럼 말을 듣지 않았다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "몸은 떨리고, 숨은 차갑게 새어 나왔다. 눈앞의 풍경이 자꾸 흔들렸다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "어딘가 크게 다친 것 같았지만, 어디가 어떻게 아픈지조차 구분할 수 없었다."
+			},
+			{
+				"type": "portrait",
+				"character": "unknown_woman",
+				"emotion": "pain",
+				"text": "으윽..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그녀가 정신을 차리고 일어나려고 하고 있었다."
+			},
+			{
+				"type": "stop_bgm"
+			},
+			{
+				"type": "bgm",
+				"path": "res://sounds/bgm9.mp3",
+				"volume_db": 0,
+				"loop": true
+			},
+			{
+				"type": "fade"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "괴물은 그녀가 움직이는 기척을 알아차렸다. 비틀거리며 일어나려는 그녀 쪽으로 천천히 방향을 돌렸다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 그저 보고 있을 수밖에 없었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "너무 무서워서 몸이 움직이지 않았다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "눈앞의 괴물은 그녀의 뒤로 다가가 기다란 쇠 파이프를 그대로 내리꽂았다."
+			},
+			{
+				"type": "screen_color",
+				"color": "#000000",
+				"alpha": 1.0,
+				"duration": 0.1,
+				"wait": true
+			},
+			{
+				"type": "sound",
+				"path": "res://sounds/blood_sound.mp3",
+				"volume_db": 0,
+				"wait": false
+			},
+			{
+				"type": "background",
+				"path": "res://imgs/events/prologue_01.png"
 			},
 			{
 				"type": "camera_zoom",
 				"x": 550,
 				"y": 350,
-				"zoom": 2.0,
-				"duration": 1.0,
+				"zoom": 1.5,
+				"duration": 0.1,
 				"wait": true
 			},
 			{
@@ -2985,76 +3321,46 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "누군가가 있었다. 하지만 그보다 복도를 가득 채운 거대한 형상에 시선이 먼저 붙잡혔다."
+				"text": "눈앞에서 그녀가 크게 휘청였다. 바닥에는 그녀가 쏟아낸 대량의 피가 가득했다, 나는 그 모습을 제대로 바라볼 수 없었다."
 			},
 			{
 				"type": "story_dialogue",
-				"text": "본능적으로 깨달았다. 저건 정면으로 맞설 수 있는 상대가 아니다."
+				"text": "그녀는 비명조차 지르지 못하고 입에서 대량의 피를 토하듯 쏟아냈다."
 			},
 			{
 				"type": "story_dialogue",
-				"text": "그것은 여러 사람의 형체를 억지로 한데 뭉쳐 놓은 듯한, 설명하기 어려운 모습이었다."
+				"name": "의문의 여성",
+				"text": "쿨럭...!"
 			},
 			{
 				"type": "story_dialogue",
-				"text": "말도 안 되는 광경 앞에서 생각이 멈췄다. 숨을 쉬는 법조차 잠깐 잊은 것 같았다."
+				"name": "의문의 여성",
+				"text": "살려..."
 			},
 			{
 				"type": "story_dialogue",
-				"text": "그 형상은 떨고 있는 의문의 여성 쪽으로 조금씩 다가가고 있었다."
+				"name": "의문의 여성",
+				"text": "...줘."
 			},
 			{
 				"type": "story_dialogue",
-				"text": "그녀는 내 쪽을 바라보고 울며 소리쳤다."
+				"name": "의문의 여성",
+				"text": "살려주세요..."
 			},
 			{
-				"type": "portrait",
-				"character": "unknown_woman",
-				"emotion": "pain",
-				"text": "살려... 주세요...!"
-			},
-			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "..."
+				"type": "camera_reset",
+				"duration": 0.1,
+				"wait": true
 			},
 			{
 				"type": "story_dialogue",
-				"text": "나는 아무것도 하지 못했다."
+				"name": "의문의 여성",
+				"text": "제발..."
 			},
 			{
 				"type": "story_dialogue",
-				"text": "몸이 굳어서 말을 듣지 않는다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "괴물은 이쪽은 전혀 눈치채지 못했다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "마음은 구해줘야 되는 걸 알고 있지만, 이런 상황에서 섣불리 용기가 나지 않는다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "눈앞의 소름 끼치는 거대한 형상에 나는 다시 한번 온몸이 떨려오기 시작한다."
-			},
-			{
-				"type": "portrait",
-				"character": "unknown_woman",
-				"emotion": "pain",
-				"text": "도와..."
-			},
-			{
-				"type": "sound",
-				"path": "res://sounds/blood_sound.mp3",
-				"volume_db": 5,
-				"wait": false
-			},
-			{
-				"type": "portrait",
-				"character": "unknown_woman",
-				"emotion": "pain",
-				"text": "끄아아아악!!"
+				"name": "의문의 여성",
+				"text": "도와줘..."
 			},
 			{
 				"type": "screen_color",
@@ -3065,14 +3371,9 @@
 			},
 			{
 				"type": "sound",
-				"path": "res://sounds/footsteps.mp3",
-				"volume_db": 20,
+				"path": "res://sounds/blood_sound.mp3",
+				"volume_db": 0,
 				"wait": false
-			},
-			{
-				"type": "camera_reset",
-				"duration": 0.5,
-				"wait": true
 			},
 			{
 				"type": "background",
@@ -3085,69 +3386,21 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "..."
+				"text": "괴물은 그녀를 향해 한 번 더 쇠 파이프를 찔러 넣었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "쇠 파이프는 그녀의 몸을 관통해서 바닥까지 뚫고 들어가 있었다."
 			},
 			{
 				"type": "sound",
-				"path": "res://sounds/blood_sound.mp3",
-				"volume_db": -5,
+				"path": "res://sounds/fall_down.mp3",
+				"volume_db": 5,
 				"wait": false
 			},
 			{
 				"type": "story_dialogue",
-				"name": "의문의 여성",
-				"text": "으으윽!!"
-			},
-			{
-				"type": "story_dialogue",
-				"text": "나는 도망쳤다. 발이 멋대로 움직였고, 뒤에서 무엇이 일어나는지는 확인하지 못했다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "멀리서 들리는 끔찍한 비명과 고통의 몸부림."
-			},
-			{
-				"type": "sound",
-				"path": "res://sounds/blood_sound.mp3",
-				"volume_db": -5,
-				"wait": false
-			},
-			{
-				"type": "story_dialogue",
-				"name": "의문의 여성",
-				"text": "..."
-			},
-			{
-				"type": "sound",
-				"path": "res://sounds/blood_sound.mp3",
-				"volume_db": -5,
-				"wait": false
-			},
-			{
-				"type": "story_dialogue",
-				"name": "의문의 여성",
-				"text": "......"
-			},
-			{
-				"type": "story_dialogue",
-				"text": "나는 복도와 교실 사이의 기둥 벽을 등지고 쪼그리고 앉았다. 숨을 참아도 공포는 가라앉지 않았다."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "으윽..."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "더 이상 비명 소리는 들려오지 않았다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "나는 조심스럽게 교실 문을 열고 바깥을 살폈다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "살면서 본 적이 없는 엄청난 피의 양이었다."
+				"text": "나는 그녀의 부름에 대답할 수 없었다."
 			},
 			{
 				"type": "story_dialogue",
@@ -3158,16 +3411,20 @@
 				"text": "더 이상 움직이지 않았다. 나는 그 침묵을 받아들일 수 없었다."
 			},
 			{
-				"type": "screen_color",
-				"color": "#FF0000",
-				"alpha": 0.8,
-				"duration": 1.0,
-				"wait": true
+				"type": "story_dialogue",
+				"text": "조금 전까지 멀쩡히 살아있던 사람이었다."
 			},
 			{
-				"type": "screen_color_clear",
-				"duration": 0.5,
-				"wait": true
+				"type": "story_dialogue",
+				"text": "그녀는 더 이상 대답하지 않았다. 그 침묵이 교실의 어떤 소리보다 컸다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "살면서 본 적이 없는 엄청난 피의 양이었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "꽂힌 쇠 파이프가 뽑히면서 사방으로 튄 피비린내가 코를 찌를 듯이 났다."
 			},
 			{
 				"type": "fade"
@@ -3212,11 +3469,11 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "그것이 가까워지는지 멀어지는지조차 알 수 없었다."
+				"text": "아래에서 무언가가 움직이는 소리가 들렸다. 책상이 밀리고 의자가 넘어졌다."
 			},
 			{
 				"type": "story_dialogue",
-				"text": "괴물의 낮은 울음이 멀리서 울렸다."
+				"text": "괴물의 낮은 울음이 교실을 울렸다."
 			},
 			{
 				"type": "story_dialogue",
@@ -3688,7 +3945,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "그 순간 괴물의 중앙부에서 사람 얼굴처럼 보이는 형상이 천천히 드러나기 시작했다."
+				"text": "그 순간, 괴물의 중앙부에서 사람 얼굴처럼 보이는 형상이 천천히 드러나기 시작했다."
 			},
 			{
 				"type": "story_dialogue",
@@ -4727,31 +4984,27 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "며칠 전 어떤 교실에서 한 시체를 보았다."
+				"text": "며칠 전 어떤 교실에서 한 여성의 시체를 보았다."
 			},
 			{
 				"type": "story_dialogue",
-				"text": "그녀의 얼굴은 갈기갈기 찢겨있고 그 사이에는 밀랍이 가득 들어차서 굳어있는 한 여성의 시신이었다."
+				"text": "그 시체는 교실 바닥을 다 덮을 만한 엄청난 양의 피를 쏟은 채 생기를 잃은 얼굴을 하고 교실 바닥에 있었다."
 			},
 			{
 				"type": "story_dialogue",
-				"text": "하지만 나는 어째서인지 그 사람이 낯설지 않게 느껴졌다."
+				"text": "확실하지는 않았지만 복장으로 보아, 나와 같이 이 공간에 끌려온 사람이었을 것이다. 나는 아무것도 해주지 못했다."
 			},
 			{
 				"type": "story_dialogue",
-				"text": "확실하지는 않았지만, 나와 같이 이 공간에 끌려온 사람이었을 것이다. 나는 아무것도 해주지 못했다."
+				"text": "나는 도망쳤다. 그곳에 무엇이 있었는지 생각하고 싶지 않았다."
 			},
 			{
 				"type": "story_dialogue",
-				"text": "그 뒤로 누군가를 구하지 못했다는 죄책감은 복도 끝의 그림자처럼 계속 따라다녔다."
+				"text": "그런데 며칠 뒤 다시 그 교실에 돌아 갔을 때는, 놀랍도록 깨끗이 정돈된 책상과 의자만이 나를 맞았다."
 			},
 			{
 				"type": "story_dialogue",
-				"text": "그런데 다시 그 교실에 돌아 갔을 때는, 놀랍도록 깨끗이 정돈된 책상과 의자만이 나를 맞았다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "나는 그 광경을 보자마자 도망쳤다. 그곳에 무엇이 있었는지 생각하고 싶지 않았다."
+				"text": "그 뒤로 알 수 없는 죄책감은 복도 끝의 그림자처럼 계속 따라다녔다."
 			},
 			{
 				"type": "story_dialogue",
@@ -10334,7 +10587,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "그 순간이었다."
+				"text": "그 순간."
 			},
 			{
 				"type": "story_dialogue",
@@ -10468,7 +10721,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "그 순간이었다."
+				"text": "그 순간."
 			},
 			{
 				"type": "story_dialogue",
@@ -12688,7 +12941,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "그 순간 내 머릿속에 알 수 없는 장면들이 스쳐 지나갔다."
+				"text": "그 순간, 내 머릿속에 알 수 없는 장면들이 스쳐 지나갔다."
 			},
 			{
 				"type": "story_dialogue",
@@ -15686,7 +15939,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "그 순간을 기다렸다."
+				"text": "그 순간."
 			},
 			{
 				"type": "sound",

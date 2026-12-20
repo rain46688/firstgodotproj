@@ -4057,9 +4057,9 @@
 			-55
 		],
 		"can_escape": false,
-		"encounter_text": "???가 이쪽으로 점점 다가온다.",
-		"observe_text": "???는 하늘에 있고, 사람이 이길 수 없다.",
-		"weakness_text": "",
+		"encounter_text": "간절한 부름에 무언가가 나타났다.",
+		"observe_text": "달이 이쪽으로 점점 다가온다.",
+		"weakness_text": "달은 하늘에 있고, 사람이 이길 수 없다.",
 		"patterns": [
 			{
 				"id": "basic_attack_01",
@@ -4599,7 +4599,7 @@
 				"id": "basic_attack_05",
 				"weight": 50,
 				"priority": 1,
-				"warning_text": "???는 중앙을 내려보면서 웃고 있다.",
+				"warning_text": "달은 중앙을 내려보면서 웃고 있다.",
 				"fire_mode": "parallel",
 				"turn_condition": {
 					"mode": "interval",
@@ -4628,7 +4628,7 @@
 		"hitboxes": [
 			{
 				"id": "head",
-				"name": "???",
+				"name": "달",
 				"rect": [
 					112,
 					98,
