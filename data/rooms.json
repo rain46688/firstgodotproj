@@ -800,7 +800,7 @@
 						"branches": [
 							{
 								"required_flag_missing": [
-									"story_first_enter_school_hallway_08_after_classroom_09_event_done"
+									"story_first_enter_school_hallway_08_after_classroom_09_done"
 								],
 								"events": [
 									{
@@ -815,7 +815,7 @@
 							},
 							{
 								"required_flag": [
-									"story_first_enter_school_hallway_08_after_classroom_09_event_done"
+									"story_first_enter_school_hallway_08_after_classroom_09_done"
 								],
 								"required_flag_missing": [
 									"story_first_enter_classroom_08_02_done"
@@ -943,7 +943,7 @@
 						"branches": [
 							{
 								"required_flag_missing": [
-									"story_first_enter_school_hallway_08_after_classroom_09_event_done"
+									"story_first_enter_school_hallway_08_after_classroom_09_done"
 								],
 								"events": [
 									{
@@ -970,7 +970,7 @@
 							},
 							{
 								"required_flag": [
-									"story_first_enter_school_hallway_08_after_classroom_09_event_done"
+									"story_first_enter_school_hallway_08_after_classroom_09_done"
 								],
 								"required_flag_missing": [
 									"story_first_enter_classroom_08_02_done"
@@ -1190,7 +1190,7 @@
 						"branches": [
 							{
 								"required_flag_missing": [
-									"story_first_enter_school_hallway_08_after_classroom_09_event_done"
+									"story_first_enter_school_hallway_08_after_classroom_09_done"
 								],
 								"events": [
 									{
@@ -1205,7 +1205,7 @@
 							},
 							{
 								"required_flag": [
-									"story_first_enter_school_hallway_08_after_classroom_09_event_done"
+									"story_first_enter_school_hallway_08_after_classroom_09_done"
 								],
 								"required_flag_missing": [
 									"story_first_enter_classroom_08_02_done"
@@ -1328,7 +1328,7 @@
 						"branches": [
 							{
 								"required_flag_missing": [
-									"story_first_enter_school_hallway_08_after_classroom_09_event_done"
+									"story_first_enter_school_hallway_08_after_classroom_09_done"
 								],
 								"events": [
 									{
@@ -1355,7 +1355,7 @@
 							},
 							{
 								"required_flag": [
-									"story_first_enter_school_hallway_08_after_classroom_09_event_done"
+									"story_first_enter_school_hallway_08_after_classroom_09_done"
 								],
 								"required_flag_missing": [
 									"story_first_enter_classroom_08_02_done"
@@ -1794,11 +1794,11 @@
 		},
 		"enter_stories": [
 			{
-				"event": "first_opened_school_stairs_hall_02_before_classroom_09_event",
+				"event": "first_opened_school_stairs_hall_02_before_classroom_09",
 				"required_flag": "opened_school_stairs_hall_02",
 				"required_flag_missing": [
 					"story_first_enter_classroom_09_done",
-					"story_first_opened_school_stairs_hall_02_before_classroom_09_event_done"
+					"story_first_opened_school_stairs_hall_02_before_classroom_09_done"
 				]
 			}
 		],
@@ -2822,9 +2822,9 @@
 		"background": "res://imgs/backgrounds/school_hallway_05.png",
 		"enter_stories": [
 			{
-				"event": "first_enter_school_hallway_08_after_classroom_09_event",
+				"event": "first_enter_school_hallway_08_after_classroom_09",
 				"required_flag": "story_first_enter_classroom_09_done",
-				"required_flag_missing": "first_enter_school_hallway_08_after_classroom_09_event_done"
+				"required_flag_missing": "first_enter_school_hallway_08_after_classroom_09_done"
 			},
 			{
 				"event": "defeated_tutorial_candle_student",
@@ -3230,7 +3230,7 @@
 						"branches": [
 							{
 								"required_flag_missing": [
-									"story_first_enter_school_hallway_08_after_classroom_09_event_done"
+									"story_first_enter_school_hallway_08_after_classroom_09_done"
 								],
 								"events": [
 									{
@@ -3257,7 +3257,7 @@
 							},
 							{
 								"required_flag": [
-									"story_first_enter_school_hallway_08_after_classroom_09_event_done"
+									"story_first_enter_school_hallway_08_after_classroom_09_done"
 								],
 								"required_flag_missing": [
 									"story_first_enter_classroom_08_02_done"
@@ -3568,7 +3568,7 @@
 						"branches": [
 							{
 								"required_flag_missing": [
-									"story_first_enter_school_hallway_08_after_classroom_09_event_done"
+									"story_first_enter_school_hallway_08_after_classroom_09_done"
 								],
 								"events": [
 									{
@@ -3583,7 +3583,7 @@
 							},
 							{
 								"required_flag": [
-									"story_first_enter_school_hallway_08_after_classroom_09_event_done"
+									"story_first_enter_school_hallway_08_after_classroom_09_done"
 								],
 								"required_flag_missing": [
 									"story_first_enter_classroom_08_02_done"
@@ -3695,7 +3695,7 @@
 						"branches": [
 							{
 								"required_flag_missing": [
-									"story_first_enter_school_hallway_08_after_classroom_09_event_done"
+									"story_first_enter_school_hallway_08_after_classroom_09_done"
 								],
 								"events": [
 									{
@@ -3722,7 +3722,7 @@
 							},
 							{
 								"required_flag": [
-									"story_first_enter_school_hallway_08_after_classroom_09_event_done"
+									"story_first_enter_school_hallway_08_after_classroom_09_done"
 								],
 								"required_flag_missing": [
 									"story_first_enter_classroom_08_02_done"
@@ -6668,11 +6668,11 @@
 		},
 		"enter_stories": [
 			{
-				"event": "first_enter_school_stairs_hall_02_before_classroom_09_event",
+				"event": "first_enter_school_stairs_hall_02_before_classroom_09",
 				"required_flag": "opened_school_stairs_hall_02",
 				"required_flag_missing": [
 					"story_first_enter_classroom_11_done",
-					"story_first_enter_school_stairs_hall_02_before_classroom_09_event_done"
+					"story_first_enter_school_stairs_hall_02_before_classroom_09_done"
 				]
 			}
 		],
