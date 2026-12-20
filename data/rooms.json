@@ -636,7 +636,7 @@
 				"events": [
 					{
 						"type": "text",
-						"text": "문이 닫혀있다. 문을 열을까?"
+						"text": "굳게 닫혀 있다. 문을 열까?"
 					},
 					{
 						"type": "choices",
@@ -654,7 +654,7 @@
 										"success_effect": "fade",
 										"required_key_success_text": "{item_name}로 문을 열었다.",
 										"master_key_success_text": "{item_name}를 사용하여 문을 열었다.",
-										"fail_text": "잠겨있어서 열 수 없다."
+										"fail_text": "잠겨 있어서 열 수 없다."
 									}
 								]
 							},
@@ -1846,7 +1846,7 @@
 				"events": [
 					{
 						"type": "text",
-						"text": "철문으로 굳게 닫혀있다. 문을 열을까?"
+						"text": "굳게 닫혀 있다. 문을 열까?"
 					},
 					{
 						"type": "choices",
@@ -1866,7 +1866,7 @@
 										"unlocked_sound_path": "res://sounds/iron_door_open.mp3",
 										"required_key_success_text": "{item_name}로 문을 열었다.",
 										"master_key_success_text": "{item_name}를 사용하여 문을 열었다.",
-										"fail_text": "단단하게 잠겨있어서 열 수 없다."
+										"fail_text": "단단하게 잠겨 있어서 열 수 없다."
 									}
 								]
 							},
@@ -1889,7 +1889,7 @@
 				"events": [
 					{
 						"type": "text",
-						"text": "철문으로 굳게 닫혀있다. 문을 열을까?"
+						"text": "굳게 닫혀 있다. 문을 열까?"
 					},
 					{
 						"type": "choices",
@@ -1909,7 +1909,7 @@
 										"unlocked_sound_path": "res://sounds/iron_door_open.mp3",
 										"required_key_success_text": "{item_name}로 문을 열었다.",
 										"master_key_success_text": "{item_name}를 사용하여 문을 열었다.",
-										"fail_text": "단단하게 잠겨있어서 열 수 없다."
+										"fail_text": "단단하게 잠겨 있어서 열 수 없다."
 									}
 								]
 							},
@@ -3400,7 +3400,7 @@
 				"events": [
 					{
 						"type": "text",
-						"text": "문이 닫혀있다. 문을 열을까?"
+						"text": "굳게 닫혀 있다. 문을 열까?"
 					},
 					{
 						"type": "choices",
@@ -3418,7 +3418,7 @@
 										"success_effect": "fade",
 										"required_key_success_text": "{item_name}로 문을 열었다.",
 										"master_key_success_text": "{item_name}를 사용하여 문을 열었다.",
-										"fail_text": "잠겨있어서 열 수 없다."
+										"fail_text": "잠겨 있어서 열 수 없다."
 									}
 								]
 							},
@@ -6789,7 +6789,7 @@
 				"events": [
 					{
 						"type": "text",
-						"text": "철문으로 굳게 닫혀있다. 문을 열을까?"
+						"text": "굳게 닫혀 있다. 문을 열까?"
 					},
 					{
 						"type": "choices",
@@ -6809,7 +6809,7 @@
 										"unlocked_sound_path": "res://sounds/iron_door_open.mp3",
 										"required_key_success_text": "{item_name}로 문을 열었다.",
 										"master_key_success_text": "{item_name}를 사용하여 문을 열었다.",
-										"fail_text": "단단하게 잠겨있어서 열 수 없다."
+										"fail_text": "단단하게 잠겨 있어서 열 수 없다."
 									}
 								]
 							},
@@ -6832,7 +6832,7 @@
 				"events": [
 					{
 						"type": "text",
-						"text": "철문으로 굳게 닫혀있다. 문을 열을까?"
+						"text": "굳게 닫혀 있다. 문을 열까?"
 					},
 					{
 						"type": "choices",
@@ -6852,7 +6852,7 @@
 										"unlocked_sound_path": "res://sounds/iron_door_open.mp3",
 										"required_key_success_text": "{item_name}로 문을 열었다.",
 										"master_key_success_text": "{item_name}를 사용하여 문을 열었다.",
-										"fail_text": "단단하게 잠겨있어서 열 수 없다."
+										"fail_text": "단단하게 잠겨 있어서 열 수 없다."
 									}
 								]
 							},
@@ -9805,7 +9805,7 @@
 				"events": [
 					{
 						"type": "text",
-						"text": "철문으로 굳게 닫혀있다. 문을 열을까?"
+						"text": "굳게 닫혀 있다. 문을 열까?"
 					},
 					{
 						"type": "choices",
@@ -9825,7 +9825,7 @@
 										"unlocked_sound_path": "res://sounds/iron_door_open.mp3",
 										"required_key_success_text": "{item_name}로 문을 열었다.",
 										"master_key_success_text": "{item_name}를 사용하여 문을 열었다.",
-										"fail_text": "단단하게 잠겨있어서 열 수 없다."
+										"fail_text": "단단하게 잠겨 있어서 열 수 없다."
 									}
 								]
 							},
@@ -9848,7 +9848,7 @@
 				"events": [
 					{
 						"type": "text",
-						"text": "철문으로 굳게 닫혀있다. 문을 열을까?"
+						"text": "굳게 닫혀 있다. 문을 열까?"
 					},
 					{
 						"type": "choices",
@@ -9868,7 +9868,7 @@
 										"unlocked_sound_path": "res://sounds/iron_door_open.mp3",
 										"required_key_success_text": "{item_name}로 문을 열었다.",
 										"master_key_success_text": "{item_name}를 사용하여 문을 열었다.",
-										"fail_text": "단단하게 잠겨있어서 열 수 없다."
+										"fail_text": "단단하게 잠겨 있어서 열 수 없다."
 									}
 								]
 							},
@@ -10119,6 +10119,7 @@
 				],
 				"required_flag_missing": [
 					"story_first_enter_broadcasting_room_02_after_swimming_pool_hallway_01_done",
+					"story_first_enter_broadcasting_room_02_after_grail_filled_unknown_hall_02_done",
 					"defeated_hammerhead_mansion_master"
 				]
 			},
@@ -10369,7 +10370,7 @@
 				"events": [
 					{
 						"type": "text",
-						"text": "굳게 닫혀있다. 문을 열을까?"
+						"text": "굳게 닫혀 있다. 문을 열까?"
 					},
 					{
 						"type": "choices",
@@ -10380,14 +10381,14 @@
 									{
 										"type": "unlock_exit",
 										"direction": "left",
-										"required_item": "",
-										"master_key": "master_key",
+										"required_item": "locked",
+										"master_key": "",
 										"consume_required_key": true,
 										"consume_master_key": true,
 										"success_effect": "fade",
 										"required_key_success_text": "{item_name}로 문을 열었다.",
 										"master_key_success_text": "{item_name}를 사용하여 문을 열었다.",
-										"fail_text": "잠겨있어서 열 수 없다."
+										"fail_text": "잠겨 있어서 열 수 없다."
 									}
 								]
 							},
@@ -13507,7 +13508,7 @@
 				"events": [
 					{
 						"type": "text",
-						"text": "문이 닫혀있다. 문을 열을까?"
+						"text": "굳게 닫혀 있다. 문을 열까?"
 					},
 					{
 						"type": "choices",
@@ -13525,7 +13526,7 @@
 										"success_effect": "fade",
 										"required_key_success_text": "{item_name}로 문을 열었다.",
 										"master_key_success_text": "{item_name}를 사용하여 문을 열었다.",
-										"fail_text": "잠겨있어서 열 수 없다."
+										"fail_text": "잠겨 있어서 열 수 없다."
 									}
 								]
 							},
@@ -15353,7 +15354,7 @@
 				"events": [
 					{
 						"type": "text",
-						"text": "문이 닫혀있다. 문을 열을까?"
+						"text": "굳게 닫혀 있다. 문을 열까?"
 					},
 					{
 						"type": "choices",
@@ -15371,7 +15372,7 @@
 										"success_effect": "fade",
 										"required_key_success_text": "{item_name}로 문을 열었다.",
 										"master_key_success_text": "{item_name}를 사용하여 문을 열었다.",
-										"fail_text": "잠겨있어서 열 수 없다."
+										"fail_text": "잠겨 있어서 열 수 없다."
 									}
 								]
 							},
@@ -16471,7 +16472,7 @@
 				"events": [
 					{
 						"type": "text",
-						"text": "철문으로 굳게 닫혀있다. 문을 열을까?"
+						"text": "굳게 닫혀 있다. 문을 열까?"
 					},
 					{
 						"type": "choices",
@@ -16491,7 +16492,7 @@
 										"unlocked_sound_path": "res://sounds/iron_door_open.mp3",
 										"required_key_success_text": "{item_name}로 문을 열었다.",
 										"master_key_success_text": "{item_name}를 사용하여 문을 열었다.",
-										"fail_text": "단단하게 잠겨있어서 열 수 없다."
+										"fail_text": "단단하게 잠겨 있어서 열 수 없다."
 									}
 								]
 							},
@@ -18772,7 +18773,7 @@
 				"events": [
 					{
 						"type": "text",
-						"text": "굳게 닫혀있다. 문을 열을까?"
+						"text": "굳게 닫혀 있다. 문을 열까?"
 					},
 					{
 						"type": "choices",
@@ -18790,7 +18791,7 @@
 										"success_effect": "fade",
 										"required_key_success_text": "{item_name}로 문을 열었다.",
 										"master_key_success_text": "{item_name}를 사용하여 문을 열었다.",
-										"fail_text": "잠겨있어서 열 수 없다."
+										"fail_text": "잠겨 있어서 열 수 없다."
 									}
 								]
 							},
@@ -21767,7 +21768,7 @@
 				"events": [
 					{
 						"type": "text",
-						"text": "굳게 닫혀있다. 문을 열을까?"
+						"text": "굳게 닫혀 있다. 문을 열까?"
 					},
 					{
 						"type": "choices",
@@ -21785,7 +21786,7 @@
 										"success_effect": "fade",
 										"required_key_success_text": "{item_name}로 문을 열었다.",
 										"master_key_success_text": "{item_name}를 사용하여 문을 열었다.",
-										"fail_text": "잠겨있어서 열 수 없다."
+										"fail_text": "잠겨 있어서 열 수 없다."
 									}
 								]
 							},
@@ -22365,7 +22366,7 @@
 				"events": [
 					{
 						"type": "text",
-						"text": "문이 닫혀있다. 문을 열을까?"
+						"text": "굳게 닫혀 있다. 문을 열까?"
 					},
 					{
 						"type": "choices",
@@ -22383,7 +22384,7 @@
 										"success_effect": "fade",
 										"required_key_success_text": "{item_name}로 문을 열었다.",
 										"master_key_success_text": "{item_name}를 사용하여 문을 열었다.",
-										"fail_text": "잠겨있어서 열 수 없다."
+										"fail_text": "잠겨 있어서 열 수 없다."
 									}
 								]
 							},
@@ -36456,7 +36457,7 @@
 				"events": [
 					{
 						"type": "text",
-						"text": "철문으로 굳게 닫혀있다. 문을 열을까?"
+						"text": "굳게 닫혀 있다. 문을 열까?"
 					},
 					{
 						"type": "choices",
@@ -36476,7 +36477,7 @@
 										"unlocked_sound_path": "res://sounds/iron_door_open.mp3",
 										"required_key_success_text": "{item_name}로 문을 열었다.",
 										"master_key_success_text": "{item_name}를 사용하여 문을 열었다.",
-										"fail_text": "단단하게 잠겨있어서 열 수 없다."
+										"fail_text": "단단하게 잠겨 있어서 열 수 없다."
 									}
 								]
 							},
@@ -38840,7 +38841,7 @@
 					},
 					{
 						"type": "text",
-						"text": "문을 열을까?"
+						"text": "굳게 닫혀 있다. 문을 열까?"
 					},
 					{
 						"type": "choices",
@@ -38860,7 +38861,7 @@
 										"unlocked_sound_path": "res://sounds/iron_door_open.mp3",
 										"required_key_success_text": "{item_name}로 문을 열었다.",
 										"master_key_success_text": "{item_name}를 사용하여 문을 열었다.",
-										"fail_text": "잠겨있어서 열 수 없다."
+										"fail_text": "잠겨 있어서 열 수 없다."
 									}
 								]
 							},
@@ -40125,7 +40126,7 @@
 					},
 					{
 						"type": "text",
-						"text": "문을 열을까?"
+						"text": "굳게 닫혀 있다. 문을 열까?"
 					},
 					{
 						"type": "choices",
@@ -40143,7 +40144,7 @@
 										"success_effect": "fade",
 										"required_key_success_text": "{item_name}로 문을 열었다.",
 										"master_key_success_text": "{item_name}를 사용하여 문을 열었다.",
-										"fail_text": "잠겨있어서 열 수 없다."
+										"fail_text": "잠겨 있어서 열 수 없다."
 									}
 								]
 							},

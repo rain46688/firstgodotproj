@@ -301,36 +301,6 @@
 	],
 	"dark_forest_01": [
 		{
-			"enemy": "ghost_03",
-			"weight": 1,
-			"required_flag": "",
-			"missing_flag": "",
-			"first_turn": ""
-		}
-	],
-	"dark_forest_02": [
-		{
-			"enemy": "parasite_head_woman",
-			"weight": 40,
-			"required_flag": "",
-			"missing_flag": "",
-			"first_turn": ""
-		},
-		{
-			"enemy": "parasite_head_man",
-			"weight": 40,
-			"required_flag": "",
-			"missing_flag": "",
-			"first_turn": ""
-		},
-		{
-			"enemy": "unicorn_woman_phase_01",
-			"weight": 40,
-			"required_flag": "",
-			"missing_flag": "",
-			"first_turn": ""
-		},
-		{
 			"enemy": "axe_mask_man",
 			"weight": 40,
 			"required_flag": "",
@@ -345,6 +315,43 @@
 			"first_turn": ""
 		},
 		{
+			"enemy": "unicorn_woman_phase_01",
+			"weight": 10,
+			"required_flag": "",
+			"missing_flag": "",
+			"first_turn": ""
+		},
+		{
+			"enemy": "ghost_03",
+			"weight": 1,
+			"required_flag": "",
+			"missing_flag": "",
+			"first_turn": ""
+		}
+	],
+	"dark_forest_02": [
+		{
+			"enemy": "eyes_snail",
+			"weight": 40000,
+			"required_flag": "",
+			"missing_flag": "",
+			"first_turn": ""
+		},
+		{
+			"enemy": "parasite_head_man",
+			"weight": 40,
+			"required_flag": "",
+			"missing_flag": "",
+			"first_turn": ""
+		},
+		{
+			"enemy": "unicorn_woman_phase_01",
+			"weight": 10,
+			"required_flag": "",
+			"missing_flag": "",
+			"first_turn": ""
+		},
+		{
 			"enemy": "ghost_03",
 			"weight": 2,
 			"required_flag": "",
@@ -353,6 +360,27 @@
 		}
 	],
 	"dark_forest_03": [
+		{
+			"enemy": "parasite_head_woman",
+			"weight": 40,
+			"required_flag": "",
+			"missing_flag": "",
+			"first_turn": ""
+		},
+		{
+			"enemy": "unicorn_woman_phase_01",
+			"weight": 40,
+			"required_flag": "",
+			"missing_flag": "",
+			"first_turn": ""
+		},
+		{
+			"enemy": "parasite_head_man",
+			"weight": 10,
+			"required_flag": "",
+			"missing_flag": "",
+			"first_turn": ""
+		},
 		{
 			"enemy": "ghost_03",
 			"weight": 3,

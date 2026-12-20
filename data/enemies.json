@@ -20268,6 +20268,86 @@
 			"defeated_parasite_head_woman"
 		]
 	},
+	"eyes_snail": {
+		"name": "눈알 달팽이",
+		"max_hp": 650,
+		"battle_bgm": "res://sounds/bgm15.mp3",
+		"battle_bgm_volume_db": -5.0,
+		"battle_bgm_loop": true,
+		"battle_bgm_fade_in": true,
+		"battle_bgm_fade_time": 3.0,
+		"encounter_sound": "res://sounds/enemy_encounter2.mp3",
+		"encounter_sound_volume_db": -5.0,
+		"image": "res://imgs/enemies/eyes_snail.png",
+		"battle_background": "",
+		"battle_background_alpha": 0.2,
+		"enemy_size": [
+			550,
+			660
+		],
+		"enemy_position": [
+			650,
+			0
+		],
+		"can_escape": true,
+		"encounter_text": "테스트중.",
+		"observe_text": "테스트중.",
+		"weakness_text": "테스트중.",
+		"patterns": [],
+		"hitbox_base_size": [
+			1050,
+			900
+		],
+		"hitboxes": [
+			{
+				"id": "shell",
+				"name": "껍질",
+				"rect": [
+					418,
+					237,
+					190,
+					172
+				],
+				"damage_multiplier": 1.0
+			}
+		],
+		"parts": [
+			{
+				"id": "snail",
+				"name": "달팽이",
+				"max_hp": 400,
+				"z_index": 0,
+				"image": "res://imgs/enemies/eyes_snail_open.png",
+				"observe_text": ".",
+				"size": [
+					1050,
+					900
+				],
+				"position": [
+					0,
+					0
+				],
+				"destroyable": true,
+				"destroy_text": ".",
+				"hitbox": {
+					"id": "snail",
+					"name": "달팽이",
+					"rect": [
+						431,
+						468,
+						166,
+						383
+					],
+					"damage_multiplier": 10.0
+				},
+				"patterns": []
+			}
+		],
+		"drops": [],
+		"defeat_flags": [
+			"defeated_eyes_snail"
+		]
+	},
 	"forest_evil": {
 		"name": "숲의 괴수",
 		"show_in_credits": true,
