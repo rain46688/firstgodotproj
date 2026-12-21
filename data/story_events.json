@@ -15789,6 +15789,7 @@
 	},
 	"solve_light_puzzle_swimming_pool_hallway": {
 		"start_flag": "",
+		"repeat_in_room": true,
 		"events": [
 			{
 				"type": "hide_game_ui"
@@ -15816,6 +15817,10 @@
 			},
 			{
 				"type": "show_game_ui"
+			},
+			{
+				"type": "clear_flag",
+				"flag": "light_puzzle_changed_swimming_pool_room_28"
 			}
 		]
 	},

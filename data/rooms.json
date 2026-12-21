@@ -29462,8 +29462,7 @@
 			{
 				"event": "solve_light_puzzle_swimming_pool_hallway",
 				"required_flag": [
-					"on_left_light_swimming_pool_room_28",
-					"on_right_light_swimming_pool_room_28"
+					"light_puzzle_changed_swimming_pool_room_28"
 				]
 			}
 		],
@@ -29708,6 +29707,20 @@
 													{
 														"type": "flag",
 														"flag": "on_left_light_swimming_pool_room_28"
+													},
+													{
+														"type": "conditional_events",
+														"branches": [
+															{
+																"required_flag": "on_right_light_swimming_pool_room_28",
+																"events": [
+																	{
+																		"type": "flag",
+																		"flag": "light_puzzle_changed_swimming_pool_room_28"
+																	}
+																]
+															}
+														]
 													}
 												]
 											},
@@ -29748,6 +29761,20 @@
 											{
 												"type": "clear_flag",
 												"flag": "on_left_light_swimming_pool_room_28"
+											},
+											{
+												"type": "conditional_events",
+												"branches": [
+													{
+														"required_flag": "on_right_light_swimming_pool_room_28",
+														"events": [
+															{
+																"type": "flag",
+																"flag": "light_puzzle_changed_swimming_pool_room_28"
+															}
+														]
+													}
+												]
 											}
 										]
 									},
@@ -29804,6 +29831,20 @@
 													{
 														"type": "flag",
 														"flag": "on_right_light_swimming_pool_room_28"
+													},
+													{
+														"type": "conditional_events",
+														"branches": [
+															{
+																"required_flag": "on_left_light_swimming_pool_room_28",
+																"events": [
+																	{
+																		"type": "flag",
+																		"flag": "light_puzzle_changed_swimming_pool_room_28"
+																	}
+																]
+															}
+														]
 													}
 												]
 											},
@@ -29844,6 +29885,20 @@
 											{
 												"type": "clear_flag",
 												"flag": "on_right_light_swimming_pool_room_28"
+											},
+											{
+												"type": "conditional_events",
+												"branches": [
+													{
+														"required_flag": "on_left_light_swimming_pool_room_28",
+														"events": [
+															{
+																"type": "flag",
+																"flag": "light_puzzle_changed_swimming_pool_room_28"
+															}
+														]
+													}
+												]
 											}
 										]
 									},

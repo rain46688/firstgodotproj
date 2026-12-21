@@ -6251,7 +6251,9 @@ func can_run_enter_story_candidate(candidate):
 		return false
 
 	# 세이브용 flag 대신 현재 방의 임시 실행 기록을 확인한다.
-	if room_enter_story_checked.has(story_event_id):
+	# 반복을 허용한 스토리만 같은 방에서 다음 조작 때 다시 판정한다.
+	# 한 번의 연쇄 실행 중 중복은 check_room_enter_story()에서 계속 막는다.
+	if room_enter_story_checked.has(story_event_id) and not bool(story_event_data.get("repeat_in_room", false)):
 		return false
 
 	# 문자열 구조면 별도 조건 없음
