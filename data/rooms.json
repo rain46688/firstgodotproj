@@ -9974,6 +9974,32 @@
 				"required_flag_missing": [
 					"story_first_enter_broadcasting_room_01_done"
 				]
+			},
+			{
+				"event": "first_enter_broadcasting_room_01_after_swimming_pool_hallway_01",
+				"required_flag": [
+					"story_first_enter_swimming_pool_hallway_01_done",
+					"story_first_grail_filled_unknown_hall_02_done"
+				],
+				"required_flag_missing": [
+					"story_first_enter_broadcasting_room_01_after_swimming_pool_hallway_01_done",
+					"story_first_enter_broadcasting_room_02_after_grail_filled_unknown_hall_02_done",
+					"defeated_hammerhead_mansion_master"
+				]
+			},
+			{
+				"event": "first_return_broadcasting_room_01_before_pool_speaker",
+				"required_flag": [
+					"story_first_enter_broadcasting_room_02_after_grail_filled_unknown_hall_02_done",
+					"story_first_enter_swimming_pool_hallway_01_done"
+				],
+				"required_flag_missing": [
+					"story_first_return_broadcasting_room_01_before_pool_speaker_done",
+					"story_first_enter_swimming_pool_room_10_done",
+					"story_first_enter_school_hallway_37_after_first_enter_swimming_pool_room_10_done",
+					"story_first_enter_swimming_pool_room_25_after_touch_monitor_swimming_pool_room_25_done",
+					"defeated_hammerhead_mansion_master"
+				]
 			}
 		],
 		"exits": {
@@ -10109,18 +10135,6 @@
 				"required_flag": "started_episode_02",
 				"required_flag_missing": [
 					"story_first_enter_broadcasting_room_02_after_grail_filled_unknown_hall_02_done"
-				]
-			},
-			{
-				"event": "first_enter_broadcasting_room_02_after_swimming_pool_hallway_01",
-				"required_flag": [
-					"story_first_enter_swimming_pool_hallway_01_done",
-					"story_first_grail_filled_unknown_hall_02_done"
-				],
-				"required_flag_missing": [
-					"story_first_enter_broadcasting_room_02_after_swimming_pool_hallway_01_done",
-					"story_first_enter_broadcasting_room_02_after_grail_filled_unknown_hall_02_done",
-					"defeated_hammerhead_mansion_master"
 				]
 			},
 			{
@@ -21958,7 +21972,7 @@
 			},
 			{
 				"event": "true_answer_swimming_pool_stadium_02",
-				"required_flag": "opened_swimming_pool_hallway_21",
+				"required_flag": "select_correct_swimming_pool_stadium_02",
 				"required_flag_missing": [
 					"story_true_answer_swimming_pool_stadium_02_done"
 				]
@@ -22007,6 +22021,10 @@
 											{
 												"type": "flag",
 												"flag": "opened_swimming_pool_hallway_21"
+											},
+											{
+												"type": "flag",
+												"flag": "select_correct_swimming_pool_stadium_02"
 											},
 											{
 												"type": "flag",

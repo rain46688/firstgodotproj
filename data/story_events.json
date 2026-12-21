@@ -14332,8 +14332,8 @@
 			}
 		]
 	},
-	"first_enter_broadcasting_room_02_after_swimming_pool_hallway_01": {
-		"start_flag": "story_first_enter_broadcasting_room_02_after_swimming_pool_hallway_01_done",
+	"first_enter_broadcasting_room_01_after_swimming_pool_hallway_01": {
+		"start_flag": "story_first_enter_broadcasting_room_01_after_swimming_pool_hallway_01_done",
 		"events": [
 			{
 				"type": "screen_color",
@@ -14512,7 +14512,7 @@
 			},
 			{
 				"type": "flag",
-				"flag": "story_first_enter_broadcasting_room_02_after_swimming_pool_hallway_01_done"
+				"flag": "story_first_enter_broadcasting_room_01_after_swimming_pool_hallway_01_done"
 			}
 		]
 	},
@@ -20802,6 +20802,478 @@
 				"slot": 1,
 				"show_message": true,
 				"play_sound": true
+			}
+		]
+	},
+	"first_return_broadcasting_room_01_before_pool_speaker": {
+		"start_flag": "story_first_return_broadcasting_room_01_before_pool_speaker_done",
+		"events": [
+			{
+				"type": "screen_color",
+				"color": "#000000",
+				"alpha": 1.0,
+				"duration": 0.1,
+				"wait": true
+			},
+			{
+				"type": "hide_game_ui"
+			},
+			{
+				"type": "stop_bgm"
+			},
+			{
+				"type": "background",
+				"path": "res://imgs/backgrounds/school_hallway_11.png"
+			},
+			{
+				"type": "screen_color_clear",
+				"duration": 0.5,
+				"wait": true
+			},
+			{
+				"type": "story_dialogue",
+				"text": "방송실 문을 열려던 손이 멈췄다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "문 안쪽에서 두 사람이 다투는 소리가 들렸다."
+			},
+			{
+				"type": "portrait",
+				"character": "claire",
+				"emotion": "annoyed",
+				"text": "그러니까 제가 여기서 계속 찾아볼게요. 아이작 씨는 아래층을 한 번만 더 확인해 주세요."
+			},
+			{
+				"type": "portrait",
+				"character": "isaac",
+				"emotion": "normal",
+				"text": "너 아까부터 똑같은 화면만 돌려 보고 있어."
+			},
+			{
+				"type": "portrait",
+				"character": "claire",
+				"emotion": "annoyed",
+				"text": "알아요."
+			},
+			{
+				"type": "portrait",
+				"character": "isaac",
+				"emotion": "expressionless",
+				"text": ".."
+			},
+			{
+				"type": "portrait",
+				"character": "claire",
+				"emotion": "annoyed",
+				"text": "근데 제가 딴 데 보는 사이에 레인 씨가 지나가면 어떡해요."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "잠깐 말소리가 끊겼다."
+			},
+			{
+				"type": "portrait",
+				"character": "isaac",
+				"emotion": "angry",
+				"text": "...네가 그쪽 좀 잡아 봐."
+			},
+			{
+				"type": "portrait",
+				"character": "claire",
+				"emotion": "embarrassed",
+				"text": "뭐 하시게요?"
+			},
+			{
+				"type": "portrait",
+				"character": "isaac",
+				"emotion": "normal",
+				"text": "뒤판이라도 뜯어 보게."
+			},
+			{
+				"type": "portrait",
+				"character": "claire",
+				"emotion": "angry",
+				"text": "잠깐만요! 그거까지 고장 나면 진짜로 못 찾아요!"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 조심스럽게 문을 밀었다."
+			},
+			{
+				"type": "screen_color",
+				"color": "#000000",
+				"alpha": 1.0,
+				"duration": 0.1,
+				"wait": true
+			},
+			{
+				"type": "background",
+				"path": "res://imgs/backgrounds/broadcasting_room_01.png"
+			},
+			{
+				"type": "screen_color_clear",
+				"duration": 0.5,
+				"wait": true
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "저기... 그거 안 뜯으셔도 될 것 같은데요."
+			},
+			{
+				"type": "standing",
+				"character": "claire",
+				"emotion": "embarrassed",
+				"position": "left"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "클레어",
+				"text": "..."
+			},
+			{
+				"type": "standing",
+				"character": "isaac",
+				"emotion": "embarrassed",
+				"position": "right"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "아이작",
+				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "두 사람의 시선이 나와 안쪽 방의 모니터 사이를 한 차례 오갔다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "...다녀왔습니다."
+			},
+			{
+				"type": "standing",
+				"character": "claire",
+				"emotion": "angry",
+				"position": "left"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "클레어",
+				"text": "다녀왔습니다아?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "아니, 그게..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "클레어",
+				"text": "사람이 눈앞에서 그렇게 사라졌는데, 지금...!"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그녀가 성큼성큼 다가왔다. 한 대 맞겠구나 싶어 눈을 질끈 감았다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그런데 한참이 지나도 아무 일도 일어나지 않았다."
+			},
+			{
+				"type": "standing",
+				"character": "claire",
+				"emotion": "pain",
+				"position": "left"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "클레어",
+				"text": "...어디 다친 데는 없어요?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "네. 괜찮아요."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "클레어",
+				"text": "진짜죠?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "네. 진짜로요."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "내 소매를 쥔 손에 그제야 힘이 조금 풀렸다."
+			},
+			{
+				"type": "standing",
+				"character": "isaac",
+				"emotion": "normal",
+				"position": "right"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "아이작",
+				"text": "귀신 아니지?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "아니에요!"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "아이작",
+				"text": "자식...다행이다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "아이작 씨는 한동안 나를 내려다보다가 고개를 끄덕였다."
+			},
+			{
+				"type": "standing",
+				"character": "claire",
+				"emotion": "normal",
+				"position": "left"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "클레어",
+				"text": "근데 레인 씨... 어떻게 저 문으로 들어오신 거예요?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "클레어",
+				"text": "저희는 계속 저쪽만 보고 있었는데."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그녀가 가리킨 건 내가 빨려 들어갔던 모니터였다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "그 화면에 보이던 수영장 있잖아요. 정신을 차려 보니까 물속이었어요."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 물속에서 마주친 거대한 그림자와 끝없이 이어지던 타일 복도에 대해 이야기했다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그리고 우연히 사다리를 발견한 것까지."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "그걸 타고 올라갔더니 교실이더라고요. 바닥에 물이 잔뜩 고여 있는..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "아이작",
+				"text": "잠깐. 그럼 그 사다리로 다시 내려갈 수도 있겠네?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "네. 이번엔 셋이 같이요."
+			},
+			{
+				"type": "standing",
+				"character": "claire",
+				"emotion": "expressionless",
+				"position": "left"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "클레어",
+				"text": "...거기에 두 번째 심장이 있을까요?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "아직은 모르겠어요. 다만 저쪽에도 여기처럼 문이 있고, 그걸 여는 장치들이 있어요."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "좀 더 안쪽까지 들어가 보면 뭔가 나올 것 같아요."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "아이작",
+				"text": "좋아. 그럼 어디부터 가야 할지 이리 와서 좀 짚어 봐."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "아이작 씨가 안쪽 방으로 고개를 까딱했다."
+			},
+			{
+				"type": "screen_color",
+				"color": "#000000",
+				"alpha": 1.0,
+				"duration": 0.1,
+				"wait": true
+			},
+			{
+				"type": "standing_clear"
+			},
+			{
+				"type": "background",
+				"path": "res://imgs/backgrounds/broadcasting_room_02.png"
+			},
+			{
+				"type": "screen_color_clear",
+				"duration": 0.5,
+				"wait": true
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 무심코 모니터 쪽으로 손을 뻗었다."
+			},
+			{
+				"type": "standing",
+				"character": "claire",
+				"emotion": "angry",
+				"position": "left"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "클레어",
+				"text": "손!"
+			},
+			{
+				"type": "standing",
+				"character": "isaac",
+				"emotion": "angry",
+				"position": "right"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "아이작",
+				"text": "손!"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "...아니, 가리키려고요."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "두 사람이 거의 동시에 내 양쪽 손목을 붙잡고 있었다."
+			},
+			{
+				"type": "standing",
+				"character": "claire",
+				"emotion": "annoyed",
+				"position": "left"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "클레어",
+				"text": "입으로 하세요. 입으로."
+			},
+			{
+				"type": "standing",
+				"character": "isaac",
+				"emotion": "normal",
+				"position": "right"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "아이작",
+				"text": "넌 주머니에 손 넣고 얘기해."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "...네."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 얌전히 양손을 주머니에 넣었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그제야 클레어 씨가 작게 웃었다."
+			},
+			{
+				"type": "standing",
+				"character": "claire",
+				"emotion": "joy",
+				"position": "left"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "클레어",
+				"text": "아, 맞다. 레인 씨."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "네?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "클레어",
+				"text": "고생하셨어요."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "아까 문 앞에서 했던 인사에 대한 대답이었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그렇게 우리는 당분간 휴식을 취한 후에."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "다음 심장에 대한 단서가 있는 장소로 발을 옮기기로 결정했다."
+			},
+			{
+				"type": "screen_color",
+				"color": "#000000",
+				"alpha": 1.0,
+				"duration": 0.3,
+				"wait": true
+			},
+			{
+				"type": "standing_clear"
+			},
+			{
+				"type": "camera_reset",
+				"duration": 0.1,
+				"wait": true
+			},
+			{
+				"type": "flag",
+				"flag": "story_first_enter_swimming_pool_room_10_done"
+			},
+			{
+				"type": "flag",
+				"flag": "story_first_enter_school_hallway_37_after_first_enter_swimming_pool_room_10_done"
+			},
+			{
+				"type": "flag",
+				"flag": "story_first_enter_swimming_pool_room_25_after_touch_monitor_swimming_pool_room_25_done"
+			},
+			{
+				"type": "flag",
+				"flag": "story_first_return_broadcasting_room_01_before_pool_speaker_done"
+			},
+			{
+				"type": "show_game_ui"
+			},
+			{
+				"type": "screen_color_clear",
+				"duration": 0.4,
+				"wait": true
 			}
 		]
 	}
