@@ -22025,10 +22025,6 @@
 											{
 												"type": "flag",
 												"flag": "select_correct_swimming_pool_stadium_02"
-											},
-											{
-												"type": "flag",
-												"flag": "story_false_mimic_monitor_swimming_pool_room_18_done"
 											}
 										],
 										"fail_events": [

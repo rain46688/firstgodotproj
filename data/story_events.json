@@ -14484,11 +14484,11 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "그렇게 우리는 당분간 휴식을 취한 후에."
+				"text": "그렇게 우리는 잠시 휴식을 취하기로 했다."
 			},
 			{
 				"type": "story_dialogue",
-				"text": "다음 심장에 대한 단서가 있는 장소로 발을 옮기기로 결정했다."
+				"text": "그리고 준비를 마치는 대로, 다음 심장에 대한 단서가 있는 장소로 향하기로 했다."
 			},
 			{
 				"type": "show_game_ui"
@@ -14889,7 +14889,7 @@
 				"type": "portrait",
 				"character": "claire",
 				"emotion": "normal",
-				"text": "여러 화면을 제가 봐왔지만 움직이는 형체가 직접 모습을 드러낸 건 처음이에요."
+				"text": "저희 말고 다른 누군가가 카메라를 똑바로 쳐다본 건 처음이에요."
 			},
 			{
 				"type": "story_dialogue",
@@ -15094,431 +15094,480 @@
 				"text": "우리와 같은 생존자일지도 몰라요."
 			},
 			{
-				"type": "standing",
-				"character": "claire",
-				"emotion": "embarrassed",
-				"position": "center"
-			},
-			{
-				"type": "story_dialogue",
-				"name": "클레어",
-				"text": "설마 또."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "클레어 씨의 시선이 내 손으로 향했다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "그리고 곧바로 모니터 쪽으로 움직였다."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "클레어",
-				"text": "안 돼요."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "저 아직 아무것도 안 했는데요?"
-			},
-			{
-				"type": "standing",
-				"character": "claire",
-				"emotion": "annoyed",
-				"position": "center"
-			},
-			{
-				"type": "story_dialogue",
-				"name": "클레어",
-				"text": "표정이 이미 할 사람인데요."
-			},
-			{
-				"type": "standing",
-				"character": "isaac",
-				"emotion": "normal",
-				"position": "right"
-			},
-			{
-				"type": "story_dialogue",
-				"name": "아이작",
-				"text": "이번에는 말린다."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "하지만 진짜 우리와 같은 생존자가 저쪽에 있다면요?"
-			},
-			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "또 언제 화면에서 사라지고 다시 안 나타날지도 모르잖아요."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "클레어",
-				"text": "그래서 혼자 들어가겠다고요?"
-			},
-			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "..."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "나는 대답하지 않았다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "화면 속 숲을 바라보았다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "세 번째 구역."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "세 번째 심장."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "그리고 수상하지만 다른 생존자일지도 모르는 사람."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "가만히 있을 수도 없었다."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "우리가 계속 여기서 기다린다고 문이 열리지는 않잖아요."
-			},
-			{
-				"type": "standing",
-				"character": "claire",
-				"emotion": "pain",
-				"position": "center"
-			},
-			{
-				"type": "story_dialogue",
-				"name": "클레어",
-				"text": "그렇다고 매번 당신 혼자 사라질 필요도 없죠."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "이번에는 저쪽 상황만 확인하고 올게요."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "이런 형식의 게임 구조라면 분명 저쪽에서도 여기로 돌아오는 길이 마련돼있을..."
-			},
-			{
-				"type": "standing_clear",
-				"character": "isaac"
-			},
-			{
-				"type": "bgm",
-				"path": "res://sounds/bgm3.mp3",
-				"volume_db": 0,
-				"loop": true
-			},
-			{
-				"type": "standing",
-				"character": "claire",
-				"emotion": "angry",
-				"position": "center"
-			},
-			{
-				"type": "story_dialogue",
-				"name": "클레어",
-				"text": "아직도 무슨 게임 공략하는 것처럼 혼자 다 해결하려고 하나요."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "클레어",
-				"text": "당신이 게임의 주인공이라도 됩니까?"
-			},
-			{
-				"type": "story_dialogue",
-				"name": "클레어",
-				"text": "그리고 지난번에도 비슷한 말 하지 않았어요?"
-			},
-			{
-				"type": "story_dialogue",
-				"text": "클레어 씨는 이쪽을 노려보면서 큰소리로 고함을 질렀다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "갑작스러운 그녀의 행동에 나는 순간 동요하였다."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "..."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "하지만 잠시 후 차분히 숨을 골랐다."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "네 맞는 말씀이세요."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "제가 뭣도 아니라는 거 잘 알고 있어요."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "걱정해 줘서 고마워요 하지만 절대 죽지 않을테니깐 안심하세요."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "저번에는 갑작스럽게 들어갔지만."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "이번에는 확실히 물자를 준비해서 마음 단단히 먹고 들어갈게요."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "그리고 제가 약하다 생각하시나요?"
-			},
-			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "우리 다 같이 살아서 돌아가요."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "그리고 참고로 말하자면 지난번에는 아무 말도 못 하고 빨려 들어갔죠."
-			},
-			{
-				"type": "standing",
-				"character": "claire",
-				"emotion": "annoyed",
-				"position": "center"
-			},
-			{
-				"type": "story_dialogue",
-				"name": "클레어",
-				"text": "..."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "클레어",
-				"text": "그게 더 나쁘거든요."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "클레어",
-				"text": "아이작 씨도 어서 한마디 해주세요."
-			},
-			{
-				"type": "standing",
-				"character": "isaac",
-				"emotion": "normal_02",
-				"position": "right"
-			},
-			{
-				"type": "story_dialogue",
-				"name": "아이작",
-				"text": "워워 진정해 이번엔 내가 먼저 간다."
-			},
-			{
-				"type": "stop_bgm"
-			},
-			{
-				"type": "story_dialogue",
-				"name": "클레어",
-				"text": "네 맞아요."
-			},
-			{
-				"type": "bgm",
-				"path": "res://sounds/bgm11.mp3",
-				"volume_db": -10,
-				"loop": true
-			},
-			{
-				"type": "standing",
-				"character": "claire",
-				"emotion": "embarrassed",
-				"position": "center"
-			},
-			{
-				"type": "story_dialogue",
-				"name": "클레어",
-				"text": "!?"
-			},
-			{
-				"type": "story_dialogue",
-				"name": "클레어",
-				"text": "아니요, 왜 갑자기 경쟁을 해요?"
-			},
-			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "저는 반대입니다."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "모니터가 어떤 기준으로 사람을 넘기는지도 모르잖아요."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "저는 한번 넘어가 본 경험이 있으니 제가 혼자 가는 게 맞아요."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "아이작",
-				"text": "음..."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "아이작",
-				"text": "그럼 동시에 가보자."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "클레어",
-				"text": "안된다고요!"
-			},
-			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "..."
-			},
-			{
-				"type": "screen_color",
-				"color": "#000000",
-				"alpha": 1.0,
-				"duration": 0.1,
-				"wait": true
-			},
-			{
-				"type": "stop_bgm"
-			},
-			{
-				"type": "standing_clear"
-			},
-			{
-				"type": "screen_color_clear",
-				"duration": 0.5,
-				"wait": true
-			},
-			{
-				"type": "story_dialogue",
-				"text": "우리는 어느 정도 준비를 마친 후 모니터 앞으로 다가갔다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "처음에 아이작 씨가 먼저 모니터에 손을 대었다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "하지만 손끝이 화면에 닿았지만 아무런 반응이 없었다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "그 이후 나는 모두를 다시 한번 안심시키고 최종적으로 혼자 떠날 준비를 하였다."
-			},
-			{
-				"type": "standing",
-				"character": "claire",
-				"emotion": "annoyed",
-				"position": "center"
-			},
-			{
-				"type": "story_dialogue",
-				"name": "클레어",
-				"text": "레인 씨..."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "클레어 씨가 내 팔을 붙잡았다."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "네?"
-			},
-			{
-				"type": "story_dialogue",
-				"text": "나는 그녀를 바라봤다."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "클레어",
-				"text": "아까 갑자기 큰소리쳐서 미안해요."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "클레어",
-				"text": "그리고 저쪽에 있는 게 사람이라고 확신하지 마세요."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "클레어",
-				"text": "그리고 또..."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "클레어",
-				"text": "사람이더라도 안전하다고 생각하지 말고요."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "클레어",
-				"text": "이 공간엔 사람을 흉내 내는 괴물들이 많으니깐요."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "..."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "나는 잠시 아무 말도 하지 못했다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "수영장에서 만났던 저택의 주인이 떠올랐다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "처음에는 사람이었다던 괴물."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "다른 사람을 먹고 살아남았던 존재."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "자신이 살기 위해 동료를 죽인 사람들."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "이 공간에서는 사람이 괴물보다 안전하다고 말할 수도 없었다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "그렇기에 내가 이런 동료들을 만난 건 엄청난 행운이라는 것이다."
-			},
-			{
-				"type": "story_dialogue",
-				"name": "나",
-				"text": "네 걱정해 줘서 고마워요."
+				"type": "conditional_events",
+				"branches": [
+					{
+						"required_flag": "story_first_enter_broadcasting_room_02_after_grail_filled_unknown_hall_02_done",
+						"events": [
+							{
+								"type": "standing",
+								"character": "claire",
+								"emotion": "embarrassed",
+								"position": "center"
+							},
+							{
+								"type": "story_dialogue",
+								"name": "클레어",
+								"text": "설마 또."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "클레어 씨의 시선이 내 손으로 향했다."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "그리고 곧바로 모니터 쪽으로 움직였다."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "클레어",
+								"text": "안 돼요."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "저 아직 아무것도 안 했는데요?"
+							},
+							{
+								"type": "standing",
+								"character": "claire",
+								"emotion": "annoyed",
+								"position": "center"
+							},
+							{
+								"type": "story_dialogue",
+								"name": "클레어",
+								"text": "표정이 이미 할 사람인데요."
+							},
+							{
+								"type": "standing",
+								"character": "isaac",
+								"emotion": "normal",
+								"position": "right"
+							},
+							{
+								"type": "story_dialogue",
+								"name": "아이작",
+								"text": "이번에는 말린다."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "하지만 진짜 우리와 같은 생존자가 저쪽에 있다면요?"
+							},
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "화면이 바뀌면 저 숲을 언제 다시 볼 수 있을지도 모르잖아요."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "클레어",
+								"text": "그래서 혼자 들어가겠다고요?"
+							},
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "..."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "나는 대답하지 않았다."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "화면 속 숲을 바라보았다."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "세 번째 구역."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "세 번째 심장."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "그리고 수상하지만 다른 생존자일지도 모르는 사람."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "가만히 있을 수도 없었다."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "우리가 계속 여기서 기다린다고 문이 열리지는 않잖아요."
+							},
+							{
+								"type": "standing",
+								"character": "claire",
+								"emotion": "pain",
+								"position": "center"
+							},
+							{
+								"type": "story_dialogue",
+								"name": "클레어",
+								"text": "그렇다고 또 저희 눈앞에서 사라지겠다고요?"
+							},
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "이번에는 저쪽 상황만 확인하고 올게요."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "이런 형식의 게임이라면 분명 저쪽에서도 여기로 돌아오는 길이..."
+							},
+							{
+								"type": "standing_clear",
+								"character": "isaac"
+							},
+							{
+								"type": "bgm",
+								"path": "res://sounds/bgm3.mp3",
+								"volume_db": 0,
+								"loop": true
+							},
+							{
+								"type": "standing",
+								"character": "claire",
+								"emotion": "angry",
+								"position": "center"
+							},
+							{
+								"type": "story_dialogue",
+								"name": "클레어",
+								"text": "아직도 무슨 게임 공략하는 것처럼 혼자 다 해결하려고 하나요."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "클레어",
+								"text": "당신이 게임의 주인공이라도 됩니까?"
+							},
+							{
+								"type": "story_dialogue",
+								"name": "클레어",
+								"text": "저번에 그 손 놓치고 나서 저희가 무슨 생각을 했는지 알아요?"
+							},
+							{
+								"type": "story_dialogue",
+								"text": "클레어 씨는 이쪽을 노려보면서 큰소리로 고함을 질렀다."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "갑작스러운 그녀의 행동에 나는 순간 동요하였다."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "..."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "하지만 잠시 후 차분히 숨을 골랐다."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "...그러네요. 돌아오는 길이 있다고 누가 알려 준 것도 아닌데."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "걱정해 줘서 고마워요."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "저번엔 저도 어떻게 할 틈이 없었어요. 손을 빼려고 했는데, 그게..."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "말을 하다 말고 내 손목을 감싸 쥐었다."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "이번엔 적어도 준비는 하고 가려고요."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "그리고... 이렇게 미리 말씀도 드리고 있잖아요."
+							},
+							{
+								"type": "standing",
+								"character": "claire",
+								"emotion": "annoyed",
+								"position": "center"
+							},
+							{
+								"type": "story_dialogue",
+								"name": "클레어",
+								"text": "..."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "클레어",
+								"text": "미리 말씀하시면 제가 \"네, 다녀오세요\" 그럴 줄 아셨어요?"
+							},
+							{
+								"type": "story_dialogue",
+								"name": "클레어",
+								"text": "아이작 씨도 어서 한마디 해주세요."
+							},
+							{
+								"type": "standing",
+								"character": "isaac",
+								"emotion": "normal_02",
+								"position": "right"
+							},
+							{
+								"type": "story_dialogue",
+								"name": "아이작",
+								"text": "워워, 진정해. 그럼 내가 먼저 해 볼게."
+							},
+							{
+								"type": "stop_bgm"
+							},
+							{
+								"type": "story_dialogue",
+								"name": "클레어",
+								"text": "네 맞아요."
+							},
+							{
+								"type": "bgm",
+								"path": "res://sounds/bgm11.mp3",
+								"volume_db": -10,
+								"loop": true
+							},
+							{
+								"type": "standing",
+								"character": "claire",
+								"emotion": "embarrassed",
+								"position": "center"
+							},
+							{
+								"type": "story_dialogue",
+								"name": "클레어",
+								"text": "!?"
+							},
+							{
+								"type": "story_dialogue",
+								"name": "클레어",
+								"text": "아니요, 왜 갑자기 경쟁을 해요?"
+							},
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "저는 반대입니다."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "모니터가 어떤 기준으로 사람을 넘기는지도 모르잖아요."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "저는 한 번 넘어가 봤으니까, 차라리 제가 가는 게..."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "아이작",
+								"text": "음..."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "아이작",
+								"text": "그럼 동시에 가보자."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "클레어",
+								"text": "안 된다고요!"
+							},
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "..."
+							},
+							{
+								"type": "screen_color",
+								"color": "#000000",
+								"alpha": 1.0,
+								"duration": 0.1,
+								"wait": true
+							},
+							{
+								"type": "stop_bgm"
+							},
+							{
+								"type": "standing_clear"
+							},
+							{
+								"type": "screen_color_clear",
+								"duration": 0.5,
+								"wait": true
+							},
+							{
+								"type": "story_dialogue",
+								"text": "우리는 한동안 방송 장비를 붙들고 씨름했다. 하지만 어느 채널로 말을 걸어도 돌아오는 건 잡음뿐이었다."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "결국 우선 짐부터 챙겼다. 무슨 일이 생기든 빈손으로 맞을 수는 없었다."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "모니터 앞에 다시 모이자 아이작 씨가 먼저 손을 뻗었다."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "그가 손바닥으로 화면을 꾹 눌렀다. 아무 일도 일어나지 않았다."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "아이작",
+								"text": "...지문만 묻었네."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "나는 아이작 씨가 손을 뗀 자리를 바라봤다. 수영장으로 끌려갔을 때도 처음엔 그저 평범한 화면이었다."
+							},
+							{
+								"type": "standing",
+								"character": "claire",
+								"emotion": "annoyed",
+								"position": "center"
+							},
+							{
+								"type": "story_dialogue",
+								"name": "클레어",
+								"text": "레인 씨..."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "클레어 씨가 내 팔을 붙잡았다."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "네?"
+							},
+							{
+								"type": "story_dialogue",
+								"text": "나는 그녀를 바라봤다."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "클레어",
+								"text": "아까 갑자기 큰소리쳐서 미안해요."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "클레어",
+								"text": "그리고 저쪽에 있는 게 사람이라고 확신하지 마세요."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "클레어",
+								"text": "그리고 또..."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "클레어",
+								"text": "사람이더라도 안전하다고 생각하지 말고요."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "클레어",
+								"text": "이 공간엔 사람을 흉내 내는 괴물들이 많으니깐요."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "..."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "나는 잠시 아무 말도 하지 못했다."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "수영장에서 만났던 저택의 주인이 떠올랐다."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "처음에는 사람이었다던 괴물."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "다른 사람을 먹고 살아남았던 존재."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "자신이 살기 위해 동료를 죽인 사람들."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "이 공간에서는 사람이 괴물보다 안전하다고 말할 수도 없었다."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "그렇기에 내가 이런 동료들을 만난 건 엄청난 행운이라는 것이다."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "네 걱정해 줘서 고마워요."
+							}
+						]
+					}
+				],
+				"default_events": [
+					{
+						"type": "story_dialogue",
+						"text": "화면 속 숲속의 풍경이 유난히 눈에 밟혔다."
+					},
+					{
+						"type": "standing",
+						"character": "claire",
+						"emotion": "normal",
+						"position": "center"
+					},
+					{
+						"type": "story_dialogue",
+						"name": "클레어",
+						"text": "레인 씨? 뭘 그렇게 봐요?"
+					},
+					{
+						"type": "story_dialogue",
+						"text": "나는 무의식적으로 모니터를 바라보고 있었다."
+					},
+					{
+						"type": "story_dialogue",
+						"name": "나",
+						"text": "아, 아무것도 아니에요."
+					},
+					{
+						"type": "story_dialogue",
+						"name": "나",
+						"text": "좀 이상한 소리지만, 저 안쪽에서 누군가 저를 부르는 것 같은 느낌이 들었어요."
+					},
+					{
+						"type": "story_dialogue",
+						"name": "클레어",
+						"text": "네??"
+					},
+					{
+						"type": "story_dialogue",
+						"name": "클레어",
+						"text": "그게 무슨..."
+					}
+				]
 			},
 			{
 				"type": "screen_color",
@@ -15614,8 +15663,39 @@
 				"text": "몸이 앞으로 끌려갔다."
 			},
 			{
-				"type": "story_dialogue",
-				"text": "지난번보다 훨씬 강했다."
+				"type": "conditional_events",
+				"branches": [
+					{
+						"required_flag": "story_first_enter_broadcasting_room_02_after_grail_filled_unknown_hall_02_done",
+						"events": [
+							{
+								"type": "story_dialogue",
+								"text": "지난번보다 훨씬 강했다."
+							}
+						]
+					}
+				],
+				"default_events": [
+					{
+						"type": "story_dialogue",
+						"text": "손끝이 유리를 뚫고 들어갔다."
+					},
+					{
+						"type": "story_dialogue",
+						"text": "놀라서 팔을 빼려 했을 때는 이미 얼굴이 화면에 닿을 만큼 가까워져 있었다."
+					},
+					{
+						"type": "story_dialogue",
+						"name": "나",
+						"text": "어?"
+					},
+					{
+						"type": "portrait",
+						"character": "claire",
+						"emotion": "embarrassed",
+						"text": "잠깐, 뭐 하시는 거예요?"
+					}
+				]
 			},
 			{
 				"type": "camera_zoom",
@@ -15633,12 +15713,56 @@
 				"wait": true
 			},
 			{
-				"type": "story_dialogue",
-				"text": "그리고."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "모든 빛이 사라졌다."
+				"type": "conditional_events",
+				"branches": [
+					{
+						"required_flag": "story_first_enter_broadcasting_room_02_after_grail_filled_unknown_hall_02_done",
+						"events": [
+							{
+								"type": "story_dialogue",
+								"text": "그리고."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "모든 빛이 사라졌다."
+							}
+						]
+					}
+				],
+				"default_events": [
+					{
+						"type": "portrait",
+						"character": "isaac",
+						"emotion": "normal",
+						"text": "야, 떨어져!"
+					},
+					{
+						"type": "portrait",
+						"character": "claire",
+						"emotion": "embarrassed",
+						"text": "손 빼요! 빨리!"
+					},
+					{
+						"type": "story_dialogue",
+						"text": "나는 뒤로 물러나려고 했다."
+					},
+					{
+						"type": "story_dialogue",
+						"text": "하지만 애초에 힘으로 어떻게 되는 게 아니다."
+					},
+					{
+						"type": "story_dialogue",
+						"text": "시야가 화면 속으로 빨려 들어갔다."
+					},
+					{
+						"type": "story_dialogue",
+						"text": "그리고."
+					},
+					{
+						"type": "story_dialogue",
+						"text": "모든 빛이 사라졌다."
+					}
+				]
 			},
 			{
 				"type": "stop_sound",
@@ -16058,16 +16182,26 @@
 				"text": "만약 저게 상반신이나 목까지 올라왔으면 어땠을지 떠올리자 간담이 서늘해졌다."
 			},
 			{
-				"type": "story_dialogue",
-				"text": "생각해 보니 모니터로 넘어올 때마다 험한 꼴을 당하는 것 같다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "이번에는 물 속은 아니었다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "이걸 다행이라고 해야 하나."
+				"type": "conditional_events",
+				"branches": [
+					{
+						"required_flag": "story_first_enter_broadcasting_room_02_after_grail_filled_unknown_hall_02_done",
+						"events": [
+							{
+								"type": "story_dialogue",
+								"text": "생각해 보니 모니터로 넘어올 때마다 험한 꼴을 당하는 것 같다."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "이번에는 물속은 아니었다."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "이걸 다행이라고 해야 하나."
+							}
+						]
+					}
+				]
 			},
 			{
 				"type": "bgm",
@@ -21230,11 +21364,11 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "그렇게 우리는 당분간 휴식을 취한 후에."
+				"text": "그렇게 우리는 잠시 휴식을 취하기로 했다."
 			},
 			{
 				"type": "story_dialogue",
-				"text": "다음 심장에 대한 단서가 있는 장소로 발을 옮기기로 결정했다."
+				"text": "그리고 준비를 마치는 대로, 다음 심장에 대한 단서가 있는 장소로 향하기로 했다."
 			},
 			{
 				"type": "screen_color",
