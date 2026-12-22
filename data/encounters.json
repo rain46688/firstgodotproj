@@ -9,14 +9,14 @@
 		},
 		{
 			"enemy": "wax_slime",
-			"weight": 30,
+			"weight": 40,
 			"required_flag": "opened_school_stairs_hall_02",
 			"missing_flag": "",
 			"first_turn": ""
 		},
 		{
 			"enemy": "candle_student_woman",
-			"weight": 5,
+			"weight": 10,
 			"required_flag": "opened_school_stairs_hall_02",
 			"missing_flag": "",
 			"first_turn": ""
@@ -33,28 +33,28 @@
 		{
 			"enemy": "candle_student_woman",
 			"weight": 40,
-			"required_flag": "opened_school_stairs_hall_02",
+			"required_flag": "",
 			"missing_flag": "",
 			"first_turn": ""
 		},
 		{
 			"enemy": "wax_slime",
-			"weight": 30,
-			"required_flag": "opened_school_stairs_hall_02",
+			"weight": 40,
+			"required_flag": "",
 			"missing_flag": "",
 			"first_turn": ""
 		},
 		{
 			"enemy": "candle_student",
-			"weight": 5,
-			"required_flag": "opened_school_stairs_hall_02",
+			"weight": 10,
+			"required_flag": "",
 			"missing_flag": "",
 			"first_turn": ""
 		},
 		{
 			"enemy": "ghost",
 			"weight": 2,
-			"required_flag": "opened_school_stairs_hall_02",
+			"required_flag": "",
 			"missing_flag": "",
 			"first_turn": ""
 		}
@@ -63,38 +63,28 @@
 		{
 			"enemy": "wax_slime_phalanx",
 			"weight": 40,
-			"required_flag": [
-				"defeated_combined_candle_students",
-				"opened_school_stairs_hall_03"
-			],
-			"missing_flag": "",
-			"first_turn": ""
-		},
-		{
-			"enemy": "candle_student_woman",
-			"weight": 30,
-			"required_flag": "opened_school_stairs_hall_03",
+			"required_flag": "",
 			"missing_flag": "",
 			"first_turn": ""
 		},
 		{
 			"enemy": "wax_slime",
-			"weight": 20,
-			"required_flag": "opened_school_stairs_hall_03",
+			"weight": 40,
+			"required_flag": "",
 			"missing_flag": "",
 			"first_turn": ""
 		},
 		{
-			"enemy": "candle_student",
-			"weight": 5,
-			"required_flag": "opened_school_stairs_hall_03",
+			"enemy": "candle_student_woman",
+			"weight": 10,
+			"required_flag": "",
 			"missing_flag": "",
 			"first_turn": ""
 		},
 		{
 			"enemy": "ghost",
 			"weight": 3,
-			"required_flag": "opened_school_stairs_hall_03",
+			"required_flag": "",
 			"missing_flag": "",
 			"first_turn": ""
 		}
@@ -103,38 +93,27 @@
 		{
 			"enemy": "combined_candle_students_butcher",
 			"weight": 40,
-			"required_flag": [
-				"opened_school_stairs_hall_04"
-			],
+			"required_flag": "",
 			"missing_flag": "",
 			"first_turn": ""
 		},
 		{
 			"enemy": "combined_candle_students_charger",
-			"weight": 20,
-			"required_flag": [
-				"opened_school_stairs_hall_04"
-			],
+			"weight": 40,
+			"required_flag": "",
 			"missing_flag": "",
 			"first_turn": ""
 		},
 		{
 			"enemy": "wax_slime_phalanx",
-			"weight": 5,
-			"required_flag": "opened_school_stairs_hall_04",
-			"missing_flag": "",
-			"first_turn": ""
-		},
-		{
-			"enemy": "wax_slime",
-			"weight": 5,
+			"weight": 10,
 			"required_flag": "opened_school_stairs_hall_04",
 			"missing_flag": "",
 			"first_turn": ""
 		},
 		{
 			"enemy": "ghost_02",
-			"weight": 3,
+			"weight": 4,
 			"required_flag": "opened_school_stairs_hall_04",
 			"missing_flag": "",
 			"first_turn": ""
@@ -152,28 +131,21 @@
 	"swimming_pool_01": [
 		{
 			"enemy": "human_flog",
-			"weight": 50,
+			"weight": 40,
 			"required_flag": "",
 			"missing_flag": "",
 			"first_turn": ""
 		},
 		{
 			"enemy": "sea_anemone_woman",
-			"weight": 30,
+			"weight": 40,
 			"required_flag": "",
 			"missing_flag": "",
 			"first_turn": ""
 		},
 		{
 			"enemy": "green_fish_man",
-			"weight": 5,
-			"required_flag": "",
-			"missing_flag": "",
-			"first_turn": ""
-		},
-		{
-			"enemy": "clione_little_girl",
-			"weight": 5,
+			"weight": 10,
 			"required_flag": "",
 			"missing_flag": "",
 			"first_turn": ""
@@ -189,7 +161,7 @@
 	"swimming_pool_02": [
 		{
 			"enemy": "clione_little_girl",
-			"weight": 50,
+			"weight": 40,
 			"required_flag": "",
 			"missing_flag": "",
 			"first_turn": ""
@@ -203,21 +175,7 @@
 		},
 		{
 			"enemy": "sea_anemone_woman",
-			"weight": 5,
-			"required_flag": "",
-			"missing_flag": "",
-			"first_turn": ""
-		},
-		{
-			"enemy": "blue_fish_man",
-			"weight": 5,
-			"required_flag": "",
-			"missing_flag": "",
-			"first_turn": ""
-		},
-		{
-			"enemy": "human_flog",
-			"weight": 5,
+			"weight": 10,
 			"required_flag": "",
 			"missing_flag": "",
 			"first_turn": ""
@@ -233,7 +191,7 @@
 	"swimming_pool_03": [
 		{
 			"enemy": "blue_fish_man",
-			"weight": 50,
+			"weight": 40,
 			"required_flag": "",
 			"missing_flag": "",
 			"first_turn": ""
@@ -246,22 +204,8 @@
 			"first_turn": ""
 		},
 		{
-			"enemy": "green_fish_man",
-			"weight": 5,
-			"required_flag": "",
-			"missing_flag": "",
-			"first_turn": ""
-		},
-		{
-			"enemy": "sea_anemone_woman",
-			"weight": 5,
-			"required_flag": "",
-			"missing_flag": "",
-			"first_turn": ""
-		},
-		{
 			"enemy": "red_fish_man",
-			"weight": 5,
+			"weight": 10,
 			"required_flag": "",
 			"missing_flag": "",
 			"first_turn": ""
@@ -277,14 +221,14 @@
 	"swimming_pool_04": [
 		{
 			"enemy": "red_fish_man",
-			"weight": 95,
+			"weight": 96,
 			"required_flag": "",
 			"missing_flag": "",
 			"first_turn": ""
 		},
 		{
 			"enemy": "ghost_02",
-			"weight": 3,
+			"weight": 4,
 			"required_flag": "",
 			"missing_flag": "",
 			"first_turn": ""
@@ -345,13 +289,6 @@
 			"first_turn": ""
 		},
 		{
-			"enemy": "eyes_snail",
-			"weight": 1000000,
-			"required_flag": "",
-			"missing_flag": "",
-			"first_turn": ""
-		},
-		{
 			"enemy": "unicorn_woman",
 			"weight": 10,
 			"required_flag": "",
@@ -389,7 +326,7 @@
 			"first_turn": ""
 		},
 		{
-			"enemy": "parasite_head_man",
+			"enemy": "unicorn_woman",
 			"weight": 10,
 			"required_flag": "",
 			"missing_flag": "",

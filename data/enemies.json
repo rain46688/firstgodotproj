@@ -935,6 +935,18 @@
 			},
 			{
 				"item": "old_water_ball",
+				"chance": 5,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "cube_relic",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "dice_relic",
 				"chance": 1,
 				"min": 1,
 				"max": 1
@@ -1469,6 +1481,18 @@
 			},
 			{
 				"item": "cube_relic",
+				"chance": 5,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "old_water_ball",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "dice_relic",
 				"chance": 1,
 				"min": 1,
 				"max": 1
@@ -1672,6 +1696,18 @@
 			},
 			{
 				"item": "dice_relic",
+				"chance": 5,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "old_water_ball",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "cube_relic",
 				"chance": 1,
 				"min": 1,
 				"max": 1
@@ -1985,6 +2021,18 @@
 			},
 			{
 				"item": "dice_relic",
+				"chance": 5,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "old_water_ball",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "cube_relic",
 				"chance": 1,
 				"min": 1,
 				"max": 1
@@ -3017,6 +3065,24 @@
 			},
 			{
 				"item": "old_abacus",
+				"chance": 5,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "old_water_ball",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "cube_relic",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "dice_relic",
 				"chance": 1,
 				"min": 1,
 				"max": 1
@@ -3536,7 +3602,31 @@
 				"max": 1
 			},
 			{
+				"item": "iron_skewer",
+				"chance": 5,
+				"min": 1,
+				"max": 1
+			},
+			{
 				"item": "old_abacus",
+				"chance": 5,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "old_water_ball",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "cube_relic",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "dice_relic",
 				"chance": 1,
 				"min": 1,
 				"max": 1
@@ -5513,6 +5603,26 @@
 				"chance": 10,
 				"min": 1,
 				"max": 1
+			},
+			{
+				"item": "torn_eyepatch",
+				"chance": 5,
+				"count": 1
+			},
+			{
+				"item": "music_box_relic",
+				"chance": 1,
+				"count": 1
+			},
+			{
+				"item": "teddy_bear_relic",
+				"chance": 1,
+				"count": 1
+			},
+			{
+				"item": "bible_fetish",
+				"chance": 1,
+				"count": 1
 			}
 		],
 		"defeat_flags": [
@@ -6139,6 +6249,21 @@
 			},
 			{
 				"item": "music_box_relic",
+				"chance": 5,
+				"count": 1
+			},
+			{
+				"item": "teddy_bear_relic",
+				"chance": 1,
+				"count": 1
+			},
+			{
+				"item": "torn_eyepatch",
+				"chance": 1,
+				"count": 1
+			},
+			{
+				"item": "bible_fetish",
 				"chance": 1,
 				"count": 1
 			}
@@ -6591,6 +6716,21 @@
 			},
 			{
 				"item": "teddy_bear_relic",
+				"chance": 5,
+				"count": 1
+			},
+			{
+				"item": "music_box_relic",
+				"chance": 1,
+				"count": 1
+			},
+			{
+				"item": "torn_eyepatch",
+				"chance": 1,
+				"count": 1
+			},
+			{
+				"item": "bible_fetish",
 				"chance": 1,
 				"count": 1
 			}
@@ -7012,6 +7152,21 @@
 				"chance": 5,
 				"min": 1,
 				"max": 1
+			},
+			{
+				"item": "bible_fetish",
+				"chance": 5,
+				"count": 1
+			},
+			{
+				"item": "music_box_relic",
+				"chance": 1,
+				"count": 1
+			},
+			{
+				"item": "teddy_bear_relic",
+				"chance": 1,
+				"count": 1
 			},
 			{
 				"item": "torn_eyepatch",
@@ -7463,9 +7618,24 @@
 			},
 			{
 				"item": "knife",
-				"chance": 8,
+				"chance": 6,
 				"min": 1,
 				"max": 1
+			},
+			{
+				"item": "bible_fetish",
+				"chance": 5,
+				"count": 1
+			},
+			{
+				"item": "music_box_relic",
+				"chance": 1,
+				"count": 1
+			},
+			{
+				"item": "teddy_bear_relic",
+				"chance": 1,
+				"count": 1
 			},
 			{
 				"item": "torn_eyepatch",
@@ -7980,9 +8150,24 @@
 			},
 			{
 				"item": "knife",
-				"chance": 10,
+				"chance": 7,
 				"min": 1,
 				"max": 1
+			},
+			{
+				"item": "bible_fetish",
+				"chance": 5,
+				"count": 1
+			},
+			{
+				"item": "music_box_relic",
+				"chance": 1,
+				"count": 1
+			},
+			{
+				"item": "teddy_bear_relic",
+				"chance": 1,
+				"count": 1
 			},
 			{
 				"item": "torn_eyepatch",
@@ -10884,6 +11069,24 @@
 			},
 			{
 				"item": "sneakers_fetish",
+				"chance": 5,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "cross_relic",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "rosary_fetish",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "lung_model_fetish",
 				"chance": 1,
 				"min": 1,
 				"max": 1
@@ -11721,6 +11924,24 @@
 			},
 			{
 				"item": "sneakers_fetish",
+				"chance": 5,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "cross_relic",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "rosary_fetish",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "lung_model_fetish",
 				"chance": 1,
 				"min": 1,
 				"max": 1
@@ -12995,6 +13216,24 @@
 			},
 			{
 				"item": "cross_relic",
+				"chance": 5,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "sneakers_fetish",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "rosary_fetish",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "lung_model_fetish",
 				"chance": 1,
 				"min": 1,
 				"max": 1
@@ -13881,6 +14120,24 @@
 			},
 			{
 				"item": "cross_relic",
+				"chance": 5,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "sneakers_fetish",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "rosary_fetish",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "lung_model_fetish",
 				"chance": 1,
 				"min": 1,
 				"max": 1
@@ -17472,7 +17729,25 @@
 				"max": 5
 			},
 			{
-				"item": "hand_bone_fetish",
+				"item": "rosary_fetish",
+				"chance": 5,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "lung_model_fetish",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "sneakers_fetish",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "cross_relic",
 				"chance": 1,
 				"min": 1,
 				"max": 1
@@ -21108,7 +21383,25 @@
 				"max": 5
 			},
 			{
-				"item": "hand_bone_fetish",
+				"item": "rosary_fetish",
+				"chance": 5,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "lung_model_fetish",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "sneakers_fetish",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "cross_relic",
 				"chance": 1,
 				"min": 1,
 				"max": 1
@@ -21159,7 +21452,7 @@
 						"type": "revive_part",
 						"part_id": "big_eye",
 						"hp_percent": 80,
-						"text": "달팽이가 다시 고개를 내민다.",
+						"text": "달팽이를 닮은 무언가가 다시 고개를 내민다.",
 						"text_duration": 2.0,
 						"sound": "res://sounds/squeeze_sound.mp3",
 						"sound_volume_db": 0.0,
@@ -21464,7 +21757,7 @@
 				"max_hp": 500,
 				"z_index": 10,
 				"image": "res://imgs/enemies/eyes_snail_open.png",
-				"observe_text": "가운데 눈알 이외에 머리 부위는 미끄러워서 공격이 통하질 않는다.",
+				"observe_text": "거대한 눈알 이외에 머리 부위는 미끄러워서 공격이 빗나갈 것 같다.",
 				"size": [
 					1050,
 					900
@@ -21474,7 +21767,7 @@
 					0
 				],
 				"destroyable": true,
-				"destroy_text": "달팽이는 깜짝 놀라며 껍질 안으로 숨어들어갔다.",
+				"destroy_text": "달팽이를 닮은 무언가는 껍질 안으로 숨어들어갔다.",
 				"hitbox": {
 					"id": "big_eye",
 					"name": "거대한 눈알",
@@ -21571,7 +21864,7 @@
 							{
 								"type": "damage_player",
 								"amount": 100,
-								"text": "{damage} 피해를 입었다.",
+								"text": "정신이 붕괴되고 있다! {damage} 피해를 입었다.",
 								"text_duration": 2.0,
 								"hit_flash": true,
 								"hit_sound": true,
@@ -21608,12 +21901,12 @@
 							{
 								"type": "damage_player",
 								"amount": 150,
-								"text": "{damage} 피해를 입었다.",
+								"text": "정신이 붕괴되고 있다! {damage} 피해를 입었다.",
 								"text_duration": 2.0,
 								"hit_flash": true,
 								"hit_sound": true,
 								"sound": "res://sounds/laugh_01.mp3",
-								"sound_volume_db": 5.0
+								"sound_volume_db": 7.0
 							}
 						],
 						"fire_mode": "parallel",
@@ -21636,10 +21929,10 @@
 			{
 				"id": "body",
 				"name": "몸통",
-				"max_hp": 100,
+				"max_hp": 150,
 				"z_index": 0,
 				"image": "",
-				"observe_text": "",
+				"observe_text": "공격하면 적에게 큰 피해를 줄 수 있을 것 같다.",
 				"size": [
 					1050,
 					900
@@ -21691,7 +21984,25 @@
 				"max": 5
 			},
 			{
-				"item": "skull_model_fetish",
+				"item": "lung_model_fetish",
+				"chance": 5,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "sneakers_fetish",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "cross_relic",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			},
+			{
+				"item": "rosary_fetish",
 				"chance": 1,
 				"min": 1,
 				"max": 1
