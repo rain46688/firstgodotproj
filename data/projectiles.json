@@ -467,9 +467,59 @@
 			]
 		}
 	},
+	"shot_gas": {
+		"name": "가스 총격",
+		"frames_path": "res://imgs/effects/shot/shot_gas_",
+		"frame_count": 9,
+		"frame_time": 0.04,
+		"size": [
+			200,
+			200
+		],
+		"speed": 1500,
+		"life_time": 0.9,
+		"max_distance": 1000,
+		"base_direction": "up",
+		"sound": "explosion",
+		"hitbox": {
+			"offset": [
+				55,
+				5
+			],
+			"size": [
+				90,
+				90
+			]
+		}
+	},
 	"pierce_basic": {
 		"name": "관통",
 		"frames_path": "res://imgs/effects/pierce/pierce_",
+		"frame_count": 9,
+		"frame_time": 0.04,
+		"size": [
+			200,
+			200
+		],
+		"speed": 1500,
+		"life_time": 0.9,
+		"max_distance": 1000,
+		"base_direction": "up",
+		"sound": "slash",
+		"hitbox": {
+			"offset": [
+				55,
+				5
+			],
+			"size": [
+				90,
+				90
+			]
+		}
+	},
+	"pierce_bone": {
+		"name": "뼈 관통",
+		"frames_path": "res://imgs/effects/pierce/pierce_bone_",
 		"frame_count": 9,
 		"frame_time": 0.04,
 		"size": [
@@ -589,6 +639,81 @@
 			"size": [
 				90,
 				90
+			]
+		}
+	},
+	"explosion_fire": {
+		"name": "화염 폭발",
+		"frames_path": "res://imgs/effects/punch_bullet/explosion_fire_",
+		"frame_count": 9,
+		"frame_time": 0.04,
+		"size": [
+			300,
+			300
+		],
+		"speed": 1500,
+		"life_time": 0.9,
+		"max_distance": 1000,
+		"base_direction": "up",
+		"sound": "fire",
+		"hitbox": {
+			"offset": [
+				220,
+				0
+			],
+			"size": [
+				100,
+				200
+			]
+		}
+	},
+	"explosion_gas": {
+		"name": "가스 폭발",
+		"frames_path": "res://imgs/effects/punch_bullet/explosion_gas_",
+		"frame_count": 9,
+		"frame_time": 0.04,
+		"size": [
+			300,
+			300
+		],
+		"speed": 1500,
+		"life_time": 0.9,
+		"max_distance": 1000,
+		"base_direction": "up",
+		"sound": "splat",
+		"hitbox": {
+			"offset": [
+				220,
+				0
+			],
+			"size": [
+				100,
+				200
+			]
+		}
+	},
+	"explosion_light": {
+		"name": "빛 폭발",
+		"frames_path": "res://imgs/effects/punch_bullet/explosion_light_",
+		"frame_count": 9,
+		"frame_time": 0.04,
+		"size": [
+			300,
+			300
+		],
+		"speed": 1500,
+		"life_time": 0.9,
+		"max_distance": 1000,
+		"base_direction": "up",
+		"sound": "laser",
+		"hitbox": {
+			"offset": [
+				220,
+				0
+			],
+			"size": [
+				100,
+				200
 			]
 		}
 	}

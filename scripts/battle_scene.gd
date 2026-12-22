@@ -52,7 +52,13 @@ signal battle_finished(result_data)
 @onready var center_panel = $CenterPanel
 @onready var ui_warp_sound = $UiWarpSound
 @onready var electric_sound = $ElectricSound
-# 발사체 사운드 추가 후에는 반드시 재생 함수에 넣어줘야된다!
+
+@onready var fire_sound = $FireSound
+@onready var fire_sound_02 = $FireSound_02
+@onready var explosion_sound = $Explosion_Sound
+@onready var splat_sound = $Splat_Sound
+@onready var laser_sound = $Laser_Sound
+# 발사체 사운드 추가 후에는 반드시 발사체 사운드 재생 함수에 넣어줘야된다!
 
 # 일반 변수 모음
 var player_hp = 0
@@ -8260,6 +8266,31 @@ func play_projectile_sound(sound_id):
 		if impact_sound_02 != null:
 			impact_sound_02.stop()
 			impact_sound_02.play()
+			
+	elif sound_id == "fire":
+		if fire_sound != null:
+			fire_sound.stop()
+			fire_sound.play()
+			
+	elif sound_id == "fire_02":
+		if fire_sound_02 != null:
+			fire_sound_02.stop()
+			fire_sound_02.play()
+			
+	elif sound_id == "laser":
+		if laser_sound != null:
+			laser_sound.stop()
+			laser_sound.play()
+			
+	elif sound_id == "splat":
+		if splat_sound != null:
+			splat_sound.stop()
+			splat_sound.play()
+			
+	elif sound_id == "explosion":
+		if explosion_sound != null:
+			explosion_sound.stop()
+			explosion_sound.play()
 # 현재 플레이어 공격 투사체 크기 가져오기 함수
 func get_current_attack_projectile_size():
 	var projectile_size = current_projectile_data.get("size", [200, 200])

@@ -12140,8 +12140,8 @@
 			0
 		],
 		"can_escape": false,
-		"encounter_text": "잠시 동안 풀린 구속 벨트를 바라보다 다시 이쪽을 향해 고개를 돌린다.",
-		"observe_text": "구속에서 벗어난 여성은 아까보다 훨씬 빠르게 움직인다. 아직은 고개를 돌리는 방향을 통해 움직임을 예측할 수 있을 것 같다.",
+		"encounter_text": "잠시 동안 풀린 구속 벨트를 바라보다 다시 이쪽을 향해 다가왔다.",
+		"observe_text": "구속에서 벗어난 여성은 아까보다 훨씬 빠르게 움직인다. 고개를 돌리는 방향을 통해 움직임을 예측할 수 있을 것 같다.",
 		"weakness_text": "",
 		"patterns": [
 			{
@@ -12179,7 +12179,7 @@
 						"head"
 					]
 				},
-				"warning_text": "여성이 중앙으로 빠르게 달려온다.",
+				"warning_text": "여성이 중앙으로 고개를 돌리며 빠르게 달려온다.",
 				"fire_mode": "parallel",
 				"projectiles": [
 					{
@@ -12516,7 +12516,7 @@
 					{
 						"type": "life_drain",
 						"target": "owner",
-						"damage_ratio": 1.3,
+						"damage_ratio": 1.5,
 						"sound": "res://sounds/healing.mp3",
 						"sound_volume_db": 1.0
 					}
@@ -12843,7 +12843,7 @@
 					157,
 					588
 				],
-				"damage_multiplier": 2.5
+				"damage_multiplier": 2.0
 			},
 			{
 				"id": "left_arm",
@@ -12854,7 +12854,7 @@
 					94,
 					231
 				],
-				"damage_multiplier": 0.5
+				"damage_multiplier": 0.3
 			},
 			{
 				"id": "right_arm",
@@ -12865,7 +12865,893 @@
 					141,
 					310
 				],
-				"damage_multiplier": 0.5
+				"damage_multiplier": 0.3
+			}
+		],
+		"parts": [
+			{
+				"id": "head",
+				"name": "머리",
+				"max_hp": 150,
+				"z_index": 10,
+				"image": "res://imgs/enemies/unicorn_woman_phase_02_head.png",
+				"observe_text": "기괴하게 생긴 말의 머리다.",
+				"size": [
+					394,
+					557
+				],
+				"position": [
+					300,
+					0
+				],
+				"destroyable": true,
+				"destroy_text": "머리가 떨어져 나갔다. 하지만 몸은 멈추지 않았다.",
+				"hitbox": {
+					"id": "head",
+					"name": "머리",
+					"rect": [
+						418,
+						237,
+						190,
+						172
+					],
+					"damage_multiplier": 10.0
+				},
+				"patterns": [
+					{
+						"id": "basic_attack_04",
+						"weight": 30,
+						"priority": 1,
+						"warning_text": "여성이 머리의 뾰족한 뿔을 양쪽으로 찌른다.",
+						"fire_mode": "parallel",
+						"projectiles": [
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									520,
+									0
+								],
+								"rotation": 180,
+								"damage": 14,
+								"delay": 1.171,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									520,
+									0
+								],
+								"rotation": 180,
+								"damage": 14,
+								"delay": 1.452
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									520,
+									0
+								],
+								"rotation": 180,
+								"damage": 14,
+								"delay": 1.732,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1260,
+									0
+								],
+								"rotation": 180,
+								"damage": 14,
+								"delay": 4.121,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1260,
+									0
+								],
+								"rotation": 180,
+								"damage": 14,
+								"delay": 4.401
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1260,
+									0
+								],
+								"rotation": 180,
+								"damage": 14,
+								"delay": 4.681,
+								"danger_type": "parry_only"
+							}
+						]
+					}
+				]
+			}
+		],
+		"drops": [
+			{
+				"item": "unknown_coin",
+				"chance": 80,
+				"min": 20,
+				"max": 40
+			},
+			{
+				"item": "tuna_can_a",
+				"chance": 30,
+				"min": 1,
+				"max": 3
+			},
+			{
+				"item": "chocolate_bar_a",
+				"chance": 10,
+				"min": 1,
+				"max": 5
+			},
+			{
+				"item": "cross_relic",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			}
+		],
+		"defeat_flags": [
+			"defeated_unicorn_woman"
+		]
+	},
+	"unicorn_woman": {
+		"name": "뿔 달린 말머리 여성",
+		"max_hp": 650,
+		"battle_bgm": "res://sounds/bgm23.mp3",
+		"battle_bgm_volume_db": 0.0,
+		"battle_bgm_loop": true,
+		"battle_bgm_fade_in": true,
+		"battle_bgm_fade_time": 3.0,
+		"encounter_sound": "res://sounds/enemy_encounter.mp3",
+		"encounter_sound_volume_db": -5.0,
+		"image": "res://imgs/enemies/unicorn_woman_phase_02.png",
+		"battle_background": "",
+		"battle_background_alpha": 0.2,
+		"enemy_size": [
+			550,
+			660
+		],
+		"enemy_position": [
+			650,
+			0
+		],
+		"can_escape": false,
+		"encounter_text": "뿔 달린 말머리 여성이 이쪽을 향해 다가왔다.",
+		"observe_text": "여성은 생각보다 훨씬 빠르게 움직인다. 고개를 돌리는 방향을 통해 움직임을 예측할 수 있을 것 같다.",
+		"weakness_text": "",
+		"patterns": [
+			{
+				"id": "destroyed_head_parts",
+				"weight": 100,
+				"priority": 3,
+				"max_uses": 1,
+				"warning_text": "여성이 크게 휘청거린다.",
+				"parts_condition": {
+					"all_destroyed": true
+				},
+				"start_effects": [
+					{
+						"type": "self_damage",
+						"target": "body",
+						"hp_percent": 30,
+						"show_damage_popup": true,
+						"hit_effect": true,
+						"shake": true,
+						"hit_sound": true,
+						"text": "엄청난 출혈과 함께 잠깐 비틀거렸다.",
+						"text_duration": 2.0,
+						"sound": "res://sounds/hit_red.mp3"
+					}
+				],
+				"fire_mode": "parallel",
+				"projectiles": []
+			},
+			{
+				"id": "basic_attack_01",
+				"weight": 30,
+				"priority": 1,
+				"parts_condition": {
+					"alive": [
+						"head"
+					]
+				},
+				"warning_text": "여성이 중앙으로 고개를 돌리며 빠르게 달려온다.",
+				"fire_mode": "parallel",
+				"projectiles": [
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							850,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 0.622,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							850,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 0.862,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							850,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 1.102
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							850,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 1.462,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							850,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 1.702
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							970,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 2.372,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							970,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 2.611,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast_fear",
+						"start": [
+							970,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 3.052,
+						"danger_type": "parry_only"
+					}
+				]
+			},
+			{
+				"id": "basic_attack_02",
+				"weight": 40,
+				"priority": 1,
+				"parts_condition": {
+					"alive": [
+						"head"
+					]
+				},
+				"warning_text": "여성이 소리를 지르며 오른쪽부터 사방으로 날뛴다.",
+				"fire_mode": "parallel",
+				"projectiles": [
+					{
+						"projectile": "slash_fast",
+						"start": [
+							1260,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 1.171,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							1260,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 1.411,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							1260,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 1.722
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							930,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 2.921,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							930,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 3.171
+					},
+					{
+						"projectile": "slash_fast_fear",
+						"start": [
+							930,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 3.472,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							600,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 4.641,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							600,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 4.881,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							600,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 5.121
+					},
+					{
+						"projectile": "slash_fast_fear",
+						"start": [
+							600,
+							0
+						],
+						"rotation": 180,
+						"damage": 16,
+						"delay": 5.502,
+						"danger_type": "parry_only"
+					}
+				]
+			},
+			{
+				"id": "basic_attack_03",
+				"weight": 40,
+				"priority": 1,
+				"parts_condition": {
+					"alive": [
+						"head"
+					]
+				},
+				"warning_text": "여성이 소리를 지르며 왼쪽부터 사방으로 날뛴다.",
+				"fire_mode": "parallel",
+				"projectiles": [
+					{
+						"projectile": "slash_slow",
+						"start": [
+							500,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 1.033
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							500,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 1.222,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							500,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 1.841,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_slow",
+						"start": [
+							820,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 2.523
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							820,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 3.252,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast_fear",
+						"start": [
+							820,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 3.531,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_slow",
+						"start": [
+							1150,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 4.573
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							1150,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 4.741,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast_fear",
+						"start": [
+							1150,
+							0
+						],
+						"rotation": 180,
+						"damage": 16,
+						"delay": 5.431,
+						"danger_type": "parry_only"
+					}
+				]
+			},
+			{
+				"id": "basic_attack_05",
+				"weight": 40,
+				"priority": 1,
+				"parts_condition": {
+					"destroyed": [
+						"head"
+					]
+				},
+				"warning_text": "여성이 고통스러워하며 사방으로 날뛴다.",
+				"fire_mode": "parallel",
+				"on_player_hit_effects": [
+					{
+						"type": "life_drain",
+						"target": "owner",
+						"damage_ratio": 1.5,
+						"sound": "res://sounds/healing.mp3",
+						"sound_volume_db": 1.0
+					}
+				],
+				"projectiles": [
+					{
+						"projectile": "slash_fast",
+						"start": [
+							850,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 0.622,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							850,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 0.852,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							850,
+							0
+						],
+						"rotation": 180,
+						"damage": 15,
+						"delay": 1.152
+					},
+					{
+						"projectile": "slash_slow",
+						"start": [
+							550,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 1.763
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							550,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 2.492,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast_fear",
+						"start": [
+							550,
+							0
+						],
+						"rotation": 180,
+						"damage": 15,
+						"delay": 2.792,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							850,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 3.871,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							850,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 4.111,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							850,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 4.411
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							1150,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 5.521,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast_fear",
+						"start": [
+							1150,
+							0
+						],
+						"rotation": 180,
+						"damage": 15,
+						"delay": 5.771,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast_despair",
+						"start": [
+							850,
+							0
+						],
+						"rotation": 180,
+						"damage": 16,
+						"delay": 6.921,
+						"danger_type": "parry_only"
+					}
+				]
+			},
+			{
+				"id": "basic_attack_06",
+				"weight": 10,
+				"priority": 1,
+				"parts_condition": {
+					"destroyed": [
+						"head"
+					]
+				},
+				"warning_text": "여성이 고통스러워하며 사방으로 미친 듯이 날뛴다.",
+				"fire_mode": "parallel",
+				"on_player_hit_effects": [
+					{
+						"type": "life_drain",
+						"target": "owner",
+						"damage_ratio": 1.5,
+						"sound": "res://sounds/healing.mp3",
+						"sound_volume_db": 1.0
+					}
+				],
+				"projectiles": [
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							1250,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 1.171,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_slow",
+						"start": [
+							1250,
+							0
+						],
+						"rotation": 180,
+						"damage": 16,
+						"delay": 1.213
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							1250,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 1.401,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							920,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 2.852,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							920,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 3.082,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast_fear",
+						"start": [
+							920,
+							0
+						],
+						"rotation": 180,
+						"damage": 16,
+						"delay": 3.312,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_slow",
+						"start": [
+							590,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 3.983
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							590,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 4.721,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							590,
+							0
+						],
+						"rotation": 180,
+						"damage": 16,
+						"delay": 5.051,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							870,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 6.061,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							870,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 6.292,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast_fear",
+						"start": [
+							870,
+							0
+						],
+						"rotation": 180,
+						"damage": 16,
+						"delay": 6.601,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast_despair",
+						"start": [
+							1170,
+							0
+						],
+						"rotation": 180,
+						"damage": 20,
+						"delay": 7.742,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast_despair",
+						"start": [
+							1170,
+							0
+						],
+						"rotation": 180,
+						"damage": 20,
+						"delay": 8.042,
+						"danger_type": "parry_only"
+					}
+				]
+			}
+		],
+		"hitbox_base_size": [
+			1023,
+			1537
+		],
+		"hitboxes": [
+			{
+				"id": "body",
+				"name": "몸통",
+				"rect": [
+					413,
+					467,
+					157,
+					588
+				],
+				"damage_multiplier": 2.0
+			},
+			{
+				"id": "left_arm",
+				"name": "왼쪽 팔",
+				"rect": [
+					307,
+					630,
+					94,
+					231
+				],
+				"damage_multiplier": 0.3
+			},
+			{
+				"id": "right_arm",
+				"name": "오른쪽 팔",
+				"rect": [
+					589,
+					724,
+					141,
+					310
+				],
+				"damage_multiplier": 0.3
 			}
 		],
 		"parts": [
@@ -13518,8 +14404,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							}
 						]
 					},
@@ -13575,8 +14460,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "pierce_fast",
@@ -13674,8 +14558,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -13814,8 +14697,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -13954,8 +14836,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -14095,8 +14976,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -14362,8 +15242,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "pierce_fast",
@@ -14461,8 +15340,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -14601,8 +15479,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -14741,8 +15618,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -14882,8 +15758,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -15093,8 +15968,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							}
 						]
 					},
@@ -15150,8 +16024,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "pierce_fast",
@@ -15249,8 +16122,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -15389,8 +16261,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -15529,8 +16400,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -15670,8 +16540,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -15937,8 +16806,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "pierce_fast",
@@ -16036,8 +16904,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -16176,8 +17043,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -16316,8 +17182,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -16457,8 +17322,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -17132,8 +17996,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							}
 						]
 					},
@@ -17189,8 +18052,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "pierce_fast",
@@ -17288,8 +18150,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -17428,8 +18289,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -17568,8 +18428,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -17709,8 +18568,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -17985,8 +18843,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "pierce_fast",
@@ -18084,8 +18941,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -18224,8 +19080,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -18364,8 +19219,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -18505,8 +19359,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -18725,8 +19578,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							}
 						]
 					},
@@ -18782,8 +19634,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "pierce_fast",
@@ -18881,8 +19732,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -19021,8 +19871,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -19161,8 +20010,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -19302,8 +20150,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -19578,8 +20425,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "pierce_fast",
@@ -19677,8 +20523,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -19817,8 +20662,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -19957,8 +20801,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -20098,8 +20941,7 @@
 								],
 								"rotation": 180,
 								"damage": 3,
-								"delay": 1.9,
-								"danger_type": "pierce_fast"
+								"delay": 1.9
 							},
 							{
 								"projectile": "slash_fast",
@@ -20270,14 +21112,14 @@
 	},
 	"eyes_snail": {
 		"name": "눈알 달팽이",
-		"max_hp": 650,
+		"max_hp": 500,
 		"battle_bgm": "res://sounds/bgm15.mp3",
 		"battle_bgm_volume_db": -5.0,
 		"battle_bgm_loop": true,
 		"battle_bgm_fade_in": true,
 		"battle_bgm_fade_time": 3.0,
-		"encounter_sound": "res://sounds/enemy_encounter2.mp3",
-		"encounter_sound_volume_db": -5.0,
+		"encounter_sound": "res://sounds/laugh_01.mp3",
+		"encounter_sound_volume_db": 0.0,
 		"image": "res://imgs/enemies/eyes_snail.png",
 		"battle_background": "",
 		"battle_background_alpha": 0.2,
@@ -20293,7 +21135,75 @@
 		"encounter_text": "테스트중.",
 		"observe_text": "테스트중.",
 		"weakness_text": "테스트중.",
-		"patterns": [],
+		"patterns": [
+			{
+				"id": "regenerate_snail",
+				"weight": 50,
+				"priority": 3,
+				"warning_text": "껍질 안쪽에서 무언가 꿈틀거리기 시작한다...",
+				"start_effects": [
+					{
+						"type": "revive_part",
+						"part_id": "snail",
+						"hp_percent": 100,
+						"text": "달팽이가 천천히 고개를 내민다.",
+						"text_duration": 2.0,
+						"sound": "res://sounds/squeeze_sound.mp3",
+						"sound_volume_db": 0.0,
+						"effect_duration": 0.8
+					}
+				]
+			},
+			{
+				"id": "basic_attack_01",
+				"weight": 10,
+				"priority": 1,
+				"warning_text": "아무런 행동을 하지 않고 있다.",
+				"fire_mode": "sequential",
+				"projectiles": [
+					{
+						"projectile": "pierce_bone",
+						"start": [
+							350,
+							0
+						],
+						"rotation": 180,
+						"damage": 33,
+						"delay": 1.0
+					},
+					{
+						"projectile": "shot_gas",
+						"start": [
+							350,
+							0
+						],
+						"rotation": 180,
+						"damage": 3,
+						"delay": 1.5
+					},
+					{
+						"projectile": "explosion_fire",
+						"start": [
+							350,
+							0
+						],
+						"rotation": 180,
+						"damage": 3,
+						"delay": 2.0
+					},
+					{
+						"projectile": "explosion_gas",
+						"start": [
+							350,
+							0
+						],
+						"rotation": 180,
+						"damage": 3,
+						"delay": 2.5
+					}
+				]
+			}
+		],
 		"hitbox_base_size": [
 			1050,
 			900
@@ -20303,20 +21213,42 @@
 				"id": "shell",
 				"name": "껍질",
 				"rect": [
-					418,
-					237,
-					190,
-					172
+					407,
+					409,
+					413,
+					243
+				],
+				"damage_multiplier": 0.5
+			},
+			{
+				"id": "snail",
+				"name": "달팽이",
+				"rect": [
+					41,
+					222,
+					539,
+					65
 				],
 				"damage_multiplier": 1.0
+			},
+			{
+				"id": "snail",
+				"name": "꼬리",
+				"rect": [
+					820,
+					593,
+					134,
+					104
+				],
+				"damage_multiplier": 2.0
 			}
 		],
 		"parts": [
 			{
 				"id": "snail",
 				"name": "달팽이",
-				"max_hp": 400,
-				"z_index": 0,
+				"max_hp": 500,
+				"z_index": 10,
 				"image": "res://imgs/enemies/eyes_snail_open.png",
 				"observe_text": ".",
 				"size": [
@@ -20328,15 +21260,15 @@
 					0
 				],
 				"destroyable": true,
-				"destroy_text": ".",
+				"destroy_text": "달팽이는 깜짝 놀라며 껍질 안으로 숨어들어갔다.",
 				"hitbox": {
-					"id": "snail",
-					"name": "달팽이",
+					"id": "big_eye",
+					"name": "거대한 눈",
 					"rect": [
-						431,
-						468,
-						166,
-						383
+						276,
+						313,
+						39,
+						25
 					],
 					"damage_multiplier": 10.0
 				},

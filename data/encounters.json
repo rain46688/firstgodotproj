@@ -315,7 +315,7 @@
 			"first_turn": ""
 		},
 		{
-			"enemy": "unicorn_woman_phase_01",
+			"enemy": "unicorn_woman",
 			"weight": 10,
 			"required_flag": "",
 			"missing_flag": "",
@@ -331,8 +331,8 @@
 	],
 	"dark_forest_02": [
 		{
-			"enemy": "eyes_snail",
-			"weight": 40000,
+			"enemy": "scythe_mask_woman",
+			"weight": 40,
 			"required_flag": "",
 			"missing_flag": "",
 			"first_turn": ""
@@ -345,7 +345,14 @@
 			"first_turn": ""
 		},
 		{
-			"enemy": "unicorn_woman_phase_01",
+			"enemy": "eyes_snail",
+			"weight": 1000000,
+			"required_flag": "",
+			"missing_flag": "",
+			"first_turn": ""
+		},
+		{
+			"enemy": "unicorn_woman",
 			"weight": 10,
 			"required_flag": "",
 			"missing_flag": "",
@@ -362,6 +369,13 @@
 	"dark_forest_03": [
 		{
 			"enemy": "parasite_head_woman",
+			"weight": 40,
+			"required_flag": "",
+			"missing_flag": "",
+			"first_turn": ""
+		},
+		{
+			"enemy": "eyes_snail",
 			"weight": 40,
 			"required_flag": "",
 			"missing_flag": "",
