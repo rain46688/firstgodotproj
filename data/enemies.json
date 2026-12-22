@@ -464,7 +464,7 @@
 		"can_escape": false,
 		"encounter_text": "머릿속에서 무언가가 외치고 있다.\n\"정확하게 적을 조준해서 공격하라.\"",
 		"observe_text": "머릿속에서 무언가가 되뇌고 있다.\n\"적의 공격에 맞춰서 반격하라.\"",
-		"weakness_text": "양초를 들고 있는 손이 약점인 것 같다.\n\"적의 약점은 적에게 강한 피해를 입힌다.\"",
+		"weakness_text": "오른쪽 팔이 약점인 것 같다.\n\"적의 약점은 적에게 강한 피해를 입힌다.\"",
 		"patterns": [
 			{
 				"id": "basic_attack_01",
@@ -680,7 +680,7 @@
 		"can_escape": true,
 		"encounter_text": "머리에 알수없는걸 뒤집어쓴 무언가가 다가왔다.",
 		"observe_text": "기분 나쁜 살이 타는 냄새가 코를 찌른다.",
-		"weakness_text": "손에 들고 있는 양초가 약점인 것 같다.",
+		"weakness_text": "오른쪽 팔이 약점인 것 같다.",
 		"patterns": [
 			{
 				"id": "basic_attack_01",
@@ -1228,7 +1228,7 @@
 		"can_escape": true,
 		"encounter_text": "머리에 알수없는걸 뒤집어쓴 여학생이 비틀거리며 다가온다.",
 		"observe_text": "굳어 붙은 밀랍이 들러붙어 있는 것 같다. 머리 위의 작은 양초가 희미하게 흔들린다.",
-		"weakness_text": "머리의 양초가 약점인 것 같다.",
+		"weakness_text": "머리가 약점인 것 같다.",
 		"patterns": [
 			{
 				"id": "basic_attack_01",
@@ -2019,7 +2019,7 @@
 		"can_escape": false,
 		"encounter_text": "합쳐진 생명체 덩어리가 둔탁한 발소리를 내며 몸을 다가온다.",
 		"observe_text": "사람의 형체가 뭉쳐져서 만들어진것 같다.",
-		"weakness_text": "몸체는 단단하지만 중앙의 얼굴이 약점인 것 같다.",
+		"weakness_text": "중앙의 머리가 약점인 것 같다.",
 		"next_phase_enemy_id": "combined_candle_students_phase_02",
 		"phase_transition_text": "합쳐진 중앙 부분이 녹아내리듯 뒤틀리기 시작한다.",
 		"patterns": [
@@ -2280,7 +2280,7 @@
 		"can_escape": false,
 		"encounter_text": "뜯겨나간 팔 너머로, 두 개의 몸이 하나처럼 뒤틀리기 시작한다.",
 		"observe_text": "꺼져있던 양초에 불이 붙고 중앙의 얼굴에서는 소름끼치는 살기가 뿜어져나오고있다.",
-		"weakness_text": "몸체는 단단하지만 중앙의 얼굴이 약점인 것 같다.",
+		"weakness_text": "중앙의 머리가 약점인 것 같다.",
 		"phase_start_pattern_id": "phase2_start",
 		"patterns": [
 			{
@@ -3571,7 +3571,7 @@
 		"can_escape": false,
 		"encounter_text": "모니터 내부가 갈라지면서 무수한 액체가 쏟아져 나와 끔찍한 형체를 띄었다.",
 		"observe_text": "...",
-		"weakness_text": "머리 위의 전선이 약점인 것 같다.",
+		"weakness_text": "전선이 약점인 것 같다.",
 		"patterns": [
 			{
 				"id": "basic_attack_01",
@@ -5122,7 +5122,7 @@
 		"can_escape": true,
 		"encounter_text": "물속에서 개구리로 보이는 무언가 튀어 올라왔다.",
 		"observe_text": "가운데 사람의 얼굴의 형태를 한 무언가가 있어서 기괴하다.",
-		"weakness_text": "중앙의 얼굴이 약점인 것 같다.",
+		"weakness_text": "중앙의 머리가 약점인 것 같다.",
 		"patterns": [
 			{
 				"id": "basic_attack_01",
@@ -12906,7 +12906,7 @@
 						"fire_mode": "parallel",
 						"projectiles": [
 							{
-								"projectile": "pierce_fast",
+								"projectile": "pierce_bone",
 								"start": [
 									520,
 									0
@@ -12917,7 +12917,7 @@
 								"danger_type": "parry_only"
 							},
 							{
-								"projectile": "pierce_fast",
+								"projectile": "pierce_bone",
 								"start": [
 									520,
 									0
@@ -12927,7 +12927,7 @@
 								"delay": 1.452
 							},
 							{
-								"projectile": "pierce_fast",
+								"projectile": "pierce_bone",
 								"start": [
 									520,
 									0
@@ -12938,7 +12938,7 @@
 								"danger_type": "parry_only"
 							},
 							{
-								"projectile": "pierce_fast",
+								"projectile": "pierce_bone",
 								"start": [
 									1260,
 									0
@@ -12949,7 +12949,7 @@
 								"danger_type": "parry_only"
 							},
 							{
-								"projectile": "pierce_fast",
+								"projectile": "pierce_bone",
 								"start": [
 									1260,
 									0
@@ -12959,7 +12959,7 @@
 								"delay": 4.401
 							},
 							{
-								"projectile": "pierce_fast",
+								"projectile": "pierce_bone",
 								"start": [
 									1260,
 									0
@@ -13792,7 +13792,7 @@
 						"fire_mode": "parallel",
 						"projectiles": [
 							{
-								"projectile": "pierce_fast",
+								"projectile": "pierce_bone",
 								"start": [
 									520,
 									0
@@ -13803,7 +13803,7 @@
 								"danger_type": "parry_only"
 							},
 							{
-								"projectile": "pierce_fast",
+								"projectile": "pierce_bone",
 								"start": [
 									520,
 									0
@@ -13813,7 +13813,7 @@
 								"delay": 1.452
 							},
 							{
-								"projectile": "pierce_fast",
+								"projectile": "pierce_bone",
 								"start": [
 									520,
 									0
@@ -13824,7 +13824,7 @@
 								"danger_type": "parry_only"
 							},
 							{
-								"projectile": "pierce_fast",
+								"projectile": "pierce_bone",
 								"start": [
 									1260,
 									0
@@ -13835,7 +13835,7 @@
 								"danger_type": "parry_only"
 							},
 							{
-								"projectile": "pierce_fast",
+								"projectile": "pierce_bone",
 								"start": [
 									1260,
 									0
@@ -13845,7 +13845,7 @@
 								"delay": 4.401
 							},
 							{
-								"projectile": "pierce_fast",
+								"projectile": "pierce_bone",
 								"start": [
 									1260,
 									0
@@ -18702,6 +18702,8 @@
 						"amount": 10,
 						"text": "날개를 달고 있는 무언가가 폭발했다! {damage} 피해를 입었다.",
 						"text_duration": 2.5,
+						"hit_flash": true,
+						"hit_sound": true,
 						"sound": "res://sounds/acid_effect_02.mp3"
 					}
 				]
@@ -19493,6 +19495,8 @@
 						"amount": 10,
 						"text": "날개를 달고 있는 무언가가 폭발했다! {damage} 피해를 입었다.",
 						"text_duration": 2.5,
+						"hit_flash": true,
+						"hit_sound": true,
 						"sound": "res://sounds/acid_effect_02.mp3"
 					}
 				]
@@ -20284,6 +20288,8 @@
 						"amount": 10,
 						"text": "날개를 달고 있는 무언가가 폭발했다! {damage} 피해를 입었다.",
 						"text_duration": 2.5,
+						"hit_flash": true,
+						"hit_sound": true,
 						"sound": "res://sounds/acid_effect_02.mp3"
 					}
 				]
@@ -21075,6 +21081,8 @@
 						"amount": 10,
 						"text": "날개를 달고 있는 무언가가 폭발했다! {damage} 피해를 입었다.",
 						"text_duration": 2.5,
+						"hit_flash": true,
+						"hit_sound": true,
 						"sound": "res://sounds/acid_effect_02.mp3"
 					}
 				]
@@ -21112,13 +21120,13 @@
 	},
 	"eyes_snail": {
 		"name": "눈알 달팽이",
-		"max_hp": 500,
+		"max_hp": 600,
 		"battle_bgm": "res://sounds/bgm15.mp3",
 		"battle_bgm_volume_db": -5.0,
 		"battle_bgm_loop": true,
 		"battle_bgm_fade_in": true,
 		"battle_bgm_fade_time": 3.0,
-		"encounter_sound": "res://sounds/laugh_01.mp3",
+		"encounter_sound": "res://sounds/enemy_encounter2.mp3",
 		"encounter_sound_volume_db": 0.0,
 		"image": "res://imgs/enemies/eyes_snail.png",
 		"battle_background": "",
@@ -21132,74 +21140,291 @@
 			0
 		],
 		"can_escape": true,
-		"encounter_text": "테스트중.",
-		"observe_text": "테스트중.",
-		"weakness_text": "테스트중.",
+		"encounter_text": "달팽이를 닮은 무언가가 땅속에서 올라온다.",
+		"observe_text": "촉수 끝의 눈알들은 무언가를 살피듯 이곳저곳을 바라보고 있다.",
+		"weakness_text": "거대한 눈알과 꼬리가 약점인 것 같다.",
 		"patterns": [
 			{
 				"id": "regenerate_snail",
 				"weight": 50,
-				"priority": 3,
+				"priority": 1,
 				"warning_text": "껍질 안쪽에서 무언가 꿈틀거리기 시작한다...",
+				"turn_condition": {
+					"mode": "interval",
+					"every": 4,
+					"start_turn": 5
+				},
 				"start_effects": [
 					{
 						"type": "revive_part",
-						"part_id": "snail",
-						"hp_percent": 100,
-						"text": "달팽이가 천천히 고개를 내민다.",
+						"part_id": "big_eye",
+						"hp_percent": 80,
+						"text": "달팽이가 다시 고개를 내민다.",
 						"text_duration": 2.0,
 						"sound": "res://sounds/squeeze_sound.mp3",
 						"sound_volume_db": 0.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "revive_part",
+						"part_id": "body",
+						"hp_percent": 80,
+						"text": "곧이어 촉수가 펼쳐치고 눈알들이 열렸다.",
+						"text_duration": 2.0,
 						"effect_duration": 0.8
 					}
 				]
 			},
 			{
-				"id": "basic_attack_01",
-				"weight": 10,
-				"priority": 1,
-				"warning_text": "아무런 행동을 하지 않고 있다.",
-				"fire_mode": "sequential",
+				"id": "regenerate_snail_02",
+				"weight": 50,
+				"priority": 2,
+				"warning_text": "껍질 안쪽에서 무언가 꿈틀거리기 시작한다...",
+				"turn_condition": {
+					"mode": "interval",
+					"every": 4,
+					"start_turn": 5
+				},
+				"start_effects": [
+					{
+						"type": "revive_part",
+						"part_id": "big_eye",
+						"hp_percent": 50,
+						"text": "달팽이가 다시 고개를 내민다.",
+						"text_duration": 2.0,
+						"sound": "res://sounds/squeeze_sound.mp3",
+						"sound_volume_db": 0.0,
+						"effect_duration": 0.8
+					},
+					{
+						"type": "revive_part",
+						"part_id": "body",
+						"hp_percent": 50,
+						"text": "곧이어 촉수가 펼쳐치고 눈알들이 열렸다.",
+						"text_duration": 2.0,
+						"effect_duration": 0.8
+					}
+				]
+			},
+			{
+				"id": "basic_attack_02",
+				"weight": 50,
+				"warning_text": "중앙으로 촉수를 뻗는다.",
+				"fire_mode": "parallel",
 				"projectiles": [
 					{
-						"projectile": "pierce_bone",
+						"projectile": "pierce_fast",
 						"start": [
-							350,
+							850,
 							0
 						],
 						"rotation": 180,
-						"damage": 33,
-						"delay": 1.0
+						"damage": 10,
+						"delay": 0.05,
+						"danger_type": "parry_only"
 					},
 					{
-						"projectile": "shot_gas",
+						"projectile": "pierce_fast",
 						"start": [
-							350,
+							850,
 							0
 						],
 						"rotation": 180,
-						"damage": 3,
-						"delay": 1.5
+						"damage": 10,
+						"delay": 0.15,
+						"danger_type": "parry_only"
 					},
 					{
-						"projectile": "explosion_fire",
+						"projectile": "pierce_fast",
 						"start": [
-							350,
+							850,
 							0
 						],
 						"rotation": 180,
-						"damage": 3,
-						"delay": 2.0
+						"damage": 10,
+						"delay": 0.25,
+						"danger_type": "parry_only"
 					},
 					{
-						"projectile": "explosion_gas",
+						"projectile": "pierce_fast",
+						"start": [
+							850,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 0.35,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							850,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 0.45,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							850,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 0.55,
+						"danger_type": "parry_only"
+					}
+				]
+			},
+			{
+				"id": "basic_attack_03",
+				"weight": 50,
+				"warning_text": "왼쪽으로 촉수를 뻗는다.",
+				"fire_mode": "parallel",
+				"projectiles": [
+					{
+						"projectile": "pierce_fast",
 						"start": [
 							350,
 							0
 						],
 						"rotation": 180,
-						"damage": 3,
-						"delay": 2.5
+						"damage": 10,
+						"delay": 0.05,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							350,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 0.15,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							350,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 0.25,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							350,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 0.35,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							350,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 0.45,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							350,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 0.55,
+						"danger_type": "parry_only"
+					}
+				]
+			},
+			{
+				"id": "basic_attack_04",
+				"weight": 50,
+				"warning_text": "오른쪽으로 촉수를 뻗는다.",
+				"fire_mode": "parallel",
+				"projectiles": [
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							1300,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 0.05,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							1300,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 0.15,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							1300,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 0.25,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							1300,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 0.35,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							1300,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 0.45,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							1300,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 0.55,
+						"danger_type": "parry_only"
 					}
 				]
 			}
@@ -21211,25 +21436,14 @@
 		"hitboxes": [
 			{
 				"id": "shell",
-				"name": "껍질",
+				"name": "단단한 껍질",
 				"rect": [
 					407,
 					409,
 					413,
 					243
 				],
-				"damage_multiplier": 0.5
-			},
-			{
-				"id": "snail",
-				"name": "달팽이",
-				"rect": [
-					41,
-					222,
-					539,
-					65
-				],
-				"damage_multiplier": 1.0
+				"damage_multiplier": 0.2
 			},
 			{
 				"id": "snail",
@@ -21240,17 +21454,17 @@
 					134,
 					104
 				],
-				"damage_multiplier": 2.0
+				"damage_multiplier": 10.0
 			}
 		],
 		"parts": [
 			{
-				"id": "snail",
-				"name": "달팽이",
+				"id": "big_eye",
+				"name": "거대한 눈알",
 				"max_hp": 500,
 				"z_index": 10,
 				"image": "res://imgs/enemies/eyes_snail_open.png",
-				"observe_text": ".",
+				"observe_text": "가운데 눈알 이외에 머리 부위는 미끄러워서 공격이 통하질 않는다.",
 				"size": [
 					1050,
 					900
@@ -21263,7 +21477,7 @@
 				"destroy_text": "달팽이는 깜짝 놀라며 껍질 안으로 숨어들어갔다.",
 				"hitbox": {
 					"id": "big_eye",
-					"name": "거대한 눈",
+					"name": "거대한 눈알",
 					"rect": [
 						276,
 						313,
@@ -21272,10 +21486,217 @@
 					],
 					"damage_multiplier": 10.0
 				},
-				"patterns": []
+				"patterns": [
+					{
+						"id": "basic_attack_01",
+						"weight": 50,
+						"priority": 1,
+						"warning_text": "안에서 뜨겁고 기분 나쁜 액체를 중앙으로 내뿜는다.",
+						"fire_mode": "parallel",
+						"projectiles": [
+							{
+								"projectile": "explosion_gas",
+								"start": [
+									850,
+									0
+								],
+								"rotation": 180,
+								"damage": 30,
+								"delay": 0.0,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "explosion_gas",
+								"start": [
+									850,
+									0
+								],
+								"rotation": 180,
+								"damage": 30,
+								"delay": 0.15,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "explosion_gas",
+								"start": [
+									850,
+									0
+								],
+								"rotation": 180,
+								"damage": 30,
+								"delay": 0.25,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "wait_01",
+						"weight": 50,
+						"priority": 2,
+						"warning_text": "촉수들이 기괴하게 꿈틀거리기 시작한다. 무언가를 준비하고 있는 것 같다.",
+						"sound": "res://sounds/status_effects.mp3",
+						"sound_volume_db": 0.0,
+						"turn_condition": {
+							"mode": "interval",
+							"every": 4,
+							"start_turn": 2
+						},
+						"projectiles": []
+					},
+					{
+						"id": "wait_02",
+						"weight": 50,
+						"priority": 2,
+						"warning_text": "촉수 끝의 눈알들이 중앙을 바라보고 있다. 무언가를 준비하고 있는 것 같다.",
+						"sound": "res://sounds/status_effects.mp3",
+						"sound_volume_db": 0.0,
+						"turn_condition": {
+							"mode": "interval",
+							"every": 4,
+							"start_turn": 3
+						},
+						"projectiles": []
+					},
+					{
+						"id": "big_attack_01",
+						"weight": 50,
+						"priority": 2,
+						"warning_text": "머리가 깨질것 같다.",
+						"turn_condition": {
+							"mode": "interval",
+							"every": 4,
+							"start_turn": 4
+						},
+						"start_effects": [
+							{
+								"type": "damage_player",
+								"amount": 100,
+								"text": "{damage} 피해를 입었다.",
+								"text_duration": 2.0,
+								"hit_flash": true,
+								"hit_sound": true,
+								"sound": "res://sounds/laugh_01.mp3",
+								"sound_volume_db": 5.0
+							}
+						],
+						"fire_mode": "parallel",
+						"projectiles": [
+							{
+								"projectile": "slash_despair",
+								"start": [
+									1100,
+									0
+								],
+								"rotation": 180,
+								"damage": 0,
+								"delay": 0.0,
+								"danger_type": "parry_only"
+							}
+						]
+					},
+					{
+						"id": "big_attack_02",
+						"weight": 50,
+						"priority": 3,
+						"warning_text": "머리가 터질것 같다.",
+						"turn_condition": {
+							"mode": "interval",
+							"every": 4,
+							"start_turn": 12
+						},
+						"start_effects": [
+							{
+								"type": "damage_player",
+								"amount": 150,
+								"text": "{damage} 피해를 입었다.",
+								"text_duration": 2.0,
+								"hit_flash": true,
+								"hit_sound": true,
+								"sound": "res://sounds/laugh_01.mp3",
+								"sound_volume_db": 5.0
+							}
+						],
+						"fire_mode": "parallel",
+						"projectiles": []
+					}
+				],
+				"on_destroy_effects": [
+					{
+						"type": "self_damage",
+						"target": "part",
+						"part_id": "body",
+						"hp_percent": 100,
+						"hit_effect": false,
+						"shake": false,
+						"text": "",
+						"sound": ""
+					}
+				]
+			},
+			{
+				"id": "body",
+				"name": "몸통",
+				"max_hp": 100,
+				"z_index": 0,
+				"image": "",
+				"observe_text": "",
+				"size": [
+					1050,
+					900
+				],
+				"position": [
+					0,
+					0
+				],
+				"destroyable": true,
+				"destroy_text": "",
+				"hitbox": {
+					"id": "body",
+					"name": "몸통",
+					"rect": [
+						201,
+						651,
+						615,
+						71
+					],
+					"damage_multiplier": 1.0
+				},
+				"patterns": [],
+				"on_destroy_effects": [
+					{
+						"type": "self_damage",
+						"target": "body",
+						"hp_percent": 30,
+						"hit_effect": true,
+						"shake": true,
+						"hit_sound": true,
+						"text": "고통스러운지 몸을 잠깐 동안 꿈틀거린다.",
+						"text_duration": 2.0,
+						"sound": "res://sounds/hit_normal.mp3"
+					}
+				]
 			}
 		],
-		"drops": [],
+		"drops": [
+			{
+				"item": "unknown_coin",
+				"chance": 80,
+				"min": 30,
+				"max": 40
+			},
+			{
+				"item": "tuna_can_a",
+				"chance": 30,
+				"min": 1,
+				"max": 5
+			},
+			{
+				"item": "skull_model_fetish",
+				"chance": 1,
+				"min": 1,
+				"max": 1
+			}
+		],
 		"defeat_flags": [
 			"defeated_eyes_snail"
 		]
