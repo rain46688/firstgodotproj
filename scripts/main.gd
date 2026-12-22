@@ -3193,6 +3193,33 @@ func run_unlock_exit_event(event):
 		await show_dialogue(get_unlock_exit_fail_text(event))
 		return
 
+	# --------------------------------------------------------
+	# 만능키 사용 여부 확인
+	# 전용 열쇠를 사용하거나 열쇠가 필요 없는 경우에는 실행하지 않는다.
+	# --------------------------------------------------------
+	if key_type == "master":
+		var prompt = "만능키를 사용해 문을 열까?"
+
+		# 전용 열쇠가 존재하지만 현재 보유하지 않은 경우
+		if get_unlock_exit_required_item(event, exit_data) != "":
+			prompt = "이 문에 맞는 열쇠가 없다. " + prompt
+
+		await show_dialogue(prompt)
+
+		# 타이틀 화면으로 이동 중이면 중단
+		if is_quitting_to_title:
+			return
+
+		# 실수로 만능키를 사용하지 않도록 취소를 기본 선택지로 설정
+		var selected = await show_choices([
+			{"text": "그만둔다."},
+			{"text": "만능키를 사용한다."}
+		])
+
+		# 만능키 사용을 명시적으로 선택한 경우에만 진행
+		if selected != 1 or is_quitting_to_title:
+			return
+
 	# 지정된 단일 플래그만 설정한다. 배열의 다른 조건은 자동 완료하지 않는다.
 	play_unlock_exit_sound(event, exit_data, true)
 

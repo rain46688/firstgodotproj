@@ -15673,7 +15673,8 @@
 			},
 			{
 				"flags": [
-					"opened_swimming_pool_hallway_01"
+					"opened_swimming_pool_hallway_01",
+					"healed_crow_classroom_39_02"
 				],
 				"path": "res://imgs/backgrounds/submerged_classroom_01.png"
 			}
@@ -15782,7 +15783,8 @@
 			},
 			{
 				"flags": [
-					"opened_swimming_pool_hallway_01"
+					"opened_swimming_pool_hallway_01",
+					"healed_crow_classroom_39_02"
 				],
 				"path": "res://imgs/backgrounds/submerged_classroom_black_board_01.png"
 			}
@@ -15927,6 +15929,10 @@
 									{
 										"type": "text",
 										"text": "까악..."
+									},
+									{
+										"type": "flag",
+										"flag": "left_crow_classroom_39_02"
 									}
 								]
 							}
@@ -15946,7 +15952,8 @@
 				],
 				"required_flag_missing": [
 					"got_craw_classroom_39_02",
-					"opened_swimming_pool_hallway_01"
+					"opened_swimming_pool_hallway_01",
+					"healed_crow_classroom_39_02"
 				],
 				"events": [
 					{
@@ -15969,6 +15976,10 @@
 					{
 						"type": "text",
 						"text": "움직이지 못할 정도로 다친 것 같다."
+					},
+					{
+						"type": "flag",
+						"flag": "seen_injured_crow_classroom_39_02"
 					}
 				]
 			},
@@ -16019,6 +16030,105 @@
 					{
 						"type": "flag",
 						"flag": "got_unknown_coin_classroom_39_02"
+					}
+				]
+			},
+			"craw_04": {
+				"click_rect": [
+					694.0,
+					627.0,
+					302.0,
+					95.0
+				],
+				"required_flag": [
+					"opened_swimming_pool_hallway_01"
+				],
+				"required_flag_missing": [
+					"got_craw_classroom_39_02",
+					"healed_crow_classroom_39_02"
+				],
+				"events": [
+					{
+						"type": "conditional_events",
+						"branches": [
+							{
+								"required_flag": "examined_dead_crow_classroom_39_02",
+								"events": [
+									{
+										"type": "text",
+										"text": "교탁 위에 죽은 까마귀가 놓여 있다."
+									}
+								]
+							},
+							{
+								"required_flag": "left_crow_classroom_39_02",
+								"events": [
+									{
+										"type": "text",
+										"text": "까마귀는 그때 그 자리에 그대로 누워 있었다."
+									},
+									{
+										"type": "text",
+										"text": "손을 가까이 가져가 봤다."
+									},
+									{
+										"type": "text",
+										"text": "그때는 이렇게만 해도 힘없이 한 번 울었는데."
+									},
+									{
+										"type": "text",
+										"text": "..."
+									},
+									{
+										"type": "text",
+										"text": "이번에는 아무 소리도 들리지 않았다."
+									},
+									{
+										"type": "text",
+										"text": "그때 조금이라도 도와줬더라면 달라졌을까."
+									},
+									{
+										"type": "flag",
+										"flag": "examined_dead_crow_classroom_39_02"
+									}
+								]
+							},
+							{
+								"required_flag": "seen_injured_crow_classroom_39_02",
+								"events": [
+									{
+										"type": "text",
+										"text": "전에 봤던 그 까마귀다."
+									},
+									{
+										"type": "text",
+										"text": "나를 올려다보던 눈은 이제 감겨 있었다."
+									},
+									{
+										"type": "text",
+										"text": "...숨이 멎어 있었다."
+									},
+									{
+										"type": "flag",
+										"flag": "examined_dead_crow_classroom_39_02"
+									}
+								]
+							}
+						],
+						"default_events": [
+							{
+								"type": "text",
+								"text": "교탁 위에 까마귀 한 마리가 누워 있다."
+							},
+							{
+								"type": "text",
+								"text": "가까이 다가가 살펴보니, 이미 숨이 멎어 있었다."
+							},
+							{
+								"type": "flag",
+								"flag": "examined_dead_crow_classroom_39_02"
+							}
+						]
 					}
 				]
 			}
