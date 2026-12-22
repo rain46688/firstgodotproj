@@ -301,137 +301,164 @@
 			{
 				"item": "old_water_ball",
 				"chance": 5,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "old_abacus",
 				"chance": 5,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "cube_relic",
 				"chance": 4,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "torn_eyepatch",
 				"chance": 3,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "dice_relic",
 				"chance": 3,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "music_box_relic",
 				"chance": 3,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "broken_headset_relic",
 				"chance": 3,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "teddy_bear_relic",
 				"chance": 2,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "character_figure_relic",
 				"chance": 2,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "cross_relic",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "holy_grail_relic",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "bible_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "metal_syringe",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "rosary_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "sneakers_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "dumbbell_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "sandbag_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "lung_model_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "first_aid_box_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "classic_camera_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "hourglass_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "hand_bone_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "skull_model_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "small_frame_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "hand_candlestick_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "brain_model_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "heart_model_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			}
 		],
 		"defeat_flags": [
@@ -1532,7 +1559,7 @@
 			{
 				"id": "basic_attack_01",
 				"weight": 50,
-				"warning_text": "몸을 길쭉하게 늘려서 꽃혀있던 파이프를 왼쪽으로 날린다.",
+				"warning_text": "몸을 길쭉하게 늘려서 꽂혀 있던 파이프를 왼쪽으로 날린다.",
 				"fire_mode": "parallel",
 				"projectiles": [
 					{
@@ -1747,7 +1774,7 @@
 			{
 				"id": "basic_attack_01",
 				"weight": 40,
-				"warning_text": "몸을 길쭉하게 늘려서 꽃혀있던 파이프를 왼쪽으로 날린다.",
+				"warning_text": "몸을 길쭉하게 늘려서 꽂혀 있던 파이프를 왼쪽으로 날린다.",
 				"fire_mode": "parallel",
 				"projectiles": [
 					{
@@ -2452,7 +2479,7 @@
 			{
 				"id": "basic_attack_01",
 				"weight": 30,
-				"warning_text": "중앙의 얼굴에서 알수없는 말을 중얼거린다.",
+				"warning_text": "중앙의 얼굴에서 알 수 없는 말을 중얼거린다.",
 				"fire_mode": "sequential",
 				"projectiles": [
 					{
@@ -2493,7 +2520,7 @@
 			{
 				"id": "basic_attack_02",
 				"weight": 30,
-				"warning_text": "중앙의 얼굴에서 알수없는 말을 중얼거린다..",
+				"warning_text": "중앙의 얼굴에서 알 수 없는 말을 중얼거린다..",
 				"fire_mode": "parallel",
 				"projectiles": [
 					{
@@ -2563,7 +2590,7 @@
 			{
 				"id": "basic_attack_03",
 				"weight": 40,
-				"warning_text": "중앙의 얼굴에서 알수없는 말을 중얼거린다...",
+				"warning_text": "중앙의 얼굴에서 알 수 없는 말을 중얼거린다...",
 				"fire_mode": "parallel",
 				"projectiles": [
 					{
@@ -2884,7 +2911,7 @@
 			{
 				"id": "basic_attack_02",
 				"weight": 50,
-				"warning_text": "거대한 몸둥이가 중앙으로 돌진한다.",
+				"warning_text": "거대한 몸뚱이가 중앙으로 돌진한다.",
 				"fire_mode": "parallel",
 				"projectiles": [
 					{
@@ -3240,7 +3267,7 @@
 			{
 				"id": "basic_attack_02",
 				"weight": 50,
-				"warning_text": "거대한 몸둥이가 중앙으로 돌진한다.",
+				"warning_text": "거대한 몸뚱이가 중앙으로 돌진한다.",
 				"fire_mode": "parallel",
 				"projectiles": [
 					{
@@ -3594,12 +3621,6 @@
 				"chance": 10,
 				"min": 1,
 				"max": 3
-			},
-			{
-				"item": "iron_skewer",
-				"chance": 5,
-				"min": 1,
-				"max": 1
 			},
 			{
 				"item": "iron_skewer",
@@ -4032,92 +4053,110 @@
 			{
 				"item": "cross_relic",
 				"chance": 2,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "holy_grail_relic",
 				"chance": 2,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "bible_fetish",
 				"chance": 2,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "metal_syringe",
 				"chance": 2,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "rosary_fetish",
 				"chance": 2,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "sneakers_fetish",
 				"chance": 5,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "dumbbell_fetish",
 				"chance": 5,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "sandbag_fetish",
 				"chance": 5,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "lung_model_fetish",
 				"chance": 2,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "first_aid_box_fetish",
 				"chance": 2,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "classic_camera_fetish",
 				"chance": 2,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "hourglass_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "hand_bone_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "skull_model_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "small_frame_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "hand_candlestick_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "brain_model_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "heart_model_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			}
 		],
 		"defeat_flags": [
@@ -5048,137 +5087,164 @@
 			{
 				"item": "old_water_ball",
 				"chance": 5,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "old_abacus",
 				"chance": 5,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "cube_relic",
 				"chance": 4,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "torn_eyepatch",
 				"chance": 3,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "dice_relic",
 				"chance": 3,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "music_box_relic",
 				"chance": 3,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "broken_headset_relic",
 				"chance": 3,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "teddy_bear_relic",
 				"chance": 2,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "character_figure_relic",
 				"chance": 2,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "cross_relic",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "holy_grail_relic",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "bible_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "metal_syringe",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "rosary_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "sneakers_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "dumbbell_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "sandbag_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "lung_model_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "first_aid_box_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "classic_camera_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "hourglass_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "hand_bone_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "skull_model_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "small_frame_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "hand_candlestick_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "brain_model_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "heart_model_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			}
 		],
 		"defeat_flags": [
@@ -5444,7 +5510,7 @@
 				"id": "basic_attack_04",
 				"weight": 45,
 				"priority": 1,
-				"warning_text": "인간 개구리는 도망갈 준비를 하고 있다",
+				"warning_text": "인간 개구리는 도망갈 준비를 하고 있다.",
 				"fire_mode": "parallel",
 				"turn_condition": {
 					"mode": "exact",
@@ -5607,22 +5673,26 @@
 			{
 				"item": "torn_eyepatch",
 				"chance": 5,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "music_box_relic",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "teddy_bear_relic",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "bible_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			}
 		],
 		"defeat_flags": [
@@ -6250,22 +6320,26 @@
 			{
 				"item": "music_box_relic",
 				"chance": 5,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "teddy_bear_relic",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "torn_eyepatch",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "bible_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			}
 		],
 		"defeat_flags": [
@@ -6717,22 +6791,26 @@
 			{
 				"item": "teddy_bear_relic",
 				"chance": 5,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "music_box_relic",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "torn_eyepatch",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "bible_fetish",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			}
 		],
 		"defeat_flags": [
@@ -6769,7 +6847,7 @@
 			{
 				"id": "basic_attack_01",
 				"weight": 100,
-				"warning_text": "주먹을 왼쪽 부터 양쪽으로 휘두른다.",
+				"warning_text": "주먹을 왼쪽부터 양쪽으로 휘두른다.",
 				"fire_mode": "parallel",
 				"projectiles": [
 					{
@@ -7156,22 +7234,26 @@
 			{
 				"item": "bible_fetish",
 				"chance": 5,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "music_box_relic",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "teddy_bear_relic",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "torn_eyepatch",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			}
 		],
 		"defeat_flags": [
@@ -7208,7 +7290,7 @@
 			{
 				"id": "basic_attack_01",
 				"weight": 100,
-				"warning_text": "주먹을 왼쪽 부터 양쪽으로 휘두른다.",
+				"warning_text": "주먹을 왼쪽부터 양쪽으로 휘두른다.",
 				"fire_mode": "parallel",
 				"projectiles": [
 					{
@@ -7625,22 +7707,26 @@
 			{
 				"item": "bible_fetish",
 				"chance": 5,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "music_box_relic",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "teddy_bear_relic",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "torn_eyepatch",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			}
 		],
 		"defeat_flags": [
@@ -7677,7 +7763,7 @@
 			{
 				"id": "basic_attack_01",
 				"weight": 50,
-				"warning_text": "주먹을 왼쪽 부터 양쪽으로 휘두른다.",
+				"warning_text": "주먹을 왼쪽부터 양쪽으로 휘두른다.",
 				"fire_mode": "parallel",
 				"projectiles": [
 					{
@@ -8157,22 +8243,26 @@
 			{
 				"item": "bible_fetish",
 				"chance": 5,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "music_box_relic",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "teddy_bear_relic",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "torn_eyepatch",
 				"chance": 1,
-				"count": 1
+				"min": 1,
+				"max": 1
 			}
 		],
 		"defeat_flags": [
@@ -8394,7 +8484,7 @@
 						"id": "basic_attack_04",
 						"weight": 40,
 						"priority": 1,
-						"warning_text": "오른쪽 가면을 쓴 남성이 주먹을 오른쪽 부터 양쪽으로 휘두른다.",
+						"warning_text": "오른쪽 가면을 쓴 남성이 주먹을 오른쪽부터 양쪽으로 휘두른다.",
 						"fire_mode": "parallel",
 						"projectiles": [
 							{
@@ -8676,7 +8766,7 @@
 						"id": "basic_attack_05",
 						"weight": 50,
 						"priority": 1,
-						"warning_text": "왼쪽 가면을 쓴 남성이 주먹을 왼쪽 부터 양쪽으로 휘두른다.",
+						"warning_text": "왼쪽 가면을 쓴 남성이 주먹을 왼쪽부터 양쪽으로 휘두른다.",
 						"fire_mode": "parallel",
 						"projectiles": [
 							{
@@ -9033,7 +9123,7 @@
 						"id": "basic_attack_02",
 						"weight": 40,
 						"priority": 1,
-						"warning_text": "거대한 오른쪽 팔을 오른쪽 부터 사방으로 휘두른다.",
+						"warning_text": "거대한 오른쪽 팔을 오른쪽부터 사방으로 휘두른다.",
 						"fire_mode": "parallel",
 						"projectiles": [
 							{
@@ -10192,137 +10282,164 @@
 			{
 				"item": "old_water_ball",
 				"chance": 10,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "old_abacus",
 				"chance": 10,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "cube_relic",
 				"chance": 10,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "torn_eyepatch",
 				"chance": 10,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "dice_relic",
 				"chance": 5,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "music_box_relic",
 				"chance": 5,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "broken_headset_relic",
 				"chance": 5,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "teddy_bear_relic",
 				"chance": 5,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "character_figure_relic",
 				"chance": 5,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "cross_relic",
 				"chance": 3,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "holy_grail_relic",
 				"chance": 3,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "bible_fetish",
 				"chance": 3,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "metal_syringe",
 				"chance": 3,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "rosary_fetish",
 				"chance": 3,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "sneakers_fetish",
 				"chance": 3,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "dumbbell_fetish",
 				"chance": 3,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "sandbag_fetish",
 				"chance": 3,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "lung_model_fetish",
 				"chance": 3,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "first_aid_box_fetish",
 				"chance": 3,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "classic_camera_fetish",
 				"chance": 3,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "hourglass_fetish",
 				"chance": 3,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "hand_bone_fetish",
 				"chance": 3,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "skull_model_fetish",
 				"chance": 3,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "small_frame_fetish",
 				"chance": 3,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "hand_candlestick_fetish",
 				"chance": 3,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "brain_model_fetish",
 				"chance": 3,
-				"count": 1
+				"min": 1,
+				"max": 1
 			},
 			{
 				"item": "heart_model_fetish",
 				"chance": 3,
-				"count": 1
+				"min": 1,
+				"max": 1
 			}
 		],
 		"defeat_flags": [
@@ -14171,7 +14288,7 @@
 		],
 		"can_escape": false,
 		"encounter_text": "기괴한 형체의 무언가가 다가왔다.",
-		"observe_text": "남성의 얼굴 뒤에 구멍이 여러 개 뚫려있어서 기괴하다.",
+		"observe_text": "남성의 얼굴 뒤에 구멍이 여러 개 뚫려 있어서 기괴하다.",
 		"weakness_text": "얼굴은 공격해도 소용없을 것 같다.",
 		"patterns": [
 			{
@@ -14597,7 +14714,7 @@
 					200
 				],
 				"destroyable": true,
-				"destroy_text": "날개를 달고 있는 무언가 힘을 잃고 떨어졌다.",
+				"destroy_text": "날개를 달고 있는 무언가가 힘을 잃고 떨어졌다.",
 				"hitbox": {
 					"id": "bug_01",
 					"name": "날개를 달고 있는 무언가",
@@ -14614,7 +14731,7 @@
 						"id": "bug_01_attack_01",
 						"weight": 50,
 						"priority": 1,
-						"warning_text": "첫번째 날개를 달고 있는 무언가가 왼쪽으로 돌진해온다.",
+						"warning_text": "첫 번째 날개를 달고 있는 무언가가 왼쪽으로 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -14669,7 +14786,7 @@
 						"id": "bug_01_attack_02",
 						"weight": 50,
 						"priority": 2,
-						"warning_text": "첫번째 날개를 달고 있는 무언가를 중심으로 양쪽에서 돌진해온다.",
+						"warning_text": "첫 번째 날개를 달고 있는 무언가를 중심으로 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -14766,7 +14883,7 @@
 						"id": "bug_01_attack_03",
 						"weight": 50,
 						"priority": 3,
-						"warning_text": "첫번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "첫 번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -14905,7 +15022,7 @@
 						"id": "bug_01_attack_04",
 						"weight": 50,
 						"priority": 3,
-						"warning_text": "첫번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "첫 번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -15044,7 +15161,7 @@
 						"id": "bug_01_attack_05",
 						"weight": 50,
 						"priority": 3,
-						"warning_text": "첫번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "첫 번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -15183,7 +15300,7 @@
 						"id": "bug_01_attack_06",
 						"weight": 50,
 						"priority": 4,
-						"warning_text": "첫번째 날개를 달고 있는 무언가를 중심으로 더욱 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "첫 번째 날개를 달고 있는 무언가를 중심으로 더욱 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -15379,7 +15496,7 @@
 					-250
 				],
 				"destroyable": true,
-				"destroy_text": "날개를 달고 있는 무언가 힘을 잃고 떨어졌다.",
+				"destroy_text": "날개를 달고 있는 무언가가 힘을 잃고 떨어졌다.",
 				"hitbox": {
 					"id": "bug_02",
 					"name": "날개를 달고 있는 무언가",
@@ -15396,7 +15513,7 @@
 						"id": "bug_02_attack_01",
 						"weight": 50,
 						"priority": 1,
-						"warning_text": "두번째 날개를 달고 있는 무언가가 오른쪽으로 돌진해온다.",
+						"warning_text": "두 번째 날개를 달고 있는 무언가가 오른쪽으로 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -15451,7 +15568,7 @@
 						"id": "bug_02_attack_02",
 						"weight": 50,
 						"priority": 2,
-						"warning_text": "두번째 날개를 달고 있는 무언가를 중심으로 양쪽에서 돌진해온다.",
+						"warning_text": "두 번째 날개를 달고 있는 무언가를 중심으로 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -15548,7 +15665,7 @@
 						"id": "bug_02_attack_03",
 						"weight": 50,
 						"priority": 3,
-						"warning_text": "두번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "두 번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -15687,7 +15804,7 @@
 						"id": "bug_02_attack_04",
 						"weight": 50,
 						"priority": 3,
-						"warning_text": "두번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "두 번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -15826,7 +15943,7 @@
 						"id": "bug_02_attack_05",
 						"weight": 50,
 						"priority": 3,
-						"warning_text": "두번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "두 번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -15965,7 +16082,7 @@
 						"id": "bug_02_attack_06",
 						"weight": 50,
 						"priority": 4,
-						"warning_text": "두번째 날개를 달고 있는 무언가를 중심으로 더욱 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "두 번째 날개를 달고 있는 무언가를 중심으로 더욱 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -16161,7 +16278,7 @@
 					250
 				],
 				"destroyable": true,
-				"destroy_text": "날개를 달고 있는 무언가 힘을 잃고 떨어졌다.",
+				"destroy_text": "날개를 달고 있는 무언가가 힘을 잃고 떨어졌다.",
 				"hitbox": {
 					"id": "bug_03",
 					"name": "날개를 달고 있는 무언가",
@@ -16178,7 +16295,7 @@
 						"id": "bug_03_attack_01",
 						"weight": 50,
 						"priority": 1,
-						"warning_text": "세번째 날개를 달고 있는 무언가가 왼쪽으로 돌진해온다.",
+						"warning_text": "세 번째 날개를 달고 있는 무언가가 왼쪽으로 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -16233,7 +16350,7 @@
 						"id": "bug_03_attack_02",
 						"weight": 50,
 						"priority": 2,
-						"warning_text": "세번째 날개를 달고 있는 무언가를 중심으로 양쪽에서 돌진해온다.",
+						"warning_text": "세 번째 날개를 달고 있는 무언가를 중심으로 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -16330,7 +16447,7 @@
 						"id": "bug_03_attack_03",
 						"weight": 50,
 						"priority": 3,
-						"warning_text": "세번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "세 번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -16469,7 +16586,7 @@
 						"id": "bug_03_attack_04",
 						"weight": 50,
 						"priority": 3,
-						"warning_text": "세번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "세 번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -16608,7 +16725,7 @@
 						"id": "bug_03_attack_05",
 						"weight": 50,
 						"priority": 3,
-						"warning_text": "세번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "세 번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -16747,7 +16864,7 @@
 						"id": "bug_03_attack_06",
 						"weight": 50,
 						"priority": 4,
-						"warning_text": "세번째 날개를 달고 있는 무언가를 중심으로 더욱 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "세 번째 날개를 달고 있는 무언가를 중심으로 더욱 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -16943,7 +17060,7 @@
 					-250
 				],
 				"destroyable": true,
-				"destroy_text": "날개를 달고 있는 무언가 힘을 잃고 떨어졌다.",
+				"destroy_text": "날개를 달고 있는 무언가가 힘을 잃고 떨어졌다.",
 				"hitbox": {
 					"id": "bug_04",
 					"name": "날개를 달고 있는 무언가",
@@ -16960,7 +17077,7 @@
 						"id": "bug_04_attack_01",
 						"weight": 50,
 						"priority": 1,
-						"warning_text": "네번째 날개를 달고 있는 무언가가 오른쪽으로 돌진해온다.",
+						"warning_text": "네 번째 날개를 달고 있는 무언가가 오른쪽으로 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -17015,7 +17132,7 @@
 						"id": "bug_04_attack_02",
 						"weight": 50,
 						"priority": 2,
-						"warning_text": "네번째 날개를 달고 있는 무언가를 중심으로 양쪽에서 돌진해온다.",
+						"warning_text": "네 번째 날개를 달고 있는 무언가를 중심으로 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -17112,7 +17229,7 @@
 						"id": "bug_04_attack_03",
 						"weight": 50,
 						"priority": 3,
-						"warning_text": "네번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "네 번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -17251,7 +17368,7 @@
 						"id": "bug_04_attack_04",
 						"weight": 50,
 						"priority": 3,
-						"warning_text": "네번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "네 번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -17390,7 +17507,7 @@
 						"id": "bug_04_attack_05",
 						"weight": 50,
 						"priority": 3,
-						"warning_text": "네번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "네 번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -17529,7 +17646,7 @@
 						"id": "bug_04_attack_06",
 						"weight": 50,
 						"priority": 4,
-						"warning_text": "네번째 날개를 달고 있는 무언가를 중심으로 더욱 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "네 번째 날개를 달고 있는 무언가를 중심으로 더욱 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -17781,7 +17898,7 @@
 		],
 		"can_escape": false,
 		"encounter_text": "기괴한 형체의 무언가가 다가왔다.",
-		"observe_text": "여성의 얼굴 뒤에 구멍이 여러 개 뚫려있어서 기괴하다.",
+		"observe_text": "여성의 얼굴 뒤에 구멍이 여러 개 뚫려 있어서 기괴하다.",
 		"weakness_text": "얼굴은 공격해도 소용없을 것 같다.",
 		"patterns": [
 			{
@@ -18207,7 +18324,7 @@
 					200
 				],
 				"destroyable": true,
-				"destroy_text": "날개를 달고 있는 무언가 힘을 잃고 떨어졌다.",
+				"destroy_text": "날개를 달고 있는 무언가가 힘을 잃고 떨어졌다.",
 				"hitbox": {
 					"id": "bug_01",
 					"name": "날개를 달고 있는 무언가",
@@ -18224,7 +18341,7 @@
 						"id": "bug_01_attack_01",
 						"weight": 50,
 						"priority": 1,
-						"warning_text": "첫번째 날개를 달고 있는 무언가가 왼쪽으로 돌진해온다.",
+						"warning_text": "첫 번째 날개를 달고 있는 무언가가 왼쪽으로 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -18279,7 +18396,7 @@
 						"id": "bug_01_attack_02",
 						"weight": 50,
 						"priority": 2,
-						"warning_text": "첫번째 날개를 달고 있는 무언가를 중심으로 양쪽에서 돌진해온다.",
+						"warning_text": "첫 번째 날개를 달고 있는 무언가를 중심으로 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -18376,7 +18493,7 @@
 						"id": "bug_01_attack_03",
 						"weight": 50,
 						"priority": 3,
-						"warning_text": "첫번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "첫 번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -18515,7 +18632,7 @@
 						"id": "bug_01_attack_04",
 						"weight": 50,
 						"priority": 3,
-						"warning_text": "첫번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "첫 번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -18654,7 +18771,7 @@
 						"id": "bug_01_attack_05",
 						"weight": 50,
 						"priority": 3,
-						"warning_text": "첫번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "첫 번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -18793,7 +18910,7 @@
 						"id": "bug_01_attack_06",
 						"weight": 50,
 						"priority": 4,
-						"warning_text": "첫번째 날개를 달고 있는 무언가를 중심으로 더욱 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "첫 번째 날개를 달고 있는 무언가를 중심으로 더욱 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -19000,7 +19117,7 @@
 					-250
 				],
 				"destroyable": true,
-				"destroy_text": "날개를 달고 있는 무언가 힘을 잃고 떨어졌다.",
+				"destroy_text": "날개를 달고 있는 무언가가 힘을 잃고 떨어졌다.",
 				"hitbox": {
 					"id": "bug_02",
 					"name": "날개를 달고 있는 무언가",
@@ -19017,7 +19134,7 @@
 						"id": "bug_02_attack_01",
 						"weight": 50,
 						"priority": 1,
-						"warning_text": "두번째 날개를 달고 있는 무언가가 오른쪽으로 돌진해온다.",
+						"warning_text": "두 번째 날개를 달고 있는 무언가가 오른쪽으로 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -19072,7 +19189,7 @@
 						"id": "bug_02_attack_02",
 						"weight": 50,
 						"priority": 2,
-						"warning_text": "두번째 날개를 달고 있는 무언가를 중심으로 양쪽에서 돌진해온다.",
+						"warning_text": "두 번째 날개를 달고 있는 무언가를 중심으로 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -19169,7 +19286,7 @@
 						"id": "bug_02_attack_03",
 						"weight": 50,
 						"priority": 3,
-						"warning_text": "두번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "두 번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -19308,7 +19425,7 @@
 						"id": "bug_02_attack_04",
 						"weight": 50,
 						"priority": 3,
-						"warning_text": "두번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "두 번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -19447,7 +19564,7 @@
 						"id": "bug_02_attack_05",
 						"weight": 50,
 						"priority": 3,
-						"warning_text": "두번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "두 번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -19586,7 +19703,7 @@
 						"id": "bug_02_attack_06",
 						"weight": 50,
 						"priority": 4,
-						"warning_text": "두번째 날개를 달고 있는 무언가를 중심으로 더욱 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "두 번째 날개를 달고 있는 무언가를 중심으로 더욱 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -19793,7 +19910,7 @@
 					250
 				],
 				"destroyable": true,
-				"destroy_text": "날개를 달고 있는 무언가 힘을 잃고 떨어졌다.",
+				"destroy_text": "날개를 달고 있는 무언가가 힘을 잃고 떨어졌다.",
 				"hitbox": {
 					"id": "bug_03",
 					"name": "날개를 달고 있는 무언가",
@@ -19810,7 +19927,7 @@
 						"id": "bug_03_attack_01",
 						"weight": 50,
 						"priority": 1,
-						"warning_text": "세번째 날개를 달고 있는 무언가가 왼쪽으로 돌진해온다.",
+						"warning_text": "세 번째 날개를 달고 있는 무언가가 왼쪽으로 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -19865,7 +19982,7 @@
 						"id": "bug_03_attack_02",
 						"weight": 50,
 						"priority": 2,
-						"warning_text": "세번째 날개를 달고 있는 무언가를 중심으로 양쪽에서 돌진해온다.",
+						"warning_text": "세 번째 날개를 달고 있는 무언가를 중심으로 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -19962,7 +20079,7 @@
 						"id": "bug_03_attack_03",
 						"weight": 50,
 						"priority": 3,
-						"warning_text": "세번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "세 번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -20101,7 +20218,7 @@
 						"id": "bug_03_attack_04",
 						"weight": 50,
 						"priority": 3,
-						"warning_text": "세번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "세 번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -20240,7 +20357,7 @@
 						"id": "bug_03_attack_05",
 						"weight": 50,
 						"priority": 3,
-						"warning_text": "세번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "세 번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -20379,7 +20496,7 @@
 						"id": "bug_03_attack_06",
 						"weight": 50,
 						"priority": 4,
-						"warning_text": "세번째 날개를 달고 있는 무언가를 중심으로 더욱 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "세 번째 날개를 달고 있는 무언가를 중심으로 더욱 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -20586,7 +20703,7 @@
 					-250
 				],
 				"destroyable": true,
-				"destroy_text": "날개를 달고 있는 무언가 힘을 잃고 떨어졌다.",
+				"destroy_text": "날개를 달고 있는 무언가가 힘을 잃고 떨어졌다.",
 				"hitbox": {
 					"id": "bug_04",
 					"name": "날개를 달고 있는 무언가",
@@ -20603,7 +20720,7 @@
 						"id": "bug_04_attack_01",
 						"weight": 50,
 						"priority": 1,
-						"warning_text": "네번째 날개를 달고 있는 무언가가 오른쪽으로 돌진해온다.",
+						"warning_text": "네 번째 날개를 달고 있는 무언가가 오른쪽으로 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -20658,7 +20775,7 @@
 						"id": "bug_04_attack_02",
 						"weight": 50,
 						"priority": 2,
-						"warning_text": "네번째 날개를 달고 있는 무언가를 중심으로 양쪽에서 돌진해온다.",
+						"warning_text": "네 번째 날개를 달고 있는 무언가를 중심으로 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -20755,7 +20872,7 @@
 						"id": "bug_04_attack_03",
 						"weight": 50,
 						"priority": 3,
-						"warning_text": "네번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "네 번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -20894,7 +21011,7 @@
 						"id": "bug_04_attack_04",
 						"weight": 50,
 						"priority": 3,
-						"warning_text": "네번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "네 번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -21033,7 +21150,7 @@
 						"id": "bug_04_attack_05",
 						"weight": 50,
 						"priority": 3,
-						"warning_text": "네번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "네 번째 날개를 달고 있는 무언가를 중심으로 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -21172,7 +21289,7 @@
 						"id": "bug_04_attack_06",
 						"weight": 50,
 						"priority": 4,
-						"warning_text": "네번째 날개를 달고 있는 무언가를 중심으로 더욱 격렬하게 양쪽에서 돌진해온다.",
+						"warning_text": "네 번째 날개를 달고 있는 무언가를 중심으로 더욱 격렬하게 양쪽에서 돌진해온다.",
 						"fire_mode": "parallel",
 						"parts_condition": {
 							"alive": [
@@ -21462,7 +21579,7 @@
 						"type": "revive_part",
 						"part_id": "body",
 						"hp_percent": 80,
-						"text": "곧이어 촉수가 펼쳐치고 눈알들이 열렸다.",
+						"text": "곧이어 촉수가 펼쳐지고, 그 끝에 달린 눈알들이 일제히 떠진다.",
 						"text_duration": 2.0,
 						"effect_duration": 0.8
 					}
@@ -21476,7 +21593,7 @@
 				"turn_condition": {
 					"mode": "interval",
 					"every": 4,
-					"start_turn": 5
+					"start_turn": 9
 				},
 				"start_effects": [
 					{
@@ -21493,7 +21610,7 @@
 						"type": "revive_part",
 						"part_id": "body",
 						"hp_percent": 50,
-						"text": "곧이어 촉수가 펼쳐치고 눈알들이 열렸다.",
+						"text": "곧이어 촉수가 펼쳐지고, 그 끝에 달린 눈알들이 일제히 떠진다.",
 						"text_duration": 2.0,
 						"effect_duration": 0.8
 					}
@@ -21757,7 +21874,7 @@
 				"max_hp": 500,
 				"z_index": 10,
 				"image": "res://imgs/enemies/eyes_snail_open.png",
-				"observe_text": "거대한 눈알 이외에 머리 부위는 미끄러워서 공격이 빗나갈 것 같다.",
+				"observe_text": "거대한 눈알을 제외한 머리 부위는 미끄러워서 공격이 빗나갈 것 같다.",
 				"size": [
 					1050,
 					900
@@ -21767,7 +21884,7 @@
 					0
 				],
 				"destroyable": true,
-				"destroy_text": "달팽이를 닮은 무언가는 껍질 안으로 숨어들어갔다.",
+				"destroy_text": "달팽이를 닮은 무언가는 껍질 안으로 숨어 들어갔다.",
 				"hitbox": {
 					"id": "big_eye",
 					"name": "거대한 눈알",
@@ -21854,7 +21971,7 @@
 						"id": "big_attack_01",
 						"weight": 50,
 						"priority": 2,
-						"warning_text": "머리가 깨질것 같다.",
+						"warning_text": "머리가 깨질 것 같다.",
 						"turn_condition": {
 							"mode": "interval",
 							"every": 4,
@@ -21891,7 +22008,7 @@
 						"id": "big_attack_02",
 						"weight": 50,
 						"priority": 3,
-						"warning_text": "머리가 터질것 같다.",
+						"warning_text": "머리가 터질 것 같다.",
 						"turn_condition": {
 							"mode": "interval",
 							"every": 4,
