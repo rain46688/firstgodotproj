@@ -339,5 +339,14 @@
 			"missing_flag": "",
 			"first_turn": ""
 		}
+	],
+	"dark_forest_cave_01": [
+		{
+			"enemy": "shadow",
+			"weight": 100,
+			"required_flag": "",
+			"missing_flag": "",
+			"first_turn": ""
+		}
 	]
 }

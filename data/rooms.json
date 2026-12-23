@@ -42823,6 +42823,11 @@
 					}
 				]
 			}
+		},
+		"random_encounter": {
+			"enemy_table": "dark_forest_cave_01",
+			"event_table": "dark_forest_cave",
+			"chance": 30.0
 		}
 	},
 	"dark_forest_cave_06": {
@@ -42901,6 +42906,11 @@
 					}
 				]
 			}
+		},
+		"random_encounter": {
+			"enemy_table": "dark_forest_cave_01",
+			"event_table": "dark_forest_cave",
+			"chance": 30.0
 		}
 	},
 	"dark_forest_cave_07": {
