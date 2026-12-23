@@ -2577,23 +2577,19 @@
 							},
 							{
 								"type": "text",
-								"text": "왼손을 뻗을 걸 미리 알고 막았으니까."
+								"text": "왼손을 뻗을 걸 미리 알고 피했으니까."
 							},
 							{
 								"type": "text",
-								"text": "내 머리는 기억하지 못하는데, 내 몸이 움직임을 기억하고 있어."
+								"text": "내 머리는 기억하지 못하는데."
 							},
 							{
 								"type": "text",
-								"text": "내가 대체 몇 번이나 죽었던 걸까? 두 번? 세 번?"
+								"text": "내 몸이 움직임을 기억하고 있어."
 							},
 							{
 								"type": "text",
-								"text": "어쩌면 더 많을지도 몰라. 죽고 나면 왜 자꾸 여기서 다시 깨어나는 거지?"
-							},
-							{
-								"type": "text",
-								"text": "처음에는 몰랐는데 점점 기억이 희미하게 돌아올 때마다 가슴이 찌르는 것처럼 아파."
+								"text": "처음에는 몰랐는데 점점 기억이 희미해져 그때마다 가슴이 찌르는 것처럼 아파."
 							},
 							{
 								"type": "text",
@@ -6237,7 +6233,7 @@
 						"document_events": [
 							{
 								"type": "text",
-								"text": "누군가의 수기"
+								"text": "누군가의 수기 01"
 							},
 							{
 								"type": "text",
@@ -6245,15 +6241,19 @@
 							},
 							{
 								"type": "text",
-								"text": "아마 공간이 일그러져있는 탓이겠지."
-							},
-							{
-								"type": "text",
 								"text": "거짓된 석상은 진실을 말할 수 없다."
 							},
 							{
 								"type": "text",
-								"text": "이것만 명심하는게 좋을거같아."
+								"text": "이것만 명심하면 판별할 수 있다."
+							},
+							{
+								"type": "text",
+								"text": "신중하게 판단해라."
+							},
+							{
+								"type": "text",
+								"text": "누군가 이게 도움이 됐으면 좋겠다."
 							}
 						]
 					},
@@ -8110,7 +8110,11 @@
 							},
 							{
 								"type": "text",
-								"text": "분명 나가는 문이 있을 거야. 중앙 홀 쪽 문 너머는 아직 안 가봤으니까 거기로 가볼래. 난 살아서 돌아갈 수 있어. 절대 포기 안 해."
+								"text": "분명 나가는 문이 있을 거야. 중앙 홀 쪽 문 너머는 아직 안 가봤으니까 거기로 가볼래."
+							},
+							{
+								"type": "text",
+								"text": "난 살아서 돌아갈 수 있어. 절대 포기 안 해."
 							}
 						]
 					},
@@ -9448,19 +9452,7 @@
 							},
 							{
 								"type": "text",
-								"text": "다 기억났어."
-							},
-							{
-								"type": "text",
-								"text": "처음 죽었을 땐 배가 뚫렸고, 두 번째는 다리가 잘렸고, 세 번째는..."
-							},
-							{
-								"type": "text",
-								"text": "그래, 난 이미 수도 없이 많이 죽었어."
-							},
-							{
-								"type": "text",
-								"text": "지독한 건, 기억이 선명해질수록 더 이상 그 괴물이 무섭지 않다는 거야."
+								"text": "정신이 흐릿해질수록 더 이상 그 괴물이 무섭지 않다는 거야."
 							},
 							{
 								"type": "text",
@@ -9468,7 +9460,7 @@
 							},
 							{
 								"type": "text",
-								"text": "내 손을 봐."
+								"text": "내 손을 봤어."
 							},
 							{
 								"type": "text",
@@ -9476,7 +9468,7 @@
 							},
 							{
 								"type": "text",
-								"text": "기억이 돌아올수록, 내 정신은 무너지고 있어."
+								"text": "점점 내 정신은 무너지고 있어."
 							},
 							{
 								"type": "text",
@@ -16221,10 +16213,10 @@
 		},
 		"enter_stories": [
 			{
-				"event": "false_looked_into_fishs_mouth_classroom_40",
+				"event": "false_fishs_mouth_classroom_40",
 				"required_flag": "select_wrong_classroom_40",
 				"required_flag_missing": [
-					"story_false_looked_into_fishs_mouth_classroom_40_done"
+					"story_false_fishs_mouth_classroom_40_done"
 				]
 			}
 		],
@@ -16274,17 +16266,17 @@
 								"events": [
 									{
 										"type": "text",
-										"text": "거대한 생명체의 머리가 수면 위로 올라와 있다."
+										"text": "거대한 생명체의 머리가 물웅덩이 위로 올라와 있다."
 									},
 									{
 										"type": "text",
-										"text": "눈 앞의 생명체는 살아있다, 조심해야 될 거 같다."
+										"text": "조심해야 될 거 같다."
 									},
 									{
 										"type": "choices",
 										"choices": [
 											{
-												"text": "까마귀의 시체를 입에 넣는다.",
+												"text": "까마귀의 시체를 입에 던져 넣는다.",
 												"required_flag": [
 													"got_craw_classroom_33_02"
 												],
@@ -16307,6 +16299,10 @@
 																"text": "우드득... 우드득..."
 															},
 															{
+																"type": "text",
+																"text": "거대한 생명체는 만족한 듯 꿈틀거렸다."
+															},
+															{
 																"type": "sound",
 																"path": "res://sounds/splash.mp3",
 																"volume_db": 10.0,
@@ -16314,7 +16310,7 @@
 															},
 															{
 																"type": "text",
-																"text": "거대한 생명체 만족한 듯 꿈틀거렸다."
+																"text": "잠시 후 물웅덩이 속으로 몸을 감췄다."
 															},
 															{
 																"type": "flag",
@@ -16325,7 +16321,7 @@
 												]
 											},
 											{
-												"text": "까마귀의 시체를 입에 넣는다.",
+												"text": "까마귀의 시체를 입에 던져 넣는다.",
 												"required_flag": [
 													"got_craw_classroom_39_02"
 												],
@@ -16348,6 +16344,10 @@
 																"text": "우드득... 우드득..."
 															},
 															{
+																"type": "text",
+																"text": "거대한 생명체는 만족한 듯 꿈틀거렸다."
+															},
+															{
 																"type": "sound",
 																"path": "res://sounds/splash.mp3",
 																"volume_db": 10.0,
@@ -16355,7 +16355,7 @@
 															},
 															{
 																"type": "text",
-																"text": "거대한 생명체 만족한 듯 꿈틀거렸다."
+																"text": "잠시 후 물웅덩이 속으로 몸을 감췄다."
 															},
 															{
 																"type": "flag",
@@ -16366,7 +16366,16 @@
 												]
 											},
 											{
-												"text": "입속을 들여다본다.",
+												"text": "다가가서 먹을 만한 것을 아무거나 넣는다.",
+												"events": [
+													{
+														"type": "flag",
+														"flag": "select_wrong_classroom_40"
+													}
+												]
+											},
+											{
+												"text": "다가가서 물웅덩이를 자세히 들여다본다.",
 												"events": [
 													{
 														"type": "flag",
@@ -16386,11 +16395,11 @@
 						"default_events": [
 							{
 								"type": "text",
-								"text": "거대한 생명체의 머리가 수면 위로 올라와 있다."
+								"text": "거대한 생명체의 머리가 물웅덩이 위로 올라와 있다."
 							},
 							{
 								"type": "text",
-								"text": "눈 앞의 생명체는 살아있다, 조심해야 될 거 같다."
+								"text": "조심해야 될 거 같다."
 							}
 						]
 					}
@@ -16409,6 +16418,10 @@
 						"text": "무언가 적혀있는 종이가 벽에 붙여있다."
 					},
 					{
+						"type": "text",
+						"text": "누군가의 수기 02"
+					},
+					{
 						"type": "document_dialogue",
 						"path": "res://imgs/documents/school_document_06.png",
 						"start_page": 1.0,
@@ -16417,11 +16430,7 @@
 						"document_events": [
 							{
 								"type": "text",
-								"text": "다음 심장으로 향한 길은."
-							},
-							{
-								"type": "text",
-								"text": "구멍 아래에 있다."
+								"text": "녀석에게 먹이를 줘라."
 							}
 						]
 					},

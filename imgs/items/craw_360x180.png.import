@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://lfi8f08pj6cs"
-path="res://.godot/imported/craw_180x180.png-00f33ec02db0ed3d678a2102c4a6bf60.ctex"
+uid="uid://bpdjtmoj0272x"
+path="res://.godot/imported/craw_360x180.png-8f5db6046cade3b7ef12ce33128ad616.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://imgs/items/craw_180x180.png"
-dest_files=["res://.godot/imported/craw_180x180.png-00f33ec02db0ed3d678a2102c4a6bf60.ctex"]
+source_file="res://imgs/items/craw_360x180.png"
+dest_files=["res://.godot/imported/craw_360x180.png-8f5db6046cade3b7ef12ce33128ad616.ctex"]
 
 [params]
 
