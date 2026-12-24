@@ -10609,6 +10609,174 @@
 							},
 							{
 								"required_flag": [
+									"got_craw_classroom_33_02",
+									"opened_swimming_pool_hallway_01"
+								],
+								"required_flag_missing": [
+									"got_craw_classroom_39_02",
+									"returned_craw_body_albus"
+								],
+								"required_item": "craw_body",
+								"events": [
+									{
+										"type": "text",
+										"name": "나",
+										"text": "저기요."
+									},
+									{
+										"type": "portrait",
+										"character": "albus",
+										"emotion": "normal",
+										"text": "왜 그러지?"
+									},
+									{
+										"type": "text",
+										"name": "나",
+										"text": "혹시 이 녀석도 당신의 까마귀입니까?"
+									},
+									{
+										"type": "item_payment",
+										"item": "craw_body",
+										"count": 1,
+										"show_success_text": false,
+										"success_events": [
+											{
+												"type": "text",
+												"text": "나는 가방에서 까마귀의 시체를 꺼내 알버스에게 건넸다."
+											},
+											{
+												"type": "portrait",
+												"character": "albus",
+												"emotion": "expressionless",
+												"text": "...!"
+											},
+											{
+												"type": "portrait",
+												"character": "albus",
+												"emotion": "pain",
+												"text": "이 녀석을 어디서 발견했지?"
+											},
+											{
+												"type": "text",
+												"name": "나",
+												"text": "수영장에서요. 정확히는 수영장과 연결된 물에 잠긴 교실에서 찾았습니다."
+											},
+											{
+												"type": "text",
+												"name": "나",
+												"text": "제가 발견했을 때는 이미 숨이 멎어 있었습니다."
+											},
+											{
+												"type": "portrait",
+												"character": "albus",
+												"emotion": "expressionless",
+												"text": "..."
+											},
+											{
+												"type": "text",
+												"text": "알버스는 조심스럽게 까마귀를 받아 들었다."
+											},
+											{
+												"type": "text",
+												"text": "알버스는 고개를 숙여 부리 끝으로 까마귀의 흐트러진 깃털을 가지런히 정돈했다."
+											},
+											{
+												"type": "portrait",
+												"character": "albus",
+												"emotion": "expressionless",
+												"text": "...고생했구나."
+											},
+											{
+												"type": "text",
+												"text": "한동안 알버스는 아무 말도 하지 않았다."
+											},
+											{
+												"type": "text",
+												"name": "나",
+												"text": "괜찮으십니까?"
+											},
+											{
+												"type": "portrait",
+												"character": "albus",
+												"emotion": "expressionless",
+												"text": "이곳에서 이런 일이 한두 번 있었을 것 같으냐."
+											},
+											{
+												"type": "portrait",
+												"character": "albus",
+												"emotion": "expressionless",
+												"text": "..."
+											},
+											{
+												"type": "portrait",
+												"character": "albus",
+												"emotion": "pain",
+												"text": "그렇다고 익숙해지는 것도 아니더군."
+											},
+											{
+												"type": "text",
+												"name": "나",
+												"text": "..."
+											},
+											{
+												"type": "portrait",
+												"character": "albus",
+												"emotion": "normal",
+												"text": "고맙다."
+											},
+											{
+												"type": "portrait",
+												"character": "albus",
+												"emotion": "normal",
+												"text": "네 덕분에 이 녀석이 제자리로 돌아올 수 있었구나."
+											},
+											{
+												"type": "text",
+												"text": "알버스는 자신의 깃털 하나를 뽑아 내게 내밀었다."
+											},
+											{
+												"type": "portrait",
+												"character": "albus",
+												"emotion": "normal",
+												"text": "받아라."
+											},
+											{
+												"type": "item",
+												"item": "blessed_feather",
+												"count": 1
+											},
+											{
+												"type": "text",
+												"name": "나",
+												"text": "이건...?"
+											},
+											{
+												"type": "portrait",
+												"character": "albus",
+												"emotion": "embarrassed",
+												"text": "목숨이 위태로울 때 한 번 정도는 네 목숨을 건져 줄 거다."
+											},
+											{
+												"type": "text",
+												"name": "나",
+												"text": "감사합니다."
+											},
+											{
+												"type": "portrait",
+												"character": "albus",
+												"emotion": "expressionless",
+												"text": "..."
+											},
+											{
+												"type": "flag",
+												"flag": "returned_craw_body_albus"
+											}
+										]
+									}
+								]
+							},
+							{
+								"required_flag": [
 									"classroom_12_coin_payment_01_done",
 									"classroom_12_coin_payment_02_done",
 									"dark_forest_river_01_coin_payment_01_done",

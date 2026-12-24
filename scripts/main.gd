@@ -5118,7 +5118,7 @@ func get_conditional_event_flags(condition_data, key_name):
 				result.append(flag_id)
 
 	return result
-# 조건부 이벤트 branch가 현재 플래그 조건과 일치하는지 확인
+# 조건부 이벤트 branch가 현재 플래그와 아이템 조건에 일치하는지 확인
 func is_conditional_event_branch_matched(branch):
 	if branch == null:
 		return false
@@ -5147,6 +5147,16 @@ func is_conditional_event_branch_matched(branch):
 	):
 		if has_flag(flag_id):
 			return false
+
+	# required_item은 가방에 있는지 확인만 한다. 실제 소모는 item_payment에서 처리한다.
+	# 문자열은 한 종류, 배열은 각 종류를 모두 1개 이상 보유해야 한다.
+	if branch.has("required_item"):
+		var required_items = get_conditional_event_flags(branch, "required_item")
+		if required_items.is_empty():
+			return false
+		for item_id in required_items:
+			if get_inventory_item_count(item_id) < 1:
+				return false
 
 	return true
 # 조건부 이벤트 branch의 events 배열 가져오기
