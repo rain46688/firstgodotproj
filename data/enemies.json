@@ -21260,7 +21260,7 @@
 		],
 		"can_escape": true,
 		"encounter_text": "눈앞의 어둠이 몸을 일으킨다.",
-		"observe_text": "검은 짐승이 발톱이 바닥을 긁는다. 줄곧 뒤에서 들리던 소리다.",
+		"observe_text": "검은 짐승이 발톱의 바닥을 긁는다. 줄곧 뒤에서 들리던 소리다.",
 		"weakness_text": "",
 		"patterns": [
 			{
@@ -21764,8 +21764,8 @@
 			0
 		],
 		"can_escape": true,
-		"encounter_text": "텍스트 추가 필요.",
-		"observe_text": "텍스트 추가 필요.",
+		"encounter_text": "등 뒤에서 들리던 발톱 소리가 뚝 끊겼다. 한 걸음 더 내딛자, 이마에 뜨거운 콧김이 닿는다.",
+		"observe_text": "짐승이 숨을 들이쉴 때마다 바닥의 돌가루가 입가로 빨려 든다. 정면의 바위엔 깊은 홈이 수십 줄이나 패여 있다.",
 		"weakness_text": "",
 		"patterns": [
 			{

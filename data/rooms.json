@@ -10982,43 +10982,79 @@
 																"text": "두 번째 잔까지 채웠군."
 															},
 															{
-																"type": "portrait",
-																"character": "albus",
-																"emotion": "normal",
-																"text": "생각보다 제법 오래 살아남는걸."
-															},
-															{
-																"type": "text",
-																"name": "나",
-																"text": "칭찬입니까?"
-															},
-															{
-																"type": "portrait",
-																"character": "albus",
-																"emotion": "normal",
-																"text": "그렇게 듣고 싶으면 그렇게 들어라."
-															},
-															{
 																"type": "conditional_events",
 																"branches": [
 																	{
-																		"required_flag_missing": [
+																		"required_flag": [
 																			"got_craw_classroom_39_02"
 																		],
 																		"events": [
 																			{
 																				"type": "portrait",
 																				"character": "albus",
-																				"emotion": "expressionless",
-																				"text": "그런데 이상하군."
+																				"emotion": "normal",
+																				"text": "생각보다 제법 오래 살아남는걸."
+																			},
+																			{
+																				"type": "portrait",
+																				"character": "albus",
+																				"emotion": "normal",
+																				"text": "내 눈을 죽인 너의 죄 아직 기억하고 있다."
+																			},
+																			{
+																				"type": "text",
+																				"name": "나",
+																				"text": "그건 정말 죄송합니다."
+																			},
+																			{
+																				"type": "text",
+																				"name": "나",
+																				"text": "저의 잘못된 판단이었습니다..."
+																			},
+																			{
+																				"type": "portrait",
+																				"character": "albus",
+																				"emotion": "pain",
+																				"text": "흥, 그건 너의 앞으로의 행동에 달려있다. 내가 너를 끝까지 지켜보겠다."
 																			},
 																			{
 																				"type": "portrait",
 																				"character": "albus",
 																				"emotion": "expressionless",
-																				"text": "첫 번째 잔을 채웠을 때보다 표정이 좋지 않지?"
+																				"text": "뭐 더 할 말이 있나?"
 																			}
 																		]
+																	}
+																],
+																"default_events": [
+																	{
+																		"type": "portrait",
+																		"character": "albus",
+																		"emotion": "normal",
+																		"text": "생각보다 제법 오래 살아남는걸."
+																	},
+																	{
+																		"type": "text",
+																		"name": "나",
+																		"text": "칭찬입니까?"
+																	},
+																	{
+																		"type": "portrait",
+																		"character": "albus",
+																		"emotion": "normal",
+																		"text": "그렇게 듣고 싶으면 그렇게 들어라."
+																	},
+																	{
+																		"type": "portrait",
+																		"character": "albus",
+																		"emotion": "expressionless",
+																		"text": "그런데 이상하군."
+																	},
+																	{
+																		"type": "portrait",
+																		"character": "albus",
+																		"emotion": "expressionless",
+																		"text": "첫 번째 잔을 채웠을 때보다 표정이 좋지 않지?"
 																	}
 																]
 															},
@@ -15882,6 +15918,12 @@
 									{
 										"type": "text",
 										"text": "움직이지 못하는 까마귀의 목을 비틀었다."
+									},
+									{
+										"type": "sound",
+										"path": "res://sounds/status_effect.mp3",
+										"volume_db": 0.0,
+										"wait": false
 									},
 									{
 										"type": "flag",
@@ -36012,16 +36054,6 @@
 						"text": "까마귀 떼가 하늘 위에서 놀고 있다."
 					},
 					{
-						"type": "text",
-						"name": "의문의 까마귀",
-						"text": "너 거기 반짝이는거 많이 놓고 가라."
-					},
-					{
-						"type": "text",
-						"name": "의문의 까마귀",
-						"text": "놓고 가면 보물 주겠다."
-					},
-					{
 						"type": "choices",
 						"choices": [
 							{
@@ -36077,7 +36109,7 @@
 					{
 						"type": "text",
 						"name": "의문의 까마귀",
-						"text": "까악. 동굴 안에서 좋은 보물이 가져왔다."
+						"text": "까악. 동굴 안에서 좋은 보물 가져왔다."
 					},
 					{
 						"type": "text",
@@ -36170,11 +36202,6 @@
 					{
 						"type": "text",
 						"name": "의문의 까마귀",
-						"text": "까악! 못 보던 놈이다, 너도 거래를 할거냐?"
-					},
-					{
-						"type": "text",
-						"name": "의문의 까마귀",
 						"text": "이거 찾았는데 이거 원하냐? 반짝이는 거 많이 주면 바꿔주겠다!"
 					},
 					{
@@ -36215,6 +36242,109 @@
 												"flag": "got_unknown_eye_dark_forest_room_12"
 											}
 										]
+									}
+								]
+							},
+							{
+								"text": "그만둔다.",
+								"events": []
+							}
+						]
+					}
+				]
+			},
+			"crow_first": {
+				"click_rect": [
+					435,
+					583,
+					1027,
+					376
+				],
+				"required_flag_missing": [
+					"first_told_dark_forest_room_12"
+				],
+				"events": [
+					{
+						"type": "text",
+						"text": "까마귀 무리 중 한 마리가 내려와 말을 걸었다."
+					},
+					{
+						"type": "sound",
+						"path": "res://sounds/crow.mp3",
+						"volume_db": 0.0,
+						"wait": false
+					},
+					{
+						"type": "text",
+						"name": "의문의 까마귀",
+						"text": "까악! 까악!"
+					},
+					{
+						"type": "text",
+						"name": "의문의 까마귀",
+						"text": "못 보던 놈이다."
+					},
+					{
+						"type": "text",
+						"name": "의문의 까마귀",
+						"text": "너도 거래를 할거냐?"
+					},
+					{
+						"type": "choices",
+						"choices": [
+							{
+								"text": "수락한다.",
+								"events": [
+									{
+										"type": "sound",
+										"path": "res://sounds/crow.mp3",
+										"volume_db": 0.0,
+										"wait": false
+									},
+									{
+										"type": "text",
+										"name": "의문의 까마귀",
+										"text": "좋아. 좋아."
+									},
+									{
+										"type": "text",
+										"name": "의문의 까마귀",
+										"text": "너 거기 반짝이는거 많이 놓고 가라."
+									},
+									{
+										"type": "text",
+										"name": "의문의 까마귀",
+										"text": "놓고 가면 보물 주겠다."
+									},
+									{
+										"type": "flag",
+										"flag": "first_told_dark_forest_room_12"
+									}
+								]
+							},
+							{
+								"text": "깎아달라고 말한다.",
+								"events": [
+									{
+										"type": "sound",
+										"path": "res://sounds/crow.mp3",
+										"volume_db": 0.0,
+										"wait": false
+									},
+									{
+										"type": "text",
+										"name": "의문의 까마귀",
+										"text": "안된다."
+									},
+									{
+										"type": "text",
+										"name": "의문의 까마귀",
+										"text": "우리도 목숨을 걸고 공수해 오는 거다."
+									},
+									{
+										"type": "text",
+										"name": "의문의 까마귀",
+										"text": "필요 없으면 저리 가라!"
 									}
 								]
 							},
