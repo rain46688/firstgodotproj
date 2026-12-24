@@ -20921,6 +20921,10 @@
 				"flag": "story_defeated_mask_man_done"
 			},
 			{
+				"type": "flag",
+				"flag": "opened_attempt_shadow_flag"
+			},
+			{
 				"type": "screen_color_clear",
 				"duration": 0.5,
 				"wait": true

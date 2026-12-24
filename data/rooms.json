@@ -40018,6 +40018,21 @@
 		"exits": {
 			"up": {
 				"target": "dark_forest_hallway_24_02",
+				"random_overrides": [
+					{
+						"target": "dark_forest_hallway_24_03",
+						"chance": 100.0,
+						"required_flag_missing": [
+							"opened_attempt_shadow_flag"
+						]
+					}
+				],
+				"random_targets": [
+					{
+						"target": "dark_forest_hallway_24_02",
+						"weight": 100
+					}
+				],
 				"position": [
 					620.0,
 					30.0
@@ -40209,14 +40224,14 @@
 						"target": "dark_forest_cave_08",
 						"weight": 90.0,
 						"required_flag_missing": [
-							"story_first_enter_dark_forest_room_21_02_done"
+							"defeated_shadow"
 						]
 					},
 					{
 						"target": "dark_forest_cave_03",
 						"weight": 10.0,
 						"required_flag_missing": [
-							"story_first_enter_dark_forest_room_21_02_done"
+							"defeated_shadow"
 						]
 					}
 				],
@@ -40233,7 +40248,87 @@
 				]
 			}
 		},
-		"interactions": {},
+		"interactions": {
+			"cave": {
+				"click_rect": [
+					532,
+					170,
+					953,
+					672
+				],
+				"events": [
+					{
+						"type": "text",
+						"text": "동굴 깊숙한 곳에서 날카로운 바람 소리가 들려온다."
+					}
+				]
+			}
+		},
+		"random_encounter": {}
+	},
+	"dark_forest_hallway_24_03": {
+		"background": "res://imgs/backgrounds/dark_forest_cave_outside_02.png",
+		"display_name": "어두운 숲 구역2 · 동굴 바깥 (구분용으로 테스트 하고 지울 텍스트)",
+		"idle_motion": {
+			"enabled": true,
+			"scale": 1.012,
+			"amplitude_x": 4.0,
+			"amplitude_y": 1.0,
+			"speed": 0.3
+		},
+		"ambient_overlay": {
+			"frame_pattern": "res://imgs/effects/dust/dust_%02d.png",
+			"frame_start": 1.0,
+			"frame_count": 10.0,
+			"fps": 6.0,
+			"alpha": 0.55
+		},
+		"ambient_sound": {
+			"path": "res://sounds/insect_sound.mp3",
+			"volume_db": -5.0,
+			"loop": true
+		},
+		"bgm": {
+			"path": "res://sounds/wind_sound.mp3",
+			"volume_db": 0.0,
+			"loop": true
+		},
+		"footstep_sound": {
+			"path": "res://sounds/footsteps_forest.mp3",
+			"volume_db": 0.0
+		},
+		"atmosphere": {
+			"color": "#00000099",
+			"alpha": 0.7
+		},
+		"no_exit_messages": {
+			"up": "돌아가자."
+		},
+		"exits": {
+			"down": {
+				"target": "dark_forest_hallway_24",
+				"position": [
+					900.0,
+					950.0
+				]
+			}
+		},
+		"interactions": {
+			"cave": {
+				"click_rect": [
+					532,
+					170,
+					953,
+					672
+				],
+				"events": [
+					{
+						"type": "text",
+						"text": "동굴 깊숙한 곳에서 날카로운 바람 소리가 들려온다."
+					}
+				]
+			}
+		},
 		"random_encounter": {}
 	},
 	"dark_forest_door_02": {
@@ -42424,6 +42519,11 @@
 					}
 				]
 			}
+		},
+		"random_encounter": {
+			"enemy_table": "dark_forest_cave_01",
+			"event_table": "dark_forest_cave",
+			"chance": 15.0
 		}
 	},
 	"dark_forest_cave_02": {
@@ -42520,6 +42620,11 @@
 					}
 				]
 			}
+		},
+		"random_encounter": {
+			"enemy_table": "dark_forest_cave_01",
+			"event_table": "dark_forest_cave",
+			"chance": 15.0
 		}
 	},
 	"dark_forest_cave_03": {
@@ -42634,6 +42739,21 @@
 		"exits": {
 			"up": {
 				"target": "dark_forest_hallway_24_02",
+				"random_overrides": [
+					{
+						"target": "dark_forest_hallway_24_03",
+						"chance": 100.0,
+						"required_flag_missing": [
+							"opened_attempt_shadow_flag"
+						]
+					}
+				],
+				"random_targets": [
+					{
+						"target": "dark_forest_hallway_24_02",
+						"weight": 100
+					}
+				],
 				"position": [
 					900.0,
 					30.0
@@ -42663,7 +42783,7 @@
 					},
 					{
 						"type": "text",
-						"text": "위 쪽으로 나가면 출구가 나올 거 같다."
+						"text": "앞으로 나아가면 바깥이 나올 거 같다."
 					}
 				]
 			}
@@ -42745,6 +42865,11 @@
 					}
 				]
 			}
+		},
+		"random_encounter": {
+			"enemy_table": "dark_forest_cave_01",
+			"event_table": "dark_forest_cave",
+			"chance": 20.0
 		}
 	},
 	"dark_forest_cave_05": {
@@ -42989,6 +43114,11 @@
 					}
 				]
 			}
+		},
+		"random_encounter": {
+			"enemy_table": "dark_forest_cave_01",
+			"event_table": "dark_forest_cave",
+			"chance": 25.0
 		}
 	},
 	"dark_forest_cave_08": {
@@ -43146,6 +43276,11 @@
 					}
 				]
 			}
+		},
+		"random_encounter": {
+			"enemy_table": "dark_forest_cave_01",
+			"event_table": "dark_forest_cave",
+			"chance": 30.0
 		}
 	},
 	"dark_forest_cave_10": {
@@ -43438,6 +43573,11 @@
 					}
 				]
 			}
+		},
+		"random_encounter": {
+			"enemy_table": "dark_forest_cave_01",
+			"event_table": "dark_forest_cave",
+			"chance": 50.0
 		}
 	},
 	"dark_forest_cave_12": {
@@ -43534,6 +43674,11 @@
 					}
 				]
 			}
+		},
+		"random_encounter": {
+			"enemy_table": "dark_forest_cave_01",
+			"event_table": "dark_forest_cave",
+			"chance": 50.0
 		}
 	}
 }

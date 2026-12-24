@@ -259,7 +259,7 @@
 			"first_turn": ""
 		},
 		{
-			"enemy": "unicorn_woman",
+			"enemy": "unicorn_woman_phase_02",
 			"weight": 10,
 			"required_flag": "",
 			"missing_flag": "",
@@ -289,7 +289,7 @@
 			"first_turn": ""
 		},
 		{
-			"enemy": "unicorn_woman",
+			"enemy": "unicorn_woman_phase_02",
 			"weight": 10,
 			"required_flag": "",
 			"missing_flag": "",
@@ -326,7 +326,7 @@
 			"first_turn": ""
 		},
 		{
-			"enemy": "unicorn_woman",
+			"enemy": "unicorn_woman_phase_02",
 			"weight": 10,
 			"required_flag": "",
 			"missing_flag": "",
@@ -342,10 +342,17 @@
 	],
 	"dark_forest_cave_01": [
 		{
+			"enemy": "shadow_chase",
+			"weight": 100,
+			"required_flag": "story_first_enter_dark_forest_room_21_02_done",
+			"missing_flag": "opened_attempt_shadow_flag",
+			"first_turn": ""
+		},
+		{
 			"enemy": "shadow",
 			"weight": 100,
-			"required_flag": "",
-			"missing_flag": "",
+			"required_flag": "opened_attempt_shadow_flag",
+			"missing_flag": "defeated_shadow",
 			"first_turn": ""
 		}
 	]
