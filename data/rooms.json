@@ -4430,7 +4430,7 @@
 					{
 						"type": "text",
 						"name": "의문의 까마귀",
-						"text": "너 거기 반짝이는거 많이 놓고 가라."
+						"text": "너, 거기 반짝이는 거 많이 놓고 가라."
 					},
 					{
 						"type": "text",
@@ -15917,7 +15917,7 @@
 									},
 									{
 										"type": "text",
-										"text": "움직이지 못하는 까마귀의 목을 비틀었다."
+										"text": "조금 전까지 미약하게나마 움직이던 날개가 축 늘어졌다."
 									},
 									{
 										"type": "sound",
@@ -30463,7 +30463,7 @@
 					{
 						"type": "text",
 						"name": "의문의 까마귀",
-						"text": "너 거기 반짝이는거 많이 놓고 가라."
+						"text": "너, 거기 반짝이는 거 많이 놓고 가라."
 					},
 					{
 						"type": "text",
@@ -30658,7 +30658,7 @@
 						"type": "choices",
 						"choices": [
 							{
-								"text": "금화 건넨다.",
+								"text": "금화를 건넨다.",
 								"events": [
 									{
 										"type": "item_payment",
@@ -36212,7 +36212,7 @@
 						"type": "choices",
 						"choices": [
 							{
-								"text": "금화 건넨다.",
+								"text": "금화를 건넨다.",
 								"events": [
 									{
 										"type": "item_payment",
@@ -36230,7 +36230,7 @@
 											{
 												"type": "text",
 												"name": "의문의 까마귀",
-												"text": "까악! 반짝이는 건 내 거다! 이런건 필요없다!"
+												"text": "까악! 반짝이는 건 내 거다! 이런 건 필요 없다!"
 											},
 											{
 												"type": "item",
@@ -36287,7 +36287,17 @@
 					{
 						"type": "text",
 						"name": "의문의 까마귀",
-						"text": "너도 거래를 할거냐?"
+						"text": "너도 거래를 할 거냐?"
+					},
+					{
+						"type": "text",
+						"name": "의문의 까마귀",
+						"text": "반짝이는 거 많이 가져왔냐?"
+					},
+					{
+						"type": "text",
+						"name": "의문의 까마귀",
+						"text": "적어도 백 개는 있어야 한다!"
 					},
 					{
 						"type": "choices",
@@ -36309,7 +36319,7 @@
 									{
 										"type": "text",
 										"name": "의문의 까마귀",
-										"text": "너 거기 반짝이는거 많이 놓고 가라."
+										"text": "너, 거기 반짝이는 거 많이 놓고 가라."
 									},
 									{
 										"type": "text",
@@ -36334,7 +36344,7 @@
 									{
 										"type": "text",
 										"name": "의문의 까마귀",
-										"text": "안된다."
+										"text": "안 된다."
 									},
 									{
 										"type": "text",
@@ -43328,6 +43338,11 @@
 					}
 				]
 			}
+		},
+		"random_encounter": {
+			"enemy_table": "dark_forest_cave_02",
+			"event_table": "ghost_events",
+			"chance": 80.0
 		}
 	},
 	"dark_forest_cave_09": {

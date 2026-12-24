@@ -355,5 +355,14 @@
 			"missing_flag": "defeated_shadow",
 			"first_turn": ""
 		}
+	],
+	"dark_forest_cave_02": [
+		{
+			"enemy": "ghost_03",
+			"weight": 100,
+			"required_flag": "opened_attempt_shadow_flag",
+			"missing_flag": "defeated_ghost_03",
+			"first_turn": ""
+		}
 	]
 }
