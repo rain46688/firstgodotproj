@@ -10865,37 +10865,6 @@
 							},
 							{
 								"required_flag": [
-									"got_holy_sword_albus_room_01"
-								],
-								"required_flag_missing": [
-									"got_white_mask"
-								],
-								"events": [
-									{
-										"type": "portrait",
-										"character": "albus",
-										"emotion": "normal",
-										"text": "이미 심장을 바친 땅에서도 네 냄새를 좇는 것들이 있을 테지."
-									},
-									{
-										"type": "portrait",
-										"character": "albus",
-										"emotion": "normal",
-										"text": "이걸 가져가라. 한 번 지나온 길쯤은 조용히 걷고 싶을 때가 있을 거다."
-									},
-									{
-										"type": "item",
-										"item": "white_mask",
-										"count": 1
-									},
-									{
-										"type": "flag",
-										"flag": "got_white_mask"
-									}
-								]
-							},
-							{
-								"required_flag": [
 									"classroom_12_coin_payment_01_done",
 									"dark_forest_river_01_coin_payment_01_done",
 									"dark_forest_room_12_coin_payment_01_done",
@@ -39776,6 +39745,35 @@
 						]
 					}
 				]
+			},
+			"floor": {
+				"click_rect": [
+					116,
+					304,
+					1790,
+					654
+				],
+				"required_flag": [
+					"defeated_mask_man"
+				],
+				"required_flag_missing": [
+					"got_white_mask"
+				],
+				"events": [
+					{
+						"type": "text",
+						"text": "수풀 구석에 흰색 가면이 떨어져 있다."
+					},
+					{
+						"type": "item",
+						"item": "white_mask",
+						"count": 1
+					},
+					{
+						"type": "flag",
+						"flag": "got_white_mask"
+					}
+				]
 			}
 		}
 	},
@@ -44093,20 +44091,13 @@
 	},
 	"dark_forest_shadow_lair": {
 		"background": "res://imgs/backgrounds/black_beast_room_01.png",
-		"display_name": "깊은 동굴 · 그림자의 보금자리",
+		"display_name": "깊은 동굴 · ???",
 		"idle_motion": {
 			"enabled": true,
 			"scale": 1.012,
 			"amplitude_x": 4.0,
 			"amplitude_y": 1.0,
 			"speed": 0.3
-		},
-		"ambient_overlay": {
-			"frame_pattern": "res://imgs/effects/dust/dust_%02d.png",
-			"frame_start": 1.0,
-			"frame_count": 10.0,
-			"fps": 6.0,
-			"alpha": 0.15
 		},
 		"ambient_sound": {
 			"path": "res://sounds/cave_sound_01.mp3",
@@ -44161,7 +44152,7 @@
 						"default_events": [
 							{
 								"type": "text",
-								"text": "바위틈에서 낮은 숨소리가 새어 나온다. 내가 한 걸음 물러서자, 그 소리가 뚝 끊겼다."
+								"text": "어둠속에서 낮은 숨소리가 새어 나온다. 내가 한 걸음 물러서자, 그 소리가 뚝 끊겼다."
 							},
 							{
 								"type": "text",
@@ -44250,7 +44241,11 @@
 								]
 							},
 							{
-								"text": "물러난다.",
+								"text": "이야기를 한다.",
+								"events": []
+							},
+							{
+								"text": "그만둔다.",
 								"events": []
 							}
 						]

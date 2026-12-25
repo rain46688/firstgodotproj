@@ -1048,7 +1048,7 @@
 		"width": 1,
 		"height": 1,
 		"type": "relic",
-		"relic_type": "fetish",
+		"relic_type": "holy",
 		"effect_scope": "inventory",
 		"stackable": false
 	},
@@ -1059,7 +1059,7 @@
 		"width": 1,
 		"height": 1,
 		"type": "relic",
-		"relic_type": "holy",
+		"relic_type": "fetish",
 		"effect_scope": "inventory",
 		"stackable": false
 	},
