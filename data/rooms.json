@@ -10731,14 +10731,14 @@
 												"text": "네 덕분에 이 녀석이 제자리로 돌아올 수 있었구나."
 											},
 											{
-												"type": "text",
-												"text": "알버스는 자신의 깃털 하나를 뽑아 내게 내밀었다."
-											},
-											{
 												"type": "portrait",
 												"character": "albus",
 												"emotion": "normal",
 												"text": "받아라."
+											},
+											{
+												"type": "text",
+												"text": "알버스는 자신의 깃털 하나를 뽑아 내게 내밀었다."
 											},
 											{
 												"type": "item",
@@ -10785,6 +10785,51 @@
 									"dark_forest_room_12_coin_payment_02_done"
 								],
 								"required_flag_missing": [
+									"got_craw_classroom_39_02",
+									"got_golden_wing_blessing"
+								],
+								"events": [
+									{
+										"type": "portrait",
+										"character": "albus",
+										"emotion": "normal",
+										"text": "그 작은 녀석들이 네 녀석의 호의를 기억하더구나."
+									},
+									{
+										"type": "portrait",
+										"character": "albus",
+										"emotion": "normal",
+										"text": "받아라."
+									},
+									{
+										"type": "portrait",
+										"character": "albus",
+										"emotion": "normal",
+										"text": "이건 그에 대한 감사의 증표이다."
+									},
+									{
+										"type": "item",
+										"item": "golden_wing_blessing",
+										"count": 1
+									},
+									{
+										"type": "flag",
+										"flag": "got_golden_wing_blessing"
+									}
+								]
+							},
+							{
+								"required_flag": [
+									"classroom_12_coin_payment_01_done",
+									"classroom_12_coin_payment_02_done",
+									"dark_forest_river_01_coin_payment_01_done",
+									"dark_forest_river_01_coin_payment_02_done",
+									"dark_forest_room_12_coin_payment_01_done",
+									"dark_forest_room_12_coin_payment_02_done",
+									"last_crow_payment_01_done",
+									"last_crow_payment_02_done"
+								],
+								"required_flag_missing": [
 									"got_holy_sword_albus_room_01",
 									"got_craw_classroom_39_02"
 								],
@@ -10799,7 +10844,13 @@
 										"type": "portrait",
 										"character": "albus",
 										"emotion": "embarrassed",
-										"text": "이걸 받아라. 내 발톱이며 검이다."
+										"text": "받아라."
+									},
+									{
+										"type": "portrait",
+										"character": "albus",
+										"emotion": "embarrassed",
+										"text": "내 발톱이며 검이다."
 									},
 									{
 										"type": "item",
@@ -10809,6 +10860,37 @@
 									{
 										"type": "flag",
 										"flag": "got_holy_sword_albus_room_01"
+									}
+								]
+							},
+							{
+								"required_flag": [
+									"got_holy_sword_albus_room_01"
+								],
+								"required_flag_missing": [
+									"got_white_mask"
+								],
+								"events": [
+									{
+										"type": "portrait",
+										"character": "albus",
+										"emotion": "normal",
+										"text": "이미 심장을 바친 땅에서도 네 냄새를 좇는 것들이 있을 테지."
+									},
+									{
+										"type": "portrait",
+										"character": "albus",
+										"emotion": "normal",
+										"text": "이걸 가져가라. 한 번 지나온 길쯤은 조용히 걷고 싶을 때가 있을 거다."
+									},
+									{
+										"type": "item",
+										"item": "white_mask",
+										"count": 1
+									},
+									{
+										"type": "flag",
+										"flag": "got_white_mask"
 									}
 								]
 							},
@@ -43922,6 +44004,21 @@
 		"exits": {
 			"up": {
 				"target": "dark_forest_cave_03",
+				"random_overrides": [
+					{
+						"target": "dark_forest_cave_03",
+						"chance": 100.0,
+						"required_flag_missing": [
+							"defeated_shadow"
+						]
+					}
+				],
+				"random_targets": [
+					{
+						"target": "dark_forest_shadow_lair",
+						"weight": 100
+					}
+				],
 				"position": [
 					900.0,
 					30.0
@@ -43992,6 +44089,174 @@
 			"enemy_table": "dark_forest_cave_01",
 			"event_table": "dark_forest_cave",
 			"chance": 50.0
+		}
+	},
+	"dark_forest_shadow_lair": {
+		"background": "res://imgs/backgrounds/black_beast_room_01.png",
+		"display_name": "깊은 동굴 · 그림자의 보금자리",
+		"idle_motion": {
+			"enabled": true,
+			"scale": 1.012,
+			"amplitude_x": 4.0,
+			"amplitude_y": 1.0,
+			"speed": 0.3
+		},
+		"ambient_overlay": {
+			"frame_pattern": "res://imgs/effects/dust/dust_%02d.png",
+			"frame_start": 1.0,
+			"frame_count": 10.0,
+			"fps": 6.0,
+			"alpha": 0.15
+		},
+		"ambient_sound": {
+			"path": "res://sounds/cave_sound_01.mp3",
+			"volume_db": 0.0,
+			"loop": true
+		},
+		"bgm": {
+			"path": "res://sounds/bgm31.mp3",
+			"volume_db": -10.0,
+			"loop": true
+		},
+		"atmosphere": {
+			"color": "#00000099",
+			"alpha": 0.3
+		},
+		"exits": {
+			"down": {
+				"target": "dark_forest_cave_12",
+				"position": [
+					900.0,
+					950.0
+				],
+				"move_effect": "enter"
+			}
+		},
+		"interactions": {
+			"shadow": {
+				"click_rect": [
+					290,
+					200,
+					1337,
+					596
+				],
+				"required_flag": "defeated_shadow",
+				"events": [
+					{
+						"type": "conditional_events",
+						"branches": [
+							{
+								"required_flag": [
+									"shadow_contract"
+								],
+								"events": [
+									{
+										"type": "text",
+										"name": "그림자",
+										"text": "왔느냐. 오늘은 무엇을 원하지?"
+									}
+								]
+							}
+						],
+						"default_events": [
+							{
+								"type": "text",
+								"text": "바위틈에서 낮은 숨소리가 새어 나온다. 내가 한 걸음 물러서자, 그 소리가 뚝 끊겼다."
+							},
+							{
+								"type": "text",
+								"name": "검은 짐승",
+								"text": "...이번에는 네가 먼저 물러나는군."
+							},
+							{
+								"type": "text",
+								"text": "어둠 속에서 두 눈이 뜨였다. 짐승은 앞발로 내 발치에 무언가를 밀어 놓았다. 검은 깃털 한 올이었다."
+							},
+							{
+								"type": "text",
+								"name": "검은 짐승",
+								"text": "네가 떠난 뒤로 줄곧 저 입구를 보고 있었다."
+							},
+							{
+								"type": "text",
+								"name": "검은 짐승",
+								"text": "다시 네 발소리가 들리면, 그때는 반드시 일어서겠다고."
+							},
+							{
+								"type": "text",
+								"text": "발톱이 돌을 긁었다. 몇 번이나 미끄러진 끝에, 거대한 몸이 천천히 일어섰다."
+							},
+							{
+								"type": "text",
+								"name": "검은 짐승",
+								"text": "나보다 강한 자를 만나고서야 알았다. 나는 아직 살고 싶더구나."
+							},
+							{
+								"type": "text",
+								"name": "그림자",
+								"text": "나를 그림자라 불러라. 너와 계약을 맺고 싶다."
+							},
+							{
+								"type": "text",
+								"name": "그림자",
+								"text": "내게 공물을 가져다다오. 힘이 돌아올 때마다 내 피로 적신 검은 깃털을 주마. 그걸로 네가 원하는 것을 가져가라."
+							},
+							{
+								"type": "text",
+								"text": "검붉은 피가 말라붙은 검은 깃털을 집어 들었다. 손끝에 닿은 깃대가 맥박처럼 한 번 뛰었다."
+							},
+							{
+								"type": "item",
+								"item": "wolf_blood_feather",
+								"count": 1.0
+							},
+							{
+								"type": "text",
+								"name": "그림자",
+								"text": "좋다... 이로써 계약은 맺어졌다."
+							},
+							{
+								"type": "text",
+								"text": "\"그림자와의 거래 기능이 활성화되었습니다.\"\n공물을 바쳐서 유용한 아이템을 얻을 수 있습니다."
+							},
+							{
+								"type": "text",
+								"text": "\"공물은 소모품의 경우 개당 1개, 무기는 5개, 유물은 10개의 재화를 받을 수 있습니다. 그 외에 아이템은 공물로 바칠 수 없습니다.\""
+							},
+							{
+								"type": "flag",
+								"flag": "shadow_contract"
+							}
+						]
+					},
+					{
+						"type": "choices",
+						"choices": [
+							{
+								"text": "공물을 바친다.",
+								"events": [
+									{
+										"type": "shadow_offering"
+									}
+								]
+							},
+							{
+								"text": "거래를 한다.",
+								"events": [
+									{
+										"type": "open_shop",
+										"shop_id": "shadow_shop"
+									}
+								]
+							},
+							{
+								"text": "물러난다.",
+								"events": []
+							}
+						]
+					}
+				]
+			}
 		}
 	}
 }

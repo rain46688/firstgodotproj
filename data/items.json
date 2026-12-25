@@ -1040,5 +1040,59 @@
 		"use_feedback": "heal",
 		"increase_max_hp": 30,
 		"heal_full": true
+	},
+	"black_claw_blessing": {
+		"name": "검은 발톱의 은총",
+		"description": "검은 발톱이 용맹한 사냥꾼에게 안겨주는 감사의 증표라고 한다. 소지 시 적을 처치하여 얻는 무기와 유물의 드롭 확률이 증가한다.",
+		"image": "res://imgs/items/black_claw_blessing180x180.png",
+		"width": 1,
+		"height": 1,
+		"type": "relic",
+		"relic_type": "fetish",
+		"effect_scope": "inventory",
+		"stackable": false
+	},
+	"white_mask": {
+		"name": "흰색 가면",
+		"description": "기분 나쁜 표정이 새겨져 있는 새하얀 가면 자세히 보니 약간 금이 가있다. 소지 시 활성화된 제단의 구역 내에서 발생하는 전투 확률이 대폭 감소한다.",
+		"image": "res://imgs/items/white_mask180x180.png",
+		"width": 1,
+		"height": 1,
+		"type": "relic",
+		"relic_type": "holy",
+		"effect_scope": "inventory",
+		"stackable": false
+	},
+	"wolf_blood_feather": {
+		"name": "늑대 피의 검우",
+		"description": "검붉은 피가 말라붙은 검은 깃털. 심하게 훼손되어 본래의 힘을 잃어버렸다. 그림자와의 계약에 따라 거래의 증표로 사용된다.",
+		"image": "res://imgs/items/wolf_blood_feather180x180.png",
+		"width": 1,
+		"height": 1,
+		"type": "coin",
+		"stackable": true,
+		"max_stack": 999
+	},
+	"golden_wing_blessing": {
+		"name": "황금 날개의 은총",
+		"description": "황금 날개가 영애로운 전사에게 안겨주는 감사의 증표라고 한다. 소지 시 적을 처치하여 얻는 금화의 양이 증가한다.",
+		"image": "res://imgs/items/golden_wing_blessing180x180.png",
+		"width": 1,
+		"height": 1,
+		"type": "relic",
+		"relic_type": "holy",
+		"effect_scope": "inventory",
+		"stackable": false
+	},
+	"black_wolf_ring": {
+		"name": "검은 늑대의 반지",
+		"description": "검은 짐승의 형상이 새겨진 반지. 장착 무기 주변 1칸에 있을 때 무기 공격을 두번 할 수 있다.",
+		"image": "res://imgs/items/black_wolf_ring180x180.png",
+		"width": 1,
+		"height": 1,
+		"type": "relic",
+		"relic_type": "fetish",
+		"effect_scope": "adjacent_weapon",
+		"stackable": false
 	}
 }

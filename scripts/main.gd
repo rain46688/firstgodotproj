@@ -271,6 +271,10 @@ var arrange_left_inventory = []
 
 # 인벤토리 정리 화면 모드 상수
 const ARRANGE_MODE_LOOT = "loot"
+const ARRANGE_MODE_OFFERING = "shadow_offering"
+const SHADOW_CURRENCY = "wolf_blood_feather"
+const OFFERING_VALUES = {"consumable": 1, "weapon": 5, "relic": 10}
+var last_offering_amount = 0
 const ARRANGE_MODE_STORAGE = "storage"
 const ARRANGE_MODE_SHOP = "shop"
 
@@ -2306,6 +2310,8 @@ func apply_relic_and_fetish_effects(stats):
 			continue
 
 		match item_id:
+			"black_wolf_ring", "black_claw_blessing", "golden_wing_blessing", "white_mask":
+				add_applied_relic_to_stats(stats, item_id)
 			# 오래된 워터볼 : 장착한 무기 최소 공격력 3 증가(합연산)
 			"old_water_ball":
 				stats["attack_min"] = int(stats.get("attack_min", 1)) + 3
@@ -5284,6 +5290,15 @@ func run_single_event(event):
 		):
 			await inventory_arrange_closed
 		
+	elif event_type == "shadow_offering":
+		if not is_inventory_arrange_open and has_flag("shadow_contract"):
+			last_offering_amount = 0
+			open_inventory_arrange(ARRANGE_MODE_OFFERING, [])
+			await inventory_arrange_closed
+			if last_offering_amount > 0:
+				await show_story_dialogue("그림자", "네 정성을 받았다. 약속한 대가다.")
+				await show_dialogue("늑대 피의 검우 %d개를 받았다." % last_offering_amount)
+
 	elif event_type == "open_shop":
 		# shops.json에 등록된 shop_id의 상점을 연다.
 		var shop_id = str(event.get("shop_id", ""))
@@ -10421,6 +10436,9 @@ func try_buy_shop_product(shop_item):
 	if item_id == "" or product_id == "":
 		return
 
+	# 재고 교체 직전에 만들어진 상품 버튼의 중복 입력 차단
+	if current_shop_id == "shadow_shop" and not arrange_left_inventory.has(shop_item):
+		return
 	var is_bag_upgrade = item_id == BAG_UPGRADE_ITEM_ID
 
 	# 이미 구매했거나 품절된 상품은 화면에서 사라지므로 안전 검사만 유지한다.
@@ -10447,7 +10465,7 @@ func try_buy_shop_product(shop_item):
 
 	# 코인 부족
 	if get_inventory_item_count(currency_item_id) < price:
-		show_shop_purchase_fail("충분한 금화를 가지고 있지 않다.")
+		show_shop_purchase_fail("늑대 피의 검우가 부족하다." if currency_item_id == SHADOW_CURRENCY else "충분한 금화를 가지고 있지 않다.")
 		return
 
 	# 코인을 먼저 차감한 상태를 가정해 가방 공간을 검사한다.
@@ -10581,6 +10599,12 @@ func make_shop_display_items(shop_id):
 			default_stock
 		)
 
+		if remaining_stock == 0 and product.has("sold_out_price"):
+			product = product.duplicate()
+			product["price"] = product["sold_out_price"]
+			product_id += "_unlimited"
+			remaining_stock = -1
+
 		# 품절된 상품은 목록에서 제거한다.
 		# slot 값은 그대로 유지되므로 다른 상품이 앞으로 당겨지지 않는다.
 		if remaining_stock == 0:
@@ -10631,6 +10655,7 @@ func open_inventory_arrange(mode, left_items):
 	close_context_menu()
 	is_inventory_arrange_open = true
 	inventory_arrange_mode = mode
+	arrange_discard_notice_label.offset_top = 992.0 if mode == ARRANGE_MODE_OFFERING else 1020.0
 
 	# 창고 / 상점 / 전리품 모드에 맞는 배경 및 오른쪽 가방 행 수 적용
 	apply_arrange_mode_visuals()
@@ -10683,12 +10708,48 @@ func has_undiscardable_arrange_loot():
 
 	return false
 # 전리품 정리 안내 문구 갱신 함수
+func offering_value(entry):
+	var item_id = entry.get("id", "")
+	var data = get_item_data_by_id(item_id)
+	if item_id == "fist" or not can_discard_item(entry):
+		return 0
+	return int(OFFERING_VALUES.get(data.get("type", ""), 0)) * maxi(0, int(entry.get("count", 1)))
+
+func offering_total(entries):
+	var total = 0
+	for entry in entries:
+		var value = offering_value(entry)
+		if value <= 0:
+			return -1
+		total += value
+	return total
+
+func settle_shadow_offering():
+	var amount = offering_total(arrange_left_inventory)
+	if amount < 0:
+		arrange_discard_notice_label.text = "바칠 수 없는 물건을 회수하세요."
+		return false
+	# 기존 스택과 빈칸을 모두 확인한 뒤에만 지급한다.
+	if amount > 0 and not add_item_to_item_list(inventory, SHADOW_CURRENCY, amount):
+		arrange_discard_notice_label.text = "검우를 받을 가방 공간이 부족합니다."
+		return false
+	last_offering_amount = amount
+	return true
+
 func update_arrange_discard_notice():
 	if held_arrange_item != null:
 		arrange_discard_notice_label.visible = true
 		arrange_discard_notice_label.text = "※ 아이템 배치 또는 ESC로 취소"
 		return
 
+	if inventory_arrange_mode == ARRANGE_MODE_OFFERING:
+		arrange_discard_notice_label.visible = true
+		arrange_discard_notice_label.text = "※ 왼쪽에 남은 아이템은 공물로 바쳐집니다.\n받을 검우  %d개" % offering_total(arrange_left_inventory)
+		return
+	if inventory_arrange_mode == ARRANGE_MODE_SHOP and current_shop_id == "shadow_shop":
+		arrange_discard_notice_label.visible = true
+		arrange_discard_notice_label.text = "보유한 늑대 피의 검우  %d개" % get_inventory_item_count(SHADOW_CURRENCY)
+		return
 	# 기존 세이브에서 용량을 초과한 창고 페이지는 회수만 가능하다.
 	if is_arrange_storage_page_read_only():
 		arrange_discard_notice_label.visible = true
@@ -11180,6 +11241,8 @@ func stop_arrange_drag_item():
 # 첫 드래그는 기존 스택 병합 / 1x1 즉시 교환을 유지한다.
 func get_arrange_drop_plan(source_item, from_source, to_source, target_slot, target_list, allow_immediate_swap = false):
 	var invalid = {"kind": "invalid"}
+	if inventory_arrange_mode == ARRANGE_MODE_OFFERING and to_source == "left" and offering_value(source_item) <= 0:
+		return invalid
 	if to_source not in ["left", "right"]:
 		return invalid
 	if inventory_arrange_mode == ARRANGE_MODE_SHOP and (to_source == "left" or from_source == "left"):
@@ -11217,6 +11280,8 @@ func get_arrange_drop_plan(source_item, from_source, to_source, target_slot, tar
 	if collision_index == -1:
 		return {"kind": "place"}
 	var target_item = target_list[collision_index]
+	if inventory_arrange_mode == ARRANGE_MODE_OFFERING and from_source == "left" and offering_value(target_item) <= 0:
+		return invalid
 	var target_size = get_inventory_item_grid_size(target_item)
 	var item_data = get_item_data_by_id(source_item.get("id", ""))
 	var max_stack = max(int(item_data.get("max_stack", 1)), 1)
@@ -11473,6 +11538,8 @@ func validate_arrange_exchange_contents():
 		if not found:
 			return false
 	if before_counts != after_counts:
+		return false
+	if inventory_arrange_mode == ARRANGE_MODE_OFFERING and offering_total(arrange_exchange_left_items) < 0:
 		return false
 	# 상점 상품과 회수 전용 페이지는 연속 교환에서 수정하지 않는다.
 	if inventory_arrange_mode == ARRANGE_MODE_SHOP or is_arrange_storage_page_read_only():
@@ -11846,6 +11913,8 @@ func close_inventory_arrange():
 	else:
 		reset_arrange_drag_state()
 		
+	if inventory_arrange_mode == ARRANGE_MODE_OFFERING and not settle_shadow_offering():
+		return
 	var closing_mode = inventory_arrange_mode
 	var closing_storage_id = current_storage_id
 	var discarded_items = []
@@ -14202,7 +14271,19 @@ func get_random_encounter_chance(encounter_data):
 	if encounter_data.is_empty():
 		return 0.0
 
-	return float(encounter_data.get("chance", 0.0))
+	var chance = float(encounter_data.get("chance", 0.0))
+	if not has_item("white_mask"):
+		return chance
+	var grail = ""
+	if current_room.begins_with("school_") or current_room.begins_with("classroom_"):
+		grail = "02"
+	elif current_room.begins_with("swimming_pool_"):
+		grail = "03"
+	elif current_room.begins_with("dark_forest_"):
+		grail = "04"
+	if grail != "" and has_flag("grail_filled_unknown_hall_" + grail + "_done"):
+		return chance * 0.1
+	return chance
 # 랜덤 인카운터 적 테이블 ID 가져오기 함수
 func get_random_encounter_enemy_table_id(encounter_data):
 	if encounter_data.is_empty():

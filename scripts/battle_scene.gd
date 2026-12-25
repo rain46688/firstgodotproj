@@ -99,6 +99,7 @@ var weapon_base_position = Vector2.ZERO
 var weapon_move_time = 0.0
 var weapon_swing_enabled = false
 var is_attack_mode = false
+var bonus_shot_ready = false
 var weapon_angle_offset = 0.0
 var active_attack_projectile = null
 var active_attack_direction = Vector2.ZERO
@@ -1609,6 +1610,7 @@ func _on_attack_button_pressed():
 		return
 	
 	play_click_sound()
+	bonus_shot_ready = player_effective_stats.get("applied_relic_ids", []).has("black_wolf_ring")
 	start_attack_mode()
 # 관찰 버튼 클릭 함수
 func _on_observe_button_pressed():
@@ -2555,6 +2557,9 @@ func calculate_enemy_drops(reward_enemy_data):
 			continue
 		
 		var chance = float(drop.get("chance", 100))
+		var relic_ids = player_effective_stats.get("applied_relic_ids", [])
+		if relic_ids.has("black_claw_blessing") and items[item_id].get("type", "") in ["weapon", "relic"]:
+			chance = minf(100.0, chance * 2.0)
 		var roll = randf() * 100.0
 
 		if roll > chance:
@@ -2562,6 +2567,9 @@ func calculate_enemy_drops(reward_enemy_data):
 
 		var min_count = int(drop.get("min", 1))
 		var max_count = int(drop.get("max", 1))
+		if item_id == "unknown_coin" and relic_ids.has("golden_wing_blessing"):
+			min_count *= 2
+			max_count *= 2
 		var count = randi_range(min_count, max_count)
 
 		if count <= 0:
@@ -8182,6 +8190,21 @@ func finish_player_attack_flow():
 
 	await wait_after_player_attack_result()
 
+	# 첫 발의 반사와 부위 파괴는 즉시 처리하되, 반사 턴은 마지막 발에서만 차감한다.
+	if bonus_shot_ready and not is_enemy_body_defeated():
+		bonus_shot_ready = false
+		is_player_turn = false
+		if not await apply_pending_reflected_damage():
+			return
+		if not await process_pending_enemy_part_destroy_events():
+			return
+		if battle_ended or player_hp <= 0 or await check_enemy_defeated_after_player_attack():
+			return
+		is_player_turn = true
+		start_attack_mode()
+		set_battle_text("검은 늑대의 반지 · 한 번 더 공격할 수 있다.")
+		return
+	bonus_shot_ready = false
 	# 결정타로 적/파츠가 파괴되어도 이미 예약된 반사 피해는 먼저 적용한다.
 	if not await finish_player_turn_special_effects():
 		return

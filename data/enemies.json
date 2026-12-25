@@ -495,7 +495,7 @@
 			{
 				"id": "basic_attack_01",
 				"weight": 50,
-				"warning_text": "머릿속에서 무언가가 떠오르고 있다.\n\"적의 공격을 막아야 한다.\"\n 양초를 든 팔을 중앙으로 휘두른다.",
+				"warning_text": "머릿속에서 무언가가 떠오르고 있다.\n\"적의 공격을 막아야 한다.\"\n양초를 든 팔을 중앙으로 휘두른다.",
 				"fire_mode": "sequential",
 				"projectiles": [
 					{
@@ -543,7 +543,7 @@
 			{
 				"id": "basic_attack_02",
 				"weight": 50,
-				"warning_text": "머릿속에서 무언가가 속삭이고 있다.\n\"적의 공격을 정확하게 받아쳐라.\"\n 양팔을 중앙으로 휘두른다.",
+				"warning_text": "머릿속에서 무언가가 속삭이고 있다.\n\"적의 공격을 정확하게 받아쳐라.\"\n양팔을 중앙으로 휘두른다.",
 				"fire_mode": "parallel",
 				"projectiles": [
 					{
@@ -572,7 +572,7 @@
 				"id": "basic_attack_03",
 				"weight": 50,
 				"priority": 1,
-				"warning_text": "머릿속에서 무언가가 기억나고 있다.\n\"좌우 끝에서 반대쪽으로 무기를 옮길 수 있다.\"\n 양팔을 양쪽으로 휘두른다.",
+				"warning_text": "머릿속에서 무언가가 기억나고 있다.\n\"좌우 끝에서 반대쪽으로 무기를 옮길 수 있다.\"\n양팔을 양쪽으로 휘두른다.",
 				"fire_mode": "parallel",
 				"turn_condition": {
 					"mode": "interval",
@@ -606,7 +606,7 @@
 				"id": "basic_attack_04",
 				"weight": 50,
 				"priority": 1,
-				"warning_text": "머릿속에서 무언가가 보이고 있다.\n\"붉은 공격은 정확하게 받아쳐야만 한다.\"\n 양팔을 모은 뒤 중앙으로 강하게 휘두른다.",
+				"warning_text": "머릿속에서 무언가가 보이고 있다.\n\"붉은 공격은 정확하게 받아쳐야만 한다.\"\n양팔을 모은 뒤 중앙으로 강하게 휘두른다.",
 				"fire_mode": "parallel",
 				"turn_condition": {
 					"mode": "interval",
@@ -21249,7 +21249,7 @@
 		"battle_background": "",
 		"battle_background_alpha": 0.2,
 		"escape_after_player_turns": 5,
-		"escape_text": "검은 짐승이 갑자기 고개를 돌렸다. 이내 녀석의 거대한 몸집이 어둠 속으로 사라졌다.",
+		"escape_text": "검은 짐승이 갑자기 고개를 돌렸다. 이내 거대한 몸집이 어둠 속으로 사라졌다.",
 		"enemy_size": [
 			1254,
 			706
@@ -21739,6 +21739,513 @@
 		"drops": [],
 		"defeat_flags": [
 			"defeated_shadow_chase"
+		]
+	},
+	"shadow_chase_02": {
+		"name": "검은 짐승",
+		"show_in_credits": false,
+		"max_hp": 2000,
+		"battle_bgm": "res://sounds/bgm32.mp3",
+		"battle_bgm_volume_db": 0.0,
+		"battle_bgm_loop": true,
+		"battle_bgm_fade_in": true,
+		"battle_bgm_fade_time": 3.0,
+		"encounter_sound": "res://sounds/enemy_encounter.mp3",
+		"encounter_sound_volume_db": 0.0,
+		"image": "res://imgs/enemies/shadow.png",
+		"battle_background": "",
+		"battle_background_alpha": 0.2,
+		"escape_after_player_turns": 3,
+		"escape_text": "검은 짐승이 흥미를 잃은 것 같다. 이내 거대한 몸집이 어둠 속으로 사라졌다.",
+		"enemy_size": [
+			1254,
+			706
+		],
+		"enemy_position": [
+			250,
+			0
+		],
+		"can_escape": true,
+		"encounter_text": "눈앞의 어둠이 몸을 일으킨다.",
+		"observe_text": "검은 짐승이 발톱의 바닥을 긁는다. 줄곧 뒤에서 들리던 소리다.",
+		"weakness_text": "",
+		"patterns": [
+			{
+				"id": "basic_attack_01",
+				"weight": 40,
+				"priority": 1,
+				"warning_text": "검은 짐승이 왼쪽부터 양쪽으로 발톱을 휘두른다.",
+				"fire_mode": "parallel",
+				"projectiles": [
+					{
+						"projectile": "slash_claw",
+						"start": [
+							391,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 0.844
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							391,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 1.174,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							1111,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 2.094,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							1111,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 2.424
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							391,
+							0
+						],
+						"rotation": 180,
+						"damage": 18,
+						"delay": 3.344,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							1111,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 4.264
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							1111,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 4.594,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							391,
+							0
+						],
+						"rotation": 180,
+						"damage": 18,
+						"delay": 5.514,
+						"danger_type": "parry_only"
+					}
+				]
+			},
+			{
+				"id": "basic_attack_02",
+				"weight": 30,
+				"priority": 1,
+				"warning_text": "검은 짐승이 중앙으로 달려들어 연속으로 물어뜯는다.",
+				"fire_mode": "parallel",
+				"projectiles": [
+					{
+						"projectile": "slash_fast",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 0.648,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 0.797
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 1.237,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_slow",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 17,
+						"delay": 1.405,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 2.197,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 2.487,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 2.717
+					},
+					{
+						"projectile": "slash_slow",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 17,
+						"delay": 3.025,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 3.807,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 4.088,
+						"danger_type": "parry_only"
+					}
+				]
+			},
+			{
+				"id": "basic_attack_03",
+				"weight": 30,
+				"priority": 1,
+				"warning_text": "검은 짐승이 왼쪽부터 사방으로 닥치는 대로 물어뜯는다.",
+				"fire_mode": "parallel",
+				"projectiles": [
+					{
+						"projectile": "slash_slow",
+						"start": [
+							540,
+							0
+						],
+						"rotation": 180,
+						"damage": 17,
+						"delay": 0.655,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							540,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 1.447,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							540,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 1.737,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 2.647
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 3.077,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 3.257
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							1180,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 4.468,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_slow",
+						"start": [
+							1180,
+							0
+						],
+						"rotation": 180,
+						"damage": 17,
+						"delay": 4.645,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							1180,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 5.428,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							1180,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 5.718,
+						"danger_type": "parry_only"
+					}
+				]
+			},
+			{
+				"id": "basic_attack_04",
+				"weight": 35,
+				"priority": 1,
+				"warning_text": "검은 짐승이 두 앞발을 치켜들고 중앙으로 연달아 내리친다.",
+				"fire_mode": "parallel",
+				"projectiles": [
+					{
+						"projectile": "slash_claw",
+						"start": [
+							671,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 0.614
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							831,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 0.914,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							671,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 1.214,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							831,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 1.814
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							671,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 2.104,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							831,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 2.394,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							671,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 3.044
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							831,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 3.344,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							671,
+							0
+						],
+						"rotation": 180,
+						"damage": 19,
+						"delay": 3.854,
+						"danger_type": "parry_only"
+					}
+				]
+			}
+		],
+		"hitbox_base_size": [
+			1536,
+			1024
+		],
+		"hitboxes": [
+			{
+				"id": "head",
+				"name": "머리",
+				"rect": [
+					1126,
+					153,
+					254,
+					494
+				],
+				"damage_multiplier": 1.0
+			},
+			{
+				"id": "body",
+				"name": "몸통",
+				"rect": [
+					429,
+					82,
+					666,
+					593
+				],
+				"damage_multiplier": 1.0
+			},
+			{
+				"id": "tail",
+				"name": "꼬리",
+				"rect": [
+					145,
+					483,
+					265,
+					454
+				],
+				"damage_multiplier": 1.0
+			}
+		],
+		"drops": [],
+		"defeat_flags": [
+			"defeated_shadow_chase_02"
 		]
 	},
 	"shadow": {

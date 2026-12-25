@@ -343,7 +343,14 @@
 	"dark_forest_cave_01": [
 		{
 			"enemy": "shadow_chase",
-			"weight": 100,
+			"weight": 50,
+			"required_flag": "story_first_enter_dark_forest_room_21_02_done",
+			"missing_flag": "opened_attempt_shadow_flag",
+			"first_turn": ""
+		},
+		{
+			"enemy": "shadow_chase_02",
+			"weight": 50,
 			"required_flag": "story_first_enter_dark_forest_room_21_02_done",
 			"missing_flag": "opened_attempt_shadow_flag",
 			"first_turn": ""

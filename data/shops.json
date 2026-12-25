@@ -369,5 +369,39 @@
 				"page": 4
 			}
 		]
+	},
+	"shadow_shop": {
+		"name": "그림자와의 거래",
+		"currency_item": "wolf_blood_feather",
+		"products": [
+			{
+				"product_id": "black_feather",
+				"item": "black_feather",
+				"count": 1,
+				"price": 10,
+				"stock": 5,
+				"slot": 0,
+				"page": 0,
+				"sold_out_price": 20
+			},
+			{
+				"product_id": "black_wolf_ring",
+				"item": "black_wolf_ring",
+				"count": 1,
+				"price": 100,
+				"stock": 1,
+				"slot": 1,
+				"page": 0
+			},
+			{
+				"product_id": "black_claw_blessing",
+				"item": "black_claw_blessing",
+				"count": 1,
+				"price": 50,
+				"stock": 1,
+				"slot": 2,
+				"page": 0
+			}
+		]
 	}
 }
