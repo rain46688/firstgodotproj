@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c7p64t0ddgtgj"
-path="res://.godot/imported/주물_360x360.png-085fcb97b81ff9da29b1bb6133ae2b5f.ctex"
+uid="uid://bldi4houhen0l"
+path="res://.godot/imported/embarrassed.png-d8a1dd913837f704780b2fb4bfe423c6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://imgs/items/주물_360x360.png"
-dest_files=["res://.godot/imported/주물_360x360.png-085fcb97b81ff9da29b1bb6133ae2b5f.ctex"]
+source_file="res://imgs/characters/shadow/embarrassed.png"
+dest_files=["res://.godot/imported/embarrassed.png-d8a1dd913837f704780b2fb4bfe423c6.ctex"]
 
 [params]
 

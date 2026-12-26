@@ -10512,6 +10512,11 @@
 											{
 												"type": "text",
 												"name": "나",
+												"text": "아니... 가만히 생각해 보니."
+											},
+											{
+												"type": "text",
+												"name": "나",
 												"text": "저기, 이렇게 넓은 공간을 혼자 사용하고 있는 거 좀 불공평하지 않나요?"
 											},
 											{
@@ -10519,6 +10524,37 @@
 												"character": "albus",
 												"emotion": "expressionless",
 												"text": "..."
+											},
+											{
+												"type": "text",
+												"name": "나",
+												"text": "우리는 당신과 거래하는 일종의 파트너인데."
+											},
+											{
+												"type": "text",
+												"name": "나",
+												"text": "어느정도 공간을 우리 쪽으로 양보해줘도 되지 않겠습니까?"
+											},
+											{
+												"type": "text",
+												"text": "눈앞의 거대한 존재가 당신을 향해 다가온다."
+											},
+											{
+												"type": "text",
+												"name": "나",
+												"text": "..."
+											},
+											{
+												"type": "portrait",
+												"character": "albus",
+												"emotion": "expressionless",
+												"text": "..."
+											},
+											{
+												"type": "portrait",
+												"character": "albus",
+												"emotion": "expressionless",
+												"text": "...."
 											},
 											{
 												"type": "portrait",
@@ -10536,7 +10572,7 @@
 												"type": "portrait",
 												"character": "albus",
 												"emotion": "normal",
-												"text": "좋다, 이곳에 네 물건들을 두는 걸 허용해 주겠다."
+												"text": "좋다, 이곳에 물건들을 두는 걸 허용해 주겠다."
 											},
 											{
 												"type": "portrait",
@@ -10556,7 +10592,7 @@
 											},
 											{
 												"type": "text",
-												"text": "\"창고 기능이 활성화되었습니다.\""
+												"text": "\"창고 기능이 활성화되었습니다. 금화 더미와 상호작용하여 수납이 가능합니다.\""
 											},
 											{
 												"type": "open_storage",
@@ -10632,7 +10668,7 @@
 									{
 										"type": "text",
 										"name": "나",
-										"text": "혹시 이 녀석도 당신의 까마귀입니까?"
+										"text": "이 녀석을 발견했습니다."
 									},
 									{
 										"type": "item_payment",
@@ -10648,18 +10684,7 @@
 												"type": "portrait",
 												"character": "albus",
 												"emotion": "expressionless",
-												"text": "...!"
-											},
-											{
-												"type": "portrait",
-												"character": "albus",
-												"emotion": "pain",
-												"text": "이 녀석을 어디서 발견했지?"
-											},
-											{
-												"type": "text",
-												"name": "나",
-												"text": "수영장에서요. 정확히는 수영장과 연결된 물에 잠긴 교실에서 찾았습니다."
+												"text": "..."
 											},
 											{
 												"type": "text",
@@ -10667,18 +10692,12 @@
 												"text": "제가 발견했을 때는 이미 숨이 멎어 있었습니다."
 											},
 											{
-												"type": "portrait",
-												"character": "albus",
-												"emotion": "expressionless",
-												"text": "..."
-											},
-											{
 												"type": "text",
 												"text": "알버스는 조심스럽게 까마귀를 받아 들었다."
 											},
 											{
 												"type": "text",
-												"text": "알버스는 고개를 숙여 부리 끝으로 까마귀의 흐트러진 깃털을 가지런히 정돈했다."
+												"text": "알버스는 고개를 숙이고 눈을 감았다."
 											},
 											{
 												"type": "portrait",
@@ -10704,12 +10723,6 @@
 											{
 												"type": "portrait",
 												"character": "albus",
-												"emotion": "expressionless",
-												"text": "..."
-											},
-											{
-												"type": "portrait",
-												"character": "albus",
 												"emotion": "pain",
 												"text": "그렇다고 익숙해지는 것도 아니더군."
 											},
@@ -10728,7 +10741,7 @@
 												"type": "portrait",
 												"character": "albus",
 												"emotion": "normal",
-												"text": "네 덕분에 이 녀석이 제자리로 돌아올 수 있었구나."
+												"text": "네 덕분에 이 녀석이 편히 잠들 수 있을 거다."
 											},
 											{
 												"type": "portrait",
@@ -10760,12 +10773,6 @@
 												"type": "text",
 												"name": "나",
 												"text": "감사합니다."
-											},
-											{
-												"type": "portrait",
-												"character": "albus",
-												"emotion": "expressionless",
-												"text": "..."
 											},
 											{
 												"type": "flag",
@@ -10878,7 +10885,7 @@
 										"type": "portrait",
 										"character": "albus",
 										"emotion": "normal",
-										"text": "내 눈들에게 여러 번 호의를 베풀었다고 들었다."
+										"text": "내 눈들이 원하는 걸 여러번 들어줬구나."
 									},
 									{
 										"type": "portrait",
@@ -10910,7 +10917,7 @@
 									},
 									{
 										"type": "text",
-										"text": "\"원격 수납 기능이 활성화되었습니다.\"\n가방에서 아이템을 우클릭하여 수납할 수 있습니다."
+										"text": "\"원격 수납 기능이 활성화되었습니다. 가방에서 아이템을 우클릭하여 수납할 수 있습니다.\""
 									}
 								]
 							}
@@ -10974,7 +10981,7 @@
 																"type": "choices",
 																"choices": [
 																	{
-																		"text": "거대한 문에 대해서 묻는다.",
+																		"text": "거대한 문에 대해 묻는다.",
 																		"events": [
 																			{
 																				"type": "text",
@@ -10991,19 +10998,19 @@
 																				"type": "portrait",
 																				"character": "claire",
 																				"emotion": "normal",
-																				"text": "그럼 나머지 심장은 어디서 구할 수 있나요?"
+																				"text": "그럼 나머지 심장은 어디서 구할 수 있죠?"
 																			},
 																			{
 																				"type": "portrait",
 																				"character": "albus",
 																				"emotion": "normal",
-																				"text": "이 공간에는 네 개의 구역이 존재한다."
+																				"text": "이 공간에는 여러 구역이 존재한다."
 																			},
 																			{
 																				"type": "portrait",
 																				"character": "albus",
 																				"emotion": "normal",
-																				"text": "각 구역의 끝에 있는 관리자를 쓰러뜨리면 얻을 수 있지."
+																				"text": "각 구역에서 심장을 얻을 수 있지."
 																			},
 																			{
 																				"type": "text",
@@ -11012,15 +11019,15 @@
 																			},
 																			{
 																				"type": "portrait",
-																				"character": "albus",
-																				"emotion": "normal",
-																				"text": "돌아갈 수 있다고는 말해 줄 수 없다."
-																			},
-																			{
-																				"type": "portrait",
 																				"character": "claire",
 																				"emotion": "normal",
 																				"text": "당신은 문 너머에 뭐가 있는지 알고 있나요?"
+																			},
+																			{
+																				"type": "portrait",
+																				"character": "albus",
+																				"emotion": "normal",
+																				"text": "말해 줄 수 없다."
 																			},
 																			{
 																				"type": "portrait",
@@ -11043,7 +11050,7 @@
 																		]
 																	},
 																	{
-																		"text": "이 공간에 대해서 묻는다.",
+																		"text": "이 공간에 대해 묻는다.",
 																		"events": [
 																			{
 																				"type": "portrait",
@@ -11102,13 +11109,13 @@
 																		]
 																	},
 																	{
-																		"text": "알버스에 대해서 묻는다.",
+																		"text": "당신에 대해 묻는다.",
 																		"events": [
 																			{
 																				"type": "portrait",
 																				"character": "isaac",
 																				"emotion": "normal",
-																				"text": "당신은 이 공간의 괴물들과는 다른 것 같은데."
+																				"text": "이 공간의 괴물들과는 다른 것 같은데."
 																			},
 																			{
 																				"type": "portrait",
@@ -11492,27 +11499,16 @@
 														"text": "저기, 알버스 씨, 물어볼 게 있습니다."
 													},
 													{
-														"type": "text",
-														"name": "나",
-														"text": "당신은 이 공간에 대해 얼마나 알고 있나요?"
-													},
-													{
 														"type": "portrait",
 														"character": "albus",
 														"emotion": "normal",
-														"text": "너희들의 질문에 대답해 줄 의무는 없다."
+														"text": "아니, 너희들의 질문에 대답해 줄 의무는 없다."
 													},
 													{
 														"type": "portrait",
 														"character": "albus",
 														"emotion": "angry",
 														"text": "그럴 여유가 있으면 금화나 더 모아 와라."
-													},
-													{
-														"type": "portrait",
-														"character": "claire",
-														"emotion": "annoyed",
-														"text": "진짜 재수 없네요."
 													}
 												]
 											}
@@ -16159,7 +16155,7 @@
 									},
 									{
 										"type": "text",
-										"text": "당신은 까마귀 몸의 물기를 옷으로 닦아주고."
+										"text": "니는 까마귀 몸의 물기를 옷으로 닦아주고."
 									},
 									{
 										"type": "text",
@@ -35116,7 +35112,7 @@
 									},
 									{
 										"type": "text",
-										"text": "갑자기 땅이 낮게 진동하고 거대한 나무의 몸통에서 뼈가 뒤틀리는 듯한 소리가 울려 퍼진다."
+										"text": "갑자기 땅이 낮게 진동하고 거대한 나무의 몸통에서 무언가 뒤틀리는 듯한 소리가 울려 퍼진다."
 									},
 									{
 										"type": "sound",
@@ -35208,7 +35204,7 @@
 														"type": "portrait",
 														"character": "mask_man",
 														"emotion": "mask",
-														"text": "넝쿨로 길을 막은 게 너냐?"
+														"text": "넝쿨로 길을 막은 게 당신인가요?"
 													},
 													{
 														"type": "story_dialogue",
@@ -35258,12 +35254,6 @@
 														"character": "isaac",
 														"emotion": "normal",
 														"text": "..."
-													},
-													{
-														"type": "portrait",
-														"character": "isaac",
-														"emotion": "normal",
-														"text": "그럼 넝쿨을 치워줄 수도 있겠군."
 													},
 													{
 														"type": "portrait",
@@ -35355,17 +35345,17 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "나 말고 이 숲을 관리하는 다른 녀석이 하나 더 있단다."
+														"text": "아, 그리고 나 말고 이 숲에는 다른 녀석이 하나 더 있단다."
 													},
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "그 녀석 먼저 깨어있었구먼."
+														"text": "오호, 가만히 있어보자."
 													},
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "나와 마찬가지로 깨워줬구나."
+														"text": "그 녀석 나보다 먼저 깨어있었구먼."
 													}
 												]
 											}
@@ -35374,17 +35364,12 @@
 											{
 												"type": "story_dialogue",
 												"name": "얼굴 달린 거목",
-												"text": "아, 그리고 이 숲을 관리하는 나 말고도 잠들어 있는 녀석이 하나 더 있단다."
+												"text": "아, 그리고 나 말고 이 숲에는 다른 녀석이 하나 더 있단다."
 											},
 											{
 												"type": "story_dialogue",
 												"name": "얼굴 달린 거목",
 												"text": "그 녀석도 한번 깨워 보거라."
-											},
-											{
-												"type": "story_dialogue",
-												"name": "얼굴 달린 거목",
-												"text": "도움이 되는 게 있을지도 모르니."
 											}
 										]
 									},
@@ -35428,8 +35413,13 @@
 										"type": "choices",
 										"choices": [
 											{
-												"text": "이 숲은 대체 어떤 곳이지?",
+												"text": "이 숲에 대해 묻는다.",
 												"events": [
+													{
+														"type": "story_dialogue",
+														"name": "나",
+														"text": "이 숲은 대체 어떤 곳이죠?"
+													},
 													{
 														"type": "sound",
 														"path": "res://sounds/tree_monster.mp3",
@@ -35444,7 +35434,7 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "이 공간의 생명들은 햇빛을 먹고 자라지 않는다, 땅속 깊은 곳에서 흘러나오는 무언가를 먹고 자라지."
+														"text": "이 공간의 것들은 햇빛을 먹고 자라지 않는다, 이 공간 깊은 곳에서 흘러나오는 무언가를 먹고 자라지."
 													},
 													{
 														"type": "story_dialogue",
@@ -35464,7 +35454,7 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "물론, 도와준자를 먹을 생각은 없다."
+														"text": "물론, 도와준 자를 해칠 생각은 없다."
 													},
 													{
 														"type": "story_dialogue",
@@ -35474,13 +35464,18 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "동굴 속은 위험하니깐 들어가지 말도록."
+														"text": "동굴은 위험하니깐 들어가지 말도록."
 													}
 												]
 											},
 											{
-												"text": "당신은 대체 누구지?",
+												"text": "당신에 대해 묻는다.",
 												"events": [
+													{
+														"type": "story_dialogue",
+														"name": "나",
+														"text": "당신은 사람인가요?"
+													},
 													{
 														"type": "sound",
 														"path": "res://sounds/tree_monster.mp3",
@@ -35515,8 +35510,17 @@
 												]
 											},
 											{
-												"text": "당신이 말한 다른 녀석은 뭐지?",
+												"text": "다른 녀석에 대해 묻는다.",
+												"required_flag_missing": [
+													"opened_first_eye_tree_b",
+													"opened_second_eye_tree_b"
+												],
 												"events": [
+													{
+														"type": "story_dialogue",
+														"name": "나",
+														"text": "당신이 말한 다른 녀석은 뭐죠?"
+													},
 													{
 														"type": "sound",
 														"path": "res://sounds/tree_monster.mp3",
@@ -35526,7 +35530,7 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "나 말고도 거목이 하나가 더 있다, 아주 오래전부터 알고 지낸 녀석이지."
+														"text": "이곳에서 알고 지내는 놈들이 몇 안 된다, 특히 그 녀석은 오래전부터 알고 지냈지."
 													},
 													{
 														"type": "story_dialogue",
@@ -35551,8 +35555,13 @@
 												]
 											},
 											{
-												"text": "넝쿨을 치워줬다는 게 무슨 말이야?",
+												"text": "넝쿨에 대해 묻는다.",
 												"events": [
+													{
+														"type": "story_dialogue",
+														"name": "나",
+														"text": "넝쿨을 치워줬다는 게 무슨 말이죠?"
+													},
 													{
 														"type": "sound",
 														"path": "res://sounds/tree_monster.mp3",
@@ -35562,7 +35571,7 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "그래. 내 뿌리는 생각하는 것보다 훨씬 멀리 뻗어 있거든."
+														"text": "흐음, 내 뿌리는 생각하는 것보다 훨씬 멀리 뻗어 있거든."
 													},
 													{
 														"type": "story_dialogue",
@@ -35570,9 +35579,22 @@
 														"text": "내가 잠든 사이 제멋대로 자라난 것들이 있기에 조금 정리해 주었지."
 													},
 													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "아직 치워지지 않은 넝쿨이 있다면 그 녀석을 깨워보거라."
+														"type": "conditional_events",
+														"branches": [
+															{
+																"required_flag_missing": [
+																	"opened_first_eye_tree_b",
+																	"opened_second_eye_tree_b"
+																],
+																"events": [
+																	{
+																		"type": "story_dialogue",
+																		"name": "얼굴 달린 거목",
+																		"text": "아직 치워지지 않은 넝쿨이 있다면 그 녀석을 깨워보거라."
+																	}
+																]
+															}
+														]
 													},
 													{
 														"type": "text",
@@ -35581,7 +35603,7 @@
 												]
 											},
 											{
-												"text": "대화를 끝낸다.",
+												"text": "그만둔다.",
 												"events": [
 													{
 														"type": "sound",
@@ -35592,7 +35614,17 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "가거라. 그리고 발밑을 조심하고. 내 뿌리를 밟는 건 별로 좋아하지 않으니까."
+														"text": "가는 건가?"
+													},
+													{
+														"type": "story_dialogue",
+														"name": "얼굴 달린 거목",
+														"text": "아 참, 그리고 발밑을 조심해라."
+													},
+													{
+														"type": "story_dialogue",
+														"name": "얼굴 달린 거목",
+														"text": "내 뿌리를 밟는 건 별로 좋아하지 않으니까."
 													},
 													{
 														"type": "flag",
@@ -35628,11 +35660,6 @@
 										"type": "story_dialogue",
 										"name": "얼굴 달린 거목",
 										"text": "그 녀석을 깨워줘서 고맙구나."
-									},
-									{
-										"type": "story_dialogue",
-										"name": "얼굴 달린 거목",
-										"text": "오랜만에 쌓인 이야기를 해봐야겠구나."
 									}
 								]
 							}
@@ -38122,18 +38149,18 @@
 												"type": "story_dialogue",
 												"name": "얼굴 달린 거목",
 												"text": "내가 여기 있다는 건... 어떻게 알았지?"
-											},
-											{
-												"type": "story_dialogue",
-												"name": "얼굴 달린 거목",
-												"text": "뭐, 됐다, 굳이 대답하지 않아도 된다."
 											}
 										]
 									},
 									{
 										"type": "story_dialogue",
 										"name": "얼굴 달린 거목",
-										"text": "그냥 보내기에는... 신세를 졌군."
+										"text": "흐음, 그냥 보내기에는... 신세를 졌군."
+									},
+									{
+										"type": "story_dialogue",
+										"name": "나",
+										"text": "그럼 넝쿨을 좀 치워주실 수 없을까요?"
 									},
 									{
 										"type": "story_dialogue",
@@ -38141,8 +38168,13 @@
 										"text": "넝쿨을 치워달라고?"
 									},
 									{
+										"type": "story_dialogue",
+										"name": "얼굴 달린 거목",
+										"text": "그 정도야 뭐."
+									},
+									{
 										"type": "text",
-										"text": "거목은 머뭇거리더니 천천히 땅속으로 뿌리를 뻗는다."
+										"text": "거목은 잠시 머뭇거리더니 천천히 땅속으로 뿌리를 뻗는다."
 									},
 									{
 										"type": "sound",
@@ -38157,7 +38189,7 @@
 									{
 										"type": "story_dialogue",
 										"name": "얼굴 달린 거목",
-										"text": "이거면 도움이 됐겠지? 아니, 딱히... 특별한 의미가 있는 건 아니다."
+										"text": "이거면 도움이 됐겠지? 아니, 딱히... 별건 아니지만."
 									},
 									{
 										"type": "conditional_events",
@@ -38182,7 +38214,7 @@
 														"type": "portrait",
 														"character": "pizzagom",
 														"emotion": "annoyed",
-														"text": "고맙다."
+														"text": "감사합니다."
 													}
 												]
 											},
@@ -38222,14 +38254,14 @@
 													{
 														"type": "portrait",
 														"character": "claire",
-														"emotion": "annoyed",
+														"emotion": "normal",
 														"text": "부끄럼이 많으신가 보네요."
 													},
 													{
 														"type": "portrait",
 														"character": "isaac",
 														"emotion": "normal",
-														"text": "덕분에 길을 지나갈 수 있겠어."
+														"text": "뭐, 덕분에 막힌 길을 지나갈 수 있겠어."
 													}
 												]
 											},
@@ -38242,12 +38274,6 @@
 													"normal_ending_flag"
 												],
 												"events": [
-													{
-														"type": "portrait",
-														"character": "isaac",
-														"emotion": "normal",
-														"text": "고맙네."
-													},
 													{
 														"type": "portrait",
 														"character": "isaac",
@@ -38278,7 +38304,7 @@
 								"events": [
 									{
 										"type": "text",
-										"text": "거목의 두 눈이 당신을 향하다가 잠시 다른 곳을 본다."
+										"text": "거목의 두 눈이 잠시 당신을 향하다 눈을 돌린다."
 									},
 									{
 										"type": "sound",
@@ -38289,14 +38315,22 @@
 									{
 										"type": "story_dialogue",
 										"name": "얼굴 달린 거목",
-										"text": "또 무슨 일이냐?"
+										"text": "또... 무슨 일이냐?"
 									},
 									{
 										"type": "choices",
 										"choices": [
 											{
-												"text": "이 숲에서 조심해야 할 것은?",
+												"text": "동굴에 대해 묻는다.",
+												"required_flag": [
+													"defeated_shadow"
+												],
 												"events": [
+													{
+														"type": "story_dialogue",
+														"name": "나",
+														"text": "이 숲 너머 동굴에 대해 아는 게 있나요?"
+													},
 													{
 														"type": "sound",
 														"path": "res://sounds/tree_monster.mp3",
@@ -38306,12 +38340,22 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "이 공간에선 길이 사라지기도 하고, 처음 보는 길이 오래전부터 있었던 것처럼 나타나기도 해."
+														"text": "그곳에 한번 들어가면 돌아올 수 없다."
 													},
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "그리고... 나무가 붉게 그을린 자국이나 찢어진 나무들이 보이면 뒤돌아보지 말고 뛰게나."
+														"text": "공간이 사라지기도 하고, 처음 보는 공간이 오래전부터 있었던 것처럼 나타나기도 한다."
+													},
+													{
+														"type": "story_dialogue",
+														"name": "얼굴 달린 거목",
+														"text": "그리고... 만약에 동굴 안에서 무언가 소리가 들리면 뒤돌아보지 말고 뛰게나."
+													},
+													{
+														"type": "story_dialogue",
+														"name": "얼굴 달린 거목",
+														"text": "아니다, 너무 자세히 알려주면 오히려 가보라고 떠넘기는 꼴이 되니 이쯤 하마."
 													},
 													{
 														"type": "text",
@@ -38320,16 +38364,25 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "녀석은 길 잃은 자를 홀려 제 뿌리의 거름으로 삼지..."
+														"text": "그 녀석..."
+													},
+													{
+														"type": "text",
+														"text": "거목은 작게 혼잣말로 무언가 중얼거렸다."
 													}
 												]
 											},
 											{
-												"text": "당신이 수다쟁이 거목?",
+												"text": "당신에 대해 묻는다.",
 												"required_flag": [
 													"opened_second_eye_tree_a"
 												],
 												"events": [
+													{
+														"type": "story_dialogue",
+														"name": "나",
+														"text": "당신이 수다쟁이 거목인가요?"
+													},
 													{
 														"type": "sound",
 														"path": "res://sounds/tree_monster.mp3",
@@ -38339,16 +38392,16 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "아, 그 녀석."
+														"text": "아, 그 녀석..."
 													},
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "혹시 나더러 수다쟁이라고 했다지?"
+														"text": "혹시 그녀석이 나더러 수다쟁이라고 했다지?"
 													},
 													{
 														"type": "text",
-														"text": "거목의 눈이 빠르게 좌우로 흔들린다."
+														"text": "거목이 얼굴을 붉히며 눈이 빠르게 좌우로 흔들린다."
 													},
 													{
 														"type": "story_dialogue",
@@ -38358,13 +38411,23 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "모르는 자들하고까지 시끄럽게 떠들고 싶은 건 아니야."
+														"text": "모르는 자들하고까지 시끄럽게 떠들고 싶은 건 아니라고!"
+													},
+													{
+														"type": "story_dialogue",
+														"name": "얼굴 달린 거목",
+														"text": "흐음, 그렇다고 오해하지는 말게나."
 													}
 												]
 											},
 											{
-												"text": "왜 눈을 잃고 잠들어 있었지?",
+												"text": "잠을 자고 있었던 것에 대해 묻는다.",
 												"events": [
+													{
+														"type": "story_dialogue",
+														"name": "나",
+														"text": "당신은 왜 눈을 잃고 자고 있었나요?"
+													},
 													{
 														"type": "sound",
 														"path": "res://sounds/tree_monster.mp3",
@@ -38374,17 +38437,17 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "기억이 흐릿하다."
+														"text": "흐음, 기억이 흐릿하다."
 													},
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "눈이 없어진 뒤로는 소리와 땅의 떨림만 느껴졌지. 그러다 어느 순간 아무것도 들리지 않게 됐어."
+														"text": "사실 잘 모르겠다..."
 													},
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "누가 가져갔는지... 아니, 나 보고 뭘 지키라고 했던 거 같은데..."
+														"text": "너희는 자고 일어나는 것에 대해 의문을 품느냐?"
 													},
 													{
 														"type": "text",
@@ -38393,12 +38456,12 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "뭐... 다시 눈을 뜬 것만으로도 충분하다."
+														"text": "뭐... 그런 거라고 치자."
 													}
 												]
 											},
 											{
-												"text": "넝쿨로 왜 길을 막고 있었지?",
+												"text": "심장에 대해 묻는다.",
 												"events": [
 													{
 														"type": "sound",
@@ -38409,12 +38472,32 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "내가 잠자는 동안 나도 모르게 내 뿌리가 닿는 곳에 엉켜 있었다."
+														"text": "나는 이 공간의 존재라 심장이 애초에 없고 자세한 건 모른다."
 													},
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "다시 한번 강조하지만."
+														"text": "하지만 들은 바로는 외부의 존재가 심장을 잃게 되면 껍데기와 같은 존재로 변해서 떠돌게 된다 들었다."
+													},
+													{
+														"type": "story_dialogue",
+														"name": "얼굴 달린 거목",
+														"text": "그리고 심장을 갖고 있는 존재는 다른 심장을 흡수해서 더욱 강한 힘을 갖게 된다고..."
+													},
+													{
+														"type": "story_dialogue",
+														"name": "얼굴 달린 거목",
+														"text": "이 구역의 너머 공간에서 그런 걸로 무언가 실험이 진행되고 있다고 한다."
+													},
+													{
+														"type": "story_dialogue",
+														"name": "얼굴 달린 거목",
+														"text": "얼마 전에 장소에서 무언가 나왔는데 그것 때문에 내 뿌리들이 전부 타버렸단 말이지..."
+													},
+													{
+														"type": "story_dialogue",
+														"name": "얼굴 달린 거목",
+														"text": "뭐, 내가 알고 있는 건 이 정도다."
 													},
 													{
 														"type": "story_dialogue",
@@ -38433,7 +38516,7 @@
 												]
 											},
 											{
-												"text": "대화를 끝낸다.",
+												"text": "그만둔다.",
 												"events": [
 													{
 														"type": "sound",
@@ -38444,12 +38527,22 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
+														"text": "가는 건가?"
+													},
+													{
+														"type": "story_dialogue",
+														"name": "얼굴 달린 거목",
 														"text": "조심해서 가라."
 													},
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "그리고, 또 와도 괜찮다, 말이 길지만 않다면."
+														"text": "그리고..."
+													},
+													{
+														"type": "story_dialogue",
+														"name": "얼굴 달린 거목",
+														"text": "또 와도 괜찮다..."
 													}
 												]
 											}
@@ -44097,7 +44190,7 @@
 			"scale": 1.012,
 			"amplitude_x": 4.0,
 			"amplitude_y": 1.0,
-			"speed": 0.3
+			"speed": 0.4
 		},
 		"ambient_sound": {
 			"path": "res://sounds/cave_sound_01.mp3",
@@ -44106,12 +44199,12 @@
 		},
 		"bgm": {
 			"path": "res://sounds/bgm31.mp3",
-			"volume_db": -10.0,
+			"volume_db": -5.0,
 			"loop": true
 		},
 		"atmosphere": {
 			"color": "#00000099",
-			"alpha": 0.3
+			"alpha": 0.55
 		},
 		"exits": {
 			"down": {
@@ -44131,94 +44224,10 @@
 					1337,
 					596
 				],
-				"required_flag": "defeated_shadow",
 				"events": [
 					{
-						"type": "conditional_events",
-						"branches": [
-							{
-								"required_flag": [
-									"shadow_contract"
-								],
-								"events": [
-									{
-										"type": "text",
-										"name": "그림자",
-										"text": "왔느냐. 오늘은 무엇을 원하지?"
-									}
-								]
-							}
-						],
-						"default_events": [
-							{
-								"type": "text",
-								"text": "어둠속에서 낮은 숨소리가 새어 나온다. 내가 한 걸음 물러서자, 그 소리가 뚝 끊겼다."
-							},
-							{
-								"type": "text",
-								"name": "검은 짐승",
-								"text": "...이번에는 네가 먼저 물러나는군."
-							},
-							{
-								"type": "text",
-								"text": "어둠 속에서 두 눈이 뜨였다. 짐승은 앞발로 내 발치에 무언가를 밀어 놓았다. 검은 깃털 한 올이었다."
-							},
-							{
-								"type": "text",
-								"name": "검은 짐승",
-								"text": "네가 떠난 뒤로 줄곧 저 입구를 보고 있었다."
-							},
-							{
-								"type": "text",
-								"name": "검은 짐승",
-								"text": "다시 네 발소리가 들리면, 그때는 반드시 일어서겠다고."
-							},
-							{
-								"type": "text",
-								"text": "발톱이 돌을 긁었다. 몇 번이나 미끄러진 끝에, 거대한 몸이 천천히 일어섰다."
-							},
-							{
-								"type": "text",
-								"name": "검은 짐승",
-								"text": "나보다 강한 자를 만나고서야 알았다. 나는 아직 살고 싶더구나."
-							},
-							{
-								"type": "text",
-								"name": "그림자",
-								"text": "나를 그림자라 불러라. 너와 계약을 맺고 싶다."
-							},
-							{
-								"type": "text",
-								"name": "그림자",
-								"text": "내게 공물을 가져다다오. 힘이 돌아올 때마다 내 피로 적신 검은 깃털을 주마. 그걸로 네가 원하는 것을 가져가라."
-							},
-							{
-								"type": "text",
-								"text": "검붉은 피가 말라붙은 검은 깃털을 집어 들었다. 손끝에 닿은 깃대가 맥박처럼 한 번 뛰었다."
-							},
-							{
-								"type": "item",
-								"item": "wolf_blood_feather",
-								"count": 1.0
-							},
-							{
-								"type": "text",
-								"name": "그림자",
-								"text": "좋다... 이로써 계약은 맺어졌다."
-							},
-							{
-								"type": "text",
-								"text": "\"그림자와의 거래 기능이 활성화되었습니다.\"\n공물을 바쳐서 유용한 아이템을 얻을 수 있습니다."
-							},
-							{
-								"type": "text",
-								"text": "\"공물은 소모품의 경우 개당 1개, 무기는 5개, 유물은 10개의 재화를 받을 수 있습니다. 그 외에 아이템은 공물로 바칠 수 없습니다.\""
-							},
-							{
-								"type": "flag",
-								"flag": "shadow_contract"
-							}
-						]
+						"type": "text",
+						"text": "눈앞의 거대한 존재가 당신을 노려보고 있다."
 					},
 					{
 						"type": "choices",
@@ -44232,21 +44241,168 @@
 								]
 							},
 							{
-								"text": "거래를 한다.",
+								"text": "이야기를 한다.",
 								"events": [
 									{
-										"type": "open_shop",
-										"shop_id": "shadow_shop"
+										"type": "conditional_events",
+										"branches": [
+											{
+												"required_flag_missing": [
+													"그림자 회복 100% 플래그"
+												],
+												"events": [
+													{
+														"type": "portrait",
+														"character": "shadow",
+														"emotion": "normal",
+														"text": "무엇을 원하지?"
+													},
+													{
+														"type": "choices",
+														"choices": [
+															{
+																"text": "검은 깃털에 대해 묻는다.",
+																"events": [
+																	{
+																		"type": "text",
+																		"name": "나",
+																		"text": "여기 있는 깃털, 전부 당신이 모은 건가요?"
+																	},
+																	{
+																		"type": "portrait",
+																		"character": "shadow",
+																		"emotion": "normal",
+																		"text": "...모아?"
+																	},
+																	{
+																		"type": "text",
+																		"text": "검은 짐승이 날카로운 이빨을 드러내며 말했다."
+																	},
+																	{
+																		"type": "portrait",
+																		"character": "shadow",
+																		"emotion": "annoyed",
+																		"text": "남의 공간에 날개를 푸닥거리는 것들을 처리한 결과지..."
+																	},
+																	{
+																		"type": "portrait",
+																		"character": "shadow",
+																		"emotion": "normal",
+																		"text": "제 주인을 닮아서 그런지 정말 버르장머리가 없어."
+																	}
+																]
+															},
+															{
+																"text": "깃털에 새긴 피에 대해 묻는다.",
+																"events": [
+																	{
+																		"type": "text",
+																		"name": "나",
+																		"text": "건네준 깃털에 묻은 붉은색 피는 뭔가요?"
+																	},
+																	{
+																		"type": "portrait",
+																		"character": "shadow",
+																		"emotion": "annoyed",
+																		"text": "그건 거래에 대한 증표다."
+																	},
+																	{
+																		"type": "portrait",
+																		"character": "shadow",
+																		"emotion": "annoyed",
+																		"text": "내가 네놈에게 건네는 것에는 내 피로 표식을 새겨 두겠다."
+																	},
+																	{
+																		"type": "portrait",
+																		"character": "shadow",
+																		"emotion": "normal",
+																		"text": "설마 바닥에 널린 것들을 주워 내게 가져올 생각은 아니겠지?"
+																	},
+																	{
+																		"type": "portrait",
+																		"character": "shadow",
+																		"emotion": "normal",
+																		"text": "고작 그 정도도 구분하지 못할 만큼 내가 쇠약해 보이더냐."
+																	}
+																]
+															}
+														]
+													},
+													{
+														"text": "당신에 대해 묻는다.",
+														"events": [
+															{
+																"type": "text",
+																"name": "나",
+																"text": "당신은 사람인가요?"
+															},
+															{
+																"type": "portrait",
+																"character": "shadow",
+																"emotion": "normal",
+																"text": "그게 왜 궁금하지?"
+															},
+															{
+																"type": "portrait",
+																"character": "shadow",
+																"emotion": "normal",
+																"text": "시답잖은 질문할 거면 그만 떠나라."
+															}
+														]
+													},
+													{
+														"text": "그만둔다.",
+														"events": [
+															{
+																"type": "portrait",
+																"character": "shadow",
+																"emotion": "angry",
+																"text": "크르릉..."
+															}
+														]
+													}
+												]
+											}
+										]
+									},
+									{
+										"required_flag": [
+											"그림자 회복 50% 플래그"
+										],
+										"required_flag_missing": [
+											"그림자 회복 100% 플래그"
+										],
+										"events": []
+									}
+								],
+								"default_events": [
+									{
+										"type": "portrait",
+										"character": "shadow",
+										"emotion": "angry",
+										"text": "크르릉..."
 									}
 								]
-							},
+							}
+						]
+					},
+					{
+						"text": "거래를 한다.",
+						"events": [
 							{
-								"text": "이야기를 한다.",
-								"events": []
-							},
+								"type": "open_shop",
+								"shop_id": "shadow_shop"
+							}
+						]
+					},
+					{
+						"text": "그만둔다.",
+						"events": [
 							{
-								"text": "그만둔다.",
-								"events": []
+								"type": "portrait",
+								"character": "shadow",
+								"emotion": "angry",
+								"text": "크르릉..."
 							}
 						]
 					}

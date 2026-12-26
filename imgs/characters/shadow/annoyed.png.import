@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3h4pdas6o6xs"
-path="res://.godot/imported/성물180x180.png-e527f1e084acc441a02f772c4f9b6fc8.ctex"
+uid="uid://i0u65nfp3sy4"
+path="res://.godot/imported/annoyed.png-ec7c6019242d3998e2d780f7b795a9b1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://imgs/items/성물180x180.png"
-dest_files=["res://.godot/imported/성물180x180.png-e527f1e084acc441a02f772c4f9b6fc8.ctex"]
+source_file="res://imgs/characters/shadow/annoyed.png"
+dest_files=["res://.godot/imported/annoyed.png-ec7c6019242d3998e2d780f7b795a9b1.ctex"]
 
 [params]
 

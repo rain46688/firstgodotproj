@@ -409,5 +409,16 @@
 				}
 			}
 		}
+	},
+	"shadow": {
+		"name": "그림자",
+		"portrait": {
+			"normal": "res://imgs/characters/shadow/portrait/normal.png",
+			"pain": "res://imgs/characters/shadow/portrait/pain.png",
+			"embarrassed": "res://imgs/characters/shadow/portrait/embarrassed.png",
+			"angry": "res://imgs/characters/shadow/portrait/angry.png",
+			"annoyed": "res://imgs/characters/shadow/portrait/annoyed.png",
+			"expressionless": "res://imgs/characters/shadow/portrait/expressionless.png"
+		}
 	}
 }

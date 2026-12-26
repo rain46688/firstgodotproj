@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dg070jm66u0c4"
-path="res://.godot/imported/주물180x180.png-1a092efffcf614acaff0349c5b30ba74.ctex"
+uid="uid://dgfi3mmfhe844"
+path="res://.godot/imported/pain.png-e8b0ee45fd51aa7130e7f2dd41caaa9b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://imgs/items/주물180x180.png"
-dest_files=["res://.godot/imported/주물180x180.png-1a092efffcf614acaff0349c5b30ba74.ctex"]
+source_file="res://imgs/characters/shadow/pain.png"
+dest_files=["res://.godot/imported/pain.png-e8b0ee45fd51aa7130e7f2dd41caaa9b.ctex"]
 
 [params]
 

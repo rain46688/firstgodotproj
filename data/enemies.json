@@ -13382,7 +13382,7 @@
 			700,
 			135
 		],
-		"can_escape": false,
+		"can_escape": true,
 		"encounter_text": "기괴한 형체의 무언가가 다가왔다.",
 		"observe_text": "남성의 얼굴 뒤에 구멍이 여러 개 뚫려 있어서 기괴하다.",
 		"weakness_text": "얼굴은 공격해도 소용없을 것 같다.",
