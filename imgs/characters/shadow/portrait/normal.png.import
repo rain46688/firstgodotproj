@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bldi4houhen0l"
-path="res://.godot/imported/embarrassed.png-d8a1dd913837f704780b2fb4bfe423c6.ctex"
+uid="uid://b7vaylyten0bv"
+path="res://.godot/imported/normal.png-f83cfc165bbc28f85348de987091927c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://imgs/characters/shadow/embarrassed.png"
-dest_files=["res://.godot/imported/embarrassed.png-d8a1dd913837f704780b2fb4bfe423c6.ctex"]
+source_file="res://imgs/characters/shadow/portrait/normal.png"
+dest_files=["res://.godot/imported/normal.png-f83cfc165bbc28f85348de987091927c.ctex"]
 
 [params]
 

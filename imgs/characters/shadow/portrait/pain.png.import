@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://i0u65nfp3sy4"
-path="res://.godot/imported/annoyed.png-ec7c6019242d3998e2d780f7b795a9b1.ctex"
+uid="uid://dgfi3mmfhe844"
+path="res://.godot/imported/pain.png-0d6a6d5f3a9bc36c210f453526594ef8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://imgs/characters/shadow/annoyed.png"
-dest_files=["res://.godot/imported/annoyed.png-ec7c6019242d3998e2d780f7b795a9b1.ctex"]
+source_file="res://imgs/characters/shadow/portrait/pain.png"
+dest_files=["res://.godot/imported/pain.png-0d6a6d5f3a9bc36c210f453526594ef8.ctex"]
 
 [params]
 

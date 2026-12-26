@@ -4186,8 +4186,8 @@
 		],
 		"can_escape": false,
 		"encounter_text": "간절한 부름에 무언가가 나타났다.",
-		"observe_text": "달이 이쪽으로 점점 다가온다.",
-		"weakness_text": "달은 하늘에 있고, 사람이 이길 수 없다.",
+		"observe_text": "달은 하늘에 있고, 사람이 이길 수 없다.",
+		"weakness_text": "일반적인 공격은 통하지 않을 것 같다.",
 		"patterns": [
 			{
 				"id": "basic_attack_01",
@@ -6838,7 +6838,7 @@
 			650,
 			0
 		],
-		"can_escape": false,
+		"can_escape": true,
 		"encounter_text": "가면을 쓴 남성이 다가왔다.",
 		"observe_text": "물고기...?",
 		"weakness_text": "",
@@ -12095,26 +12095,26 @@
 		],
 		"can_escape": true,
 		"encounter_text": "뿔 달린 말머리 여성이 흐느끼며 천천히 다가온다.",
-		"observe_text": "묶여 있는 팔을 움직일 때마다 몸을 옥죄고 있는 벨트가 흔들린다. 저 벨트가 풀리면 더 위험해질 것 같다.",
-		"weakness_text": "머리가 약점인 것 같다.",
+		"observe_text": "묶여 있는 팔을 움직일 때마다 몸을 옥죄고 있는 벨트가 흔들린다.",
+		"weakness_text": "머리가 약점인 것 같다. 벨트가 풀리면 더 위험해질 것 같다.",
 		"patterns": [
 			{
 				"id": "destroy_restraint_belt",
 				"weight": 20,
 				"priority": 1,
-				"max_uses": 4,
+				"max_uses": 5,
 				"parts_condition": {
 					"alive": [
 						"restraint_belt"
 					]
 				},
-				"warning_text": "몸을 나무에 부딪혀서 몸을 비비고 있다.",
+				"warning_text": "나무에 부딪혀서 몸을 비비고 있다.",
 				"start_effects": [
 					{
 						"type": "self_damage",
 						"target": "part",
 						"part_id": "restraint_belt",
-						"hp_percent": 25,
+						"hp_percent": 15,
 						"show_damage_popup": true,
 						"hit_effect": true,
 						"shake": true,
@@ -12122,6 +12122,34 @@
 						"text": "몸을 묶고 있던 구속 벨트가 헐거워졌다.",
 						"text_duration": 2.0,
 						"sound": "res://sounds/hit_normal.mp3"
+					}
+				],
+				"projectiles": []
+			},
+			{
+				"id": "destroy_restraint_belt_02",
+				"weight": 5,
+				"priority": 1,
+				"max_uses": 1,
+				"parts_condition": {
+					"alive": [
+						"restraint_belt"
+					]
+				},
+				"warning_text": "나무에 강하게 부딪혀서 몸을 비비고 있다.",
+				"start_effects": [
+					{
+						"type": "self_damage",
+						"target": "part",
+						"part_id": "restraint_belt",
+						"hp_percent": 30,
+						"show_damage_popup": true,
+						"hit_effect": true,
+						"shake": true,
+						"hit_sound": true,
+						"text": "몸을 묶고 있던 구속 벨트가 헐거워졌다.",
+						"text_duration": 2.0,
+						"sound": "res://sounds/hit_red.mp3"
 					}
 				],
 				"projectiles": []
@@ -12479,8 +12507,8 @@
 		],
 		"can_escape": false,
 		"encounter_text": "뿔 달린 말머리 여성이 휘청거리며 이쪽을 향해 다가왔다.",
-		"observe_text": "여성은 생각보다 훨씬 빠르게 움직인다. 고개를 돌리는 방향을 통해 움직임을 예측할 수 있을 것 같다.",
-		"weakness_text": "",
+		"observe_text": "여성이 고개를 돌리는 방향을 통해 움직임을 예측할 수 있을 것 같다.",
+		"weakness_text": "몸통이 약점인 것 같다.",
 		"patterns": [
 			{
 				"id": "destroyed_head_parts",
@@ -13800,7 +13828,7 @@
 				"initially_active": false,
 				"z_index": 10,
 				"image": "res://imgs/enemies/parasite_head_bug.png",
-				"observe_text": "",
+				"observe_text": "특정 공격을 제외하면 별로 위협적이지 않을 것 같다.",
 				"size": [
 					308,
 					320
@@ -14582,7 +14610,7 @@
 				"initially_active": false,
 				"z_index": 10,
 				"image": "res://imgs/enemies/parasite_head_bug.png",
-				"observe_text": "",
+				"observe_text": "특정 공격을 제외하면 별로 위협적이지 않을 것 같다.",
 				"size": [
 					308,
 					320
@@ -15364,7 +15392,7 @@
 				"initially_active": false,
 				"z_index": 10,
 				"image": "res://imgs/enemies/parasite_head_bug.png",
-				"observe_text": "",
+				"observe_text": "특정 공격을 제외하면 별로 위협적이지 않을 것 같다.",
 				"size": [
 					308,
 					320
@@ -16146,7 +16174,7 @@
 				"initially_active": false,
 				"z_index": 10,
 				"image": "res://imgs/enemies/parasite_head_bug.png",
-				"observe_text": "",
+				"observe_text": "특정 공격을 제외하면 별로 위협적이지 않을 것 같다.",
 				"size": [
 					308,
 					320
@@ -21235,11 +21263,11 @@
 		]
 	},
 	"shadow_chase": {
-		"name": "검은 짐승",
+		"name": "검은 짐승 그림자",
 		"show_in_credits": false,
 		"max_hp": 2000,
 		"battle_bgm": "res://sounds/bgm32.mp3",
-		"battle_bgm_volume_db": 0.0,
+		"battle_bgm_volume_db": -5.0,
 		"battle_bgm_loop": true,
 		"battle_bgm_fade_in": true,
 		"battle_bgm_fade_time": 3.0,
@@ -21742,11 +21770,11 @@
 		]
 	},
 	"shadow_chase_02": {
-		"name": "검은 짐승",
+		"name": "검은 짐승 추격자",
 		"show_in_credits": false,
 		"max_hp": 2000,
 		"battle_bgm": "res://sounds/bgm32.mp3",
-		"battle_bgm_volume_db": 0.0,
+		"battle_bgm_volume_db": -5.0,
 		"battle_bgm_loop": true,
 		"battle_bgm_fade_in": true,
 		"battle_bgm_fade_time": 3.0,
@@ -21765,7 +21793,7 @@
 			250,
 			0
 		],
-		"can_escape": true,
+		"can_escape": false,
 		"encounter_text": "눈앞의 어둠이 몸을 일으킨다.",
 		"observe_text": "검은 짐승이 발톱의 바닥을 긁는다. 줄곧 뒤에서 들리던 소리다.",
 		"weakness_text": "",
@@ -22249,7 +22277,7 @@
 		]
 	},
 	"shadow": {
-		"name": "그림자",
+		"name": "검은 짐승",
 		"show_in_credits": true,
 		"max_hp": 2000,
 		"battle_bgm": "res://sounds/bgm32.mp3",
@@ -22270,10 +22298,10 @@
 			250,
 			0
 		],
-		"can_escape": true,
-		"encounter_text": "등 뒤에서 들리던 발톱 소리가 뚝 끊겼다. 한 걸음 더 내딛자, 이마에 뜨거운 콧김이 닿는다.",
-		"observe_text": "짐승이 숨을 들이쉴 때마다 바닥의 돌가루가 입가로 빨려 든다. 정면의 바위엔 깊은 홈이 수십 줄이나 패여 있다.",
-		"weakness_text": "",
+		"can_escape": false,
+		"encounter_text": "눈앞의 어둠이 몸을 일으킨다.",
+		"observe_text": "공포와 두려움에 심장이 크게 요동친다.",
+		"weakness_text": "공격을 잘 보고 받아치는 게 좋을 것 같다.",
 		"patterns": [
 			{
 				"id": "basic_attack_01",
@@ -22485,720 +22513,6 @@
 						"danger_type": "parry_only"
 					}
 				]
-			},
-			{
-				"id": "roar_01",
-				"weight": 100,
-				"priority": 2,
-				"warning_text": "검은 짐승이 숨을 깊이 들이마신다. 중앙으로 길게 포효한다.",
-				"fire_mode": "parallel",
-				"projectiles": [
-					{
-						"projectile": "slash_basic",
-						"start": [
-							850,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 0.417
-					},
-					{
-						"projectile": "slash_basic",
-						"start": [
-							835,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 0.517
-					},
-					{
-						"projectile": "slash_basic",
-						"start": [
-							885,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 0.517
-					},
-					{
-						"projectile": "slash_basic",
-						"start": [
-							785,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 0.617
-					},
-					{
-						"projectile": "slash_basic",
-						"start": [
-							835,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 0.617
-					},
-					{
-						"projectile": "slash_basic",
-						"start": [
-							885,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 0.617
-					},
-					{
-						"projectile": "slash_basic",
-						"start": [
-							935,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 0.617
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							850,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 0.938,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							835,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 1.038,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							885,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 1.038,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							785,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 1.138,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							835,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 1.138,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							885,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 1.138,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							935,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 1.138,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							850,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 1.258,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							835,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 1.358,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							885,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 1.358,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							785,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 1.458,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							835,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 1.458,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							885,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 1.458,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							935,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 1.458,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							850,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 1.787,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							835,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 1.887,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							885,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 1.887,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							785,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 1.987,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast_despair",
-						"start": [
-							835,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 1.987,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							885,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 1.987,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							935,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 1.987,
-						"danger_type": "parry_only"
-					}
-				],
-				"max_uses": 1,
-				"hp_condition": {
-					"target": "owner",
-					"lte_percent": 50
-				}
-			},
-			{
-				"id": "roar_02",
-				"weight": 100,
-				"priority": 2,
-				"warning_text": "검은 짐승이 중앙으로 더 길게 포효하며 발톱을 휘두른다.",
-				"fire_mode": "parallel",
-				"projectiles": [
-					{
-						"projectile": "slash_basic",
-						"start": [
-							850,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 0.417
-					},
-					{
-						"projectile": "slash_basic",
-						"start": [
-							835,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 0.517
-					},
-					{
-						"projectile": "slash_basic",
-						"start": [
-							885,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 0.517
-					},
-					{
-						"projectile": "slash_basic",
-						"start": [
-							785,
-							0
-						],
-						"rotation": 180,
-						"damage": 3,
-						"delay": 0.617
-					},
-					{
-						"projectile": "slash_basic",
-						"start": [
-							835,
-							0
-						],
-						"rotation": 180,
-						"damage": 3,
-						"delay": 0.617
-					},
-					{
-						"projectile": "slash_basic",
-						"start": [
-							885,
-							0
-						],
-						"rotation": 180,
-						"damage": 3,
-						"delay": 0.617
-					},
-					{
-						"projectile": "slash_basic",
-						"start": [
-							935,
-							0
-						],
-						"rotation": 180,
-						"damage": 3,
-						"delay": 0.617
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							850,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 0.938,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							835,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 1.038,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							885,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 1.038,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							785,
-							0
-						],
-						"rotation": 180,
-						"damage": 3,
-						"delay": 1.138,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							835,
-							0
-						],
-						"rotation": 180,
-						"damage": 3,
-						"delay": 1.138,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							885,
-							0
-						],
-						"rotation": 180,
-						"damage": 3,
-						"delay": 1.138,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							935,
-							0
-						],
-						"rotation": 180,
-						"damage": 3,
-						"delay": 1.138,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							785,
-							0
-						],
-						"rotation": 180,
-						"damage": 3,
-						"delay": 1.458,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							835,
-							0
-						],
-						"rotation": 180,
-						"damage": 3,
-						"delay": 1.458,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							885,
-							0
-						],
-						"rotation": 180,
-						"damage": 3,
-						"delay": 1.458,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							935,
-							0
-						],
-						"rotation": 180,
-						"damage": 3,
-						"delay": 1.458,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_claw",
-						"start": [
-							751,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 1.734,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_claw",
-						"start": [
-							751,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 1.834,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_claw",
-						"start": [
-							751,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 1.934,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_basic",
-						"start": [
-							785,
-							0
-						],
-						"rotation": 180,
-						"damage": 3,
-						"delay": 2.287
-					},
-					{
-						"projectile": "slash_basic",
-						"start": [
-							835,
-							0
-						],
-						"rotation": 180,
-						"damage": 3,
-						"delay": 2.287
-					},
-					{
-						"projectile": "slash_basic",
-						"start": [
-							885,
-							0
-						],
-						"rotation": 180,
-						"damage": 3,
-						"delay": 2.287
-					},
-					{
-						"projectile": "slash_basic",
-						"start": [
-							935,
-							0
-						],
-						"rotation": 180,
-						"damage": 3,
-						"delay": 2.287
-					},
-					{
-						"projectile": "slash_claw",
-						"start": [
-							751,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 2.634,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							785,
-							0
-						],
-						"rotation": 180,
-						"damage": 3,
-						"delay": 2.807,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							835,
-							0
-						],
-						"rotation": 180,
-						"damage": 3,
-						"delay": 2.807,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							885,
-							0
-						],
-						"rotation": 180,
-						"damage": 3,
-						"delay": 2.807,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							935,
-							0
-						],
-						"rotation": 180,
-						"damage": 3,
-						"delay": 2.807,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_claw",
-						"start": [
-							751,
-							0
-						],
-						"rotation": 180,
-						"damage": 4,
-						"delay": 3.034,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							785,
-							0
-						],
-						"rotation": 180,
-						"damage": 3,
-						"delay": 3.127,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast_despair",
-						"start": [
-							835,
-							0
-						],
-						"rotation": 180,
-						"damage": 3,
-						"delay": 3.127,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							885,
-							0
-						],
-						"rotation": 180,
-						"damage": 3,
-						"delay": 3.127,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_fast",
-						"start": [
-							935,
-							0
-						],
-						"rotation": 180,
-						"damage": 3,
-						"delay": 3.127,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "slash_claw",
-						"start": [
-							751,
-							0
-						],
-						"rotation": 180,
-						"damage": 12,
-						"delay": 3.614,
-						"danger_type": "parry_only"
-					}
-				],
-				"max_uses": 1,
-				"hp_condition": {
-					"target": "owner",
-					"lte_percent": 20
-				}
 			},
 			{
 				"id": "basic_attack_03",
@@ -23418,6 +22732,654 @@
 						"rotation": 180,
 						"damage": 19,
 						"delay": 3.854,
+						"danger_type": "parry_only"
+					}
+				]
+			},
+			{
+				"id": "roar_01",
+				"weight": 100,
+				"priority": 2,
+				"warning_text": "검은 짐승이 숨을 깊이 들이마신다. 중앙으로 길게 포효한다.",
+				"fire_mode": "parallel",
+				"max_uses": 1,
+				"hp_condition": {
+					"target": "owner",
+					"lte_percent": 50
+				},
+				"projectiles": [
+					{
+						"projectile": "slash_basic",
+						"start": [
+							850,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 0.417
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							835,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 0.517
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							885,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 0.517
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							785,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 0.617
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							835,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 0.617
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							885,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 0.617
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							935,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 0.617
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							835,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 1.038,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							885,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 1.038,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							785,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 1.138,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							835,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 1.138,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							885,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 1.138,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							935,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 1.138,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							835,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 1.458,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							885,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 1.458,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							785,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 1.558,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							835,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 1.558,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							885,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 1.558,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							935,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 1.558,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							835,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 2.087,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							885,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 2.087,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							785,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 2.187,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast_despair",
+						"start": [
+							835,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 2.187,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							885,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 2.187,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							935,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 2.187,
+						"danger_type": "parry_only"
+					}
+				]
+			},
+			{
+				"id": "roar_02",
+				"weight": 100,
+				"priority": 2,
+				"warning_text": "검은 짐승이 중앙으로 더 길게 포효하며 발톱을 휘두른다.",
+				"fire_mode": "parallel",
+				"max_uses": 1,
+				"hp_condition": {
+					"target": "owner",
+					"lte_percent": 20
+				},
+				"projectiles": [
+					{
+						"projectile": "slash_basic",
+						"start": [
+							850,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 0.417
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							835,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 0.517
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							885,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 0.517
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							785,
+							0
+						],
+						"rotation": 180,
+						"damage": 3,
+						"delay": 0.617
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							835,
+							0
+						],
+						"rotation": 180,
+						"damage": 3,
+						"delay": 0.617
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							885,
+							0
+						],
+						"rotation": 180,
+						"damage": 3,
+						"delay": 0.617
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							935,
+							0
+						],
+						"rotation": 180,
+						"damage": 3,
+						"delay": 0.617
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							835,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 1.038,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							885,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 1.038,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							785,
+							0
+						],
+						"rotation": 180,
+						"damage": 3,
+						"delay": 1.138,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							835,
+							0
+						],
+						"rotation": 180,
+						"damage": 3,
+						"delay": 1.138,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							885,
+							0
+						],
+						"rotation": 180,
+						"damage": 3,
+						"delay": 1.138,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							935,
+							0
+						],
+						"rotation": 180,
+						"damage": 3,
+						"delay": 1.138,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							785,
+							0
+						],
+						"rotation": 180,
+						"damage": 3,
+						"delay": 1.458,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							835,
+							0
+						],
+						"rotation": 180,
+						"damage": 3,
+						"delay": 1.458,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							885,
+							0
+						],
+						"rotation": 180,
+						"damage": 3,
+						"delay": 1.458,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							935,
+							0
+						],
+						"rotation": 180,
+						"damage": 3,
+						"delay": 1.458,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							751,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 1.934,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							785,
+							0
+						],
+						"rotation": 180,
+						"damage": 3,
+						"delay": 2.287
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							835,
+							0
+						],
+						"rotation": 180,
+						"damage": 3,
+						"delay": 2.287
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							885,
+							0
+						],
+						"rotation": 180,
+						"damage": 3,
+						"delay": 2.287
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							935,
+							0
+						],
+						"rotation": 180,
+						"damage": 3,
+						"delay": 2.287
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							751,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 2.717,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							785,
+							0
+						],
+						"rotation": 180,
+						"damage": 3,
+						"delay": 2.807,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							835,
+							0
+						],
+						"rotation": 180,
+						"damage": 3,
+						"delay": 2.807,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							885,
+							0
+						],
+						"rotation": 180,
+						"damage": 3,
+						"delay": 2.807,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							935,
+							0
+						],
+						"rotation": 180,
+						"damage": 3,
+						"delay": 2.807,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							751,
+							0
+						],
+						"rotation": 180,
+						"damage": 4,
+						"delay": 3.034,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							785,
+							0
+						],
+						"rotation": 180,
+						"damage": 3,
+						"delay": 3.127,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast_despair",
+						"start": [
+							835,
+							0
+						],
+						"rotation": 180,
+						"damage": 3,
+						"delay": 3.127,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							885,
+							0
+						],
+						"rotation": 180,
+						"damage": 3,
+						"delay": 3.127,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_fast",
+						"start": [
+							935,
+							0
+						],
+						"rotation": 180,
+						"damage": 3,
+						"delay": 3.127,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							751,
+							0
+						],
+						"rotation": 180,
+						"damage": 22,
+						"delay": 3.614,
 						"danger_type": "parry_only"
 					}
 				]

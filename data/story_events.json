@@ -21408,5 +21408,279 @@
 				"wait": true
 			}
 		]
+	},
+	"first_enter_dark_forest_shadow_lair": {
+		"start_flag": "story_first_enter_dark_forest_shadow_lair_done",
+		"events": [
+			{
+				"type": "hide_game_ui"
+			},
+			{
+				"type": "stop_bgm"
+			},
+			{
+				"type": "bgm",
+				"path": "res://sounds/cave.mp3",
+				"volume_db": -5,
+				"loop": true
+			},
+			{
+				"type": "screen_color",
+				"color": "#000000",
+				"alpha": 1.0,
+				"duration": 0.1,
+				"wait": true
+			},
+			{
+				"type": "background",
+				"path": "res://imgs/backgrounds/black_beast_room_01.png"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "어둠속에서 낮은 숨소리가 새어 나온다."
+			},
+			{
+				"type": "screen_color_clear",
+				"duration": 5.0,
+				"wait": false
+			},
+			{
+				"type": "story_dialogue",
+				"text": "어둠에 눈이 익자 그제야 보였다. 검은 짐승이 몸을 웅크리고 있었다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "검은 짐승",
+				"text": "... 무슨 일이지?"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "내가 한 걸음 물러서자, 어둠 속 너머에서 목소리가 들려왔다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "검은 짐승",
+				"text": "내 시체라도 확인하려고 왔나?"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 나도 모르게 무기를 고쳐 쥐었다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "검은 짐승",
+				"text": "그렇게 경계할 것 없다. 나도 네게 부탁이 있어서 길을 열어 주었던 참이다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "날카로운 발톱이 바닥을 긁었다. 몇 번이나 미끄러진 끝에, 거대한 몸이 천천히 일어섰다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "검은 짐승",
+				"text": "짐승은 앞발로 내 발치에 무언가를 밀어 놓았다. 검은 깃털 한 올이었다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "깃털? 이건 무슨 의미죠?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "검은 짐승",
+				"text": "나는 보다 싶이 제 몸 하나 제대로 가누지 못할 정도로 쇠퇴해가고 있다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "검은 짐승",
+				"text": "이 어둠 속이 아니었으면 네 녀석의 마지막 일격에서 살아남지 못했을 것이다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "검은 짐승",
+				"text": "강한 인간이여. 나를 그림자라 불러다오."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "그림자",
+				"text": "그리고 너와 계약을 맺고 싶다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "그림자",
+				"text": "내게 공물을 가져다다오. 이 몸의 힘이 다시 돌아오도록."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "당신을 도와줘서 좋을 게 뭐죠?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "그림자",
+				"text": "힘이 돌아올 때마다 계약의 증표로 내 피로 적신 검은 깃털을 주마."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "그림자",
+				"text": "그걸로 너는 유용한 것들을 얻어 갈 수 있을 거라 생각한다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "그림자",
+				"text": "앞으로의 싸움에 큰 도움이 된다고 장담하마."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "그림자",
+				"text": "자, 네 대답이 듣고 싶구나."
+			},
+			{
+				"type": "choices",
+				"choices": [
+					{
+						"text": "그림자와의 계약을 맺는다.",
+						"events": [
+							{
+								"type": "story_dialogue",
+								"text": "검붉은 피가 말라붙은 검은 깃털을 집어 들었다."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "그림자",
+								"text": "좋다... 이로써 계약은 맺어졌다."
+							},
+							{
+								"type": "item",
+								"item": "wolf_blood_feather",
+								"count": 1.0
+							},
+							{
+								"type": "sound",
+								"path": "res://sounds/result.mp3",
+								"volume_db": -10,
+								"wait": false
+							},
+							{
+								"type": "story_dialogue",
+								"text": "\"그림자와의 거래 기능이 활성화되었습니다. 공물을 바쳐서 유용한 아이템을 얻을 수 있습니다.\""
+							},
+							{
+								"type": "story_dialogue",
+								"text": "\"공물은 소모품의 경우 개당 1개, 무기는 5개, 유물은 10개의 검우를 받을 수 있습니다. 그 외에는 공물로 바칠 수 없습니다.\""
+							},
+							{
+								"type": "flag",
+								"flag": "shadow_contract"
+							}
+						]
+					},
+					{
+						"text": "거절한다.",
+						"events": [
+							{
+								"type": "story_dialogue",
+								"text": "나는 그대로 무기를 집어넣고 뒤로 돌아섰다."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "그림자",
+								"text": "그래, 그게 대답이구나."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "그림자",
+								"text": "오랜만에 삶의 의지가 끓었는데 아쉽구나..."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "그림자",
+								"text": "그저 여기 누워 숨이 끊어질 날을 기다려야겠구나..."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "..."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "입구를 향해 걸어가는 등 너머에서 서글픈 울음소리가 들려왔다."
+							},
+							{
+								"type": "screen_color",
+								"color": "#000000",
+								"alpha": 1.0,
+								"duration": 3.0,
+								"wait": true
+							},
+							{
+								"type": "screen_color_clear",
+								"duration": 0.15,
+								"wait": true
+							},
+							{
+								"type": "background",
+								"path": "res://imgs/backgrounds/dark_forest_cave_exit_01.png"
+							},
+							{
+								"type": "story_dialogue",
+								"text": "시야가 점점 흐려진다..."
+							},
+							{
+								"type": "screen_color",
+								"color": "#000000",
+								"alpha": 1.0,
+								"duration": 3.0,
+								"wait": false
+							},
+							{
+								"type": "story_dialogue",
+								"text": "몸이 휘청 거린다."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "어...?"
+							},
+							{
+								"type": "story_dialogue",
+								"text": "그대로 눈이 감겼다."
+							},
+							{
+								"type": "change_room",
+								"room": "dark_forest_hallway_24_03"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "screen_color",
+				"color": "#000000",
+				"alpha": 1.0,
+				"duration": 0.1,
+				"wait": true
+			},
+			{
+				"type": "stop_bgm"
+			},
+			{
+				"type": "show_game_ui"
+			},
+			{
+				"type": "flag",
+				"flag": "story_first_enter_dark_forest_shadow_lair_done"
+			},
+			{
+				"type": "screen_color_clear",
+				"duration": 0.5,
+				"wait": true
+			}
+		]
 	}
 }

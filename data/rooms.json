@@ -40749,7 +40749,7 @@
 	},
 	"dark_forest_hallway_24_03": {
 		"background": "res://imgs/backgrounds/dark_forest_cave_outside_02.png",
-		"display_name": "어두운 숲 구역2 · 동굴 바깥 (구분용으로 테스트 하고 지울 텍스트)",
+		"display_name": "어두운 숲 구역2 · 동굴 바깥",
 		"idle_motion": {
 			"enabled": true,
 			"scale": 1.012,
@@ -44206,6 +44206,17 @@
 			"color": "#00000099",
 			"alpha": 0.55
 		},
+		"enter_stories": [
+			{
+				"event": "first_enter_dark_forest_shadow_lair",
+				"required_flag": [
+					"defeated_shadow"
+				],
+				"required_flag_missing": [
+					"story_first_enter_dark_forest_shadow_lair_done"
+				]
+			}
+		],
 		"exits": {
 			"down": {
 				"target": "dark_forest_cave_12",
@@ -44227,182 +44238,342 @@
 				"events": [
 					{
 						"type": "text",
-						"text": "눈앞의 거대한 존재가 당신을 노려보고 있다."
+						"text": "어둠 속에서 거대한 존재가 당신을 노려보고 있다."
 					},
 					{
-						"type": "choices",
-						"choices": [
+						"type": "conditional_events",
+						"branches": [
 							{
-								"text": "공물을 바친다.",
+								"required_flag_missing": [
+									"shadow_contract"
+								],
 								"events": [
 									{
-										"type": "shadow_offering"
-									}
-								]
-							},
-							{
-								"text": "이야기를 한다.",
-								"events": [
-									{
-										"type": "conditional_events",
-										"branches": [
+										"type": "choices",
+										"choices": [
 											{
-												"required_flag_missing": [
-													"그림자 회복 100% 플래그"
-												],
+												"text": "그림자와의 계약을 맺는다.",
 												"events": [
 													{
 														"type": "portrait",
 														"character": "shadow",
+														"emotion": "annoyed",
+														"text": "호오?"
+													},
+													{
+														"type": "portrait",
+														"character": "shadow",
+														"emotion": "annoyed",
+														"text": "생각이 바뀌었느냐?"
+													},
+													{
+														"type": "text",
+														"text": "검붉은 피가 말라붙은 검은 깃털을 집어 들었다."
+													},
+													{
+														"type": "item",
+														"item": "wolf_blood_feather",
+														"count": 1.0
+													},
+													{
+														"type": "portrait",
+														"character": "shadow",
 														"emotion": "normal",
-														"text": "무엇을 원하지?"
+														"text": "좋다... 이로써 계약은 맺어졌다."
 													},
 													{
-														"type": "choices",
-														"choices": [
-															{
-																"text": "검은 깃털에 대해 묻는다.",
-																"events": [
-																	{
-																		"type": "text",
-																		"name": "나",
-																		"text": "여기 있는 깃털, 전부 당신이 모은 건가요?"
-																	},
-																	{
-																		"type": "portrait",
-																		"character": "shadow",
-																		"emotion": "normal",
-																		"text": "...모아?"
-																	},
-																	{
-																		"type": "text",
-																		"text": "검은 짐승이 날카로운 이빨을 드러내며 말했다."
-																	},
-																	{
-																		"type": "portrait",
-																		"character": "shadow",
-																		"emotion": "annoyed",
-																		"text": "남의 공간에 날개를 푸닥거리는 것들을 처리한 결과지..."
-																	},
-																	{
-																		"type": "portrait",
-																		"character": "shadow",
-																		"emotion": "normal",
-																		"text": "제 주인을 닮아서 그런지 정말 버르장머리가 없어."
-																	}
-																]
-															},
-															{
-																"text": "깃털에 새긴 피에 대해 묻는다.",
-																"events": [
-																	{
-																		"type": "text",
-																		"name": "나",
-																		"text": "건네준 깃털에 묻은 붉은색 피는 뭔가요?"
-																	},
-																	{
-																		"type": "portrait",
-																		"character": "shadow",
-																		"emotion": "annoyed",
-																		"text": "그건 거래에 대한 증표다."
-																	},
-																	{
-																		"type": "portrait",
-																		"character": "shadow",
-																		"emotion": "annoyed",
-																		"text": "내가 네놈에게 건네는 것에는 내 피로 표식을 새겨 두겠다."
-																	},
-																	{
-																		"type": "portrait",
-																		"character": "shadow",
-																		"emotion": "normal",
-																		"text": "설마 바닥에 널린 것들을 주워 내게 가져올 생각은 아니겠지?"
-																	},
-																	{
-																		"type": "portrait",
-																		"character": "shadow",
-																		"emotion": "normal",
-																		"text": "고작 그 정도도 구분하지 못할 만큼 내가 쇠약해 보이더냐."
-																	}
-																]
-															}
-														]
+														"type": "sound",
+														"path": "res://sounds/result.mp3",
+														"volume_db": -10,
+														"wait": false
 													},
 													{
-														"text": "당신에 대해 묻는다.",
-														"events": [
-															{
-																"type": "text",
-																"name": "나",
-																"text": "당신은 사람인가요?"
-															},
-															{
-																"type": "portrait",
-																"character": "shadow",
-																"emotion": "normal",
-																"text": "그게 왜 궁금하지?"
-															},
-															{
-																"type": "portrait",
-																"character": "shadow",
-																"emotion": "normal",
-																"text": "시답잖은 질문할 거면 그만 떠나라."
-															}
-														]
+														"type": "text",
+														"text": "\"그림자와의 거래 기능이 활성화되었습니다. 공물을 바쳐서 유용한 아이템을 얻을 수 있습니다.\""
 													},
 													{
-														"text": "그만둔다.",
+														"type": "text",
+														"text": "\"공물은 소모품의 경우 개당 1개, 무기는 5개, 유물은 10개의 검우를 받을 수 있습니다. 그 외에는 공물로 바칠 수 없습니다.\""
+													},
+													{
+														"type": "flag",
+														"flag": "shadow_contract"
+													}
+												]
+											},
+											{
+												"text": "그만둔다.",
+												"events": [
+													{
+														"type": "portrait",
+														"character": "shadow",
+														"emotion": "angry",
+														"text": "..."
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						],
+						"default_events": [
+							{
+								"type": "choices",
+								"choices": [
+									{
+										"text": "공물을 바친다.",
+										"events": [
+											{
+												"type": "shadow_offering"
+											}
+										]
+									},
+									{
+										"text": "이야기를 한다.",
+										"events": [
+											{
+												"type": "conditional_events",
+												"branches": [
+													{
+														"required_flag_missing": [
+															"그림자 우호도 50% 플래그",
+															"그림자 우호도 100% 플래그"
+														],
 														"events": [
 															{
 																"type": "portrait",
 																"character": "shadow",
-																"emotion": "angry",
-																"text": "크르릉..."
+																"emotion": "normal",
+																"text": "무엇을 원하지?"
+															},
+															{
+																"type": "choices",
+																"choices": [
+																	{
+																		"text": "검은 깃털에 대해 묻는다.",
+																		"events": [
+																			{
+																				"type": "text",
+																				"name": "나",
+																				"text": "여기 있는 깃털, 전부 당신이 모은 건가요?"
+																			},
+																			{
+																				"type": "portrait",
+																				"character": "shadow",
+																				"emotion": "normal",
+																				"text": "...모아?"
+																			},
+																			{
+																				"type": "text",
+																				"text": "검은 짐승이 날카로운 이빨을 드러내며 말했다."
+																			},
+																			{
+																				"type": "portrait",
+																				"character": "shadow",
+																				"emotion": "angry",
+																				"text": "남의 공간에 날개를 푸닥거리는 것들을 처리한 결과지..."
+																			},
+																			{
+																				"type": "portrait",
+																				"character": "shadow",
+																				"emotion": "normal",
+																				"text": "제 주인을 닮아서 그런지 정말 버르장머리가 없어."
+																			}
+																		]
+																	},
+																	{
+																		"text": "깃털에 새긴 피에 대해 묻는다.",
+																		"events": [
+																			{
+																				"type": "text",
+																				"name": "나",
+																				"text": "건네준 깃털에 묻은 붉은색 피는 뭔가요?"
+																			},
+																			{
+																				"type": "portrait",
+																				"character": "shadow",
+																				"emotion": "annoyed",
+																				"text": "그건 거래에 대한 증표다."
+																			},
+																			{
+																				"type": "portrait",
+																				"character": "shadow",
+																				"emotion": "annoyed",
+																				"text": "내가 네놈에게 건네는 것에는 내 피로 표식을 새겨 두겠다."
+																			},
+																			{
+																				"type": "portrait",
+																				"character": "shadow",
+																				"emotion": "normal",
+																				"text": "설마 바닥에 널린 것들을 주워 내게 가져올 생각은 아니겠지?"
+																			},
+																			{
+																				"type": "portrait",
+																				"character": "shadow",
+																				"emotion": "normal",
+																				"text": "고작 그 정도도 구분하지 못할 만큼 내가 쇠약해 보이더냐."
+																			}
+																		]
+																	},
+																	{
+																		"text": "당신에 대해 묻는다.",
+																		"events": [
+																			{
+																				"type": "text",
+																				"name": "나",
+																				"text": "당신은 사람인가요?"
+																			},
+																			{
+																				"type": "portrait",
+																				"character": "shadow",
+																				"emotion": "normal",
+																				"text": "그게 왜 궁금하지?"
+																			},
+																			{
+																				"type": "portrait",
+																				"character": "shadow",
+																				"emotion": "normal",
+																				"text": "시답잖은 질문할 거면 그만 가라."
+																			}
+																		]
+																	},
+																	{
+																		"text": "그만둔다.",
+																		"events": [
+																			{
+																				"type": "portrait",
+																				"character": "shadow",
+																				"emotion": "angry",
+																				"text": "크르릉..."
+																			}
+																		]
+																	}
+																]
 															}
 														]
+													},
+													{
+														"required_flag": [
+															"그림자 우호도 50% 플래그"
+														],
+														"required_flag_missing": [
+															"그림자 우호도 100% 플래그"
+														],
+														"events": [
+															{
+																"type": "portrait",
+																"character": "shadow",
+																"emotion": "normal",
+																"text": "뭐 궁금한 것이 있느냐?"
+															},
+															{
+																"type": "choices",
+																"choices": [
+																	{
+																		"text": "알버스에 대해 묻는다.",
+																		"events": []
+																	},
+																	{
+																		"text": "심장에 대해 묻는다.",
+																		"events": []
+																	},
+																	{
+																		"text": "몸의 상처에 대해 묻는다.",
+																		"events": []
+																	},
+																	{
+																		"text": "그만둔다.",
+																		"events": [
+																			{
+																				"type": "portrait",
+																				"character": "shadow",
+																				"emotion": "normal",
+																				"text": "조심히 가거라..."
+																			}
+																		]
+																	}
+																]
+															}
+														]
+													},
+													{
+														"required_flag": [
+															"그림자 우호도 100% 플래그"
+														],
+														"required_flag_missing": [
+															"그림자 우호도 50% 플래그"
+														],
+														"events": [
+															{
+																"type": "portrait",
+																"character": "shadow",
+																"emotion": "normal",
+																"text": "뭐 궁금한 것이 있느냐?"
+															},
+															{
+																"type": "choices",
+																"choices": [
+																	{
+																		"text": "당신에 대해 묻는다.",
+																		"events": []
+																	},
+																	{
+																		"text": "가족에 대해 묻는다.",
+																		"events": []
+																	},
+																	{
+																		"text": "거대한 문에 대해 묻는다.",
+																		"events": []
+																	},
+																	{
+																		"text": "그만둔다.",
+																		"events": [
+																			{
+																				"type": "portrait",
+																				"character": "shadow",
+																				"emotion": "normal",
+																				"text": "벌써 가는 건가?"
+																			}
+																		]
+																	}
+																]
+															}
+														]
+													}
+												],
+												"default_events": [
+													{
+														"type": "portrait",
+														"character": "shadow",
+														"emotion": "angry",
+														"text": "크르릉..."
 													}
 												]
 											}
 										]
 									},
 									{
-										"required_flag": [
-											"그림자 회복 50% 플래그"
-										],
-										"required_flag_missing": [
-											"그림자 회복 100% 플래그"
-										],
-										"events": []
-									}
-								],
-								"default_events": [
+										"text": "거래를 한다.",
+										"events": [
+											{
+												"type": "open_shop",
+												"shop_id": "shadow_shop"
+											}
+										]
+									},
 									{
-										"type": "portrait",
-										"character": "shadow",
-										"emotion": "angry",
-										"text": "크르릉..."
+										"text": "그만둔다.",
+										"events": [
+											{
+												"type": "portrait",
+												"character": "shadow",
+												"emotion": "angry",
+												"text": "크르릉..."
+											}
+										]
 									}
 								]
-							}
-						]
-					},
-					{
-						"text": "거래를 한다.",
-						"events": [
-							{
-								"type": "open_shop",
-								"shop_id": "shadow_shop"
-							}
-						]
-					},
-					{
-						"text": "그만둔다.",
-						"events": [
-							{
-								"type": "portrait",
-								"character": "shadow",
-								"emotion": "angry",
-								"text": "크르릉..."
 							}
 						]
 					}

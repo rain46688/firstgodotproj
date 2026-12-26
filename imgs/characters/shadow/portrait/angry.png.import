@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://3hdxd8772nw0"
-path="res://.godot/imported/expressionless.png-6e0bd3bc413c57c9dfab5f40dd3b0a0c.ctex"
+uid="uid://bd3bqy2odfo3j"
+path="res://.godot/imported/angry.png-867afb5f3622ff25011d8f0972066bc0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://imgs/characters/shadow/expressionless.png"
-dest_files=["res://.godot/imported/expressionless.png-6e0bd3bc413c57c9dfab5f40dd3b0a0c.ctex"]
+source_file="res://imgs/characters/shadow/portrait/angry.png"
+dest_files=["res://.godot/imported/angry.png-867afb5f3622ff25011d8f0972066bc0.ctex"]
 
 [params]
 
