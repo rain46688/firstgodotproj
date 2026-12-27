@@ -275,6 +275,8 @@ const ARRANGE_MODE_OFFERING = "shadow_offering"
 const SHADOW_CURRENCY = "wolf_blood_feather"
 const OFFERING_VALUES = {"consumable": 1, "weapon": 5, "relic": 10}
 var last_offering_amount = 0
+# 공물로 받은 검우만 누적한다. 계약 선물과 상점 지출은 제외한다.
+var shadow_affinity = 0
 const ARRANGE_MODE_STORAGE = "storage"
 const ARRANGE_MODE_SHOP = "shop"
 
@@ -5296,7 +5298,8 @@ func run_single_event(event):
 			open_inventory_arrange(ARRANGE_MODE_OFFERING, [])
 			await inventory_arrange_closed
 			if last_offering_amount > 0:
-				await show_story_dialogue("그림자", "네 정성을 받았다. 약속한 대가다.")
+				await show_npc_dialogue("shadow", "normal", "네 정성을 받았다. 약속한 대가다.")
+				play_battle_result_sound()
 				await show_dialogue("늑대 피의 검우 %d개를 받았다." % last_offering_amount)
 
 	elif event_type == "open_shop":
@@ -5375,7 +5378,9 @@ func run_single_event(event):
 		if gained_count > 0:
 			play_battle_result_sound()
 
-			if gained_count > 1:
+			if item_id == SHADOW_CURRENCY:
+				await show_dialogue("%s %d개를 얻었다." % [get_item_name(item_id), gained_count])
+			elif gained_count > 1:
 				await show_dialogue(
 					get_item_name(item_id)
 					+ " "
@@ -6153,8 +6158,8 @@ func run_single_story_event(event):
 	elif event_type == "conditional_events":
 		await run_conditional_events(event, true)
 
-	elif event_type == "text":
-		# 일반 텍스트 출력은 기존 상호작용 처리 로직을 재사용한다.
+	elif event_type in ["text", "item"]:
+		# 일반 텍스트와 아이템 지급은 상호작용 처리 로직을 재사용한다.
 		await run_single_event(event)
 
 	else:
@@ -10724,6 +10729,16 @@ func offering_total(entries):
 		total += value
 	return total
 
+func set_shadow_affinity(value):
+	shadow_affinity = clampi(int(value), 0, 100)
+	for threshold in [50, 100]:
+		var flag_id = "shadow_affinity_" + str(threshold)
+		if shadow_affinity >= threshold:
+			if not has_flag(flag_id):
+				set_flag(flag_id)
+		else:
+			clear_flag(flag_id)
+
 func settle_shadow_offering():
 	var amount = offering_total(arrange_left_inventory)
 	if amount < 0:
@@ -10734,6 +10749,8 @@ func settle_shadow_offering():
 		arrange_discard_notice_label.text = "검우를 받을 가방 공간이 부족합니다."
 		return false
 	last_offering_amount = amount
+	if amount > 0:
+		set_shadow_affinity(shadow_affinity + amount)
 	return true
 
 func update_arrange_discard_notice():
@@ -14039,7 +14056,8 @@ func get_save_data():
 		# 창고별 아이템 목록 저장
 		"storage_inventories": storage_inventories,
 		
-		"shop_states": shop_states
+		"shop_states": shop_states,
+		"shadow_affinity": shadow_affinity
 	}
 # 저장 파일 경로 반환 함수
 func get_save_path(slot_index):
@@ -14160,6 +14178,8 @@ func load_game(slot_index):
 		for flag_id in flags.keys():
 			if str(flag_id).begins_with("room_enter_story_done_"):
 				flags.erase(flag_id)
+
+	set_shadow_affinity(save_data.get("shadow_affinity", 0))
 
 	# 불러오기 시 현재 방의 임시 실행 기록도 초기화한다.
 	room_enter_story_checked.clear()

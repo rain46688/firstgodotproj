@@ -44337,8 +44337,8 @@
 												"branches": [
 													{
 														"required_flag_missing": [
-															"그림자 우호도 50% 플래그",
-															"그림자 우호도 100% 플래그"
+															"shadow_affinity_50",
+															"shadow_affinity_100"
 														],
 														"events": [
 															{
@@ -44455,10 +44455,10 @@
 													},
 													{
 														"required_flag": [
-															"그림자 우호도 50% 플래그"
+															"shadow_affinity_50"
 														],
 														"required_flag_missing": [
-															"그림자 우호도 100% 플래그"
+															"shadow_affinity_100"
 														],
 														"events": [
 															{
@@ -44499,10 +44499,7 @@
 													},
 													{
 														"required_flag": [
-															"그림자 우호도 100% 플래그"
-														],
-														"required_flag_missing": [
-															"그림자 우호도 50% 플래그"
+															"shadow_affinity_100"
 														],
 														"events": [
 															{
