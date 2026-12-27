@@ -21619,28 +21619,48 @@
 								"wait": true
 							},
 							{
-								"type": "screen_color_clear",
-								"duration": 0.15,
-								"wait": true
+								"type": "background",
+								"path": "res://imgs/backgrounds/dark_forest_cave_02.png"
 							},
 							{
-								"type": "background",
-								"path": "res://imgs/backgrounds/dark_forest_cave_exit_01.png"
+								"type": "bgm",
+								"path": "res://sounds/heartbeats.mp3",
+								"volume_db": 5,
+								"loop": true
 							},
 							{
 								"type": "story_dialogue",
 								"text": "시야가 점점 흐려진다..."
 							},
 							{
+								"type": "screen_color_clear",
+								"alpha": 0.5,
+								"duration": 2.0,
+								"wait": true
+							},
+							{
 								"type": "screen_color",
 								"color": "#000000",
-								"alpha": 1.0,
-								"duration": 3.0,
-								"wait": false
+								"alpha": 0.6,
+								"duration": 0.0,
+								"wait": true
 							},
 							{
 								"type": "story_dialogue",
 								"text": "몸이 휘청 거린다."
+							},
+							{
+								"type": "screen_color_clear",
+								"alpha": 0.6,
+								"duration": 2.0,
+								"wait": true
+							},
+							{
+								"type": "screen_color",
+								"color": "#000000",
+								"alpha": 1.0,
+								"duration": 0.0,
+								"wait": true
 							},
 							{
 								"type": "story_dialogue",

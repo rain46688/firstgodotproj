@@ -523,12 +523,8 @@ func reset_game_statistics():
 
 	print("게임 진행 통계 초기화")
 
-# 현재 스토리 고속 진행을 사용할 수 있는 상태인지 확인
-func can_story_fast_forward() -> bool:
-	# 스토리 이벤트 중이 아니면 사용하지 않는다.
-	if not is_story_playing:
-		return false
-
+# 스토리와 상호작용 대사에 공통으로 적용하는 고속 진행 차단 조건
+func can_fast_forward_dialogue() -> bool:
 	# 선택지에서는 자동 진행 금지
 	if is_choosing:
 		return false
@@ -560,7 +556,8 @@ func can_story_fast_forward() -> bool:
 # Ctrl 홀드 상태에 따라 스토리 고속 진행을 시작/종료한다.
 func update_story_fast_forward() -> void:
 	var should_fast_forward = (
-		can_story_fast_forward()
+		is_story_playing
+		and can_fast_forward_dialogue()
 		and Input.is_key_pressed(KEY_CTRL)
 	)
 
@@ -662,25 +659,19 @@ func _process(delta):
 		
 	# 대사 타이핑중이면 빠르게 넘기기 및 종료
 	if is_dialogue_showing:
-		# --------------------------------------------------------
-		# Ctrl 스토리 고속 진행
-		# --------------------------------------------------------
-		# Ctrl을 누르고 있는 동안 기존 Enter/Space 연타를
-		# 자동으로 수행하는 것과 같은 방식으로 대사를 진행한다.
-		if is_story_fast_forwarding:
-			if is_typing:
-				# 현재 문장의 타이핑을 즉시 끝낸다.
-				typing_finished = true
-			else:
-				# 이미 문장이 전부 표시되었다면 다음 대사로 넘어간다.
-				dialogue_finished = true
-
-			return
-
-		# --------------------------------------------------------
-		# 기존 수동 대사 진행
-		# --------------------------------------------------------
-		if Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("mouse_left"):
+		# 상호작용은 게임 배속을 바꾸지 않고 표시 중인 대사만 넘긴다.
+		var fast_forward_interaction = (
+			is_interacting
+			and not is_story_playing
+			and Input.is_key_pressed(KEY_CTRL)
+			and can_fast_forward_dialogue()
+		)
+		if (
+			is_story_fast_forwarding
+			or fast_forward_interaction
+			or Input.is_action_just_pressed("ui_accept")
+			or Input.is_action_just_pressed("mouse_left")
+		):
 			if is_typing:
 				typing_finished = true
 			else:
@@ -7017,11 +7008,13 @@ func run_increase_player_max_hp_event(event):
 func run_story_screen_color_clear_event(event):
 	setup_story_color_overlay()
 
+	# 알파값 조정 가능하게 수정함!
+	var target_alpha = clamp(float(event.get("alpha", 0.0)), 0.0, 1.0)
 	var duration = max(float(event.get("duration", 0.0)), 0.0)
 	var should_wait = bool(event.get("wait", true))
 
 	var target_color = story_color_overlay.color
-	target_color.a = 0.0
+	target_color.a = target_alpha
 
 	if duration <= 0.0:
 		story_color_overlay.color = target_color
