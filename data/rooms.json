@@ -31505,8 +31505,8 @@
 				],
 				"required_flag_missing": [
 					"story_first_enter_dark_forest_hallway_03_done",
-					"bad_ending_flag",
-					"normal_ending_flag"
+					"ending_b_flag",
+					"ending_a_flag"
 				]
 			}
 		],
@@ -31992,8 +31992,8 @@
 									"story_defeated_mask_man_done"
 								],
 								"required_flag_missing": [
-									"bad_ending_flag",
-									"normal_ending_flag"
+									"ending_b_flag",
+									"ending_a_flag"
 								],
 								"events": [
 									{
@@ -32019,8 +32019,8 @@
 									"story_first_enter_dark_forest_hallway_03_done"
 								],
 								"required_flag_missing": [
-									"bad_ending_flag",
-									"normal_ending_flag",
+									"ending_b_flag",
+									"ending_a_flag",
 									"story_defeated_mask_man_done"
 								],
 								"events": [
@@ -32045,10 +32045,10 @@
 							{
 								"required_flag": [
 									"story_first_enter_dark_forest_hallway_03_done",
-									"normal_ending_flag"
+									"ending_a_flag"
 								],
 								"required_flag_missing": [
-									"bad_ending_flag"
+									"ending_b_flag"
 								],
 								"events": [
 									{
@@ -32078,10 +32078,10 @@
 							{
 								"required_flag": [
 									"story_first_enter_dark_forest_hallway_03_done",
-									"bad_ending_flag"
+									"ending_b_flag"
 								],
 								"required_flag_missing": [
-									"normal_ending_flag"
+									"ending_a_flag"
 								],
 								"events": [
 									{
@@ -32733,8 +32733,8 @@
 											"story_defeated_mask_man_done"
 										],
 										"required_flag_missing": [
-											"bad_ending_flag",
-											"normal_ending_flag",
+											"ending_b_flag",
+											"ending_a_flag",
 											"got_unknown_eye_dark_forest_room_07_02"
 										],
 										"events": [
@@ -32757,8 +32757,8 @@
 											"story_first_enter_dark_forest_hallway_03_done"
 										],
 										"required_flag_missing": [
-											"bad_ending_flag",
-											"normal_ending_flag",
+											"ending_b_flag",
+											"ending_a_flag",
 											"got_unknown_eye_dark_forest_room_07_02",
 											"story_defeated_mask_man_done"
 										],
@@ -32774,10 +32774,10 @@
 									{
 										"required_flag": [
 											"story_first_enter_dark_forest_hallway_03_done",
-											"normal_ending_flag"
+											"ending_a_flag"
 										],
 										"required_flag_missing": [
-											"bad_ending_flag",
+											"ending_b_flag",
 											"got_unknown_eye_dark_forest_room_07_02"
 										],
 										"events": [
@@ -32804,10 +32804,10 @@
 									{
 										"required_flag": [
 											"story_first_enter_dark_forest_hallway_03_done",
-											"bad_ending_flag"
+											"ending_b_flag"
 										],
 										"required_flag_missing": [
-											"normal_ending_flag",
+											"ending_a_flag",
 											"got_unknown_eye_dark_forest_room_07_02"
 										],
 										"events": [
@@ -32885,8 +32885,8 @@
 											"story_defeated_mask_man_done"
 										],
 										"required_flag_missing": [
-											"bad_ending_flag",
-											"normal_ending_flag",
+											"ending_b_flag",
+											"ending_a_flag",
 											"got_unknown_eye_dark_forest_room_07_02"
 										],
 										"events": [
@@ -32909,8 +32909,8 @@
 											"story_first_enter_dark_forest_hallway_03_done"
 										],
 										"required_flag_missing": [
-											"bad_ending_flag",
-											"normal_ending_flag",
+											"ending_b_flag",
+											"ending_a_flag",
 											"got_unknown_eye_dark_forest_room_07_02",
 											"story_defeated_mask_man_done"
 										],
@@ -32926,10 +32926,10 @@
 									{
 										"required_flag": [
 											"story_first_enter_dark_forest_hallway_03_done",
-											"normal_ending_flag"
+											"ending_a_flag"
 										],
 										"required_flag_missing": [
-											"bad_ending_flag",
+											"ending_b_flag",
 											"got_unknown_eye_dark_forest_room_07_02"
 										],
 										"events": [
@@ -32956,10 +32956,10 @@
 									{
 										"required_flag": [
 											"story_first_enter_dark_forest_hallway_03_done",
-											"bad_ending_flag"
+											"ending_b_flag"
 										],
 										"required_flag_missing": [
-											"normal_ending_flag",
+											"ending_a_flag",
 											"got_unknown_eye_dark_forest_room_07_02"
 										],
 										"events": [
@@ -33513,8 +33513,8 @@
 													"story_defeated_mask_man_done"
 												],
 												"required_flag_missing": [
-													"bad_ending_flag",
-													"normal_ending_flag"
+													"ending_b_flag",
+													"ending_a_flag"
 												],
 												"events": [
 													{
@@ -33544,8 +33544,8 @@
 													"story_first_enter_dark_forest_hallway_03_done"
 												],
 												"required_flag_missing": [
-													"bad_ending_flag",
-													"normal_ending_flag",
+													"ending_b_flag",
+													"ending_a_flag",
 													"story_defeated_mask_man_done"
 												],
 												"events": [
@@ -33574,10 +33574,10 @@
 											{
 												"required_flag": [
 													"story_first_enter_dark_forest_hallway_03_done",
-													"normal_ending_flag"
+													"ending_a_flag"
 												],
 												"required_flag_missing": [
-													"bad_ending_flag"
+													"ending_b_flag"
 												],
 												"events": [
 													{
@@ -33617,10 +33617,10 @@
 											{
 												"required_flag": [
 													"story_first_enter_dark_forest_hallway_03_done",
-													"bad_ending_flag"
+													"ending_b_flag"
 												],
 												"required_flag_missing": [
-													"normal_ending_flag"
+													"ending_a_flag"
 												],
 												"events": [
 													{
@@ -33683,8 +33683,8 @@
 													"story_defeated_mask_man_done"
 												],
 												"required_flag_missing": [
-													"bad_ending_flag",
-													"normal_ending_flag"
+													"ending_b_flag",
+													"ending_a_flag"
 												],
 												"events": [
 													{
@@ -33706,8 +33706,8 @@
 													"story_first_enter_dark_forest_hallway_03_done"
 												],
 												"required_flag_missing": [
-													"bad_ending_flag",
-													"normal_ending_flag",
+													"ending_b_flag",
+													"ending_a_flag",
 													"story_defeated_mask_man_done"
 												],
 												"events": [
@@ -33722,10 +33722,10 @@
 											{
 												"required_flag": [
 													"story_first_enter_dark_forest_hallway_03_done",
-													"normal_ending_flag"
+													"ending_a_flag"
 												],
 												"required_flag_missing": [
-													"bad_ending_flag"
+													"ending_b_flag"
 												],
 												"events": [
 													{
@@ -33751,10 +33751,10 @@
 											{
 												"required_flag": [
 													"story_first_enter_dark_forest_hallway_03_done",
-													"bad_ending_flag"
+													"ending_b_flag"
 												],
 												"required_flag_missing": [
-													"normal_ending_flag"
+													"ending_a_flag"
 												],
 												"events": [
 													{
@@ -33923,8 +33923,8 @@
 													"story_defeated_mask_man_done"
 												],
 												"required_flag_missing": [
-													"bad_ending_flag",
-													"normal_ending_flag"
+													"ending_b_flag",
+													"ending_a_flag"
 												],
 												"events": [
 													{
@@ -33946,8 +33946,8 @@
 													"story_first_enter_dark_forest_hallway_03_done"
 												],
 												"required_flag_missing": [
-													"bad_ending_flag",
-													"normal_ending_flag",
+													"ending_b_flag",
+													"ending_a_flag",
 													"story_defeated_mask_man_done"
 												],
 												"events": [
@@ -33968,10 +33968,10 @@
 											{
 												"required_flag": [
 													"story_first_enter_dark_forest_hallway_03_done",
-													"normal_ending_flag"
+													"ending_a_flag"
 												],
 												"required_flag_missing": [
-													"bad_ending_flag"
+													"ending_b_flag"
 												],
 												"events": [
 													{
@@ -34003,10 +34003,10 @@
 											{
 												"required_flag": [
 													"story_first_enter_dark_forest_hallway_03_done",
-													"bad_ending_flag"
+													"ending_b_flag"
 												],
 												"required_flag_missing": [
-													"normal_ending_flag"
+													"ending_a_flag"
 												],
 												"events": [
 													{
@@ -34099,8 +34099,8 @@
 													"story_defeated_mask_man_done"
 												],
 												"required_flag_missing": [
-													"bad_ending_flag",
-													"normal_ending_flag"
+													"ending_b_flag",
+													"ending_a_flag"
 												],
 												"events": [
 													{
@@ -34116,8 +34116,8 @@
 													"story_first_enter_dark_forest_hallway_03_done"
 												],
 												"required_flag_missing": [
-													"bad_ending_flag",
-													"normal_ending_flag",
+													"ending_b_flag",
+													"ending_a_flag",
 													"story_defeated_mask_man_done"
 												],
 												"events": [
@@ -34132,10 +34132,10 @@
 											{
 												"required_flag": [
 													"story_first_enter_dark_forest_hallway_03_done",
-													"normal_ending_flag"
+													"ending_a_flag"
 												],
 												"required_flag_missing": [
-													"bad_ending_flag"
+													"ending_b_flag"
 												],
 												"events": [
 													{
@@ -34161,10 +34161,10 @@
 											{
 												"required_flag": [
 													"story_first_enter_dark_forest_hallway_03_done",
-													"bad_ending_flag"
+													"ending_b_flag"
 												],
 												"required_flag_missing": [
-													"normal_ending_flag"
+													"ending_a_flag"
 												],
 												"events": [
 													{
@@ -34253,8 +34253,8 @@
 													"story_defeated_mask_man_done"
 												],
 												"required_flag_missing": [
-													"bad_ending_flag",
-													"normal_ending_flag"
+													"ending_b_flag",
+													"ending_a_flag"
 												],
 												"events": [
 													{
@@ -34276,8 +34276,8 @@
 													"story_first_enter_dark_forest_hallway_03_done"
 												],
 												"required_flag_missing": [
-													"bad_ending_flag",
-													"normal_ending_flag",
+													"ending_b_flag",
+													"ending_a_flag",
 													"story_defeated_mask_man_done"
 												],
 												"events": [
@@ -34292,10 +34292,10 @@
 											{
 												"required_flag": [
 													"story_first_enter_dark_forest_hallway_03_done",
-													"normal_ending_flag"
+													"ending_a_flag"
 												],
 												"required_flag_missing": [
-													"bad_ending_flag"
+													"ending_b_flag"
 												],
 												"events": [
 													{
@@ -34321,10 +34321,10 @@
 											{
 												"required_flag": [
 													"story_first_enter_dark_forest_hallway_03_done",
-													"bad_ending_flag"
+													"ending_b_flag"
 												],
 												"required_flag_missing": [
-													"normal_ending_flag"
+													"ending_a_flag"
 												],
 												"events": [
 													{
@@ -34443,8 +34443,8 @@
 													"story_defeated_mask_man_done"
 												],
 												"required_flag_missing": [
-													"bad_ending_flag",
-													"normal_ending_flag"
+													"ending_b_flag",
+													"ending_a_flag"
 												],
 												"events": [
 													{
@@ -34466,8 +34466,8 @@
 													"story_first_enter_dark_forest_hallway_03_done"
 												],
 												"required_flag_missing": [
-													"bad_ending_flag",
-													"normal_ending_flag",
+													"ending_b_flag",
+													"ending_a_flag",
 													"story_defeated_mask_man_done"
 												],
 												"events": [
@@ -34482,10 +34482,10 @@
 											{
 												"required_flag": [
 													"story_first_enter_dark_forest_hallway_03_done",
-													"normal_ending_flag"
+													"ending_a_flag"
 												],
 												"required_flag_missing": [
-													"bad_ending_flag"
+													"ending_b_flag"
 												],
 												"events": [
 													{
@@ -34511,10 +34511,10 @@
 											{
 												"required_flag": [
 													"story_first_enter_dark_forest_hallway_03_done",
-													"bad_ending_flag"
+													"ending_b_flag"
 												],
 												"required_flag_missing": [
-													"normal_ending_flag"
+													"ending_a_flag"
 												],
 												"events": [
 													{
@@ -34607,8 +34607,8 @@
 											"story_defeated_mask_man_done"
 										],
 										"required_flag_missing": [
-											"bad_ending_flag",
-											"normal_ending_flag"
+											"ending_b_flag",
+											"ending_a_flag"
 										],
 										"events": [
 											{
@@ -34630,8 +34630,8 @@
 											"story_first_enter_dark_forest_hallway_03_done"
 										],
 										"required_flag_missing": [
-											"bad_ending_flag",
-											"normal_ending_flag",
+											"ending_b_flag",
+											"ending_a_flag",
 											"story_defeated_mask_man_done"
 										],
 										"events": [
@@ -34652,10 +34652,10 @@
 									{
 										"required_flag": [
 											"story_first_enter_dark_forest_hallway_03_done",
-											"normal_ending_flag"
+											"ending_a_flag"
 										],
 										"required_flag_missing": [
-											"bad_ending_flag"
+											"ending_b_flag"
 										],
 										"events": [
 											{
@@ -34687,10 +34687,10 @@
 									{
 										"required_flag": [
 											"story_first_enter_dark_forest_hallway_03_done",
-											"bad_ending_flag"
+											"ending_b_flag"
 										],
 										"required_flag_missing": [
-											"normal_ending_flag"
+											"ending_a_flag"
 										],
 										"events": [
 											{
@@ -35162,8 +35162,8 @@
 													"story_defeated_mask_man_done"
 												],
 												"required_flag_missing": [
-													"bad_ending_flag",
-													"normal_ending_flag"
+													"ending_b_flag",
+													"ending_a_flag"
 												],
 												"events": [
 													{
@@ -35195,8 +35195,8 @@
 													"story_first_enter_dark_forest_hallway_03_done"
 												],
 												"required_flag_missing": [
-													"bad_ending_flag",
-													"normal_ending_flag",
+													"ending_b_flag",
+													"ending_a_flag",
 													"story_defeated_mask_man_done"
 												],
 												"events": [
@@ -35227,10 +35227,10 @@
 											{
 												"required_flag": [
 													"story_first_enter_dark_forest_hallway_03_done",
-													"normal_ending_flag"
+													"ending_a_flag"
 												],
 												"required_flag_missing": [
-													"bad_ending_flag"
+													"ending_b_flag"
 												],
 												"events": [
 													{
@@ -35266,10 +35266,10 @@
 											{
 												"required_flag": [
 													"story_first_enter_dark_forest_hallway_03_done",
-													"bad_ending_flag"
+													"ending_b_flag"
 												],
 												"required_flag_missing": [
-													"normal_ending_flag"
+													"ending_a_flag"
 												],
 												"events": [
 													{
@@ -36725,8 +36725,8 @@
 									"story_first_enter_dark_forest_hallway_03_done"
 								],
 								"required_flag_missing": [
-									"bad_ending_flag",
-									"normal_ending_flag"
+									"ending_b_flag",
+									"ending_a_flag"
 								],
 								"events": [
 									{
@@ -36744,10 +36744,10 @@
 							{
 								"required_flag": [
 									"story_first_enter_dark_forest_hallway_03_done",
-									"bad_ending_flag"
+									"ending_b_flag"
 								],
 								"required_flag_missing": [
-									"normal_ending_flag"
+									"ending_a_flag"
 								],
 								"events": [
 									{
@@ -37262,8 +37262,8 @@
 									"story_first_enter_dark_forest_hallway_03_done"
 								],
 								"required_flag_missing": [
-									"bad_ending_flag",
-									"normal_ending_flag",
+									"ending_b_flag",
+									"ending_a_flag",
 									"story_first_enter_dark_forest_hallway_21_done"
 								],
 								"events": [
@@ -37278,10 +37278,10 @@
 							{
 								"required_flag": [
 									"story_first_enter_dark_forest_hallway_03_done",
-									"normal_ending_flag"
+									"ending_a_flag"
 								],
 								"required_flag_missing": [
-									"bad_ending_flag"
+									"ending_b_flag"
 								],
 								"events": [
 									{
@@ -37295,10 +37295,10 @@
 							{
 								"required_flag": [
 									"story_first_enter_dark_forest_hallway_03_done",
-									"bad_ending_flag"
+									"ending_b_flag"
 								],
 								"required_flag_missing": [
-									"normal_ending_flag"
+									"ending_a_flag"
 								],
 								"events": [
 									{
@@ -37550,8 +37550,8 @@
 													"story_defeated_mask_man_done"
 												],
 												"required_flag_missing": [
-													"bad_ending_flag",
-													"normal_ending_flag"
+													"ending_b_flag",
+													"ending_a_flag"
 												],
 												"events": [
 													{
@@ -37573,8 +37573,8 @@
 													"story_first_enter_dark_forest_hallway_03_done"
 												],
 												"required_flag_missing": [
-													"bad_ending_flag",
-													"normal_ending_flag",
+													"ending_b_flag",
+													"ending_a_flag",
 													"story_defeated_mask_man_done"
 												],
 												"events": [
@@ -37595,10 +37595,10 @@
 											{
 												"required_flag": [
 													"story_first_enter_dark_forest_hallway_03_done",
-													"normal_ending_flag"
+													"ending_a_flag"
 												],
 												"required_flag_missing": [
-													"bad_ending_flag"
+													"ending_b_flag"
 												],
 												"events": [
 													{
@@ -37630,10 +37630,10 @@
 											{
 												"required_flag": [
 													"story_first_enter_dark_forest_hallway_03_done",
-													"bad_ending_flag"
+													"ending_b_flag"
 												],
 												"required_flag_missing": [
-													"normal_ending_flag"
+													"ending_a_flag"
 												],
 												"events": [
 													{
@@ -38200,8 +38200,8 @@
 													"story_defeated_mask_man_done"
 												],
 												"required_flag_missing": [
-													"bad_ending_flag",
-													"normal_ending_flag"
+													"ending_b_flag",
+													"ending_a_flag"
 												],
 												"events": [
 													{
@@ -38223,8 +38223,8 @@
 													"story_first_enter_dark_forest_hallway_03_done"
 												],
 												"required_flag_missing": [
-													"bad_ending_flag",
-													"normal_ending_flag",
+													"ending_b_flag",
+													"ending_a_flag",
 													"story_defeated_mask_man_done"
 												],
 												"events": [
@@ -38239,10 +38239,10 @@
 											{
 												"required_flag": [
 													"story_first_enter_dark_forest_hallway_03_done",
-													"normal_ending_flag"
+													"ending_a_flag"
 												],
 												"required_flag_missing": [
-													"bad_ending_flag"
+													"ending_b_flag"
 												],
 												"events": [
 													{
@@ -38268,10 +38268,10 @@
 											{
 												"required_flag": [
 													"story_first_enter_dark_forest_hallway_03_done",
-													"bad_ending_flag"
+													"ending_b_flag"
 												],
 												"required_flag_missing": [
-													"normal_ending_flag"
+													"ending_a_flag"
 												],
 												"events": [
 													{
@@ -39553,8 +39553,8 @@
 				],
 				"required_flag_missing": [
 					"story_first_enter_dark_forest_hallway_21_done",
-					"bad_ending_flag",
-					"normal_ending_flag"
+					"ending_b_flag",
+					"ending_a_flag"
 				]
 			},
 			{
@@ -39564,8 +39564,8 @@
 				],
 				"required_flag_missing": [
 					"story_first_enter_dark_forest_hallway_21_after_dark_forest_cave_done",
-					"bad_ending_flag",
-					"normal_ending_flag"
+					"ending_b_flag",
+					"ending_a_flag"
 				]
 			},
 			{
@@ -39576,8 +39576,8 @@
 				],
 				"required_flag_missing": [
 					"story_defeated_mask_man_done",
-					"bad_ending_flag",
-					"normal_ending_flag"
+					"ending_b_flag",
+					"ending_a_flag"
 				]
 			}
 		],
@@ -40783,7 +40783,7 @@
 			"alpha": 0.7
 		},
 		"no_exit_messages": {
-			"up": "돌아가자."
+			"up": "지금은 가지 않는 게 좋을 것 같다."
 		},
 		"exits": {
 			"down": {
@@ -41997,6 +41997,56 @@
 					900.0,
 					950.0
 				]
+			}
+		},
+		"interactions": {}
+	},
+	"dark_forest_door_03_02": {
+		"background": "res://imgs/backgrounds/dark_forest_door_01.png",
+		"display_name": "어두운 숲 구역3 · 철문 앞",
+		"idle_motion": {
+			"enabled": true,
+			"scale": 1.012,
+			"amplitude_x": 4.0,
+			"amplitude_y": 1.0,
+			"speed": 0.3
+		},
+		"ambient_overlay": {
+			"frame_pattern": "res://imgs/effects/dust/dust_%02d.png",
+			"frame_start": 1.0,
+			"frame_count": 10.0,
+			"fps": 6.0,
+			"alpha": 0.55
+		},
+		"ambient_sound": {
+			"path": "res://sounds/insect_sound.mp3",
+			"volume_db": -5.0,
+			"loop": true
+		},
+		"bgm": {
+			"path": "res://sounds/forest.mp3",
+			"volume_db": 0.0,
+			"loop": true
+		},
+		"footstep_sound": {
+			"path": "res://sounds/footsteps_forest.mp3",
+			"volume_db": 0.0
+		},
+		"no_exit_messages": {
+			"down": "지금은 가지 않는 게 좋을 것 같다."
+		},
+		"exits": {
+			"up": {
+				"target": "dark_forest_elevator_01",
+				"position": [
+					900.0,
+					30.0
+				],
+				"footstep_sound": {
+					"path": "res://sounds/footsteps.mp3",
+					"volume_db": 20.0
+				},
+				"move_effect": "enter"
 			}
 		},
 		"interactions": {}

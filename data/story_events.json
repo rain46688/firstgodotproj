@@ -1610,10 +1610,6 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "찰칵."
-			},
-			{
-				"type": "story_dialogue",
 				"text": "나는 열쇠를 구멍에 넣고 돌렸다."
 			},
 			{
@@ -2319,10 +2315,6 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "쿵!"
-			},
-			{
-				"type": "story_dialogue",
 				"text": "소리는 점점 가까워졌다. 무언가가 이쪽으로 오고 있었다."
 			},
 			{
@@ -2402,10 +2394,6 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "끼이익!!! 끼이이이익!!!!"
-			},
-			{
-				"type": "story_dialogue",
 				"text": "사다리의 어딘가에서 나사 하나가 빠져나갔다. 금속이 뒤틀리며 귀를 긁는 소리를 냈다."
 			},
 			{
@@ -2456,10 +2444,6 @@
 				"path": "res://sounds/fall_down.mp3",
 				"volume_db": 5,
 				"wait": false
-			},
-			{
-				"type": "story_dialogue",
-				"text": "퍽!"
 			},
 			{
 				"type": "screen_color",
@@ -2828,10 +2812,6 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "쿵!"
-			},
-			{
-				"type": "story_dialogue",
 				"text": "소리는 점점 가까워졌다. 무언가가 이쪽으로 오고 있었다."
 			},
 			{
@@ -2892,10 +2872,6 @@
 				"path": "res://sounds/fall_down.mp3",
 				"volume_db": 5,
 				"wait": false
-			},
-			{
-				"type": "story_dialogue",
-				"text": "퍽!"
 			},
 			{
 				"type": "screen_color",
@@ -4437,10 +4413,6 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "치직... 치지직..."
-			},
-			{
-				"type": "story_dialogue",
 				"name": "의문의 목소리",
 				"text": "치지직... 들립니... 치지직... 까?"
 			},
@@ -4504,10 +4476,6 @@
 			{
 				"type": "story_dialogue",
 				"text": "잡음 때문에 문장은 잘려 나갔지만, 몇 개의 단어만은 분명하게 들렸다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "뚝..."
 			},
 			{
 				"type": "story_dialogue",
@@ -4691,7 +4659,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "까악. 까악."
+				"text": "어둠 속에서 까마귀가 두 번 울었다."
 			},
 			{
 				"type": "story_dialogue",
@@ -5113,10 +5081,6 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "치직... 치지직..."
-			},
-			{
-				"type": "story_dialogue",
 				"name": "의문의 목소리",
 				"text": "치지직... 들립니... 치지직... 까?"
 			},
@@ -5180,10 +5144,6 @@
 			{
 				"type": "story_dialogue",
 				"text": "잡음 때문에 문장은 잘려 나갔지만, 몇 개의 단어만은 분명하게 들렸다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "뚝..."
 			},
 			{
 				"type": "story_dialogue",
@@ -5508,10 +5468,6 @@
 				"type": "story_dialogue",
 				"name": "나",
 				"text": "..."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "끼이익."
 			},
 			{
 				"type": "story_dialogue",
@@ -7626,10 +7582,6 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "쿠웅."
-			},
-			{
-				"type": "story_dialogue",
 				"text": "공간 전체가 낮게 울렸다. 의자 다리가 바닥을 스치며 아주 작게 떨렸다."
 			},
 			{
@@ -7644,7 +7596,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "쿠우웅."
+				"text": "다시 한번 바닥이 울렸다."
 			},
 			{
 				"type": "standing",
@@ -7684,10 +7636,6 @@
 				"path": "res://sounds/break_wall.mp3",
 				"volume_db": -5,
 				"wait": false
-			},
-			{
-				"type": "story_dialogue",
-				"text": "쿠우우우웅!"
 			},
 			{
 				"type": "bgm",
@@ -9339,10 +9287,6 @@
 				"text": "물리적인 액정 유리가 깨지는 소리가 아닌, 무언가 '찢어지는' 듯한 기괴한 소리다."
 			},
 			{
-				"type": "story_dialogue",
-				"text": "쩌적... 쩌어억..."
-			},
-			{
 				"type": "screen_color",
 				"color": "#002060",
 				"alpha": 1.0,
@@ -9604,7 +9548,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "우드득... 우드득..."
+				"text": "내 몸 안에서 뼈가 으스러지는 소리가 났다."
 			},
 			{
 				"type": "story_dialogue",
@@ -10455,22 +10399,10 @@
 				"text": "천장에서는 물방울이 일정한 간격으로 떨어지고 있었다."
 			},
 			{
-				"type": "story_dialogue",
-				"text": "똑."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "똑..."
-			},
-			{
 				"type": "sound",
 				"path": "res://sounds/radio_sound.mp3",
 				"volume_db": 5,
 				"wait": false
-			},
-			{
-				"type": "story_dialogue",
-				"text": "치직... 치지직..."
 			},
 			{
 				"type": "story_dialogue",
@@ -10653,23 +10585,11 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "치직... 치지직..."
-			},
-			{
-				"type": "story_dialogue",
 				"text": "스피커에서는 더 이상 두 사람의 목소리가 들리지 않았다."
 			},
 			{
 				"type": "story_dialogue",
 				"text": "다시 물방울이 떨어지는 소리만이 넓은 공간을 채웠다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "똑."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "똑..."
 			},
 			{
 				"type": "story_dialogue",
@@ -10710,10 +10630,6 @@
 				"path": "res://sounds/splash.mp3",
 				"volume_db": -10,
 				"wait": false
-			},
-			{
-				"type": "story_dialogue",
-				"text": "철퍽..."
 			},
 			{
 				"type": "story_dialogue",
@@ -10967,14 +10883,6 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "똑."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "똑.."
-			},
-			{
-				"type": "story_dialogue",
 				"text": "천장에서 떨어지는 물방울 소리만이 넓은 공간을 채우고 있었다."
 			},
 			{
@@ -11114,7 +11022,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "쾅!"
+				"text": "문이 벌컥 열리더니 무언가가 바닥에 세게 부딪혔다."
 			},
 			{
 				"type": "portrait",
@@ -11722,14 +11630,6 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "똑."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "똑.."
-			},
-			{
-				"type": "story_dialogue",
 				"text": "천장에서 떨어지는 물방울 소리만이 넓은 공간을 채우고 있었다."
 			},
 			{
@@ -11856,10 +11756,6 @@
 				"type": "screen_color_clear",
 				"duration": 0.1,
 				"wait": true
-			},
-			{
-				"type": "story_dialogue",
-				"text": "끼이익..."
 			},
 			{
 				"type": "story_dialogue",
@@ -12209,7 +12105,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "끼이익... 쾅!"
+				"text": "등 뒤에서 경첩이 길게 울더니 문이 세차게 닫혔다."
 			},
 			{
 				"type": "story_dialogue",
@@ -12218,7 +12114,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "잠시 뒤 우리가 들어온 문이 닫히고 빨간 가면을 쓴 무언가가 문 앞에 서있었다."
+				"text": "돌아보니 빨간 가면을 쓴 무언가가 문 앞을 막고 서 있었다."
 			},
 			{
 				"type": "story_dialogue",
@@ -12247,18 +12143,6 @@
 			{
 				"type": "story_dialogue",
 				"text": "그것은 우리가 들어오는 모습을 보고 천천히 손뼉을 쳤다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "짝."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "짝.."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "짝...!"
 			},
 			{
 				"type": "story_dialogue",
@@ -12653,10 +12537,6 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "딱... 딱..."
-			},
-			{
-				"type": "story_dialogue",
 				"text": "거대한 남성은 자신의 가면을 손끝으로 두드렸다."
 			},
 			{
@@ -12726,10 +12606,6 @@
 			{
 				"type": "story_dialogue",
 				"text": "거대한 남성은 자신의 가슴을 손으로 두드렸다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "쿵... 쿵..."
 			},
 			{
 				"type": "story_dialogue",
@@ -13156,10 +13032,6 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "딱!"
-			},
-			{
-				"type": "story_dialogue",
 				"text": "그가 손가락을 튕겼다."
 			},
 			{
@@ -13553,14 +13425,6 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "쿵."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "쿵.."
-			},
-			{
-				"type": "story_dialogue",
 				"text": "그의 몸이 쓰러졌는데도 심장만은 여전히 뛰고 있었다."
 			},
 			{
@@ -13673,10 +13537,6 @@
 			{
 				"type": "story_dialogue",
 				"text": "나는 심장에 손을 뻗었다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "쿵."
 			},
 			{
 				"type": "story_dialogue",
@@ -13907,10 +13767,6 @@
 			{
 				"type": "story_dialogue",
 				"text": "우리는 저택의 주인의 심장을 챙겼다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "털컥!"
 			},
 			{
 				"type": "sound",
@@ -15856,10 +15712,6 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "띵."
-			},
-			{
-				"type": "story_dialogue",
 				"text": "잠시 후 문이 열렸다."
 			},
 			{
@@ -15923,10 +15775,6 @@
 				"path": "res://sounds/elevator_01.mp3",
 				"volume_db": 0,
 				"wait": false
-			},
-			{
-				"type": "story_dialogue",
-				"text": "띵."
 			},
 			{
 				"type": "story_dialogue",
@@ -16160,10 +16008,6 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "푹!"
-			},
-			{
-				"type": "story_dialogue",
 				"text": "잠시 뒤 넝쿨들은 힘을 잃고 축 늘어졌다."
 			},
 			{
@@ -16291,11 +16135,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "바스락."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "나는 멈췄다."
+				"text": "수풀이 흔들리는 소리에 나는 걸음을 멈췄다."
 			},
 			{
 				"type": "story_dialogue",
@@ -16416,10 +16256,6 @@
 				"path": "res://sounds/parry.mp3",
 				"volume_db": 5,
 				"wait": false
-			},
-			{
-				"type": "story_dialogue",
-				"text": "쨍!"
 			},
 			{
 				"type": "story_dialogue",
@@ -16611,10 +16447,6 @@
 				"path": "res://sounds/parry.mp3",
 				"volume_db": 5,
 				"wait": false
-			},
-			{
-				"type": "story_dialogue",
-				"text": "쨍!"
 			},
 			{
 				"type": "story_dialogue",
@@ -16924,10 +16756,6 @@
 				"path": "res://sounds/crush_bone.mp3",
 				"volume_db": 7,
 				"wait": false
-			},
-			{
-				"type": "story_dialogue",
-				"text": "우드득."
 			},
 			{
 				"type": "portrait",
@@ -18193,10 +18021,6 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "툭."
-			},
-			{
-				"type": "story_dialogue",
 				"text": "그는 천으로 덮여 있던 상자 하나를 끌어내 내 쪽으로 발로 밀었다."
 			},
 			{
@@ -18350,11 +18174,6 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "나",
-				"text": "퍽!"
-			},
-			{
-				"type": "story_dialogue",
 				"text": "등 한가운데에 강한 충격이 들어왔다."
 			},
 			{
@@ -18435,10 +18254,6 @@
 			{
 				"type": "story_dialogue",
 				"text": "몸이 어둠 속으로 떨어졌다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "쾅!"
 			},
 			{
 				"type": "screen_color",
@@ -18976,11 +18791,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "바스락."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "나는 반사적으로 몸을 낮췄다."
+				"text": "수풀에서 인기척이 나자 나는 반사적으로 몸을 낮췄다."
 			},
 			{
 				"type": "story_dialogue",
@@ -19095,8 +18906,8 @@
 				"loop": true
 			},
 			{
-				"type": "story_dialogue",
-				"text": "쨍!"
+				"type": "wait",
+				"time": 0.25
 			},
 			{
 				"type": "screen_color",
@@ -19165,8 +18976,8 @@
 				"wait": false
 			},
 			{
-				"type": "story_dialogue",
-				"text": "쨍!"
+				"type": "wait",
+				"time": 0.25
 			},
 			{
 				"type": "screen_color",
@@ -19212,8 +19023,8 @@
 				"wait": false
 			},
 			{
-				"type": "story_dialogue",
-				"text": "쨍!"
+				"type": "wait",
+				"time": 0.25
 			},
 			{
 				"type": "screen_color",
@@ -19272,8 +19083,8 @@
 				"wait": false
 			},
 			{
-				"type": "story_dialogue",
-				"text": "쨍!!!"
+				"type": "wait",
+				"time": 0.25
 			},
 			{
 				"type": "screen_color",
@@ -19323,10 +19134,6 @@
 				"path": "res://sounds/parry.mp3",
 				"volume_db": 10,
 				"wait": false
-			},
-			{
-				"type": "story_dialogue",
-				"text": "쨍!!!"
 			},
 			{
 				"type": "screen_color_clear",
@@ -19549,8 +19356,8 @@
 				"wait": true
 			},
 			{
-				"type": "story_dialogue",
-				"text": "쨍!!!!"
+				"type": "wait",
+				"time": 0.4
 			},
 			{
 				"type": "heal_player",
@@ -19613,10 +19420,6 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "퍽!"
-			},
-			{
-				"type": "story_dialogue",
 				"text": "나는 주먹으로 녀석의 얼굴을 내려쳤다."
 			},
 			{
@@ -19653,10 +19456,6 @@
 				"path": "res://sounds/hit_normal.mp3",
 				"volume_db": 0,
 				"wait": false
-			},
-			{
-				"type": "story_dialogue",
-				"text": "퍽!"
 			},
 			{
 				"type": "portrait",
@@ -21641,7 +21440,7 @@
 							{
 								"type": "screen_color",
 								"color": "#000000",
-								"alpha": 0.6,
+								"alpha": 1.0,
 								"duration": 0.0,
 								"wait": true
 							},
@@ -21651,7 +21450,7 @@
 							},
 							{
 								"type": "screen_color_clear",
-								"alpha": 0.6,
+								"alpha": 0.5,
 								"duration": 2.0,
 								"wait": true
 							},
