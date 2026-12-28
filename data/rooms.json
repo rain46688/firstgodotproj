@@ -16122,10 +16122,6 @@
 										"wait": false
 									},
 									{
-										"type": "text",
-										"text": "뚜드둑..."
-									},
-									{
 										"type": "item",
 										"item": "craw_body",
 										"count": 1.0
@@ -16254,10 +16250,6 @@
 						"path": "res://sounds/crow.mp3",
 						"volume_db": -10.0,
 						"wait": false
-					},
-					{
-						"type": "text",
-						"text": "푸드득!"
 					},
 					{
 						"type": "text",
@@ -16553,10 +16545,6 @@
 															},
 															{
 																"type": "text",
-																"text": "우드득... 우드득..."
-															},
-															{
-																"type": "text",
 																"text": "거대한 생명체는 만족한 듯 꿈틀거렸다."
 															},
 															{
@@ -16595,10 +16583,6 @@
 																"path": "res://sounds/squeeze_sound.mp3",
 																"volume_db": 0.0,
 																"wait": true
-															},
-															{
-																"type": "text",
-																"text": "우드득... 우드득..."
 															},
 															{
 																"type": "text",
@@ -22277,11 +22261,7 @@
 					},
 					{
 						"type": "text",
-						"text": "치직..."
-					},
-					{
-						"type": "text",
-						"text": "스피커에서 어떤 음성이 반복돼서 실행되고 있다."
+						"text": "스피커에서 같은 안내 방송이 반복해서 흘러나오고 있다."
 					},
 					{
 						"type": "text",
@@ -32706,122 +32686,130 @@
 						"text": "종이에 무언가 적혀있다."
 					},
 					{
-						"type": "document_dialogue",
-						"path": "res://imgs/documents/document_01.png",
-						"start_page": 1.0,
-						"sound": "res://sounds/paper.mp3",
-						"sound_volume_db": 10.0,
-						"document_events": [
+						"type": "conditional_events",
+						"branches": [
 							{
-								"type": "text",
-								"text": "종이에 지저분한 글자로 무언가 적혀있다."
-							},
-							{
-								"type": "text",
-								"text": "녀석이 하나를 갖고 도망가 버렸어."
-							},
-							{
-								"type": "text",
-								"text": "다른 하나는 철제 상자 안에 있다."
-							},
-							{
-								"type": "conditional_events",
-								"branches": [
+								"required_flag_missing": [
+									"box_status_03_dark_forest_room_07_02"
+								],
+								"events": [
 									{
-										"required_flag": [
-											"story_first_enter_dark_forest_hallway_03_done",
-											"story_defeated_mask_man_done"
-										],
-										"required_flag_missing": [
-											"ending_b_flag",
-											"ending_a_flag",
-											"got_unknown_eye_dark_forest_room_07_02"
-										],
-										"events": [
+										"type": "document_dialogue",
+										"path": "res://imgs/documents/document_01.png",
+										"start_page": 1.0,
+										"sound": "res://sounds/paper.mp3",
+										"sound_volume_db": 10.0,
+										"document_events": [
 											{
-												"type": "portrait",
-												"character": "pizzagom",
-												"emotion": "normal",
-												"text": "이 안에 뭔가 중요한 게 있는 건 틀림없어."
+												"type": "text",
+												"text": "녀석이 하나를 갖고 도망가 버렸어."
 											},
 											{
-												"type": "portrait",
-												"character": "pizzagom",
-												"emotion": "normal",
-												"text": "상자부터 확인해 보자."
-											}
-										]
-									},
-									{
-										"required_flag": [
-											"story_first_enter_dark_forest_hallway_03_done"
-										],
-										"required_flag_missing": [
-											"ending_b_flag",
-											"ending_a_flag",
-											"got_unknown_eye_dark_forest_room_07_02",
-											"story_defeated_mask_man_done"
-										],
-										"events": [
-											{
-												"type": "portrait",
-												"character": "mask_man",
-												"emotion": "mask",
-												"text": "이 안에 뭔가 중요한 게 있는 건 틀림없네."
-											}
-										]
-									},
-									{
-										"required_flag": [
-											"story_first_enter_dark_forest_hallway_03_done",
-											"ending_a_flag"
-										],
-										"required_flag_missing": [
-											"ending_b_flag",
-											"got_unknown_eye_dark_forest_room_07_02"
-										],
-										"events": [
-											{
-												"type": "portrait",
-												"character": "pizzagom",
-												"emotion": "normal",
-												"text": "이 안에 뭔가 중요한 게 있는 건 틀림없어."
+												"type": "text",
+												"text": "다른 하나는 철제 상자 안에 있다."
 											},
 											{
-												"type": "portrait",
-												"character": "claire",
-												"emotion": "annoyed",
-												"text": "일단 상자부터 확인해 봐요."
-											},
-											{
-												"type": "portrait",
-												"character": "isaac",
-												"emotion": "normal",
-												"text": "맞아, 열어 보면 알겠지."
-											}
-										]
-									},
-									{
-										"required_flag": [
-											"story_first_enter_dark_forest_hallway_03_done",
-											"ending_b_flag"
-										],
-										"required_flag_missing": [
-											"ending_a_flag",
-											"got_unknown_eye_dark_forest_room_07_02"
-										],
-										"events": [
-											{
-												"type": "portrait",
-												"character": "isaac",
-												"emotion": "normal",
-												"text": "무언가를 상자 안에 숨겨둔 모양이군."
-											},
-											{
-												"type": "portrait",
-												"character": "isaac",
-												"emotion": "normal",
-												"text": "일단 그 상자부터 확인해 보자."
+												"type": "conditional_events",
+												"branches": [
+													{
+														"required_flag": [
+															"story_first_enter_dark_forest_hallway_03_done",
+															"story_defeated_mask_man_done"
+														],
+														"required_flag_missing": [
+															"ending_b_flag",
+															"ending_a_flag",
+															"got_unknown_eye_dark_forest_room_07_02"
+														],
+														"events": [
+															{
+																"type": "portrait",
+																"character": "pizzagom",
+																"emotion": "normal",
+																"text": "이 안에 뭔가 중요한 게 있는 건 틀림없어."
+															},
+															{
+																"type": "portrait",
+																"character": "pizzagom",
+																"emotion": "normal",
+																"text": "상자부터 확인해 보자."
+															}
+														]
+													},
+													{
+														"required_flag": [
+															"story_first_enter_dark_forest_hallway_03_done"
+														],
+														"required_flag_missing": [
+															"ending_b_flag",
+															"ending_a_flag",
+															"got_unknown_eye_dark_forest_room_07_02",
+															"story_defeated_mask_man_done"
+														],
+														"events": [
+															{
+																"type": "portrait",
+																"character": "mask_man",
+																"emotion": "mask",
+																"text": "이 안에 뭔가 중요한 게 있는 건 틀림없네."
+															}
+														]
+													},
+													{
+														"required_flag": [
+															"story_first_enter_dark_forest_hallway_03_done",
+															"ending_a_flag"
+														],
+														"required_flag_missing": [
+															"ending_b_flag",
+															"got_unknown_eye_dark_forest_room_07_02"
+														],
+														"events": [
+															{
+																"type": "portrait",
+																"character": "pizzagom",
+																"emotion": "normal",
+																"text": "이 안에 뭔가 중요한 게 있는 건 틀림없어."
+															},
+															{
+																"type": "portrait",
+																"character": "claire",
+																"emotion": "annoyed",
+																"text": "일단 상자부터 확인해 봐요."
+															},
+															{
+																"type": "portrait",
+																"character": "isaac",
+																"emotion": "normal",
+																"text": "맞아, 열어 보면 알겠지."
+															}
+														]
+													},
+													{
+														"required_flag": [
+															"story_first_enter_dark_forest_hallway_03_done",
+															"ending_b_flag"
+														],
+														"required_flag_missing": [
+															"ending_a_flag",
+															"got_unknown_eye_dark_forest_room_07_02"
+														],
+														"events": [
+															{
+																"type": "portrait",
+																"character": "isaac",
+																"emotion": "normal",
+																"text": "무언가를 상자 안에 숨겨둔 모양이군."
+															},
+															{
+																"type": "portrait",
+																"character": "isaac",
+																"emotion": "normal",
+																"text": "일단 그 상자부터 확인해 보자."
+															}
+														]
+													}
+												]
 											}
 										]
 									}
@@ -32850,138 +32838,150 @@
 						"text": "종이에 무언가 적혀있다."
 					},
 					{
-						"type": "document_dialogue",
-						"path": "res://imgs/documents/document_01.png",
-						"start_page": 1.0,
-						"sound": "res://sounds/paper.mp3",
-						"sound_volume_db": 10.0,
-						"document_events": [
+						"type": "conditional_events",
+						"branches": [
 							{
-								"type": "text",
-								"text": "금속 접합 실험 기록"
-							},
-							{
-								"type": "text",
-								"text": "A-04 : 투명. 금속 표면에 유의미한 변화 없음. 밀폐된 공간에서 사용 시 증기 흡입에 주의."
-							},
-							{
-								"type": "text",
-								"text": "B-17 : 짙은 갈색. 금속 접합부의 강도가 급격히 저하됨."
-							},
-							{
-								"type": "text",
-								"text": "C-02 : 희끄무레한 색. B-17의 반응을 즉시 중화함. 단독 사용 시 급격한 발열 반응에 주의."
-							},
-							{
-								"type": "text",
-								"text": "※ 약품 사용 시 피부 접촉 및 증기 흡입에 주의할 것."
-							},
-							{
-								"type": "conditional_events",
-								"branches": [
+								"required_flag_missing": [
+									"box_status_03_dark_forest_room_07_02"
+								],
+								"events": [
 									{
-										"required_flag": [
-											"story_first_enter_dark_forest_hallway_03_done",
-											"story_defeated_mask_man_done"
-										],
-										"required_flag_missing": [
-											"ending_b_flag",
-											"ending_a_flag",
-											"got_unknown_eye_dark_forest_room_07_02"
-										],
-										"events": [
+										"type": "document_dialogue",
+										"path": "res://imgs/documents/document_01.png",
+										"start_page": 1.0,
+										"sound": "res://sounds/paper.mp3",
+										"sound_volume_db": 10.0,
+										"document_events": [
 											{
-												"type": "portrait",
-												"character": "pizzagom",
-												"emotion": "normal",
-												"text": "저쪽에 놓여 있는 화학 약품에 대한 설명 같아."
+												"type": "text",
+												"text": "금속 접합 실험 기록"
 											},
 											{
-												"type": "portrait",
-												"character": "pizzagom",
-												"emotion": "normal",
-												"text": "혹시 뭔가 도움이 될지도 몰라."
-											}
-										]
-									},
-									{
-										"required_flag": [
-											"story_first_enter_dark_forest_hallway_03_done"
-										],
-										"required_flag_missing": [
-											"ending_b_flag",
-											"ending_a_flag",
-											"got_unknown_eye_dark_forest_room_07_02",
-											"story_defeated_mask_man_done"
-										],
-										"events": [
-											{
-												"type": "portrait",
-												"character": "mask_man",
-												"emotion": "mask",
-												"text": "저쪽에 놓여 있는 화학 약품에 대한 설명이네."
-											}
-										]
-									},
-									{
-										"required_flag": [
-											"story_first_enter_dark_forest_hallway_03_done",
-											"ending_a_flag"
-										],
-										"required_flag_missing": [
-											"ending_b_flag",
-											"got_unknown_eye_dark_forest_room_07_02"
-										],
-										"events": [
-											{
-												"type": "portrait",
-												"character": "pizzagom",
-												"emotion": "normal",
-												"text": "저쪽에 놓여 있는 화학 약품에 대한 설명 같아."
+												"type": "text",
+												"text": "A-04 : 투명. 금속 표면에 유의미한 변화 없음. 밀폐된 공간에서 사용 시 증기 흡입에 주의."
 											},
 											{
-												"type": "portrait",
-												"character": "claire",
-												"emotion": "normal",
-												"text": "실험 기록이네. 약품마다 반응이 다른가 봐요."
+												"type": "text",
+												"text": "B-17 : 짙은 갈색. 금속 접합부의 강도가 급격히 저하됨."
 											},
 											{
-												"type": "portrait",
-												"character": "isaac",
-												"emotion": "normal",
-												"text": "기록을 잘 읽어두자. 뭔가 도움이 될지도 몰라."
-											}
-										]
-									},
-									{
-										"required_flag": [
-											"story_first_enter_dark_forest_hallway_03_done",
-											"ending_b_flag"
-										],
-										"required_flag_missing": [
-											"ending_a_flag",
-											"got_unknown_eye_dark_forest_room_07_02"
-										],
-										"events": [
-											{
-												"type": "portrait",
-												"character": "isaac",
-												"emotion": "normal",
-												"text": "저쪽 약품에 대한 기록 같아."
+												"type": "text",
+												"text": "C-02 : 희끄무레한 색. B-17의 반응을 즉시 중화함. 단독 사용 시 급격한 발열 반응에 주의."
 											},
 											{
-												"type": "portrait",
-												"character": "isaac",
-												"emotion": "normal",
-												"text": "어떤 반응을 일으키는지 잘 읽어두자."
+												"type": "text",
+												"text": "※ 약품 사용 시 피부 접촉 및 증기 흡입에 주의할 것."
+											},
+											{
+												"type": "conditional_events",
+												"branches": [
+													{
+														"required_flag": [
+															"story_first_enter_dark_forest_hallway_03_done",
+															"story_defeated_mask_man_done"
+														],
+														"required_flag_missing": [
+															"ending_b_flag",
+															"ending_a_flag",
+															"got_unknown_eye_dark_forest_room_07_02"
+														],
+														"events": [
+															{
+																"type": "portrait",
+																"character": "pizzagom",
+																"emotion": "normal",
+																"text": "저쪽에 놓여 있는 화학 약품에 대한 설명 같아."
+															},
+															{
+																"type": "portrait",
+																"character": "pizzagom",
+																"emotion": "normal",
+																"text": "혹시 뭔가 도움이 될지도 몰라."
+															}
+														]
+													},
+													{
+														"required_flag": [
+															"story_first_enter_dark_forest_hallway_03_done"
+														],
+														"required_flag_missing": [
+															"ending_b_flag",
+															"ending_a_flag",
+															"got_unknown_eye_dark_forest_room_07_02",
+															"story_defeated_mask_man_done"
+														],
+														"events": [
+															{
+																"type": "portrait",
+																"character": "mask_man",
+																"emotion": "mask",
+																"text": "저쪽에 놓여 있는 화학 약품에 대한 설명이네."
+															}
+														]
+													},
+													{
+														"required_flag": [
+															"story_first_enter_dark_forest_hallway_03_done",
+															"ending_a_flag"
+														],
+														"required_flag_missing": [
+															"ending_b_flag",
+															"got_unknown_eye_dark_forest_room_07_02"
+														],
+														"events": [
+															{
+																"type": "portrait",
+																"character": "pizzagom",
+																"emotion": "normal",
+																"text": "저쪽에 놓여 있는 화학 약품에 대한 설명 같아."
+															},
+															{
+																"type": "portrait",
+																"character": "claire",
+																"emotion": "normal",
+																"text": "실험 기록이네. 약품마다 반응이 다른가 봐요."
+															},
+															{
+																"type": "portrait",
+																"character": "isaac",
+																"emotion": "normal",
+																"text": "기록을 잘 읽어두자. 뭔가 도움이 될지도 몰라."
+															}
+														]
+													},
+													{
+														"required_flag": [
+															"story_first_enter_dark_forest_hallway_03_done",
+															"ending_b_flag"
+														],
+														"required_flag_missing": [
+															"ending_a_flag",
+															"got_unknown_eye_dark_forest_room_07_02"
+														],
+														"events": [
+															{
+																"type": "portrait",
+																"character": "isaac",
+																"emotion": "normal",
+																"text": "저쪽 약품에 대한 기록 같아."
+															},
+															{
+																"type": "portrait",
+																"character": "isaac",
+																"emotion": "normal",
+																"text": "어떤 반응을 일으키는지 잘 읽어두자."
+															}
+														]
+													}
+												]
+											},
+											{
+												"type": "flag",
+												"flag": "check_paper_02_dark_forest_room_07_02"
 											}
 										]
 									}
 								]
-							},
-							{
-								"type": "flag",
-								"flag": "check_paper_02_dark_forest_room_07_02"
 							}
 						]
 					},
@@ -33002,103 +33002,137 @@
 				],
 				"events": [
 					{
-						"type": "sound",
-						"path": "res://sounds/drawer_open.mp3",
-						"volume_db": 10.0,
-						"wait": false
-					},
-					{
-						"type": "text",
-						"text": "서랍 안에는 녹슨 공구들과 잡다한 물건들이 뒤섞여있다."
-					},
-					{
-						"type": "choices",
-						"choices": [
+						"type": "conditional_events",
+						"branches": [
 							{
-								"text": "작은 철사",
-								"events": [
-									{
-										"type": "conditional_events",
-										"branches": [
-											{
-												"required_flag": [
-													"box_status_02_dark_forest_room_07_02"
-												],
-												"events": [
-													{
-														"type": "sound",
-														"path": "res://sounds/metal_clink.mp3",
-														"volume_db": 5.0,
-														"wait": false
-													},
-													{
-														"type": "text",
-														"text": "얇고 쉽게 구부러지는 철사다."
-													},
-													{
-														"type": "text",
-														"text": "끝을 조금 구부리면 상자의 벌어진 틈 사이로 밀어 넣을 수 있을 것 같다."
-													},
-													{
-														"type": "flag",
-														"flag": "find_small_wire_dark_forest_room_07_02"
-													}
-												]
-											}
-										],
-										"default_events": [
-											{
-												"type": "text",
-												"text": "얇고 쉽게 구부러지는 철사다."
-											}
-										]
-									}
-								]
-							},
-							{
-								"text": "녹슨 망치",
-								"events": [
-									{
-										"type": "text",
-										"text": "붉은 녹과 오래된 핏자국이 엉겨 붙은 망치다."
-									},
-									{
-										"type": "text",
-										"text": "손잡이를 쥐자 희미한 쇠비린내가 코를 찌른다."
-									},
-									{
-										"type": "flag",
-										"flag": "find_rusty_hammer_dark_forest_room_07_02"
-									}
-								]
-							},
-							{
-								"text": "빈 유리병",
-								"events": [
-									{
-										"type": "text",
-										"text": "투명하지만 안쪽에 정체를 알 수 없는 검은 자국이 남아있는 유리병들이다."
-									},
-									{
-										"type": "text",
-										"text": "무언가 액체를 담기에는 적당해 보인다."
-									},
-									{
-										"type": "flag",
-										"flag": "find_empty_glass_bottle_dark_forest_room_07_02"
-									}
-								]
-							},
-							{
-								"text": "닫는다.",
+								"required_flag_missing": [
+									"box_status_03_dark_forest_room_07_02"
+								],
 								"events": [
 									{
 										"type": "sound",
 										"path": "res://sounds/drawer_open.mp3",
 										"volume_db": 10.0,
 										"wait": false
+									},
+									{
+										"type": "text",
+										"text": "서랍 안에는 녹슨 공구들과 잡다한 물건들이 뒤섞여있다."
+									},
+									{
+										"type": "choices",
+										"choices": [
+											{
+												"text": "작은 철사",
+												"events": [
+													{
+														"type": "conditional_events",
+														"branches": [
+															{
+																"required_flag": [
+																	"box_status_02_dark_forest_room_07_02"
+																],
+																"events": [
+																	{
+																		"type": "sound",
+																		"path": "res://sounds/metal_clink.mp3",
+																		"volume_db": 5.0,
+																		"wait": false
+																	},
+																	{
+																		"type": "text",
+																		"text": "얇고 쉽게 구부러지는 철사다."
+																	},
+																	{
+																		"type": "text",
+																		"text": "끝을 조금 구부리면 상자의 벌어진 틈 사이로 밀어 넣을 수 있을 것 같다."
+																	},
+																	{
+																		"type": "flag",
+																		"flag": "find_small_wire_dark_forest_room_07_02"
+																	}
+																]
+															}
+														],
+														"default_events": [
+															{
+																"type": "text",
+																"text": "얇고 쉽게 구부러지는 철사다."
+															}
+														]
+													}
+												]
+											},
+											{
+												"text": "녹슨 망치",
+												"events": [
+													{
+														"type": "text",
+														"text": "붉은 녹과 오래된 핏자국이 엉겨 붙은 망치다."
+													},
+													{
+														"type": "text",
+														"text": "손잡이를 쥐자 희미한 쇠비린내가 코를 찌른다."
+													},
+													{
+														"type": "flag",
+														"flag": "find_rusty_hammer_dark_forest_room_07_02"
+													}
+												]
+											},
+											{
+												"text": "빈 유리병",
+												"events": [
+													{
+														"type": "text",
+														"text": "투명하지만 안쪽에 정체를 알 수 없는 검은 자국이 남아있는 유리병들이다."
+													},
+													{
+														"type": "text",
+														"text": "무언가 액체를 담기에는 적당해 보인다."
+													},
+													{
+														"type": "flag",
+														"flag": "find_empty_glass_bottle_dark_forest_room_07_02"
+													}
+												]
+											},
+											{
+												"text": "닫는다.",
+												"events": [
+													{
+														"type": "sound",
+														"path": "res://sounds/drawer_open.mp3",
+														"volume_db": 10.0,
+														"wait": false
+													}
+												]
+											}
+										]
 									}
 								]
+							}
+						],
+						"default_events": [
+							{
+								"type": "sound",
+								"path": "res://sounds/drawer_open.mp3",
+								"volume_db": 10.0,
+								"wait": false
+							},
+							{
+								"type": "text",
+								"text": "서랍 안에는 잡다한 물건들이 뒤섞여있다."
+							},
+							{
+								"type": "text",
+								"text": "이곳에는 딱히 살펴볼 만한 게 없는 것 같다."
+							},
+							{
+								"type": "sound",
+								"path": "res://sounds/drawer_open.mp3",
+								"volume_db": 10.0,
+								"wait": false
 							}
 						]
 					}
@@ -33120,7 +33154,7 @@
 					},
 					{
 						"type": "text",
-						"text": "서랍 안을 열자 시야를 가릴 정도의 먼지들이 뿜어져 나왔다."
+						"text": "서랍 안에는 잡다한 물건들이 뒤섞여있다."
 					},
 					{
 						"type": "text",
@@ -33143,71 +33177,105 @@
 				],
 				"events": [
 					{
-						"type": "sound",
-						"path": "res://sounds/drawer_open.mp3",
-						"volume_db": 10.0,
-						"wait": false
-					},
-					{
-						"type": "text",
-						"text": "서랍 안에는 녹슨 공구들과 잡다한 물건들이 뒤섞여있다."
-					},
-					{
-						"type": "choices",
-						"choices": [
+						"type": "conditional_events",
+						"branches": [
 							{
-								"text": "부러진 드라이버",
-								"events": [
-									{
-										"type": "text",
-										"text": "끝부분이 날카롭게 부러진 십자드라이버다. "
-									},
-									{
-										"type": "text",
-										"text": "나사를 돌릴 수는 없지만, 무언가를 긁어내거나 찌르는 용도로는 쓸 수 있을 것 같다."
-									},
-									{
-										"type": "flag",
-										"flag": "find_broken_screwdriver_dark_forest_room_07_02"
-									}
-								]
-							},
-							{
-								"text": "단단한 송곳",
-								"events": [
-									{
-										"type": "text",
-										"text": "끝이 기묘할 정도로 뾰족하고 매끄러운 송곳이다. 차가운 금속 날을 보고 있으면 괜히 소름이 돋는다."
-									},
-									{
-										"type": "flag",
-										"flag": "find_sturdy_awl_dark_forest_room_07_02"
-									}
-								]
-							},
-							{
-								"text": "낡은 천",
-								"events": [
-									{
-										"type": "text",
-										"text": "먼지와 곰팡이 냄새가 가득한 헝겊 조각이다. 찢어질 듯 아슬아슬하지만 상처를 묶거나 무언가를 감싸기엔 충분해 보인다."
-									},
-									{
-										"type": "flag",
-										"flag": "find_old_rag_dark_forest_room_07_02"
-									}
-								]
-							},
-							{
-								"text": "닫는다.",
+								"required_flag_missing": [
+									"box_status_03_dark_forest_room_07_02"
+								],
 								"events": [
 									{
 										"type": "sound",
 										"path": "res://sounds/drawer_open.mp3",
 										"volume_db": 10.0,
 										"wait": false
+									},
+									{
+										"type": "text",
+										"text": "서랍 안에는 녹슨 공구들과 잡다한 물건들이 뒤섞여있다."
+									},
+									{
+										"type": "choices",
+										"choices": [
+											{
+												"text": "부러진 드라이버",
+												"events": [
+													{
+														"type": "text",
+														"text": "끝부분이 날카롭게 부러진 십자드라이버다. "
+													},
+													{
+														"type": "text",
+														"text": "나사를 돌릴 수는 없지만, 무언가를 긁어내거나 찌르는 용도로는 쓸 수 있을 것 같다."
+													},
+													{
+														"type": "flag",
+														"flag": "find_broken_screwdriver_dark_forest_room_07_02"
+													}
+												]
+											},
+											{
+												"text": "단단한 송곳",
+												"events": [
+													{
+														"type": "text",
+														"text": "끝이 기묘할 정도로 뾰족하고 매끄러운 송곳이다. 차가운 금속 날을 보고 있으면 괜히 소름이 돋는다."
+													},
+													{
+														"type": "flag",
+														"flag": "find_sturdy_awl_dark_forest_room_07_02"
+													}
+												]
+											},
+											{
+												"text": "낡은 천",
+												"events": [
+													{
+														"type": "text",
+														"text": "먼지와 곰팡이 냄새가 가득한 헝겊 조각이다. 찢어질 듯 아슬아슬하지만 상처를 묶거나 무언가를 감싸기엔 충분해 보인다."
+													},
+													{
+														"type": "flag",
+														"flag": "find_old_rag_dark_forest_room_07_02"
+													}
+												]
+											},
+											{
+												"text": "닫는다.",
+												"events": [
+													{
+														"type": "sound",
+														"path": "res://sounds/drawer_open.mp3",
+														"volume_db": 10.0,
+														"wait": false
+													}
+												]
+											}
+										]
 									}
 								]
+							}
+						],
+						"default_events": [
+							{
+								"type": "sound",
+								"path": "res://sounds/drawer_open.mp3",
+								"volume_db": 10.0,
+								"wait": false
+							},
+							{
+								"type": "text",
+								"text": "서랍 안에는 잡다한 물건들이 뒤섞여있다."
+							},
+							{
+								"type": "text",
+								"text": "이곳에는 딱히 살펴볼 만한 게 없는 것 같다."
+							},
+							{
+								"type": "sound",
+								"path": "res://sounds/drawer_open.mp3",
+								"volume_db": 10.0,
+								"wait": false
 							}
 						]
 					}
@@ -33459,7 +33527,7 @@
 							},
 							{
 								"type": "text",
-								"text": "연필과 볼펜 등이 들어있는 것 같다."
+								"text": "여러 필기구가 들어있는 것 같다."
 							}
 						]
 					}
@@ -33498,10 +33566,6 @@
 									},
 									{
 										"type": "text",
-										"text": "...쾅!"
-									},
-									{
-										"type": "text",
 										"text": "둔탁한 금속음만 울려 퍼졌다."
 									},
 									{
@@ -33524,12 +33588,14 @@
 														"text": "내가 해볼게."
 													},
 													{
-														"type": "text",
-														"text": "쾅쾅쾅!"
+														"type": "sound",
+														"path": "res://sounds/metal_box.mp3",
+														"volume_db": 15.0,
+														"wait": false
 													},
 													{
 														"type": "text",
-														"text": "금속음이 몇번 울려 퍼졌다."
+														"text": "피자곰이 망치를 받아 들고 상자를 연거푸 내려쳤다."
 													},
 													{
 														"type": "portrait",
@@ -33556,12 +33622,14 @@
 														"text": "비켜봐."
 													},
 													{
-														"type": "text",
-														"text": "쾅쾅쾅!"
+														"type": "sound",
+														"path": "res://sounds/metal_box.mp3",
+														"volume_db": 15.0,
+														"wait": false
 													},
 													{
 														"type": "text",
-														"text": "금속음이 몇번 울려 퍼졌다."
+														"text": "가면의 남성이 거칠게 망치를 휘둘렀다. 요란한 금속음이 창고 안을 울렸다."
 													},
 													{
 														"type": "portrait",
@@ -33587,12 +33655,14 @@
 														"text": "비켜봐."
 													},
 													{
-														"type": "text",
-														"text": "쾅쾅!"
+														"type": "sound",
+														"path": "res://sounds/metal_box.mp3",
+														"volume_db": 15.0,
+														"wait": false
 													},
 													{
 														"type": "text",
-														"text": "금속음이 몇번 울려 퍼졌다."
+														"text": "아이작 씨가 망치를 받아 들고 상자를 힘껏 두 번 내려쳤다."
 													},
 													{
 														"type": "portrait",
@@ -33789,10 +33859,6 @@
 									},
 									{
 										"type": "text",
-										"text": "...딱."
-									},
-									{
-										"type": "text",
 										"text": "금속이 뒤틀리며 손톱 하나 들어갈 정도의 틈이 생겼다."
 									},
 									{
@@ -33883,10 +33949,6 @@
 									{
 										"type": "text",
 										"text": "끝부분을 송곳으로 벌려놓은 틈에 밀어 넣고 액체를 천천히 흘려 넣었다."
-									},
-									{
-										"type": "text",
-										"text": "...치이익."
 									},
 									{
 										"type": "sound",
@@ -34057,10 +34119,6 @@
 										"text": "끝부분을 송곳으로 벌려놓은 틈에 밀어 넣고 액체를 천천히 흘려 넣었다."
 									},
 									{
-										"type": "text",
-										"text": "...치이익."
-									},
-									{
 										"type": "sound",
 										"path": "res://sounds/acid_effect.mp3",
 										"volume_db": 10.0,
@@ -34215,10 +34273,6 @@
 									{
 										"type": "text",
 										"text": "끝부분을 송곳으로 벌려놓은 틈에 밀어 넣고 액체를 천천히 흘려 넣었다."
-									},
-									{
-										"type": "text",
-										"text": "...치이익."
 									},
 									{
 										"type": "sound",
@@ -34422,10 +34476,6 @@
 									},
 									{
 										"type": "text",
-										"text": "...딸깍"
-									},
-									{
-										"type": "text",
 										"text": "안쪽의 걸쇠가 풀렸다."
 									},
 									{
@@ -34563,14 +34613,38 @@
 								],
 								"events": [
 									{
-										"type": "sound",
-										"path": "res://sounds/metal_box_open_02.mp3",
-										"volume_db": 15.0,
-										"wait": false
+										"type": "text",
+										"text": "단단하고 오래된 철제 상자다."
 									},
 									{
-										"type": "text",
-										"text": "상자 안은 비어있다."
+										"type": "choices",
+										"choices": [
+											{
+												"text": "상자를 열어본다.",
+												"events": [
+													{
+														"type": "sound",
+														"path": "res://sounds/metal_box_open_02.mp3",
+														"volume_db": 15.0,
+														"wait": false
+													},
+													{
+														"type": "text",
+														"text": "안에는 아무것도 없다."
+													},
+													{
+														"type": "sound",
+														"path": "res://sounds/metal_box_open_02.mp3",
+														"volume_db": 15.0,
+														"wait": false
+													}
+												]
+											},
+											{
+												"text": "그만둔다.",
+												"events": []
+											}
+										]
 									}
 								]
 							}
@@ -37216,7 +37290,7 @@
 				"events": [
 					{
 						"type": "text",
-						"text": "종이에 알 수 없는 글자로 무언가 적혀있다."
+						"text": "종이에 무언가 적혀있다."
 					},
 					{
 						"type": "sound",
@@ -37251,10 +37325,6 @@
 						"text": "이곳 지도의 일부인 것 같다."
 					},
 					{
-						"type": "text",
-						"text": "가까운 네 갈래 길에서 서쪽으로 가면 무언가 있는 것 같다."
-					},
-					{
 						"type": "conditional_events",
 						"branches": [
 							{
@@ -37271,7 +37341,13 @@
 										"type": "portrait",
 										"character": "mask_man",
 										"emotion": "mask",
-										"text": "왼쪽 X 표시로 가는 길에 내 은신처가 있어."
+										"text": "왼쪽 X 표시로 가는 방향에 내 은신처가 있어."
+									},
+									{
+										"type": "portrait",
+										"character": "mask_man",
+										"emotion": "mask",
+										"text": "물자를 챙기려면 거기로 먼저 가야 돼."
 									}
 								]
 							},
@@ -37288,7 +37364,13 @@
 										"type": "portrait",
 										"character": "pizzagom",
 										"emotion": "normal",
-										"text": "왼쪽 X 표시 끝에는 가지 않는게 좋아."
+										"text": "왼쪽 X 표시 끝에는 동굴이 있는데."
+									},
+									{
+										"type": "portrait",
+										"character": "pizzagom",
+										"emotion": "annoyed",
+										"text": "가지 않는 게 좋아..."
 									}
 								]
 							},
@@ -37305,13 +37387,7 @@
 										"type": "portrait",
 										"character": "isaac",
 										"emotion": "normal",
-										"text": "왼쪽 X 표시가 신경 쓰이는군."
-									},
-									{
-										"type": "portrait",
-										"character": "isaac",
-										"emotion": "normal",
-										"text": "저쪽 길을 확인해 보자."
+										"text": "왼쪽 동굴 안에 뭔가 있다는 표시인가?"
 									}
 								]
 							}
@@ -37498,7 +37574,27 @@
 					}
 				]
 			},
-			"box": {
+			"pencil_holder": {
+				"click_rect": [
+					1585.0,
+					445.0,
+					86.0,
+					127.0
+				],
+				"events": [
+					{
+						"type": "sound",
+						"path": "res://sounds/metal_box.mp3",
+						"volume_db": 5.0,
+						"wait": false
+					},
+					{
+						"type": "text",
+						"text": "여러 필기구가 들어있는 것 같다."
+					}
+				]
+			},
+			"opened_box": {
 				"click_rect": [
 					1400.0,
 					482.0,
