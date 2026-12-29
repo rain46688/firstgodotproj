@@ -35064,6 +35064,24 @@
 			},
 			"right": {
 				"target": "dark_forest_room_09",
+				"random_overrides": [
+					{
+						"target": "dark_forest_room_09_02",
+						"chance": 100.0,
+						"required_flag": [
+							"burned_tree_flag"
+						],
+						"required_flag_missing": [
+							"defeated_forest_evil"
+						]
+					}
+				],
+				"random_targets": [
+					{
+						"target": "dark_forest_room_09",
+						"weight": 100
+					}
+				],
 				"position": [
 					1550.0,
 					420.0
@@ -35096,6 +35114,13 @@
 	"dark_forest_room_09": {
 		"background": "res://imgs/backgrounds/dark_forest_room_05.png",
 		"background_by_flags": [
+			{
+				"flags": [
+					"defeated_forest_evil",
+					"burned_tree_flag"
+				],
+				"path": "res://imgs/backgrounds/dark_forest_room_10.png"
+			},
 			{
 				"flags": [
 					"opened_first_eye_tree_a",
@@ -35161,249 +35186,285 @@
 						"branches": [
 							{
 								"required_flag": [
-									"opened_first_eye_tree_a",
-									"opened_second_eye_tree_a"
-								],
-								"required_flag_missing": [
-									"first_told_tree_a"
+									"defeated_forest_evil",
+									"burned_tree_flag"
 								],
 								"events": [
 									{
 										"type": "text",
-										"text": "두 눈알이 동시에 사방으로 움직이기 시작한다."
-									},
+										"text": "..."
+									}
+								]
+							}
+						],
+						"default_events": [
+							{
+								"type": "conditional_events",
+								"branches": [
 									{
-										"type": "text",
-										"text": "갑자기 땅이 낮게 진동하고 거대한 나무의 몸통에서 무언가 뒤틀리는 듯한 소리가 울려 퍼진다."
-									},
-									{
-										"type": "sound",
-										"path": "res://sounds/tree_monster.mp3",
-										"volume_db": 0.0,
-										"wait": false
-									},
-									{
-										"type": "story_dialogue",
-										"name": "얼굴 달린 거목",
-										"text": "으으음... 흐아아아암..."
-									},
-									{
-										"type": "text",
-										"text": "나무의 입이 천천히 벌어지더니 깊은 하품 소리가 흘러나온다."
-									},
-									{
-										"type": "story_dialogue",
-										"name": "얼굴 달린 거목",
-										"text": "대체 얼마나 오래 잔 게야."
-									},
-									{
-										"type": "story_dialogue",
-										"name": "얼굴 달린 거목",
-										"text": "응? 이건 또 뭐냐?"
-									},
-									{
-										"type": "text",
-										"text": "나무는 당신을 한참 동안 바라보더니 자신의 두 눈을 번갈아 움직인다."
-									},
-									{
-										"type": "story_dialogue",
-										"name": "얼굴 달린 거목",
-										"text": "허어. 그랬군. 내 눈을 찾아 준 거구나."
-									},
-									{
-										"type": "story_dialogue",
-										"name": "얼굴 달린 거목",
-										"text": "이제야 세상이 제대로 보이는군. 하마터면 영영 잠들어 있을 뻔했어."
-									},
-									{
-										"type": "conditional_events",
-										"branches": [
+										"required_flag": [
+											"opened_first_eye_tree_a",
+											"opened_second_eye_tree_a"
+										],
+										"required_flag_missing": [
+											"first_told_tree_a"
+										],
+										"events": [
 											{
-												"required_flag": [
-													"story_first_enter_dark_forest_hallway_03_done",
-													"story_defeated_mask_man_done"
-												],
-												"required_flag_missing": [
-													"ending_b_flag",
-													"ending_a_flag"
-												],
-												"events": [
+												"type": "text",
+												"text": "두 눈알이 동시에 사방으로 움직이기 시작한다."
+											},
+											{
+												"type": "text",
+												"text": "갑자기 땅이 낮게 진동하고 거대한 나무의 몸통에서 무언가 뒤틀리는 듯한 소리가 울려 퍼진다."
+											},
+											{
+												"type": "sound",
+												"path": "res://sounds/tree_monster.mp3",
+												"volume_db": 0.0,
+												"wait": false
+											},
+											{
+												"type": "story_dialogue",
+												"name": "얼굴 달린 거목",
+												"text": "으으음... 흐아아아암..."
+											},
+											{
+												"type": "text",
+												"text": "나무의 입이 천천히 벌어지더니 깊은 하품 소리가 흘러나온다."
+											},
+											{
+												"type": "story_dialogue",
+												"name": "얼굴 달린 거목",
+												"text": "대체 얼마나 오래 잔 게야."
+											},
+											{
+												"type": "story_dialogue",
+												"name": "얼굴 달린 거목",
+												"text": "응? 이건 또 뭐냐?"
+											},
+											{
+												"type": "text",
+												"text": "나무는 당신을 한참 동안 바라보더니 자신의 두 눈을 번갈아 움직인다."
+											},
+											{
+												"type": "story_dialogue",
+												"name": "얼굴 달린 거목",
+												"text": "허어. 그랬군. 내 눈을 찾아 준 거구나."
+											},
+											{
+												"type": "story_dialogue",
+												"name": "얼굴 달린 거목",
+												"text": "이제야 세상이 제대로 보이는군. 하마터면 영영 잠들어 있을 뻔했어."
+											},
+											{
+												"type": "conditional_events",
+												"branches": [
 													{
-														"type": "portrait",
-														"character": "pizzagom",
-														"emotion": "angry",
-														"text": "넝쿨로 길을 막은 게 당신인가요?"
+														"required_flag": [
+															"story_first_enter_dark_forest_hallway_03_done",
+															"story_defeated_mask_man_done"
+														],
+														"required_flag_missing": [
+															"ending_b_flag",
+															"ending_a_flag"
+														],
+														"events": [
+															{
+																"type": "portrait",
+																"character": "pizzagom",
+																"emotion": "angry",
+																"text": "넝쿨로 길을 막은 게 당신인가요?"
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "뭐, 반은 맞고 반은 틀리다네."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "그리고 내가 워낙 잠을 뒤척여서... 허허..."
+															},
+															{
+																"type": "portrait",
+																"character": "pizzagom",
+																"emotion": "normal",
+																"text": "그럼 넝쿨을 좀 치워주실 수 없을까요?"
+															}
+														]
 													},
 													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "뭐, 반은 맞고 반은 틀리다네."
+														"required_flag": [
+															"story_first_enter_dark_forest_hallway_03_done"
+														],
+														"required_flag_missing": [
+															"ending_b_flag",
+															"ending_a_flag",
+															"story_defeated_mask_man_done"
+														],
+														"events": [
+															{
+																"type": "portrait",
+																"character": "mask_man",
+																"emotion": "mask",
+																"text": "넝쿨로 길을 막은 게 당신인가요?"
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "뭐, 반은 맞고 반은 틀리다네."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "그리고 내가 워낙 잠을 뒤척여서... 허허..."
+															},
+															{
+																"type": "portrait",
+																"character": "mask_man",
+																"emotion": "mask",
+																"text": "..."
+															}
+														]
 													},
 													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "그리고 내가 워낙 잠을 뒤척여서... 허허..."
+														"required_flag": [
+															"story_first_enter_dark_forest_hallway_03_done",
+															"ending_a_flag"
+														],
+														"required_flag_missing": [
+															"ending_b_flag"
+														],
+														"events": [
+															{
+																"type": "portrait",
+																"character": "pizzagom",
+																"emotion": "angry",
+																"text": "넝쿨로 길을 막은 게 당신인가요?"
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "뭐, 반은 맞고 반은 틀리다네."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "그리고 내가 워낙 잠을 뒤척여서... 허허..."
+															},
+															{
+																"type": "portrait",
+																"character": "isaac",
+																"emotion": "normal",
+																"text": "..."
+															},
+															{
+																"type": "portrait",
+																"character": "claire",
+																"emotion": "annoyed",
+																"text": "저 혹시 넝쿨을 치워주실 수 없을까요?"
+															}
+														]
 													},
 													{
-														"type": "portrait",
-														"character": "pizzagom",
-														"emotion": "normal",
-														"text": "그럼 넝쿨을 좀 치워주실 수 없을까요?"
+														"required_flag": [
+															"story_first_enter_dark_forest_hallway_03_done",
+															"ending_b_flag"
+														],
+														"required_flag_missing": [
+															"ending_a_flag"
+														],
+														"events": [
+															{
+																"type": "portrait",
+																"character": "isaac",
+																"emotion": "normal",
+																"text": "혹시 숲의 길을 막고 있는 넝쿨도 당신이 자라게 한 건가?"
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "뭐, 반은 맞고 반은 틀리다네."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "그리고 내가 워낙 잠을 뒤척여서... 허허..."
+															},
+															{
+																"type": "portrait",
+																"character": "isaac",
+																"emotion": "normal",
+																"text": "..."
+															},
+															{
+																"type": "portrait",
+																"character": "isaac",
+																"emotion": "normal",
+																"text": "그렇다면 길을 열어줄 수 있겠군."
+															}
+														]
 													}
 												]
 											},
 											{
-												"required_flag": [
-													"story_first_enter_dark_forest_hallway_03_done"
-												],
-												"required_flag_missing": [
-													"ending_b_flag",
-													"ending_a_flag",
-													"story_defeated_mask_man_done"
-												],
-												"events": [
-													{
-														"type": "portrait",
-														"character": "mask_man",
-														"emotion": "mask",
-														"text": "넝쿨로 길을 막은 게 당신인가요?"
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "뭐, 반은 맞고 반은 틀리다네."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "그리고 내가 워낙 잠을 뒤척여서... 허허..."
-													},
-													{
-														"type": "portrait",
-														"character": "mask_man",
-														"emotion": "mask",
-														"text": "..."
-													}
-												]
+												"type": "story_dialogue",
+												"name": "얼굴 달린 거목",
+												"text": "그래, 눈을 찾아 준 은혜는 갚아야겠지."
 											},
 											{
-												"required_flag": [
-													"story_first_enter_dark_forest_hallway_03_done",
-													"ending_a_flag"
-												],
-												"required_flag_missing": [
-													"ending_b_flag"
-												],
-												"events": [
-													{
-														"type": "portrait",
-														"character": "pizzagom",
-														"emotion": "angry",
-														"text": "넝쿨로 길을 막은 게 당신인가요?"
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "뭐, 반은 맞고 반은 틀리다네."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "그리고 내가 워낙 잠을 뒤척여서... 허허..."
-													},
-													{
-														"type": "portrait",
-														"character": "isaac",
-														"emotion": "normal",
-														"text": "..."
-													},
-													{
-														"type": "portrait",
-														"character": "claire",
-														"emotion": "annoyed",
-														"text": "저 혹시 넝쿨을 치워주실 수 없을까요?"
-													}
-												]
+												"type": "text",
+												"text": "얼굴 달린 거목이 무언가를 중얼거리자 발밑에서 나무뿌리들이 꿈틀거리기 시작한다."
 											},
 											{
-												"required_flag": [
-													"story_first_enter_dark_forest_hallway_03_done",
-													"ending_b_flag"
-												],
-												"required_flag_missing": [
-													"ending_a_flag"
-												],
-												"events": [
-													{
-														"type": "portrait",
-														"character": "isaac",
-														"emotion": "normal",
-														"text": "혹시 숲의 길을 막고 있는 넝쿨도 당신이 자라게 한 건가?"
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "뭐, 반은 맞고 반은 틀리다네."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "그리고 내가 워낙 잠을 뒤척여서... 허허..."
-													},
-													{
-														"type": "portrait",
-														"character": "isaac",
-														"emotion": "normal",
-														"text": "..."
-													},
-													{
-														"type": "portrait",
-														"character": "isaac",
-														"emotion": "normal",
-														"text": "그렇다면 길을 열어줄 수 있겠군."
-													}
-												]
-											}
-										]
-									},
-									{
-										"type": "story_dialogue",
-										"name": "얼굴 달린 거목",
-										"text": "그래, 눈을 찾아 준 은혜는 갚아야겠지."
-									},
-									{
-										"type": "text",
-										"text": "얼굴 달린 거목이 무언가를 중얼거리자 발밑에서 나무뿌리들이 꿈틀거리기 시작한다."
-									},
-									{
-										"type": "sound",
-										"path": "res://sounds/squeeze_sound.mp3",
-										"volume_db": 0.0,
-										"wait": false
-									},
-									{
-										"type": "text",
-										"text": "잠시 뒤, 숲 어딘가에서 굵은 나뭇가지들이 부러지는 소리가 들려온다."
-									},
-									{
-										"type": "story_dialogue",
-										"name": "얼굴 달린 거목",
-										"text": "됐다, 넝쿨들을 치워 두었다."
-									},
-									{
-										"type": "story_dialogue",
-										"name": "얼굴 달린 거목",
-										"text": "그 정도면 충분한 보답이겠지?"
-									},
-									{
-										"type": "conditional_events",
-										"branches": [
+												"type": "sound",
+												"path": "res://sounds/squeeze_sound.mp3",
+												"volume_db": 0.0,
+												"wait": false
+											},
 											{
-												"required_flag": [
-													"opened_first_eye_tree_b",
-													"opened_second_eye_tree_b"
+												"type": "text",
+												"text": "잠시 뒤, 숲 어딘가에서 굵은 나뭇가지들이 부러지는 소리가 들려온다."
+											},
+											{
+												"type": "story_dialogue",
+												"name": "얼굴 달린 거목",
+												"text": "됐다, 넝쿨들을 치워 두었다."
+											},
+											{
+												"type": "story_dialogue",
+												"name": "얼굴 달린 거목",
+												"text": "그 정도면 충분한 보답이겠지?"
+											},
+											{
+												"type": "conditional_events",
+												"branches": [
+													{
+														"required_flag": [
+															"opened_first_eye_tree_b",
+															"opened_second_eye_tree_b"
+														],
+														"events": [
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "아, 그리고 나 말고 이 숲에는 다른 녀석이 하나 더 있단다."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "오호, 가만히 있어보자."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "그 녀석 나보다 먼저 깨어있었구먼."
+															}
+														]
+													}
 												],
-												"events": [
+												"default_events": [
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
@@ -35412,376 +35473,415 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "오호, 가만히 있어보자."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "그 녀석 나보다 먼저 깨어있었구먼."
+														"text": "그 녀석도 한번 깨워 보거라."
 													}
 												]
-											}
-										],
-										"default_events": [
-											{
-												"type": "story_dialogue",
-												"name": "얼굴 달린 거목",
-												"text": "아, 그리고 나 말고 이 숲에는 다른 녀석이 하나 더 있단다."
 											},
 											{
 												"type": "story_dialogue",
 												"name": "얼굴 달린 거목",
-												"text": "그 녀석도 한번 깨워 보거라."
+												"text": "음. 오랜만에 깨어났더니 심심하기도 하구나."
+											},
+											{
+												"type": "flag",
+												"flag": "first_told_tree_a"
 											}
 										]
 									},
 									{
-										"type": "story_dialogue",
-										"name": "얼굴 달린 거목",
-										"text": "음. 오랜만에 깨어났더니 심심하기도 하구나."
+										"required_flag": [
+											"opened_first_eye_tree_a",
+											"opened_second_eye_tree_a",
+											"first_told_tree_a"
+										],
+										"required_flag_missing": [
+											"first_told_tree_b"
+										],
+										"events": [
+											{
+												"type": "text",
+												"text": "나무에 박힌 두 눈이 천천히 당신을 바라본다."
+											},
+											{
+												"type": "sound",
+												"path": "res://sounds/tree_monster.mp3",
+												"volume_db": 0.0,
+												"wait": false
+											},
+											{
+												"type": "story_dialogue",
+												"name": "얼굴 달린 거목",
+												"text": "흐음, 무엇이 궁금하냐?"
+											},
+											{
+												"type": "choices",
+												"choices": [
+													{
+														"text": "이 숲에 대해 묻는다.",
+														"events": [
+															{
+																"type": "story_dialogue",
+																"name": "나",
+																"text": "이 숲은 대체 어떤 곳이죠?"
+															},
+															{
+																"type": "sound",
+																"path": "res://sounds/tree_monster.mp3",
+																"volume_db": 0.0,
+																"wait": false
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "숲이라. 그렇게 보이는 모양이구나."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "이 공간의 것들은 햇빛을 먹고 자라지 않는다, 이 공간 깊은 곳에서 흘러나오는 무언가를 먹고 자라지."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "그리고 가끔은. 길을 잃은 것들이 좋은 양분이 되기도 하고."
+															},
+															{
+																"type": "sound",
+																"path": "res://sounds/tree_monster.mp3",
+																"volume_db": 0.0,
+																"wait": false
+															},
+															{
+																"type": "text",
+																"text": "얼굴 달린 거목이 낮고 기괴한 웃음소리를 낸다."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "물론, 도와준 자를 해칠 생각은 없다."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "단 한 가지는 기억해 두거라."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "동굴은 위험하니깐 들어가지 말도록."
+															}
+														]
+													},
+													{
+														"text": "당신에 대해 묻는다.",
+														"events": [
+															{
+																"type": "story_dialogue",
+																"name": "나",
+																"text": "당신은 사람인가요?"
+															},
+															{
+																"type": "sound",
+																"path": "res://sounds/tree_monster.mp3",
+																"volume_db": 0.0,
+																"wait": false
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "나? 보이는 그대로 나무다, 다리가 달려 도망칠 수도 없지."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "대신 땅 아래에는 아주 많은 손이 있단다."
+															},
+															{
+																"type": "sound",
+																"path": "res://sounds/squeeze_sound.mp3",
+																"volume_db": 0.0,
+																"wait": false
+															},
+															{
+																"type": "text",
+																"text": "나무의 뿌리가 땅속에서 꿈틀거리는 소리가 들린다."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "얼마나 오래 여기에 있었는지는 나도 잊었어. 오래 잠들어 있었으니까."
+															}
+														]
+													},
+													{
+														"text": "다른 녀석에 대해 묻는다.",
+														"required_flag_missing": [
+															"opened_first_eye_tree_b",
+															"opened_second_eye_tree_b"
+														],
+														"events": [
+															{
+																"type": "story_dialogue",
+																"name": "나",
+																"text": "당신이 말한 다른 녀석은 뭐죠?"
+															},
+															{
+																"type": "sound",
+																"path": "res://sounds/tree_monster.mp3",
+																"volume_db": 0.0,
+																"wait": false
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "이곳에서 알고 지내는 놈들이 몇 안 된다, 특히 그 녀석은 오래전부터 알고 지냈지."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "나 혼자 이 넓은 숲에서 혼자 있었다면 진작 미쳐 버렸을 게다."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "다만 그 녀석도 지금은 깊이 잠들어 있을 게다, 워낙 잠이 많은 녀석이라."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "기왕 나를 깨워 준 김에 그 녀석도 깨워 주지 않겠느냐?"
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "나보다 훨씬 수다스러운 녀석이니, 알고 싶은 이야기를 더 들을 수 있을지도 모르지."
+															}
+														]
+													},
+													{
+														"text": "넝쿨에 대해 묻는다.",
+														"events": [
+															{
+																"type": "story_dialogue",
+																"name": "나",
+																"text": "넝쿨을 치워줬다는 게 무슨 말이죠?"
+															},
+															{
+																"type": "sound",
+																"path": "res://sounds/tree_monster.mp3",
+																"volume_db": 0.0,
+																"wait": false
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "흐음, 내 뿌리는 생각하는 것보다 훨씬 멀리 뻗어 있거든."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "내가 잠든 사이 제멋대로 자라난 것들이 있기에 조금 정리해 주었지."
+															},
+															{
+																"type": "conditional_events",
+																"branches": [
+																	{
+																		"required_flag_missing": [
+																			"opened_first_eye_tree_b",
+																			"opened_second_eye_tree_b"
+																		],
+																		"events": [
+																			{
+																				"type": "story_dialogue",
+																				"name": "얼굴 달린 거목",
+																				"text": "아직 치워지지 않은 넝쿨이 있다면 그 녀석을 깨워보거라."
+																			}
+																		]
+																	}
+																]
+															},
+															{
+																"type": "text",
+																"text": "나무가 만족스럽다는 듯 두 눈을 천천히 감았다 뜬다."
+															}
+														]
+													},
+													{
+														"text": "그만둔다.",
+														"events": [
+															{
+																"type": "sound",
+																"path": "res://sounds/tree_monster.mp3",
+																"volume_db": 0.0,
+																"wait": false
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "가는 건가?"
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "아 참, 그리고 발밑을 조심해라."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "내 뿌리를 밟는 건 별로 좋아하지 않으니까."
+															},
+															{
+																"type": "flag",
+																"flag": "first_told_tree_a_02"
+															}
+														]
+													}
+												]
+											}
+										]
 									},
 									{
-										"type": "flag",
-										"flag": "first_told_tree_a"
+										"required_flag": [
+											"opened_first_eye_tree_a",
+											"opened_second_eye_tree_a",
+											"opened_first_eye_tree_b",
+											"opened_second_eye_tree_b",
+											"first_told_tree_a",
+											"first_told_tree_b"
+										],
+										"events": [
+											{
+												"type": "text",
+												"text": "나무에 박힌 두 눈이 천천히 당신을 바라본다."
+											},
+											{
+												"type": "sound",
+												"path": "res://sounds/tree_monster.mp3",
+												"volume_db": 0.0,
+												"wait": false
+											},
+											{
+												"type": "story_dialogue",
+												"name": "얼굴 달린 거목",
+												"text": "그 녀석을 깨워줘서 고맙구나."
+											}
+										]
 									}
-								]
-							},
-							{
-								"required_flag": [
-									"opened_first_eye_tree_a",
-									"opened_second_eye_tree_a",
-									"first_told_tree_a"
 								],
-								"required_flag_missing": [
-									"first_told_tree_b"
-								],
-								"events": [
+								"default_events": [
 									{
 										"type": "text",
-										"text": "나무에 박힌 두 눈이 천천히 당신을 바라본다."
+										"text": "거대한 나무의 몸통에 사람의 얼굴과 비슷한 형상이 새겨져 있다."
 									},
 									{
-										"type": "sound",
-										"path": "res://sounds/tree_monster.mp3",
-										"volume_db": 0.0,
-										"wait": false
+										"type": "text",
+										"text": "나무의 한쪽 눈구멍에 기묘한 눈알이 박혀 있다."
 									},
 									{
-										"type": "story_dialogue",
-										"name": "얼굴 달린 거목",
-										"text": "흐음, 무엇이 궁금하냐?"
+										"type": "text",
+										"text": "나머지 눈구멍도 채워 주어야 할 것 같다."
 									},
 									{
 										"type": "choices",
 										"choices": [
 											{
-												"text": "이 숲에 대해 묻는다.",
+												"text": "눈을 끼워 넣는다.",
 												"events": [
 													{
-														"type": "story_dialogue",
-														"name": "나",
-														"text": "이 숲은 대체 어떤 곳이죠?"
-													},
-													{
-														"type": "sound",
-														"path": "res://sounds/tree_monster.mp3",
-														"volume_db": 0.0,
-														"wait": false
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "숲이라. 그렇게 보이는 모양이구나."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "이 공간의 것들은 햇빛을 먹고 자라지 않는다, 이 공간 깊은 곳에서 흘러나오는 무언가를 먹고 자라지."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "그리고 가끔은. 길을 잃은 것들이 좋은 양분이 되기도 하고."
-													},
-													{
-														"type": "sound",
-														"path": "res://sounds/tree_monster.mp3",
-														"volume_db": 0.0,
-														"wait": false
-													},
-													{
-														"type": "text",
-														"text": "얼굴 달린 거목이 낮고 기괴한 웃음소리를 낸다."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "물론, 도와준 자를 해칠 생각은 없다."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "단 한 가지는 기억해 두거라."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "동굴은 위험하니깐 들어가지 말도록."
-													}
-												]
-											},
-											{
-												"text": "당신에 대해 묻는다.",
-												"events": [
-													{
-														"type": "story_dialogue",
-														"name": "나",
-														"text": "당신은 사람인가요?"
-													},
-													{
-														"type": "sound",
-														"path": "res://sounds/tree_monster.mp3",
-														"volume_db": 0.0,
-														"wait": false
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "나? 보이는 그대로 나무다, 다리가 달려 도망칠 수도 없지."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "대신 땅 아래에는 아주 많은 손이 있단다."
-													},
-													{
-														"type": "sound",
-														"path": "res://sounds/squeeze_sound.mp3",
-														"volume_db": 0.0,
-														"wait": false
-													},
-													{
-														"type": "text",
-														"text": "나무의 뿌리가 땅속에서 꿈틀거리는 소리가 들린다."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "얼마나 오래 여기에 있었는지는 나도 잊었어. 오래 잠들어 있었으니까."
-													}
-												]
-											},
-											{
-												"text": "다른 녀석에 대해 묻는다.",
-												"required_flag_missing": [
-													"opened_first_eye_tree_b",
-													"opened_second_eye_tree_b"
-												],
-												"events": [
-													{
-														"type": "story_dialogue",
-														"name": "나",
-														"text": "당신이 말한 다른 녀석은 뭐죠?"
-													},
-													{
-														"type": "sound",
-														"path": "res://sounds/tree_monster.mp3",
-														"volume_db": 0.0,
-														"wait": false
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "이곳에서 알고 지내는 놈들이 몇 안 된다, 특히 그 녀석은 오래전부터 알고 지냈지."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "나 혼자 이 넓은 숲에서 혼자 있었다면 진작 미쳐 버렸을 게다."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "다만 그 녀석도 지금은 깊이 잠들어 있을 게다, 워낙 잠이 많은 녀석이라."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "기왕 나를 깨워 준 김에 그 녀석도 깨워 주지 않겠느냐?"
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "나보다 훨씬 수다스러운 녀석이니, 알고 싶은 이야기를 더 들을 수 있을지도 모르지."
-													}
-												]
-											},
-											{
-												"text": "넝쿨에 대해 묻는다.",
-												"events": [
-													{
-														"type": "story_dialogue",
-														"name": "나",
-														"text": "넝쿨을 치워줬다는 게 무슨 말이죠?"
-													},
-													{
-														"type": "sound",
-														"path": "res://sounds/tree_monster.mp3",
-														"volume_db": 0.0,
-														"wait": false
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "흐음, 내 뿌리는 생각하는 것보다 훨씬 멀리 뻗어 있거든."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "내가 잠든 사이 제멋대로 자라난 것들이 있기에 조금 정리해 주었지."
-													},
-													{
-														"type": "conditional_events",
-														"branches": [
+														"type": "item_payment",
+														"item": "unknown_eye",
+														"count": 1.0,
+														"show_success_text": false,
+														"fail_events": [
 															{
-																"required_flag_missing": [
-																	"opened_first_eye_tree_b",
-																	"opened_second_eye_tree_b"
-																],
-																"events": [
-																	{
-																		"type": "story_dialogue",
-																		"name": "얼굴 달린 거목",
-																		"text": "아직 치워지지 않은 넝쿨이 있다면 그 녀석을 깨워보거라."
-																	}
-																]
+																"type": "text",
+																"text": "눈구멍에 넣을 만한 물건이 없다."
+															}
+														],
+														"success_events": [
+															{
+																"type": "sound",
+																"path": "res://sounds/squeeze_sound.mp3",
+																"volume_db": 0.0,
+																"wait": false
+															},
+															{
+																"type": "text",
+																"text": "눈구멍에 눈알을 조심스럽게 밀어 넣었다."
+															},
+															{
+																"type": "flag",
+																"flag": "opened_second_eye_tree_a"
 															}
 														]
-													},
-													{
-														"type": "text",
-														"text": "나무가 만족스럽다는 듯 두 눈을 천천히 감았다 뜬다."
 													}
 												]
 											},
 											{
 												"text": "그만둔다.",
-												"events": [
-													{
-														"type": "sound",
-														"path": "res://sounds/tree_monster.mp3",
-														"volume_db": 0.0,
-														"wait": false
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "가는 건가?"
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "아 참, 그리고 발밑을 조심해라."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "내 뿌리를 밟는 건 별로 좋아하지 않으니까."
-													},
-													{
-														"type": "flag",
-														"flag": "first_told_tree_a_02"
-													}
-												]
+												"events": []
 											}
 										]
-									}
-								]
-							},
-							{
-								"required_flag": [
-									"opened_first_eye_tree_a",
-									"opened_second_eye_tree_a",
-									"opened_first_eye_tree_b",
-									"opened_second_eye_tree_b",
-									"first_told_tree_a",
-									"first_told_tree_b"
-								],
-								"events": [
-									{
-										"type": "text",
-										"text": "나무에 박힌 두 눈이 천천히 당신을 바라본다."
-									},
-									{
-										"type": "sound",
-										"path": "res://sounds/tree_monster.mp3",
-										"volume_db": 0.0,
-										"wait": false
-									},
-									{
-										"type": "story_dialogue",
-										"name": "얼굴 달린 거목",
-										"text": "그 녀석을 깨워줘서 고맙구나."
-									}
-								]
-							}
-						],
-						"default_events": [
-							{
-								"type": "text",
-								"text": "거대한 나무의 몸통에 사람의 얼굴과 비슷한 형상이 새겨져 있다."
-							},
-							{
-								"type": "text",
-								"text": "나무의 한쪽 눈구멍에 기묘한 눈알이 박혀 있다."
-							},
-							{
-								"type": "text",
-								"text": "나머지 눈구멍도 채워 주어야 할 것 같다."
-							},
-							{
-								"type": "choices",
-								"choices": [
-									{
-										"text": "눈을 끼워 넣는다.",
-										"events": [
-											{
-												"type": "item_payment",
-												"item": "unknown_eye",
-												"count": 1.0,
-												"show_success_text": false,
-												"fail_events": [
-													{
-														"type": "text",
-														"text": "눈구멍에 넣을 만한 물건이 없다."
-													}
-												],
-												"success_events": [
-													{
-														"type": "sound",
-														"path": "res://sounds/squeeze_sound.mp3",
-														"volume_db": 0.0,
-														"wait": false
-													},
-													{
-														"type": "text",
-														"text": "눈구멍에 눈알을 조심스럽게 밀어 넣었다."
-													},
-													{
-														"type": "flag",
-														"flag": "opened_second_eye_tree_a"
-													}
-												]
-											}
-										]
-									},
-									{
-										"text": "그만둔다.",
-										"events": []
 									}
 								]
 							}
 						]
+					}
+				]
+			}
+		}
+	},
+	"dark_forest_room_09_02": {
+		"background": "res://imgs/backgrounds/dark_forest_room_09.png",
+		"idle_motion": {
+			"enabled": true,
+			"scale": 1.012,
+			"amplitude_x": 4.0,
+			"amplitude_y": 1.0,
+			"speed": 0.3
+		},
+		"ambient_overlay": {
+			"frame_pattern": "res://imgs/effects/dust/dust_%02d.png",
+			"frame_start": 1.0,
+			"frame_count": 10.0,
+			"fps": 10.0,
+			"alpha": 0.55
+		},
+		"ambient_sound": {
+			"path": "res://sounds/burning.mp3",
+			"volume_db": -10.0,
+			"loop": true
+		},
+		"bgm": {
+			"path": "res://sounds/forest.mp3",
+			"volume_db": 0.0,
+			"loop": true
+		},
+		"footstep_sound": {
+			"path": "res://sounds/footsteps_forest.mp3",
+			"volume_db": 0.0
+		},
+		"exits": {
+			"down": {
+				"target": "dark_forest_hallway_09",
+				"position": [
+					900.0,
+					950.0
+				]
+			}
+		},
+		"interactions": {
+			"tree": {
+				"click_rect": [
+					597.0,
+					76.0,
+					748.0,
+					669.0
+				],
+				"events": [
+					{
+						"type": "text",
+						"text": "나무가 불에 타고 있다."
 					}
 				]
 			}
@@ -37995,6 +38095,24 @@
 			},
 			"right": {
 				"target": "dark_forest_room_16",
+				"random_overrides": [
+					{
+						"target": "dark_forest_room_16_02",
+						"chance": 100.0,
+						"required_flag": [
+							"burned_tree_flag"
+						],
+						"required_flag_missing": [
+							"defeated_forest_evil"
+						]
+					}
+				],
+				"random_targets": [
+					{
+						"target": "dark_forest_room_16",
+						"weight": 100
+					}
+				],
 				"position": [
 					1550.0,
 					420.0
@@ -38027,6 +38145,13 @@
 	"dark_forest_room_16": {
 		"background": "res://imgs/backgrounds/dark_forest_room_05.png",
 		"background_by_flags": [
+			{
+				"flags": [
+					"defeated_forest_evil",
+					"burned_tree_flag"
+				],
+				"path": "res://imgs/backgrounds/dark_forest_room_10.png"
+			},
 			{
 				"flags": [
 					"opened_first_eye_tree_b",
@@ -38092,15 +38217,575 @@
 						"branches": [
 							{
 								"required_flag": [
-									"opened_first_eye_tree_b"
-								],
-								"required_flag_missing": [
-									"opened_second_eye_tree_b"
+									"defeated_forest_evil",
+									"burned_tree_flag"
 								],
 								"events": [
 									{
 										"type": "text",
-										"text": "남은 눈구멍을 채우면 깨어날지도 모른다."
+										"text": "..."
+									}
+								]
+							}
+						],
+						"default_events": [
+							{
+								"type": "conditional_events",
+								"branches": [
+									{
+										"required_flag": [
+											"opened_first_eye_tree_b"
+										],
+										"required_flag_missing": [
+											"opened_second_eye_tree_b"
+										],
+										"events": [
+											{
+												"type": "text",
+												"text": "남은 눈구멍을 채우면 깨어날지도 모른다."
+											},
+											{
+												"type": "choices",
+												"choices": [
+													{
+														"text": "눈을 끼워 넣는다.",
+														"events": [
+															{
+																"type": "item_payment",
+																"item": "unknown_eye",
+																"count": 1.0,
+																"show_success_text": false,
+																"fail_events": [
+																	{
+																		"type": "text",
+																		"text": "눈구멍에 넣을 만한 물건이 없다."
+																	}
+																],
+																"success_events": [
+																	{
+																		"type": "text",
+																		"text": "다른 눈구멍에 눈알을 조심스럽게 끼워 넣었다."
+																	},
+																	{
+																		"type": "sound",
+																		"path": "res://sounds/squeeze_sound.mp3",
+																		"volume_db": 0.0,
+																		"wait": false
+																	},
+																	{
+																		"type": "flag",
+																		"flag": "opened_second_eye_tree_b"
+																	},
+																	{
+																		"type": "text",
+																		"text": "두 눈이 번갈아 움직이다가 갑자기 꼭 감긴다."
+																	},
+																	{
+																		"type": "text",
+																		"text": "나무 속에서 우지끈거리는 소리가 들린다."
+																	}
+																]
+															}
+														]
+													},
+													{
+														"text": "그만둔다.",
+														"events": []
+													}
+												]
+											}
+										]
+									},
+									{
+										"required_flag": [
+											"opened_first_eye_tree_b",
+											"opened_second_eye_tree_b"
+										],
+										"required_flag_missing": [
+											"first_told_tree_b"
+										],
+										"events": [
+											{
+												"type": "text",
+												"text": "두 눈을 되찾은 거목이 한참 동안 입을 굳게 다물고 있다."
+											},
+											{
+												"type": "sound",
+												"path": "res://sounds/tree_monster.mp3",
+												"volume_db": 0.0,
+												"wait": false
+											},
+											{
+												"type": "story_dialogue",
+												"name": "얼굴 달린 거목",
+												"text": "으으음... 흐아아아암..."
+											},
+											{
+												"type": "text",
+												"text": "갈라진 입술이 조금 벌어졌다가 다시 닫힌다."
+											},
+											{
+												"type": "story_dialogue",
+												"name": "얼굴 달린 거목",
+												"text": "..."
+											},
+											{
+												"type": "story_dialogue",
+												"name": "얼굴 달린 거목",
+												"text": "!!!"
+											},
+											{
+												"type": "story_dialogue",
+												"name": "얼굴 달린 거목",
+												"text": "누구냐..."
+											},
+											{
+												"type": "story_dialogue",
+												"name": "얼굴 달린 거목",
+												"text": "가, 가까이 오지 마라. 아니, 이미 가까이 있군."
+											},
+											{
+												"type": "story_dialogue",
+												"name": "얼굴 달린 거목",
+												"text": "나를 깨워 준 건가?"
+											},
+											{
+												"type": "text",
+												"text": "나무의 시선이 일행을 차례로 훑더니 땅으로 내려간다."
+											},
+											{
+												"type": "story_dialogue",
+												"name": "얼굴 달린 거목",
+												"text": "고맙다... 이런 말은 오랜만이라 좀 어색하군."
+											},
+											{
+												"type": "conditional_events",
+												"branches": [
+													{
+														"required_flag": [
+															"opened_first_eye_tree_a",
+															"opened_second_eye_tree_a"
+														],
+														"events": [
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "설마... 저쪽의 말 많은 녀석이 여기로 보냈나?"
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "그 녀석 먼저 깨어있었군..."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "예나 지금이나 남의 일에 참견하는 걸 좋아하지..."
+															}
+														]
+													}
+												],
+												"default_events": [
+													{
+														"type": "story_dialogue",
+														"name": "얼굴 달린 거목",
+														"text": "내가 여기 있다는 건... 어떻게 알았지?"
+													}
+												]
+											},
+											{
+												"type": "story_dialogue",
+												"name": "얼굴 달린 거목",
+												"text": "흐음, 그냥 보내기에는... 신세를 졌군."
+											},
+											{
+												"type": "story_dialogue",
+												"name": "나",
+												"text": "그럼 넝쿨을 좀 치워주실 수 없을까요?"
+											},
+											{
+												"type": "story_dialogue",
+												"name": "얼굴 달린 거목",
+												"text": "넝쿨을 치워달라고?"
+											},
+											{
+												"type": "story_dialogue",
+												"name": "얼굴 달린 거목",
+												"text": "그 정도야 뭐."
+											},
+											{
+												"type": "text",
+												"text": "거목은 잠시 머뭇거리더니 천천히 땅속으로 뿌리를 뻗는다."
+											},
+											{
+												"type": "sound",
+												"path": "res://sounds/squeeze_sound.mp3",
+												"volume_db": 0.0,
+												"wait": false
+											},
+											{
+												"type": "text",
+												"text": "멀리서 넝쿨이 뜯겨 나가고 나뭇가지가 부러지는 소리가 울린다."
+											},
+											{
+												"type": "story_dialogue",
+												"name": "얼굴 달린 거목",
+												"text": "이거면 도움이 됐겠지? 아니, 딱히... 별건 아니지만."
+											},
+											{
+												"type": "conditional_events",
+												"branches": [
+													{
+														"required_flag": [
+															"story_first_enter_dark_forest_hallway_03_done",
+															"story_defeated_mask_man_done"
+														],
+														"required_flag_missing": [
+															"ending_b_flag",
+															"ending_a_flag"
+														],
+														"events": [
+															{
+																"type": "portrait",
+																"character": "pizzagom",
+																"emotion": "annoyed",
+																"text": "..."
+															},
+															{
+																"type": "portrait",
+																"character": "pizzagom",
+																"emotion": "annoyed",
+																"text": "감사합니다."
+															}
+														]
+													},
+													{
+														"required_flag": [
+															"story_first_enter_dark_forest_hallway_03_done"
+														],
+														"required_flag_missing": [
+															"ending_b_flag",
+															"ending_a_flag",
+															"story_defeated_mask_man_done"
+														],
+														"events": [
+															{
+																"type": "portrait",
+																"character": "mask_man",
+																"emotion": "mask",
+																"text": "..."
+															}
+														]
+													},
+													{
+														"required_flag": [
+															"story_first_enter_dark_forest_hallway_03_done",
+															"ending_a_flag"
+														],
+														"required_flag_missing": [
+															"ending_b_flag"
+														],
+														"events": [
+															{
+																"type": "portrait",
+																"character": "pizzagom",
+																"emotion": "annoyed",
+																"text": "..."
+															},
+															{
+																"type": "portrait",
+																"character": "claire",
+																"emotion": "normal",
+																"text": "부끄럼이 많으신가 보네요."
+															},
+															{
+																"type": "portrait",
+																"character": "isaac",
+																"emotion": "normal",
+																"text": "뭐, 덕분에 막힌 길을 지나갈 수 있겠어."
+															}
+														]
+													},
+													{
+														"required_flag": [
+															"story_first_enter_dark_forest_hallway_03_done",
+															"ending_b_flag"
+														],
+														"required_flag_missing": [
+															"ending_a_flag"
+														],
+														"events": [
+															{
+																"type": "portrait",
+																"character": "isaac",
+																"emotion": "normal",
+																"text": "덕분에 길을 지나갈 수 있겠어."
+															}
+														]
+													}
+												]
+											},
+											{
+												"type": "story_dialogue",
+												"name": "얼굴 달린 거목",
+												"text": "뭐... 궁금한 게 있으면 하나 정도는 물어봐도 된다."
+											},
+											{
+												"type": "flag",
+												"flag": "first_told_tree_b"
+											}
+										]
+									},
+									{
+										"required_flag": [
+											"opened_first_eye_tree_b",
+											"opened_second_eye_tree_b",
+											"first_told_tree_b"
+										],
+										"events": [
+											{
+												"type": "text",
+												"text": "거목의 두 눈이 잠시 당신을 향하다 눈을 돌린다."
+											},
+											{
+												"type": "sound",
+												"path": "res://sounds/tree_monster.mp3",
+												"volume_db": 0.0,
+												"wait": false
+											},
+											{
+												"type": "story_dialogue",
+												"name": "얼굴 달린 거목",
+												"text": "또... 무슨 일이냐?"
+											},
+											{
+												"type": "choices",
+												"choices": [
+													{
+														"text": "동굴에 대해 묻는다.",
+														"required_flag": [
+															"defeated_shadow"
+														],
+														"events": [
+															{
+																"type": "story_dialogue",
+																"name": "나",
+																"text": "이 숲 너머 동굴에 대해 아는 게 있나요?"
+															},
+															{
+																"type": "sound",
+																"path": "res://sounds/tree_monster.mp3",
+																"volume_db": 0.0,
+																"wait": false
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "그곳에 한번 들어가면 돌아올 수 없다."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "공간이 사라지기도 하고, 처음 보는 공간이 오래전부터 있었던 것처럼 나타나기도 한다."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "그리고... 만약에 동굴 안에서 무언가 소리가 들리면 뒤돌아보지 말고 뛰게나."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "아니다, 너무 자세히 알려주면 오히려 가보라고 떠넘기는 꼴이 되니 이쯤 하마."
+															},
+															{
+																"type": "text",
+																"text": "거목은 잠시 말을 멈춘다. 두 눈이 숲 안쪽의 어둠을 향한다."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "그 녀석..."
+															},
+															{
+																"type": "text",
+																"text": "거목은 작게 혼잣말로 무언가 중얼거렸다."
+															}
+														]
+													},
+													{
+														"text": "당신에 대해 묻는다.",
+														"required_flag": [
+															"opened_second_eye_tree_a"
+														],
+														"events": [
+															{
+																"type": "story_dialogue",
+																"name": "나",
+																"text": "당신이 수다쟁이 거목인가요?"
+															},
+															{
+																"type": "sound",
+																"path": "res://sounds/tree_monster.mp3",
+																"volume_db": 0.0,
+																"wait": false
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "아, 그 녀석..."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "혹시 그녀석이 나더러 수다쟁이라고 했다지?"
+															},
+															{
+																"type": "text",
+																"text": "거목이 얼굴을 붉히며 눈이 빠르게 좌우로 흔들린다."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "그 녀석 앞에서만 말이 많아지는 거다, 아주 오래 알고 지냈으니까."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "모르는 자들하고까지 시끄럽게 떠들고 싶은 건 아니라고!"
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "흐음, 그렇다고 오해하지는 말게나."
+															}
+														]
+													},
+													{
+														"text": "잠을 자고 있었던 것에 대해 묻는다.",
+														"events": [
+															{
+																"type": "story_dialogue",
+																"name": "나",
+																"text": "당신은 왜 눈을 잃고 자고 있었나요?"
+															},
+															{
+																"type": "sound",
+																"path": "res://sounds/tree_monster.mp3",
+																"volume_db": 0.0,
+																"wait": false
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "흐음, 기억이 흐릿하다."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "사실 잘 모르겠다..."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "너희는 자고 일어나는 것에 대해 의문을 품느냐?"
+															},
+															{
+																"type": "text",
+																"text": "거목은 말없이 눈을 꾹 감았다가 뜬다."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "뭐... 그런 거라고 치자."
+															}
+														]
+													},
+													{
+														"text": "심장에 대해 묻는다.",
+														"events": [
+															{
+																"type": "sound",
+																"path": "res://sounds/tree_monster.mp3",
+																"volume_db": 0.0,
+																"wait": false
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "흐음, 내가 들은 바로는 심장을 잃게 되면 껍데기와 같은 존재로 변해서 떠돌게 된다 들었다."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "그리고 심장을 갖고 있는 존재는 다른 심장을 흡수해서 더욱 강한 힘을 갖게 된다고..."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "이곳 지하 공간에서 그런 걸로 실험이 진행되고 있어, 거기에서 밖으로 내보내는 기괴한 생명체들이 숲에 나타나곤 해..."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "뭐, 내가 알고 있는 건 이 정도다."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "딱히... 특별한 의미는 없고... 빚을 남겨 두는 게 싫었을 뿐이다."
+															},
+															{
+																"type": "text",
+																"text": "거목이 괜히 나뭇가지를 한 번 흔든다."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "... 그래도 도움이 됐다면, 다행이고."
+															}
+														]
+													},
+													{
+														"text": "그만둔다.",
+														"events": [
+															{
+																"type": "sound",
+																"path": "res://sounds/tree_monster.mp3",
+																"volume_db": 0.0,
+																"wait": false
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "가는 건가?"
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "조심해서 가라."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "그리고..."
+															},
+															{
+																"type": "story_dialogue",
+																"name": "얼굴 달린 거목",
+																"text": "또 와도 괜찮다..."
+															}
+														]
+													}
+												]
+											}
+										]
+									}
+								],
+								"default_events": [
+									{
+										"type": "text",
+										"text": "거목의 얼굴에는 눈이 있어야 할 자리가 텅 비어 있다."
 									},
 									{
 										"type": "choices",
@@ -38122,7 +38807,7 @@
 														"success_events": [
 															{
 																"type": "text",
-																"text": "다른 눈구멍에 눈알을 조심스럽게 끼워 넣었다."
+																"text": "기묘한 눈알을 한쪽 눈구멍에 밀어 넣었다."
 															},
 															{
 																"type": "sound",
@@ -38132,15 +38817,15 @@
 															},
 															{
 																"type": "flag",
-																"flag": "opened_second_eye_tree_b"
+																"flag": "opened_first_eye_tree_b"
 															},
 															{
 																"type": "text",
-																"text": "두 눈이 번갈아 움직이다가 갑자기 꼭 감긴다."
+																"text": "눈알이 천천히 돌아간다."
 															},
 															{
 																"type": "text",
-																"text": "나무 속에서 우지끈거리는 소리가 들린다."
+																"text": "아직 반대쪽 눈구멍은 비어 있다."
 															}
 														]
 													}
@@ -38153,549 +38838,64 @@
 										]
 									}
 								]
-							},
-							{
-								"required_flag": [
-									"opened_first_eye_tree_b",
-									"opened_second_eye_tree_b"
-								],
-								"required_flag_missing": [
-									"first_told_tree_b"
-								],
-								"events": [
-									{
-										"type": "text",
-										"text": "두 눈을 되찾은 거목이 한참 동안 입을 굳게 다물고 있다."
-									},
-									{
-										"type": "sound",
-										"path": "res://sounds/tree_monster.mp3",
-										"volume_db": 0.0,
-										"wait": false
-									},
-									{
-										"type": "story_dialogue",
-										"name": "얼굴 달린 거목",
-										"text": "으으음... 흐아아아암..."
-									},
-									{
-										"type": "text",
-										"text": "갈라진 입술이 조금 벌어졌다가 다시 닫힌다."
-									},
-									{
-										"type": "story_dialogue",
-										"name": "얼굴 달린 거목",
-										"text": "..."
-									},
-									{
-										"type": "story_dialogue",
-										"name": "얼굴 달린 거목",
-										"text": "!!!"
-									},
-									{
-										"type": "story_dialogue",
-										"name": "얼굴 달린 거목",
-										"text": "누구냐..."
-									},
-									{
-										"type": "story_dialogue",
-										"name": "얼굴 달린 거목",
-										"text": "가, 가까이 오지 마라. 아니, 이미 가까이 있군."
-									},
-									{
-										"type": "story_dialogue",
-										"name": "얼굴 달린 거목",
-										"text": "나를 깨워 준 건가?"
-									},
-									{
-										"type": "text",
-										"text": "나무의 시선이 일행을 차례로 훑더니 땅으로 내려간다."
-									},
-									{
-										"type": "story_dialogue",
-										"name": "얼굴 달린 거목",
-										"text": "고맙다... 이런 말은 오랜만이라 좀 어색하군."
-									},
-									{
-										"type": "conditional_events",
-										"branches": [
-											{
-												"required_flag": [
-													"opened_first_eye_tree_a",
-													"opened_second_eye_tree_a"
-												],
-												"events": [
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "설마... 저쪽의 말 많은 녀석이 여기로 보냈나?"
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "그 녀석 먼저 깨어있었군..."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "예나 지금이나 남의 일에 참견하는 걸 좋아하지..."
-													}
-												]
-											}
-										],
-										"default_events": [
-											{
-												"type": "story_dialogue",
-												"name": "얼굴 달린 거목",
-												"text": "내가 여기 있다는 건... 어떻게 알았지?"
-											}
-										]
-									},
-									{
-										"type": "story_dialogue",
-										"name": "얼굴 달린 거목",
-										"text": "흐음, 그냥 보내기에는... 신세를 졌군."
-									},
-									{
-										"type": "story_dialogue",
-										"name": "나",
-										"text": "그럼 넝쿨을 좀 치워주실 수 없을까요?"
-									},
-									{
-										"type": "story_dialogue",
-										"name": "얼굴 달린 거목",
-										"text": "넝쿨을 치워달라고?"
-									},
-									{
-										"type": "story_dialogue",
-										"name": "얼굴 달린 거목",
-										"text": "그 정도야 뭐."
-									},
-									{
-										"type": "text",
-										"text": "거목은 잠시 머뭇거리더니 천천히 땅속으로 뿌리를 뻗는다."
-									},
-									{
-										"type": "sound",
-										"path": "res://sounds/squeeze_sound.mp3",
-										"volume_db": 0.0,
-										"wait": false
-									},
-									{
-										"type": "text",
-										"text": "멀리서 넝쿨이 뜯겨 나가고 나뭇가지가 부러지는 소리가 울린다."
-									},
-									{
-										"type": "story_dialogue",
-										"name": "얼굴 달린 거목",
-										"text": "이거면 도움이 됐겠지? 아니, 딱히... 별건 아니지만."
-									},
-									{
-										"type": "conditional_events",
-										"branches": [
-											{
-												"required_flag": [
-													"story_first_enter_dark_forest_hallway_03_done",
-													"story_defeated_mask_man_done"
-												],
-												"required_flag_missing": [
-													"ending_b_flag",
-													"ending_a_flag"
-												],
-												"events": [
-													{
-														"type": "portrait",
-														"character": "pizzagom",
-														"emotion": "annoyed",
-														"text": "..."
-													},
-													{
-														"type": "portrait",
-														"character": "pizzagom",
-														"emotion": "annoyed",
-														"text": "감사합니다."
-													}
-												]
-											},
-											{
-												"required_flag": [
-													"story_first_enter_dark_forest_hallway_03_done"
-												],
-												"required_flag_missing": [
-													"ending_b_flag",
-													"ending_a_flag",
-													"story_defeated_mask_man_done"
-												],
-												"events": [
-													{
-														"type": "portrait",
-														"character": "mask_man",
-														"emotion": "mask",
-														"text": "..."
-													}
-												]
-											},
-											{
-												"required_flag": [
-													"story_first_enter_dark_forest_hallway_03_done",
-													"ending_a_flag"
-												],
-												"required_flag_missing": [
-													"ending_b_flag"
-												],
-												"events": [
-													{
-														"type": "portrait",
-														"character": "pizzagom",
-														"emotion": "annoyed",
-														"text": "..."
-													},
-													{
-														"type": "portrait",
-														"character": "claire",
-														"emotion": "normal",
-														"text": "부끄럼이 많으신가 보네요."
-													},
-													{
-														"type": "portrait",
-														"character": "isaac",
-														"emotion": "normal",
-														"text": "뭐, 덕분에 막힌 길을 지나갈 수 있겠어."
-													}
-												]
-											},
-											{
-												"required_flag": [
-													"story_first_enter_dark_forest_hallway_03_done",
-													"ending_b_flag"
-												],
-												"required_flag_missing": [
-													"ending_a_flag"
-												],
-												"events": [
-													{
-														"type": "portrait",
-														"character": "isaac",
-														"emotion": "normal",
-														"text": "덕분에 길을 지나갈 수 있겠어."
-													}
-												]
-											}
-										]
-									},
-									{
-										"type": "story_dialogue",
-										"name": "얼굴 달린 거목",
-										"text": "뭐... 궁금한 게 있으면 하나 정도는 물어봐도 된다."
-									},
-									{
-										"type": "flag",
-										"flag": "first_told_tree_b"
-									}
-								]
-							},
-							{
-								"required_flag": [
-									"opened_first_eye_tree_b",
-									"opened_second_eye_tree_b",
-									"first_told_tree_b"
-								],
-								"events": [
-									{
-										"type": "text",
-										"text": "거목의 두 눈이 잠시 당신을 향하다 눈을 돌린다."
-									},
-									{
-										"type": "sound",
-										"path": "res://sounds/tree_monster.mp3",
-										"volume_db": 0.0,
-										"wait": false
-									},
-									{
-										"type": "story_dialogue",
-										"name": "얼굴 달린 거목",
-										"text": "또... 무슨 일이냐?"
-									},
-									{
-										"type": "choices",
-										"choices": [
-											{
-												"text": "동굴에 대해 묻는다.",
-												"required_flag": [
-													"defeated_shadow"
-												],
-												"events": [
-													{
-														"type": "story_dialogue",
-														"name": "나",
-														"text": "이 숲 너머 동굴에 대해 아는 게 있나요?"
-													},
-													{
-														"type": "sound",
-														"path": "res://sounds/tree_monster.mp3",
-														"volume_db": 0.0,
-														"wait": false
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "그곳에 한번 들어가면 돌아올 수 없다."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "공간이 사라지기도 하고, 처음 보는 공간이 오래전부터 있었던 것처럼 나타나기도 한다."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "그리고... 만약에 동굴 안에서 무언가 소리가 들리면 뒤돌아보지 말고 뛰게나."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "아니다, 너무 자세히 알려주면 오히려 가보라고 떠넘기는 꼴이 되니 이쯤 하마."
-													},
-													{
-														"type": "text",
-														"text": "거목은 잠시 말을 멈춘다. 두 눈이 숲 안쪽의 어둠을 향한다."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "그 녀석..."
-													},
-													{
-														"type": "text",
-														"text": "거목은 작게 혼잣말로 무언가 중얼거렸다."
-													}
-												]
-											},
-											{
-												"text": "당신에 대해 묻는다.",
-												"required_flag": [
-													"opened_second_eye_tree_a"
-												],
-												"events": [
-													{
-														"type": "story_dialogue",
-														"name": "나",
-														"text": "당신이 수다쟁이 거목인가요?"
-													},
-													{
-														"type": "sound",
-														"path": "res://sounds/tree_monster.mp3",
-														"volume_db": 0.0,
-														"wait": false
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "아, 그 녀석..."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "혹시 그녀석이 나더러 수다쟁이라고 했다지?"
-													},
-													{
-														"type": "text",
-														"text": "거목이 얼굴을 붉히며 눈이 빠르게 좌우로 흔들린다."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "그 녀석 앞에서만 말이 많아지는 거다, 아주 오래 알고 지냈으니까."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "모르는 자들하고까지 시끄럽게 떠들고 싶은 건 아니라고!"
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "흐음, 그렇다고 오해하지는 말게나."
-													}
-												]
-											},
-											{
-												"text": "잠을 자고 있었던 것에 대해 묻는다.",
-												"events": [
-													{
-														"type": "story_dialogue",
-														"name": "나",
-														"text": "당신은 왜 눈을 잃고 자고 있었나요?"
-													},
-													{
-														"type": "sound",
-														"path": "res://sounds/tree_monster.mp3",
-														"volume_db": 0.0,
-														"wait": false
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "흐음, 기억이 흐릿하다."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "사실 잘 모르겠다..."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "너희는 자고 일어나는 것에 대해 의문을 품느냐?"
-													},
-													{
-														"type": "text",
-														"text": "거목은 말없이 눈을 꾹 감았다가 뜬다."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "뭐... 그런 거라고 치자."
-													}
-												]
-											},
-											{
-												"text": "심장에 대해 묻는다.",
-												"events": [
-													{
-														"type": "sound",
-														"path": "res://sounds/tree_monster.mp3",
-														"volume_db": 0.0,
-														"wait": false
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "흐음, 내가 들은 바로는 심장을 잃게 되면 껍데기와 같은 존재로 변해서 떠돌게 된다 들었다."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "그리고 심장을 갖고 있는 존재는 다른 심장을 흡수해서 더욱 강한 힘을 갖게 된다고..."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "이곳 지하 공간에서 그런 걸로 실험이 진행되고 있어, 거기에서 밖으로 내보내는 기괴한 생명체들이 숲에 나타나곤 해..."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "뭐, 내가 알고 있는 건 이 정도다."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "딱히... 특별한 의미는 없고... 빚을 남겨 두는 게 싫었을 뿐이다."
-													},
-													{
-														"type": "text",
-														"text": "거목이 괜히 나뭇가지를 한 번 흔든다."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "... 그래도 도움이 됐다면, 다행이고."
-													}
-												]
-											},
-											{
-												"text": "그만둔다.",
-												"events": [
-													{
-														"type": "sound",
-														"path": "res://sounds/tree_monster.mp3",
-														"volume_db": 0.0,
-														"wait": false
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "가는 건가?"
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "조심해서 가라."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "그리고..."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "또 와도 괜찮다..."
-													}
-												]
-											}
-										]
-									}
-								]
-							}
-						],
-						"default_events": [
-							{
-								"type": "text",
-								"text": "거목의 얼굴에는 눈이 있어야 할 자리가 텅 비어 있다."
-							},
-							{
-								"type": "choices",
-								"choices": [
-									{
-										"text": "눈을 끼워 넣는다.",
-										"events": [
-											{
-												"type": "item_payment",
-												"item": "unknown_eye",
-												"count": 1.0,
-												"show_success_text": false,
-												"fail_events": [
-													{
-														"type": "text",
-														"text": "눈구멍에 넣을 만한 물건이 없다."
-													}
-												],
-												"success_events": [
-													{
-														"type": "text",
-														"text": "기묘한 눈알을 한쪽 눈구멍에 밀어 넣었다."
-													},
-													{
-														"type": "sound",
-														"path": "res://sounds/squeeze_sound.mp3",
-														"volume_db": 0.0,
-														"wait": false
-													},
-													{
-														"type": "flag",
-														"flag": "opened_first_eye_tree_b"
-													},
-													{
-														"type": "text",
-														"text": "눈알이 천천히 돌아간다."
-													},
-													{
-														"type": "text",
-														"text": "아직 반대쪽 눈구멍은 비어 있다."
-													}
-												]
-											}
-										]
-									},
-									{
-										"text": "그만둔다.",
-										"events": []
-									}
-								]
 							}
 						]
+					}
+				]
+			}
+		}
+	},
+	"dark_forest_room_16_02": {
+		"background": "res://imgs/backgrounds/dark_forest_room_09.png",
+		"idle_motion": {
+			"enabled": true,
+			"scale": 1.012,
+			"amplitude_x": 4.0,
+			"amplitude_y": 1.0,
+			"speed": 0.3
+		},
+		"ambient_overlay": {
+			"frame_pattern": "res://imgs/effects/dust/dust_%02d.png",
+			"frame_start": 1.0,
+			"frame_count": 10.0,
+			"fps": 10.0,
+			"alpha": 0.55
+		},
+		"ambient_sound": {
+			"path": "res://sounds/burning.mp3",
+			"volume_db": -10.0,
+			"loop": true
+		},
+		"bgm": {
+			"path": "res://sounds/forest.mp3",
+			"volume_db": 0.0,
+			"loop": true
+		},
+		"footstep_sound": {
+			"path": "res://sounds/footsteps_forest.mp3",
+			"volume_db": 0.0
+		},
+		"exits": {
+			"down": {
+				"target": "dark_forest_hallway_16",
+				"position": [
+					900.0,
+					950.0
+				]
+			}
+		},
+		"interactions": {
+			"tree": {
+				"click_rect": [
+					597.0,
+					76.0,
+					748.0,
+					669.0
+				],
+				"events": [
+					{
+						"type": "text",
+						"text": "나무가 불에 타고 있다."
 					}
 				]
 			}
