@@ -10554,7 +10554,7 @@
 												"type": "portrait",
 												"character": "albus",
 												"emotion": "expressionless",
-												"text": "...."
+												"text": "..."
 											},
 											{
 												"type": "portrait",
@@ -25051,19 +25051,7 @@
 							},
 							{
 								"type": "text",
-								"text": "\"너희는 누구에게 보이기 위하여 사랑을 베풀지 말라.\""
-							},
-							{
-								"type": "text",
-								"text": "\"자신을 낮추어 섬기는 자가 하늘 나라에서 큰 자니라.\""
-							},
-							{
-								"type": "text",
-								"text": "\"그들은 스스로를 나타내지 아니하고.\""
-							},
-							{
-								"type": "text",
-								"text": "\"얼굴 없는 천사들의 발을 닦아주었다.\""
+								"text": "\"얼굴 없는 천사의 발을 닦아주어라.\""
 							},
 							{
 								"type": "sound",
@@ -34315,7 +34303,7 @@
 														"type": "portrait",
 														"character": "pizzagom",
 														"emotion": "joy",
-														"text": "오!?"
+														"text": "!?"
 													},
 													{
 														"type": "portrait",
@@ -34339,7 +34327,7 @@
 														"type": "portrait",
 														"character": "mask_man",
 														"emotion": "mask",
-														"text": "오!?"
+														"text": "!?"
 													}
 												]
 											},
@@ -34356,7 +34344,7 @@
 														"type": "portrait",
 														"character": "pizzagom",
 														"emotion": "joy",
-														"text": "오!?"
+														"text": "!?"
 													},
 													{
 														"type": "portrait",
@@ -35481,7 +35469,7 @@
 									{
 										"type": "story_dialogue",
 										"name": "얼굴 달린 거목",
-										"text": "흐음... 무엇이 궁금하냐?"
+										"text": "흐음, 무엇이 궁금하냐?"
 									},
 									{
 										"type": "choices",
@@ -38188,11 +38176,26 @@
 									{
 										"type": "story_dialogue",
 										"name": "얼굴 달린 거목",
-										"text": "누구냐..."
+										"text": "으으음... 흐아아아암..."
 									},
 									{
 										"type": "text",
 										"text": "갈라진 입술이 조금 벌어졌다가 다시 닫힌다."
+									},
+									{
+										"type": "story_dialogue",
+										"name": "얼굴 달린 거목",
+										"text": "..."
+									},
+									{
+										"type": "story_dialogue",
+										"name": "얼굴 달린 거목",
+										"text": "!!!"
+									},
+									{
+										"type": "story_dialogue",
+										"name": "얼굴 달린 거목",
+										"text": "누구냐..."
 									},
 									{
 										"type": "story_dialogue",
@@ -38568,12 +38571,7 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "나는 이 공간의 존재라 심장이 애초에 없고 자세한 건 모른다."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "하지만 들은 바로는 외부의 존재가 심장을 잃게 되면 껍데기와 같은 존재로 변해서 떠돌게 된다 들었다."
+														"text": "흐음, 내가 들은 바로는 심장을 잃게 되면 껍데기와 같은 존재로 변해서 떠돌게 된다 들었다."
 													},
 													{
 														"type": "story_dialogue",
@@ -38583,12 +38581,7 @@
 													{
 														"type": "story_dialogue",
 														"name": "얼굴 달린 거목",
-														"text": "이 구역의 너머 공간에서 그런 걸로 무언가 실험이 진행되고 있다고 한다."
-													},
-													{
-														"type": "story_dialogue",
-														"name": "얼굴 달린 거목",
-														"text": "얼마 전에 장소에서 무언가 나왔는데 그것 때문에 내 뿌리들이 전부 타버렸단 말이지..."
+														"text": "이곳 지하 공간에서 그런 걸로 실험이 진행되고 있어, 거기에서 밖으로 내보내는 기괴한 생명체들이 숲에 나타나곤 해..."
 													},
 													{
 														"type": "story_dialogue",
