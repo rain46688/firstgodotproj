@@ -242,6 +242,10 @@ var enemy_pattern_use_counts = {}
 
 # 본체/파츠별 직접 공격 피해 반사 상태
 var enemy_damage_reflect_states = {}
+# 본체 전용. 같은 효과를 다시 받으면 배율과 종료 턴을 갱신한다.
+var enemy_body_damage_multiplier = 1.0
+var enemy_body_damage_until_turn = -1
+var enemy_counter_damage_until_turn = -1
 
 # 현재 플레이어 턴 종료 시 되돌려 줄 반사 피해
 var pending_reflected_damage = 0
@@ -2185,6 +2189,11 @@ func make_body_observe_text(target_name):
 
 	if reflect_text != "":
 		text += "\n" + reflect_text
+
+	if player_turn_count <= enemy_body_damage_until_turn:
+		text += "\n본체가 받는 피해 %.2f배 (이번 턴 포함 %d턴)" % [
+			enemy_body_damage_multiplier, enemy_body_damage_until_turn - player_turn_count + 1
+		]
 
 	# 본체 관찰 화면에 개별 히트박스의 반사 상태도 표시한다.
 	for hitbox in get_current_enemy_body_hitboxes():
@@ -6090,7 +6099,7 @@ func apply_enemy_part_destroy_event_effects(effects, owner_type, owner_id):
 		if effect_type == "self_damage":
 			# 재귀적인 큐 처리와 중복 사망 판정을 막는다. 바깥 피해 흐름에서 처리한다.
 			await apply_enemy_self_damage_effect(effect, owner_context, false)
-		elif effect_type == "change_phase" or effect_type == "damage_player" or effect_type == "force_pattern":
+		elif effect_type in ["change_phase", "damage_player", "force_pattern", "damage_taken_multiplier"]:
 			await apply_enemy_pattern_start_effect(effect)
 		else:
 			push_warning("지원하지 않는 파츠 파괴 효과: " + effect_type)
@@ -6489,6 +6498,9 @@ func reset_enemy_special_pattern_runtime_state():
 	enemy_phase_turn_count = 0
 	enemy_pattern_use_counts.clear()
 	enemy_damage_reflect_states.clear()
+	enemy_body_damage_multiplier = 1.0
+	enemy_body_damage_until_turn = -1
+	enemy_counter_damage_until_turn = -1
 	pending_reflected_damage = 0
 	pending_reflection_trigger_effect.clear()
 	enemy_turn_total_heal = 0
@@ -6982,7 +6994,26 @@ func apply_enemy_force_pattern_effect(effect):
 	var sound = play_enemy_pattern_effect_sound(effect)
 	await wait_enemy_pattern_effect_sound_if_needed(effect, sound)
 	await show_enemy_pattern_effect_text(effect)
-# 적 패턴 시작 효과 1개 적용 함수
+# 본체가 받는 일반 공격과 패링 반격 피해 변경 (고정 피해 제외)
+func apply_enemy_body_damage_multiplier(effect):
+	if str(effect.get("target", "body")) != "body":
+		return false
+	var turns = int(effect.get("turns", 0))
+	var multiplier = float(effect.get("multiplier", -1.0))
+	if turns < 1 or multiplier < 0.0 or not is_finite(multiplier):
+		return false
+	# 모래시계로 턴 시작에 파괴되면 이번 행동부터, 공격 종료나 패링이면 다음 행동부터 센다.
+	enemy_body_damage_until_turn = player_turn_count + turns - (1 if is_player_turn else 0)
+	# 직접 공격 직후 파괴해도 다음 두 번의 적 행동까지만 반격 피해를 보정한다.
+	enemy_counter_damage_until_turn = enemy_phase_turn_count + turns
+	enemy_body_damage_multiplier = multiplier
+	return true
+
+func get_enemy_body_damage_multiplier():
+	if player_turn_count > enemy_body_damage_until_turn:
+		return 1.0
+	return enemy_body_damage_multiplier
+
 func apply_enemy_pattern_start_effect(effect):
 	if effect == null or typeof(effect) != TYPE_DICTIONARY:
 		return
@@ -7023,6 +7054,8 @@ func apply_enemy_pattern_start_effect(effect):
 		effect_applied = apply_enemy_heal_effect(effect) > 0
 	elif effect_type == "reflect_damage":
 		effect_applied = apply_enemy_reflect_effect(effect)
+	elif effect_type == "damage_taken_multiplier":
+		effect_applied = apply_enemy_body_damage_multiplier(effect)
 
 	await wait_enemy_pattern_effect_sound_if_needed(effect, sound)
 
@@ -7229,7 +7262,10 @@ func decrease_enemy_reflect_turns():
 
 		# 기존 부위 제거 함수로 페이드아웃과 텍스트 출력
 		# 연출이 완료될 때까지 다음 패턴 진행 대기
-		await remove_enemy_part_by_pattern(part_id, expire_effect)
+		var removed = await remove_enemy_part_by_pattern(part_id, expire_effect)
+		var pattern_id = str(state.get("expire_pattern_id", ""))
+		if removed and pattern_id != "":
+			queue_enemy_forced_pattern({"pattern_id": pattern_id})
 # 플레이어 턴 종료 특수 효과 전체 처리 함수
 func finish_player_turn_special_effects():
 	# 반사 처리 대기 중 플레이어가 다른 행동을 고르지 못하게 턴을 먼저 닫는다.
@@ -7551,6 +7587,8 @@ func apply_parry_counter_damage(counter_damage):
 		apply_parry_counter_to_body(counter_damage)
 # 플레이어 본체 패링 반격 함수
 func apply_parry_counter_to_body(counter_damage):
+	if enemy_phase_turn_count <= enemy_counter_damage_until_turn:
+		counter_damage = int(counter_damage * enemy_body_damage_multiplier)
 	enemy_hp -= counter_damage
 	clamp_enemy_body_hp()
 	update_enemy_hp_ui()
@@ -8039,6 +8077,12 @@ func make_player_attack_damage_result(hitbox):
 			final_damage *= get_critical_multiplier()
 
 		final_damage *= damage_multiplier
+		if str(hitbox.get("part_id", "")) == "":
+			final_damage *= get_enemy_body_damage_multiplier()
+		if final_damage > 0.0 and hitbox.has("min_damage"):
+			final_damage = max(final_damage, float(hitbox["min_damage"]))
+		if final_damage == 0.0:
+			is_no_damage = true
 
 	return {
 		"damage": int(final_damage),

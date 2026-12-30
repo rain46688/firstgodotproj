@@ -2019,7 +2019,8 @@
 					235,
 					87
 				],
-				"damage_multiplier": 0.1
+				"damage_multiplier": 0.1,
+				"min_damage": 1
 			}
 		],
 		"drops": [
@@ -2132,7 +2133,8 @@
 					160,
 					420
 				],
-				"damage_multiplier": 0.4
+				"damage_multiplier": 0.4,
+				"min_damage": 1
 			},
 			{
 				"id": "right_body",
@@ -2143,7 +2145,8 @@
 					160,
 					420
 				],
-				"damage_multiplier": 0.4
+				"damage_multiplier": 0.4,
+				"min_damage": 1
 			}
 		],
 		"parts": [
@@ -2728,7 +2731,8 @@
 					160,
 					420
 				],
-				"damage_multiplier": 0.3
+				"damage_multiplier": 0.3,
+				"min_damage": 1
 			},
 			{
 				"id": "right_body",
@@ -2739,7 +2743,8 @@
 					160,
 					420
 				],
-				"damage_multiplier": 0.3
+				"damage_multiplier": 0.3,
+				"min_damage": 1
 			}
 		],
 		"drops": [
@@ -3048,7 +3053,8 @@
 					153,
 					420
 				],
-				"damage_multiplier": 0.5
+				"damage_multiplier": 0.5,
+				"min_damage": 1
 			},
 			{
 				"id": "right_body",
@@ -3059,7 +3065,8 @@
 					179,
 					441
 				],
-				"damage_multiplier": 0.5
+				"damage_multiplier": 0.5,
+				"min_damage": 1
 			}
 		],
 		"drops": [
@@ -3404,7 +3411,8 @@
 					153,
 					420
 				],
-				"damage_multiplier": 0.5
+				"damage_multiplier": 0.5,
+				"min_damage": 1
 			},
 			{
 				"id": "right_body",
@@ -3415,7 +3423,8 @@
 					179,
 					441
 				],
-				"damage_multiplier": 0.5
+				"damage_multiplier": 0.5,
+				"min_damage": 1
 			}
 		],
 		"parts": [
@@ -4021,7 +4030,8 @@
 					200,
 					190
 				],
-				"damage_multiplier": 0.5
+				"damage_multiplier": 0.5,
+				"min_damage": 1
 			},
 			{
 				"id": "body",
@@ -4032,7 +4042,8 @@
 					200,
 					200
 				],
-				"damage_multiplier": 0.5
+				"damage_multiplier": 0.5,
+				"min_damage": 1
 			},
 			{
 				"id": "line",
@@ -5630,7 +5641,8 @@
 					330,
 					325
 				],
-				"damage_multiplier": 0.5
+				"damage_multiplier": 0.5,
+				"min_damage": 1
 			},
 			{
 				"id": "right_arm",
@@ -5641,7 +5653,8 @@
 					340,
 					340
 				],
-				"damage_multiplier": 0.5
+				"damage_multiplier": 0.5,
+				"min_damage": 1
 			}
 		],
 		"drops": [
@@ -6987,7 +7000,8 @@
 					226,
 					466
 				],
-				"damage_multiplier": 0.8
+				"damage_multiplier": 0.8,
+				"min_damage": 1
 			}
 		],
 		"parts": [
@@ -7435,7 +7449,8 @@
 					226,
 					466
 				],
-				"damage_multiplier": 0.8
+				"damage_multiplier": 0.8,
+				"min_damage": 1
 			}
 		],
 		"parts": [
@@ -7971,7 +7986,8 @@
 					226,
 					466
 				],
-				"damage_multiplier": 0.8
+				"damage_multiplier": 0.8,
+				"min_damage": 1
 			}
 		],
 		"parts": [
@@ -8325,7 +8341,8 @@
 					148,
 					240
 				],
-				"damage_multiplier": 0.5
+				"damage_multiplier": 0.5,
+				"min_damage": 1
 			}
 		],
 		"parts": [
@@ -8998,7 +9015,8 @@
 					316,
 					464
 				],
-				"damage_multiplier": 0.0
+				"damage_multiplier": 0.1,
+				"min_damage": 1
 			}
 		],
 		"parts": [
@@ -11282,7 +11300,8 @@
 					233,
 					747
 				],
-				"damage_multiplier": 0.8
+				"damage_multiplier": 0.8,
+				"min_damage": 1
 			}
 		],
 		"parts": [
@@ -11312,7 +11331,8 @@
 						355,
 						634
 					],
-					"damage_multiplier": 0.5
+					"damage_multiplier": 0.5,
+					"min_damage": 1
 				},
 				"patterns": [
 					{
@@ -13229,7 +13249,8 @@
 					94,
 					231
 				],
-				"damage_multiplier": 0.3
+				"damage_multiplier": 0.3,
+				"min_damage": 1
 			},
 			{
 				"id": "right_arm",
@@ -13240,7 +13261,8 @@
 					141,
 					310
 				],
-				"damage_multiplier": 0.3
+				"damage_multiplier": 0.3,
+				"min_damage": 1
 			}
 		],
 		"parts": [
@@ -13826,7 +13848,8 @@
 					835,
 					498
 				],
-				"damage_multiplier": 0.3
+				"damage_multiplier": 0.3,
+				"min_damage": 1
 			}
 		],
 		"parts": [
@@ -13857,7 +13880,8 @@
 						250,
 						250
 					],
-					"damage_multiplier": 0.7
+					"damage_multiplier": 0.7,
+					"min_damage": 1
 				},
 				"patterns": [
 					{
@@ -14639,7 +14663,8 @@
 						250,
 						250
 					],
-					"damage_multiplier": 0.7
+					"damage_multiplier": 0.7,
+					"min_damage": 1
 				},
 				"patterns": [
 					{
@@ -15421,7 +15446,8 @@
 						250,
 						250
 					],
-					"damage_multiplier": 0.7
+					"damage_multiplier": 0.7,
+					"min_damage": 1
 				},
 				"patterns": [
 					{
@@ -16203,7 +16229,8 @@
 						250,
 						250
 					],
-					"damage_multiplier": 0.7
+					"damage_multiplier": 0.7,
+					"min_damage": 1
 				},
 				"patterns": [
 					{
@@ -17436,7 +17463,8 @@
 					846,
 					487
 				],
-				"damage_multiplier": 0.5
+				"damage_multiplier": 0.5,
+				"min_damage": 1
 			}
 		],
 		"parts": [
@@ -17467,7 +17495,8 @@
 						250,
 						250
 					],
-					"damage_multiplier": 0.7
+					"damage_multiplier": 0.7,
+					"min_damage": 1
 				},
 				"patterns": [
 					{
@@ -18260,7 +18289,8 @@
 						250,
 						250
 					],
-					"damage_multiplier": 0.7
+					"damage_multiplier": 0.7,
+					"min_damage": 1
 				},
 				"patterns": [
 					{
@@ -19053,7 +19083,8 @@
 						250,
 						250
 					],
-					"damage_multiplier": 0.7
+					"damage_multiplier": 0.7,
+					"min_damage": 1
 				},
 				"patterns": [
 					{
@@ -19846,7 +19877,8 @@
 						250,
 						250
 					],
-					"damage_multiplier": 0.7
+					"damage_multiplier": 0.7,
+					"min_damage": 1
 				},
 				"patterns": [
 					{
@@ -20987,7 +21019,8 @@
 					413,
 					243
 				],
-				"damage_multiplier": 0.2
+				"damage_multiplier": 0.2,
+				"min_damage": 1
 			},
 			{
 				"id": "snail",
@@ -23463,11 +23496,11 @@
 		"can_escape": true,
 		"encounter_text": "뒤엉킨 나무뿌리 사이로 사람의 얼굴을 닮은 무언가가 모습을 드러냈다.",
 		"observe_text": "수많은 나무뿌리와 살점이 뒤엉켜 하나의 몸을 이루고 있다. 그 안쪽에서 무언가가 끊임없이 꿈틀거린다.",
-		"weakness_text": "...",
+		"weakness_text": "꼬리 끝이 약점인 것 같다.",
 		"patterns": [
 			{
 				"id": "shell",
-				"weight": 50,
+				"weight": 100,
 				"priority": 3,
 				"warning_text": "외피가 변화하기 시작한다.",
 				"turn_condition": {
@@ -23503,58 +23536,765 @@
 						"sound": "res://sounds/shield.mp3",
 						"sound_volume_db": 3.0,
 						"trigger_sound": "res://sounds/parry.mp3",
-						"trigger_sound_volume_db": 4.0
+						"trigger_sound_volume_db": 4.0,
+						"expire_pattern_id": "shell_explosion"
 					}
 				],
 				"projectiles": []
 			},
 			{
 				"id": "basic_attack_01",
-				"weight": 50,
+				"weight": 22,
 				"priority": 1,
 				"warning_text": "거대한 몸뚱이가 중앙으로 돌진한다.",
 				"fire_mode": "parallel",
-				"projectiles": []
+				"projectiles": [
+					{
+						"projectile": "impact_basic",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 0.547
+					},
+					{
+						"projectile": "impact_basic",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 11,
+						"delay": 0.917,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_strong",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 15,
+						"delay": 1.287,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_basic",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 1.977
+					},
+					{
+						"projectile": "impact_basic",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 11,
+						"delay": 2.317,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_strong",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 15,
+						"delay": 2.657,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_strong",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 3.347
+					},
+					{
+						"projectile": "impact_strong",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 16,
+						"delay": 3.767,
+						"danger_type": "parry_only"
+					}
+				]
 			},
 			{
 				"id": "basic_attack_02",
-				"weight": 40,
+				"weight": 18,
 				"priority": 1,
 				"warning_text": "거대한 나무뿌리가 오른쪽부터 사방을 내리찍는다.",
 				"fire_mode": "parallel",
-				"projectiles": []
+				"projectiles": [
+					{
+						"projectile": "impact_basic",
+						"start": [
+							1130,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 0.777
+					},
+					{
+						"projectile": "impact_basic",
+						"start": [
+							1130,
+							0
+						],
+						"rotation": 180,
+						"damage": 11,
+						"delay": 1.137,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_strong",
+						"start": [
+							1130,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 1.497,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_basic",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 11,
+						"delay": 2.337
+					},
+					{
+						"projectile": "impact_strong",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 2.717,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_basic",
+						"start": [
+							590,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 3.557
+					},
+					{
+						"projectile": "impact_basic",
+						"start": [
+							590,
+							0
+						],
+						"rotation": 180,
+						"damage": 11,
+						"delay": 3.917,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_strong",
+						"start": [
+							590,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 4.277,
+						"danger_type": "parry_only"
+					}
+				]
 			},
 			{
 				"id": "basic_attack_03",
-				"weight": 10,
+				"weight": 16,
 				"priority": 1,
-				"warning_text": "날카로운 발톱을 오른쪽부터 빠르게 휘두른다.",
+				"warning_text": "날카로운 발톱이 오른쪽부터 파고든다.",
 				"fire_mode": "parallel",
-				"projectiles": []
+				"projectiles": [
+					{
+						"projectile": "slash_claw",
+						"start": [
+							1021,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 0.772
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							1021,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 1.112,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							1021,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 1.452,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							751,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 2.242
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							751,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 2.582,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							481,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 3.392
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							481,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 3.732,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							481,
+							0
+						],
+						"rotation": 180,
+						"damage": 15,
+						"delay": 4.072,
+						"danger_type": "parry_only"
+					}
+				]
 			},
 			{
 				"id": "basic_attack_04",
-				"weight": 10,
+				"weight": 18,
 				"priority": 1,
 				"warning_text": "꼬리에서 날카로운 가시를 중앙으로 쏘아 보낸다.",
 				"fire_mode": "parallel",
-				"projectiles": []
+				"projectiles": [
+					{
+						"projectile": "pierce_basic",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 0.497
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 0.958,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 1.268,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "pierce_basic",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 1.427
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 1.887,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "pierce_basic",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 2.447
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 2.897,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 3.197,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "pierce_basic",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 3.347
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							860,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 3.797,
+						"danger_type": "parry_only"
+					}
+				]
 			},
 			{
 				"id": "basic_attack_05",
-				"weight": 10,
+				"weight": 16,
 				"priority": 1,
-				"warning_text": "거대한 앞발을 치켜들고 양쪽을 내리찍는다.",
+				"warning_text": "거대한 앞발을 양쪽으로 내리찍는다.",
 				"fire_mode": "parallel",
-				"projectiles": []
+				"projectiles": [
+					{
+						"projectile": "slash_claw",
+						"start": [
+							481,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 0.832
+					},
+					{
+						"projectile": "impact_strong",
+						"start": [
+							590,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 1.157,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							1021,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 2.462
+					},
+					{
+						"projectile": "impact_strong",
+						"start": [
+							1130,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 2.787,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_claw",
+						"start": [
+							481,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 4.092
+					},
+					{
+						"projectile": "impact_strong",
+						"start": [
+							590,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 4.417,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_strong",
+						"start": [
+							1130,
+							0
+						],
+						"rotation": 180,
+						"damage": 16,
+						"delay": 5.647,
+						"danger_type": "parry_only"
+					}
+				]
 			},
 			{
 				"id": "basic_attack_06",
 				"weight": 10,
 				"priority": 1,
-				"warning_text": "괴수가 입을 크게 벌리며 기괴한 비명을 내지른다.",
+				"warning_text": "끔찍한 비명이 중앙으로 짧게 밀려온다.",
 				"fire_mode": "parallel",
-				"projectiles": []
+				"projectiles": [
+					{
+						"projectile": "slash_basic",
+						"start": [
+							785,
+							0
+						],
+						"rotation": 180,
+						"damage": 7,
+						"delay": 0.647
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							835,
+							0
+						],
+						"rotation": 180,
+						"damage": 7,
+						"delay": 0.647
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							885,
+							0
+						],
+						"rotation": 180,
+						"damage": 7,
+						"delay": 0.647
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							935,
+							0
+						],
+						"rotation": 180,
+						"damage": 7,
+						"delay": 0.647
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							785,
+							0
+						],
+						"rotation": 180,
+						"damage": 7,
+						"delay": 1.377,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							835,
+							0
+						],
+						"rotation": 180,
+						"damage": 7,
+						"delay": 1.377,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							885,
+							0
+						],
+						"rotation": 180,
+						"damage": 7,
+						"delay": 1.377,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							935,
+							0
+						],
+						"rotation": 180,
+						"damage": 7,
+						"delay": 1.377,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							785,
+							0
+						],
+						"rotation": 180,
+						"damage": 7,
+						"delay": 2.047,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							835,
+							0
+						],
+						"rotation": 180,
+						"damage": 7,
+						"delay": 2.047,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							885,
+							0
+						],
+						"rotation": 180,
+						"damage": 7,
+						"delay": 2.047,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "slash_basic",
+						"start": [
+							935,
+							0
+						],
+						"rotation": 180,
+						"damage": 7,
+						"delay": 2.047,
+						"danger_type": "parry_only"
+					}
+				]
+			},
+			{
+				"id": "shell_explosion",
+				"weight": 0,
+				"priority": 0,
+				"warning_text": "불씨가 중앙부터 사방으로 번진다.",
+				"fire_mode": "parallel",
+				"projectiles": [
+					{
+						"projectile": "explosion_fire_slow",
+						"start": [
+							810,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 0.47
+					},
+					{
+						"projectile": "explosion_fire",
+						"start": [
+							810,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 1.335,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "explosion_fire",
+						"start": [
+							810,
+							0
+						],
+						"rotation": 180,
+						"damage": 16,
+						"delay": 1.725,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "explosion_fire",
+						"start": [
+							540,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 2.605
+					},
+					{
+						"projectile": "explosion_fire",
+						"start": [
+							540,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 2.965,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "explosion_fire",
+						"start": [
+							540,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 3.325,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "explosion_fire",
+						"start": [
+							1080,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 4.555
+					},
+					{
+						"projectile": "explosion_fire",
+						"start": [
+							1080,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 4.915,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "explosion_fire",
+						"start": [
+							1080,
+							0
+						],
+						"rotation": 180,
+						"damage": 14,
+						"delay": 5.275,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "explosion_fire_slow",
+						"start": [
+							810,
+							0
+						],
+						"rotation": 180,
+						"damage": 12,
+						"delay": 5.68
+					},
+					{
+						"projectile": "explosion_fire",
+						"start": [
+							810,
+							0
+						],
+						"rotation": 180,
+						"damage": 15,
+						"delay": 6.525,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "explosion_fire",
+						"start": [
+							810,
+							0
+						],
+						"rotation": 180,
+						"damage": 18,
+						"delay": 6.895,
+						"danger_type": "parry_only"
+					}
+				]
 			}
 		],
 		"hitbox_base_size": [
@@ -23582,7 +24322,8 @@
 					731,
 					183
 				],
-				"damage_multiplier": 0.1
+				"damage_multiplier": 0.1,
+				"min_damage": 1
 			},
 			{
 				"id": "tail",
@@ -23604,7 +24345,7 @@
 				"initially_active": false,
 				"z_index": 10,
 				"image": "res://imgs/enemies/forest_evil_buffed.png",
-				"observe_text": "불타는 외피에 날카로운 가시가 빼곡히 돋아 있다. 발톱 부위는 특히 직접 건드리는 건 위험해 보인다.\n녀석이 뿜어내는 화염을 되받아칠 수 있다면 외피를 부술 수 있을지도 모른다.",
+				"observe_text": "불타는 외피에 날카로운 가시가 빼곡히 돋아 있다. 발톱 부위는 특히 직접 건드리는 건 위험해 보인다.\n불길이 꺼지기 전에 공격을 받아쳐 외피를 부수지 못하면 폭발할 것 같다.",
 				"size": [
 					1672,
 					941
@@ -23614,7 +24355,7 @@
 					0
 				],
 				"destroyable": true,
-				"destroy_text": "가시와 불길이 뒤엉킨 외피가 산산이 부서졌다.\n외피 아래 감춰져 있던 새빨간 속살이 드러났다.",
+				"destroy_text": "가시와 불길이 뒤엉킨 외피가 산산이 부서졌다.\n외피 아래가 불에 그을려서 약해져있는 것 같다.",
 				"hitbox": {
 					"id": "shell",
 					"name": "가시와 화염으로 뒤덮인 외피",
@@ -23624,48 +24365,499 @@
 						1039,
 						175
 					],
-					"damage_multiplier": 0.5
+					"damage_multiplier": 0.5,
+					"min_damage": 1
 				},
 				"patterns": [
 					{
 						"id": "buffed_attack_01",
-						"weight": 50,
+						"weight": 24,
 						"priority": 2,
-						"warning_text": "입에서 화염을 양쪽으로 뿜는다.",
+						"warning_text": "입에서 화염을 양쪽으로 번갈아 뿜는다.",
 						"fire_mode": "parallel",
-						"projectiles": []
+						"projectiles": [
+							{
+								"projectile": "explosion_fire_slow",
+								"start": [
+									540,
+									0
+								],
+								"rotation": 180,
+								"damage": 12,
+								"delay": 0.45
+							},
+							{
+								"projectile": "explosion_fire_small",
+								"start": [
+									590,
+									0
+								],
+								"rotation": 180,
+								"damage": 12,
+								"delay": 1.327,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "explosion_fire",
+								"start": [
+									540,
+									0
+								],
+								"rotation": 180,
+								"damage": 12,
+								"delay": 1.685,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "explosion_fire_slow",
+								"start": [
+									1080,
+									0
+								],
+								"rotation": 180,
+								"damage": 12,
+								"delay": 2.44
+							},
+							{
+								"projectile": "explosion_fire_small",
+								"start": [
+									1130,
+									0
+								],
+								"rotation": 180,
+								"damage": 12,
+								"delay": 3.317,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "explosion_fire",
+								"start": [
+									1080,
+									0
+								],
+								"rotation": 180,
+								"damage": 12,
+								"delay": 3.675,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "explosion_fire_small",
+								"start": [
+									590,
+									0
+								],
+								"rotation": 180,
+								"damage": 13,
+								"delay": 4.928
+							},
+							{
+								"projectile": "explosion_fire",
+								"start": [
+									540,
+									0
+								],
+								"rotation": 180,
+								"damage": 13,
+								"delay": 5.285,
+								"danger_type": "parry_only"
+							}
+						]
 					},
 					{
 						"id": "buffed_attack_02",
-						"weight": 40,
+						"weight": 18,
 						"priority": 2,
-						"warning_text": "불타는 나무뿌리가 왼쪽부터 사방을 내리찍는다.",
+						"warning_text": "불타는 나무뿌리가 왼쪽부터 사방으로 내리찍는다.",
 						"fire_mode": "parallel",
-						"projectiles": []
+						"projectiles": [
+							{
+								"projectile": "impact_basic",
+								"start": [
+									590,
+									0
+								],
+								"rotation": 180,
+								"damage": 12,
+								"delay": 0.747
+							},
+							{
+								"projectile": "explosion_fire_small",
+								"start": [
+									590,
+									0
+								],
+								"rotation": 180,
+								"damage": 12,
+								"delay": 1.268,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "explosion_fire",
+								"start": [
+									540,
+									0
+								],
+								"rotation": 180,
+								"damage": 12,
+								"delay": 1.615,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "impact_strong",
+								"start": [
+									860,
+									0
+								],
+								"rotation": 180,
+								"damage": 14,
+								"delay": 2.347
+							},
+							{
+								"projectile": "explosion_fire",
+								"start": [
+									810,
+									0
+								],
+								"rotation": 180,
+								"damage": 14,
+								"delay": 2.875,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "impact_basic",
+								"start": [
+									1130,
+									0
+								],
+								"rotation": 180,
+								"damage": 12,
+								"delay": 3.597
+							},
+							{
+								"projectile": "explosion_fire_small",
+								"start": [
+									1130,
+									0
+								],
+								"rotation": 180,
+								"damage": 12,
+								"delay": 4.118,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "explosion_fire",
+								"start": [
+									1080,
+									0
+								],
+								"rotation": 180,
+								"damage": 12,
+								"delay": 4.465,
+								"danger_type": "parry_only"
+							}
+						]
 					},
 					{
 						"id": "buffed_attack_03",
-						"weight": 10,
+						"weight": 20,
 						"priority": 2,
-						"warning_text": "화염을 휘감은 발톱을 왼쪽부터 빠르게 휘두른다.",
+						"warning_text": "불붙은 발톱이 왼쪽부터 오른쪽으로 파고든다.",
 						"fire_mode": "parallel",
-						"projectiles": []
+						"projectiles": [
+							{
+								"projectile": "slash_claw",
+								"start": [
+									481,
+									0
+								],
+								"rotation": 180,
+								"damage": 12,
+								"delay": 0.822
+							},
+							{
+								"projectile": "explosion_fire_small",
+								"start": [
+									590,
+									0
+								],
+								"rotation": 180,
+								"damage": 12,
+								"delay": 1.248,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "explosion_fire",
+								"start": [
+									540,
+									0
+								],
+								"rotation": 180,
+								"damage": 12,
+								"delay": 1.575,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_claw",
+								"start": [
+									751,
+									0
+								],
+								"rotation": 180,
+								"damage": 14,
+								"delay": 2.332
+							},
+							{
+								"projectile": "explosion_fire",
+								"start": [
+									810,
+									0
+								],
+								"rotation": 180,
+								"damage": 14,
+								"delay": 2.745,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "slash_claw",
+								"start": [
+									1021,
+									0
+								],
+								"rotation": 180,
+								"damage": 12,
+								"delay": 3.532
+							},
+							{
+								"projectile": "explosion_fire_small",
+								"start": [
+									1130,
+									0
+								],
+								"rotation": 180,
+								"damage": 12,
+								"delay": 3.957,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "explosion_fire",
+								"start": [
+									1080,
+									0
+								],
+								"rotation": 180,
+								"damage": 12,
+								"delay": 4.285,
+								"danger_type": "parry_only"
+							}
+						]
 					},
 					{
 						"id": "buffed_attack_04",
-						"weight": 10,
+						"weight": 20,
 						"priority": 2,
-						"warning_text": "꼬리에서 불타는 가시를 왼쪽부터 연달아 쏘아 보낸다.",
+						"warning_text": "불타는 가시가 왼쪽부터 오른쪽으로 날아온다.",
 						"fire_mode": "parallel",
-						"projectiles": []
+						"projectiles": [
+							{
+								"projectile": "explosion_fire_small",
+								"start": [
+									590,
+									0
+								],
+								"rotation": 180,
+								"damage": 11,
+								"delay": 0.898
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									590,
+									0
+								],
+								"rotation": 180,
+								"damage": 11,
+								"delay": 1.218,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "explosion_fire_small",
+								"start": [
+									590,
+									0
+								],
+								"rotation": 180,
+								"damage": 11,
+								"delay": 1.538,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "explosion_fire_small",
+								"start": [
+									860,
+									0
+								],
+								"rotation": 180,
+								"damage": 11,
+								"delay": 2.367
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									860,
+									0
+								],
+								"rotation": 180,
+								"damage": 11,
+								"delay": 2.687,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "explosion_fire_small",
+								"start": [
+									860,
+									0
+								],
+								"rotation": 180,
+								"damage": 11,
+								"delay": 3.007,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "explosion_fire_small",
+								"start": [
+									1130,
+									0
+								],
+								"rotation": 180,
+								"damage": 11,
+								"delay": 3.837
+							},
+							{
+								"projectile": "pierce_fast",
+								"start": [
+									1130,
+									0
+								],
+								"rotation": 180,
+								"damage": 11,
+								"delay": 4.158,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "explosion_fire",
+								"start": [
+									1080,
+									0
+								],
+								"rotation": 180,
+								"damage": 14,
+								"delay": 4.455,
+								"danger_type": "parry_only"
+							}
+						]
 					},
 					{
 						"id": "buffed_attack_05",
-						"weight": 10,
+						"weight": 18,
 						"priority": 2,
-						"warning_text": "괴수의 몸에서 일어난 불길이 사방으로 번져 나간다.",
+						"warning_text": "불길이 중앙부터 사방으로 번진다.",
 						"fire_mode": "parallel",
-						"projectiles": []
+						"projectiles": [
+							{
+								"projectile": "explosion_fire_slow",
+								"start": [
+									810,
+									0
+								],
+								"rotation": 180,
+								"damage": 13,
+								"delay": 0.35
+							},
+							{
+								"projectile": "explosion_fire",
+								"start": [
+									810,
+									0
+								],
+								"rotation": 180,
+								"damage": 13,
+								"delay": 1.245,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "explosion_fire",
+								"start": [
+									1080,
+									0
+								],
+								"rotation": 180,
+								"damage": 13,
+								"delay": 2.075
+							},
+							{
+								"projectile": "explosion_fire",
+								"start": [
+									1080,
+									0
+								],
+								"rotation": 180,
+								"damage": 13,
+								"delay": 2.455,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "explosion_fire",
+								"start": [
+									540,
+									0
+								],
+								"rotation": 180,
+								"damage": 13,
+								"delay": 3.685
+							},
+							{
+								"projectile": "explosion_fire",
+								"start": [
+									540,
+									0
+								],
+								"rotation": 180,
+								"damage": 13,
+								"delay": 4.065,
+								"danger_type": "parry_only"
+							},
+							{
+								"projectile": "explosion_fire_small",
+								"start": [
+									860,
+									0
+								],
+								"rotation": 180,
+								"damage": 14,
+								"delay": 4.918
+							},
+							{
+								"projectile": "explosion_fire",
+								"start": [
+									810,
+									0
+								],
+								"rotation": 180,
+								"damage": 14,
+								"delay": 5.235,
+								"danger_type": "parry_only"
+							}
+						]
+					}
+				],
+				"on_destroy_effects": [
+					{
+						"type": "damage_taken_multiplier",
+						"target": "body",
+						"multiplier": 1.5,
+						"turns": 2,
+						"text": "외피가 갈라져 속살이 드러났다.\n2턴 동안 본체가 공격과 패링 반격으로 받는 피해가 1.5배가 된다.",
+						"text_duration": 2.4
 					}
 				]
 			}
