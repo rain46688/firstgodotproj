@@ -791,5 +791,80 @@
 				200
 			]
 		}
+	},
+	"impact_large": {
+		"name": "대형 충격",
+		"frames_path": "res://imgs/effects/impact/impact_",
+		"frame_count": 9,
+		"frame_time": 0.04,
+		"size": [
+			400,
+			400
+		],
+		"speed": 1800,
+		"life_time": 0.9,
+		"max_distance": 1000,
+		"base_direction": "up",
+		"sound": "impact",
+		"hitbox": {
+			"offset": [
+				110,
+				10
+			],
+			"size": [
+				180,
+				180
+			]
+		}
+	},
+	"impact_large_strong": {
+		"name": "강한 대형 충격",
+		"frames_path": "res://imgs/effects/impact/impact_",
+		"frame_count": 9,
+		"frame_time": 0.04,
+		"size": [
+			400,
+			400
+		],
+		"speed": 2000,
+		"life_time": 0.9,
+		"max_distance": 1000,
+		"base_direction": "up",
+		"sound": "impact_02",
+		"hitbox": {
+			"offset": [
+				110,
+				10
+			],
+			"size": [
+				180,
+				180
+			]
+		}
+	},
+	"slash_large": {
+		"name": "대형 참격",
+		"frames_path": "res://imgs/effects/slash/slash_",
+		"frame_count": 9,
+		"frame_time": 0.04,
+		"size": [
+			400,
+			400
+		],
+		"speed": 2000,
+		"life_time": 0.9,
+		"max_distance": 1000,
+		"base_direction": "up",
+		"sound": "slash",
+		"hitbox": {
+			"offset": [
+				110,
+				10
+			],
+			"size": [
+				180,
+				180
+			]
+		}
 	}
 }

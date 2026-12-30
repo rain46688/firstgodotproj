@@ -275,13 +275,6 @@
 	],
 	"dark_forest_02": [
 		{
-			"enemy": "forest_evil",
-			"weight": 4000000,
-			"required_flag": "",
-			"missing_flag": "",
-			"first_turn": ""
-		},
-		{
 			"enemy": "scythe_mask_woman",
 			"weight": 40,
 			"required_flag": "",

@@ -25,7 +25,7 @@
 		],
 		"can_escape": true,
 		"encounter_text": "작은 유령이 나타났다.",
-		"observe_text": "작은 유령은 돌아다니며 놀고있다, 그 형체는 희미하게 비쳐서 곧 사라질 것만 같다.",
+		"observe_text": "작은 유령은 돌아다니며 놀고있다.\n그 형체는 희미하게 비쳐서 곧 사라질 것만 같다.",
 		"weakness_text": "존재가 희미해서 맞추기 어려울 것 같다.",
 		"patterns": [
 			{
@@ -4825,7 +4825,7 @@
 		],
 		"can_escape": true,
 		"encounter_text": "작은 유령이 나타났다.",
-		"observe_text": "작은 유령은 돌아다니며 놀고있다, 그 형체는 희미하게 비쳐서 곧 사라질 것만 같다.",
+		"observe_text": "작은 유령은 돌아다니며 놀고있다.\n그 형체는 희미하게 비쳐서 곧 사라질 것만 같다.",
 		"weakness_text": "존재가 희미해서 맞추기 어려울 것 같다.",
 		"patterns": [
 			{
@@ -5293,7 +5293,7 @@
 		],
 		"can_escape": true,
 		"encounter_text": "물속에서 개구리로 보이는 무언가 튀어 올라왔다.",
-		"observe_text": "가운데 사람의 얼굴의 형태를 한 무언가가 있어서 기괴하다. 금방이라도 물속으로 뛰어서 사라질 것만 같다.",
+		"observe_text": "가운데 사람의 얼굴의 형태를 한 무언가가 있어서 기괴하다.\n금방이라도 물속으로 뛰어서 사라질 것만 같다.",
 		"weakness_text": "머리가 약점인 것 같다.",
 		"patterns": [
 			{
@@ -9722,7 +9722,7 @@
 				"max_hp": 300,
 				"z_index": 1,
 				"image": "res://imgs/enemies/mask_man_axe.png",
-				"observe_text": "도끼를 들어 방어 자세를 취하면 받은 피해를 되돌린다. 이 팔을 무력화하면 도끼와 머리를 보호하는 방어 자세를 막을 수 있을 것 같다.",
+				"observe_text": "도끼를 들어 방어 자세를 취하면 받은 피해를 되돌린다.\n이 팔을 무력화하면 도끼와 머리를 보호하는 방어 자세를 막을 수 있을 것 같다.",
 				"size": [
 					297,
 					436
@@ -10030,7 +10030,7 @@
 		],
 		"can_escape": true,
 		"encounter_text": "작은 유령이 나타났다.",
-		"observe_text": "작은 유령은 돌아다니며 놀고있다, 그 형체는 희미하게 비쳐서 곧 사라질 것만 같다.",
+		"observe_text": "작은 유령은 돌아다니며 놀고있다.\n그 형체는 희미하게 비쳐서 곧 사라질 것만 같다.",
 		"weakness_text": "존재가 희미해서 맞추기 어려울 것 같다.",
 		"patterns": [
 			{
@@ -10853,7 +10853,7 @@
 				"max_hp": 400,
 				"z_index": 10,
 				"image": "res://imgs/enemies/axe_mask_man_left.png",
-				"observe_text": "도끼를 들어 방어 자세를 취하면 받은 피해를 되돌린다. 이 팔을 무력화하면 머리를 보호하는 방어 자세를 막을 수 있을 것 같다.",
+				"observe_text": "도끼를 들어 방어 자세를 취하면 받은 피해를 되돌린다.\n이 팔을 무력화하면 머리를 보호하는 방어 자세를 막을 수 있을 것 같다.",
 				"size": [
 					376,
 					776
@@ -11263,7 +11263,7 @@
 		],
 		"can_escape": false,
 		"encounter_text": "거대한 낫을 질질 끌며 가면의 여성이 천천히 다가온다.",
-		"observe_text": "낫을 쥔 왼손과 길고 날카로운 손톱이 달린 오른손이 기묘하게 호흡을 맞춘다.",
+		"observe_text": "가면 너머로 거친 숨소리가 들린다.",
 		"weakness_text": "머리와 오른쪽 팔이 약점인 것 같다.",
 		"patterns": [
 			{
@@ -11742,7 +11742,7 @@
 				"max_hp": 300,
 				"z_index": 10,
 				"image": "res://imgs/enemies/scythe_mask_woman_right.png",
-				"observe_text": "날카로운 손톱이 달린 오른팔이다. 손톱을 들어 방어 자세를 취하면 받은 피해를 되돌린다. 이 팔을 무력화하면 낫과 머리를 보호하는 방어 자세를 막을 수 있을 것 같다.",
+				"observe_text": "날카로운 손톱이 달린 오른팔이다.\n손톱을 들어 방어 자세를 취하면 받은 피해를 되돌린다.\n이 팔을 무력화하면 낫과 머리를 보호하는 방어 자세를 막을 수 있을 것 같다.",
 				"size": [
 					322,
 					301
@@ -12217,7 +12217,7 @@
 				"max_hp": 400,
 				"z_index": 0,
 				"image": "",
-				"observe_text": "몸을 구속하기 위해 만들어진 벨트다. 충격을 받을 때마다 조금씩 느슨해지고 있다. 굳이 풀어줄 필요는 없을 것 같다.",
+				"observe_text": "몸을 구속하기 위해 만들어진 벨트다.\n충격을 받을 때마다 조금씩 느슨해지고 있다.\n굳이 풀어줄 필요는 없을 것 같다.",
 				"size": [
 					324,
 					830
@@ -23475,7 +23475,7 @@
 		"name": "숲의 괴수",
 		"show_in_credits": true,
 		"max_hp": 1500,
-		"battle_bgm": "res://sounds/bgm27.mp3",
+		"battle_bgm": "res://sounds/bgm33.mp3",
 		"battle_bgm_volume_db": 0.0,
 		"battle_bgm_loop": true,
 		"battle_bgm_fade_in": true,
@@ -23495,8 +23495,8 @@
 		],
 		"can_escape": true,
 		"encounter_text": "뒤엉킨 나무뿌리 사이로 사람의 얼굴을 닮은 무언가가 모습을 드러냈다.",
-		"observe_text": "수많은 나무뿌리와 살점이 뒤엉켜 하나의 몸을 이루고 있다. 그 안쪽에서 무언가가 끊임없이 꿈틀거린다.",
-		"weakness_text": "꼬리 끝이 약점인 것 같다.",
+		"observe_text": "수많은 나무뿌리와 살점이 뒤엉켜 하나의 몸을 이루고 있다.\n그 안쪽에서 무언가가 끊임없이 꿈틀거린다.",
+		"weakness_text": "꼬리가 약점인 것 같다.",
 		"patterns": [
 			{
 				"id": "shell",
@@ -23532,7 +23532,7 @@
 						"expire_sound": "res://sounds/fire_whoosh.mp3",
 						"expire_sound_volume_db": 0.0,
 						"text": "외피가 받은 피해를 되돌리는 상태가 되었다.",
-						"text_duration": 2.5,
+						"text_duration": 1.0,
 						"sound": "res://sounds/shield.mp3",
 						"sound_volume_db": 3.0,
 						"trigger_sound": "res://sounds/parry.mp3",
@@ -23550,88 +23550,88 @@
 				"fire_mode": "parallel",
 				"projectiles": [
 					{
-						"projectile": "impact_basic",
+						"projectile": "impact_large",
 						"start": [
-							860,
+							695,
 							0
 						],
 						"rotation": 180,
 						"damage": 10,
-						"delay": 0.547
+						"delay": 0.48
 					},
 					{
-						"projectile": "impact_basic",
+						"projectile": "impact_large",
 						"start": [
-							860,
-							0
-						],
-						"rotation": 180,
-						"damage": 11,
-						"delay": 0.917,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "impact_strong",
-						"start": [
-							860,
-							0
-						],
-						"rotation": 180,
-						"damage": 15,
-						"delay": 1.287,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "impact_basic",
-						"start": [
-							860,
+							760,
 							0
 						],
 						"rotation": 180,
 						"damage": 10,
-						"delay": 1.977
+						"delay": 0.48
 					},
 					{
-						"projectile": "impact_basic",
+						"projectile": "impact_large",
 						"start": [
-							860,
-							0
-						],
-						"rotation": 180,
-						"damage": 11,
-						"delay": 2.317,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "impact_strong",
-						"start": [
-							860,
-							0
-						],
-						"rotation": 180,
-						"damage": 15,
-						"delay": 2.657,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "impact_strong",
-						"start": [
-							860,
+							825,
 							0
 						],
 						"rotation": 180,
 						"damage": 12,
-						"delay": 3.347
+						"delay": 0.48
 					},
 					{
-						"projectile": "impact_strong",
+						"projectile": "impact_large",
 						"start": [
-							860,
+							728,
+							0
+						],
+						"rotation": 180,
+						"damage": 11,
+						"delay": 0.87,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_large",
+						"start": [
+							792,
+							0
+						],
+						"rotation": 180,
+						"damage": 11,
+						"delay": 0.87,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_large_strong",
+						"start": [
+							760,
+							0
+						],
+						"rotation": 180,
+						"damage": 15,
+						"delay": 1.28,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_large_strong",
+						"start": [
+							728,
+							0
+						],
+						"rotation": 180,
+						"damage": 15,
+						"delay": 1.91,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "impact_large_strong",
+						"start": [
+							792,
 							0
 						],
 						"rotation": 180,
 						"damage": 16,
-						"delay": 3.767,
+						"delay": 1.91,
 						"danger_type": "parry_only"
 					}
 				]
@@ -23644,88 +23644,88 @@
 				"fire_mode": "parallel",
 				"projectiles": [
 					{
-						"projectile": "impact_basic",
+						"projectile": "impact_large",
 						"start": [
-							1130,
+							1030,
 							0
 						],
 						"rotation": 180,
 						"damage": 10,
-						"delay": 0.777
+						"delay": 0.727
 					},
 					{
-						"projectile": "impact_basic",
+						"projectile": "impact_large",
 						"start": [
-							1130,
+							1030,
 							0
 						],
 						"rotation": 180,
 						"damage": 11,
-						"delay": 1.137,
+						"delay": 1.037,
 						"danger_type": "parry_only"
 					},
 					{
-						"projectile": "impact_strong",
+						"projectile": "impact_large_strong",
 						"start": [
-							1130,
+							1030,
 							0
 						],
 						"rotation": 180,
 						"damage": 14,
-						"delay": 1.497,
+						"delay": 1.357,
 						"danger_type": "parry_only"
 					},
 					{
-						"projectile": "impact_basic",
+						"projectile": "impact_large",
 						"start": [
-							860,
+							760,
 							0
 						],
 						"rotation": 180,
 						"damage": 11,
-						"delay": 2.337
+						"delay": 2.117
 					},
 					{
-						"projectile": "impact_strong",
+						"projectile": "impact_large_strong",
 						"start": [
-							860,
+							760,
 							0
 						],
 						"rotation": 180,
 						"damage": 14,
-						"delay": 2.717,
+						"delay": 2.451,
 						"danger_type": "parry_only"
 					},
 					{
-						"projectile": "impact_basic",
+						"projectile": "impact_large",
 						"start": [
-							590,
+							490,
 							0
 						],
 						"rotation": 180,
 						"damage": 10,
-						"delay": 3.557
+						"delay": 3.211
 					},
 					{
-						"projectile": "impact_basic",
+						"projectile": "impact_large",
 						"start": [
-							590,
+							490,
 							0
 						],
 						"rotation": 180,
 						"damage": 11,
-						"delay": 3.917,
+						"delay": 3.52,
 						"danger_type": "parry_only"
 					},
 					{
-						"projectile": "impact_strong",
+						"projectile": "impact_large_strong",
 						"start": [
-							590,
+							490,
 							0
 						],
 						"rotation": 180,
 						"damage": 14,
-						"delay": 4.277,
+						"delay": 3.841,
 						"danger_type": "parry_only"
 					}
 				]
@@ -23745,7 +23745,7 @@
 						],
 						"rotation": 180,
 						"damage": 12,
-						"delay": 0.772
+						"delay": 0.722
 					},
 					{
 						"projectile": "slash_claw",
@@ -23755,7 +23755,7 @@
 						],
 						"rotation": 180,
 						"damage": 12,
-						"delay": 1.112,
+						"delay": 1.031,
 						"danger_type": "parry_only"
 					},
 					{
@@ -23766,7 +23766,7 @@
 						],
 						"rotation": 180,
 						"damage": 12,
-						"delay": 1.452,
+						"delay": 1.341,
 						"danger_type": "parry_only"
 					},
 					{
@@ -23777,7 +23777,7 @@
 						],
 						"rotation": 180,
 						"damage": 12,
-						"delay": 2.242
+						"delay": 2.06
 					},
 					{
 						"projectile": "slash_claw",
@@ -23787,7 +23787,7 @@
 						],
 						"rotation": 180,
 						"damage": 12,
-						"delay": 2.582,
+						"delay": 2.369,
 						"danger_type": "parry_only"
 					},
 					{
@@ -23798,7 +23798,7 @@
 						],
 						"rotation": 180,
 						"damage": 12,
-						"delay": 3.392
+						"delay": 3.106
 					},
 					{
 						"projectile": "slash_claw",
@@ -23808,7 +23808,7 @@
 						],
 						"rotation": 180,
 						"damage": 12,
-						"delay": 3.732,
+						"delay": 3.416,
 						"danger_type": "parry_only"
 					},
 					{
@@ -23819,7 +23819,7 @@
 						],
 						"rotation": 180,
 						"damage": 15,
-						"delay": 4.072,
+						"delay": 3.725,
 						"danger_type": "parry_only"
 					}
 				]
@@ -23834,22 +23834,43 @@
 					{
 						"projectile": "pierce_basic",
 						"start": [
-							860,
+							832,
 							0
 						],
 						"rotation": 180,
 						"damage": 10,
-						"delay": 0.497
+						"delay": 0.45
+					},
+					{
+						"projectile": "pierce_basic",
+						"start": [
+							888,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 0.45
 					},
 					{
 						"projectile": "pierce_fast",
 						"start": [
-							860,
+							832,
 							0
 						],
 						"rotation": 180,
 						"damage": 10,
-						"delay": 0.958,
+						"delay": 0.91,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							888,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 0.91,
 						"danger_type": "parry_only"
 					},
 					{
@@ -23860,49 +23881,49 @@
 						],
 						"rotation": 180,
 						"damage": 10,
-						"delay": 1.268,
+						"delay": 1.18,
 						"danger_type": "parry_only"
 					},
 					{
 						"projectile": "pierce_basic",
 						"start": [
-							860,
+							832,
 							0
 						],
 						"rotation": 180,
 						"damage": 10,
-						"delay": 1.427
-					},
-					{
-						"projectile": "pierce_fast",
-						"start": [
-							860,
-							0
-						],
-						"rotation": 180,
-						"damage": 10,
-						"delay": 1.887,
-						"danger_type": "parry_only"
+						"delay": 1.61
 					},
 					{
 						"projectile": "pierce_basic",
 						"start": [
-							860,
+							888,
 							0
 						],
 						"rotation": 180,
 						"damage": 10,
-						"delay": 2.447
+						"delay": 1.61
 					},
 					{
 						"projectile": "pierce_fast",
 						"start": [
-							860,
+							832,
 							0
 						],
 						"rotation": 180,
 						"damage": 10,
-						"delay": 2.897,
+						"delay": 2.08,
+						"danger_type": "parry_only"
+					},
+					{
+						"projectile": "pierce_fast",
+						"start": [
+							888,
+							0
+						],
+						"rotation": 180,
+						"damage": 10,
+						"delay": 2.08,
 						"danger_type": "parry_only"
 					},
 					{
@@ -23913,28 +23934,7 @@
 						],
 						"rotation": 180,
 						"damage": 10,
-						"delay": 3.197,
-						"danger_type": "parry_only"
-					},
-					{
-						"projectile": "pierce_basic",
-						"start": [
-							860,
-							0
-						],
-						"rotation": 180,
-						"damage": 10,
-						"delay": 3.347
-					},
-					{
-						"projectile": "pierce_fast",
-						"start": [
-							860,
-							0
-						],
-						"rotation": 180,
-						"damage": 10,
-						"delay": 3.797,
+						"delay": 2.36,
 						"danger_type": "parry_only"
 					}
 				]
@@ -23954,17 +23954,17 @@
 						],
 						"rotation": 180,
 						"damage": 14,
-						"delay": 0.832
+						"delay": 0.782
 					},
 					{
-						"projectile": "impact_strong",
+						"projectile": "impact_large_strong",
 						"start": [
-							590,
+							490,
 							0
 						],
 						"rotation": 180,
 						"damage": 14,
-						"delay": 1.157,
+						"delay": 1.125,
 						"danger_type": "parry_only"
 					},
 					{
@@ -23975,17 +23975,17 @@
 						],
 						"rotation": 180,
 						"damage": 14,
-						"delay": 2.462
+						"delay": 2.306
 					},
 					{
-						"projectile": "impact_strong",
+						"projectile": "impact_large_strong",
 						"start": [
-							1130,
+							1030,
 							0
 						],
 						"rotation": 180,
 						"damage": 14,
-						"delay": 2.787,
+						"delay": 2.649,
 						"danger_type": "parry_only"
 					},
 					{
@@ -23996,28 +23996,28 @@
 						],
 						"rotation": 180,
 						"damage": 14,
-						"delay": 4.092
+						"delay": 3.83
 					},
 					{
-						"projectile": "impact_strong",
+						"projectile": "impact_large_strong",
 						"start": [
-							590,
+							490,
 							0
 						],
 						"rotation": 180,
 						"damage": 14,
-						"delay": 4.417,
+						"delay": 4.172,
 						"danger_type": "parry_only"
 					},
 					{
-						"projectile": "impact_strong",
+						"projectile": "impact_large_strong",
 						"start": [
-							1130,
+							1030,
 							0
 						],
 						"rotation": 180,
 						"damage": 16,
-						"delay": 5.647,
+						"delay": 5.292,
 						"danger_type": "parry_only"
 					}
 				]
@@ -24030,131 +24030,131 @@
 				"fire_mode": "parallel",
 				"projectiles": [
 					{
-						"projectile": "slash_basic",
+						"projectile": "slash_large",
 						"start": [
-							785,
+							726,
 							0
 						],
 						"rotation": 180,
 						"damage": 7,
-						"delay": 0.647
+						"delay": 0.54
 					},
 					{
-						"projectile": "slash_basic",
+						"projectile": "slash_large",
 						"start": [
-							835,
+							794,
 							0
 						],
 						"rotation": 180,
 						"damage": 7,
-						"delay": 0.647
+						"delay": 0.54
 					},
 					{
-						"projectile": "slash_basic",
+						"projectile": "slash_large",
 						"start": [
-							885,
+							726,
 							0
 						],
 						"rotation": 180,
 						"damage": 7,
-						"delay": 0.647
+						"delay": 0.82
 					},
 					{
-						"projectile": "slash_basic",
+						"projectile": "slash_large",
 						"start": [
-							935,
+							794,
 							0
 						],
 						"rotation": 180,
 						"damage": 7,
-						"delay": 0.647
+						"delay": 0.82
 					},
 					{
-						"projectile": "slash_basic",
+						"projectile": "slash_large",
 						"start": [
-							785,
+							692,
 							0
 						],
 						"rotation": 180,
 						"damage": 7,
-						"delay": 1.377,
+						"delay": 1.28,
 						"danger_type": "parry_only"
 					},
 					{
-						"projectile": "slash_basic",
+						"projectile": "slash_large",
 						"start": [
-							835,
+							760,
 							0
 						],
 						"rotation": 180,
 						"damage": 7,
-						"delay": 1.377,
+						"delay": 1.28,
 						"danger_type": "parry_only"
 					},
 					{
-						"projectile": "slash_basic",
+						"projectile": "slash_large",
 						"start": [
-							885,
+							828,
 							0
 						],
 						"rotation": 180,
 						"damage": 7,
-						"delay": 1.377,
+						"delay": 1.28,
 						"danger_type": "parry_only"
 					},
 					{
-						"projectile": "slash_basic",
+						"projectile": "slash_large",
 						"start": [
-							935,
+							726,
 							0
 						],
 						"rotation": 180,
 						"damage": 7,
-						"delay": 1.377,
+						"delay": 1.58,
 						"danger_type": "parry_only"
 					},
 					{
-						"projectile": "slash_basic",
+						"projectile": "slash_large",
 						"start": [
-							785,
+							794,
 							0
 						],
 						"rotation": 180,
 						"damage": 7,
-						"delay": 2.047,
+						"delay": 1.58,
 						"danger_type": "parry_only"
 					},
 					{
-						"projectile": "slash_basic",
+						"projectile": "slash_large",
 						"start": [
-							835,
+							692,
 							0
 						],
 						"rotation": 180,
 						"damage": 7,
-						"delay": 2.047,
+						"delay": 2.02,
 						"danger_type": "parry_only"
 					},
 					{
-						"projectile": "slash_basic",
+						"projectile": "slash_large",
 						"start": [
-							885,
+							760,
 							0
 						],
 						"rotation": 180,
 						"damage": 7,
-						"delay": 2.047,
+						"delay": 2.02,
 						"danger_type": "parry_only"
 					},
 					{
-						"projectile": "slash_basic",
+						"projectile": "slash_large",
 						"start": [
-							935,
+							828,
 							0
 						],
 						"rotation": 180,
 						"damage": 7,
-						"delay": 2.047,
+						"delay": 2.02,
 						"danger_type": "parry_only"
 					}
 				]
@@ -24174,7 +24174,7 @@
 						],
 						"rotation": 180,
 						"damage": 12,
-						"delay": 0.47
+						"delay": 0.42
 					},
 					{
 						"projectile": "explosion_fire",
@@ -24184,7 +24184,7 @@
 						],
 						"rotation": 180,
 						"damage": 14,
-						"delay": 1.335,
+						"delay": 1.23,
 						"danger_type": "parry_only"
 					},
 					{
@@ -24195,7 +24195,7 @@
 						],
 						"rotation": 180,
 						"damage": 16,
-						"delay": 1.725,
+						"delay": 1.566,
 						"danger_type": "parry_only"
 					},
 					{
@@ -24206,7 +24206,7 @@
 						],
 						"rotation": 180,
 						"damage": 14,
-						"delay": 2.605
+						"delay": 2.367
 					},
 					{
 						"projectile": "explosion_fire",
@@ -24216,7 +24216,7 @@
 						],
 						"rotation": 180,
 						"damage": 14,
-						"delay": 2.965,
+						"delay": 2.676,
 						"danger_type": "parry_only"
 					},
 					{
@@ -24227,7 +24227,7 @@
 						],
 						"rotation": 180,
 						"damage": 14,
-						"delay": 3.325,
+						"delay": 2.986,
 						"danger_type": "parry_only"
 					},
 					{
@@ -24238,7 +24238,7 @@
 						],
 						"rotation": 180,
 						"damage": 14,
-						"delay": 4.555
+						"delay": 4.105
 					},
 					{
 						"projectile": "explosion_fire",
@@ -24248,7 +24248,7 @@
 						],
 						"rotation": 180,
 						"damage": 14,
-						"delay": 4.915,
+						"delay": 4.415,
 						"danger_type": "parry_only"
 					},
 					{
@@ -24259,7 +24259,7 @@
 						],
 						"rotation": 180,
 						"damage": 14,
-						"delay": 5.275,
+						"delay": 4.724,
 						"danger_type": "parry_only"
 					},
 					{
@@ -24270,7 +24270,7 @@
 						],
 						"rotation": 180,
 						"damage": 12,
-						"delay": 5.68
+						"delay": 5.05
 					},
 					{
 						"projectile": "explosion_fire",
@@ -24280,7 +24280,7 @@
 						],
 						"rotation": 180,
 						"damage": 15,
-						"delay": 6.525,
+						"delay": 5.843,
 						"danger_type": "parry_only"
 					},
 					{
@@ -24291,7 +24291,7 @@
 						],
 						"rotation": 180,
 						"damage": 18,
-						"delay": 6.895,
+						"delay": 6.161,
 						"danger_type": "parry_only"
 					}
 				]
@@ -24341,11 +24341,11 @@
 			{
 				"id": "shell",
 				"name": "가시와 화염으로 뒤덮인 외피",
-				"max_hp": 200,
+				"max_hp": 300,
 				"initially_active": false,
 				"z_index": 10,
 				"image": "res://imgs/enemies/forest_evil_buffed.png",
-				"observe_text": "불타는 외피에 날카로운 가시가 빼곡히 돋아 있다. 발톱 부위는 특히 직접 건드리는 건 위험해 보인다.\n불길이 꺼지기 전에 공격을 받아쳐 외피를 부수지 못하면 폭발할 것 같다.",
+				"observe_text": "불타는 외피에 날카로운 가시가 빼곡히 돋아 있다.\n발톱 부위는 특히 직접 건드리는 건 위험해 보인다.\n불길이 꺼지기 전에 공격을 받아쳐 외피를 부수지 못하면 폭발할 것 같다.",
 				"size": [
 					1672,
 					941
@@ -24384,7 +24384,7 @@
 								],
 								"rotation": 180,
 								"damage": 12,
-								"delay": 0.45
+								"delay": 0.4
 							},
 							{
 								"projectile": "explosion_fire_small",
@@ -24394,7 +24394,7 @@
 								],
 								"rotation": 180,
 								"damage": 12,
-								"delay": 1.327,
+								"delay": 1.224,
 								"danger_type": "parry_only"
 							},
 							{
@@ -24405,7 +24405,7 @@
 								],
 								"rotation": 180,
 								"damage": 12,
-								"delay": 1.685,
+								"delay": 1.529,
 								"danger_type": "parry_only"
 							},
 							{
@@ -24416,7 +24416,7 @@
 								],
 								"rotation": 180,
 								"damage": 12,
-								"delay": 2.44
+								"delay": 2.173
 							},
 							{
 								"projectile": "explosion_fire_small",
@@ -24426,7 +24426,7 @@
 								],
 								"rotation": 180,
 								"damage": 12,
-								"delay": 3.317,
+								"delay": 2.997,
 								"danger_type": "parry_only"
 							},
 							{
@@ -24437,7 +24437,7 @@
 								],
 								"rotation": 180,
 								"damage": 12,
-								"delay": 3.675,
+								"delay": 3.301,
 								"danger_type": "parry_only"
 							},
 							{
@@ -24448,7 +24448,7 @@
 								],
 								"rotation": 180,
 								"damage": 13,
-								"delay": 4.928
+								"delay": 4.444
 							},
 							{
 								"projectile": "explosion_fire",
@@ -24458,7 +24458,7 @@
 								],
 								"rotation": 180,
 								"damage": 13,
-								"delay": 5.285,
+								"delay": 4.748,
 								"danger_type": "parry_only"
 							}
 						]
@@ -24471,14 +24471,14 @@
 						"fire_mode": "parallel",
 						"projectiles": [
 							{
-								"projectile": "impact_basic",
+								"projectile": "impact_large",
 								"start": [
-									590,
+									490,
 									0
 								],
 								"rotation": 180,
 								"damage": 12,
-								"delay": 0.747
+								"delay": 0.697
 							},
 							{
 								"projectile": "explosion_fire_small",
@@ -24488,7 +24488,7 @@
 								],
 								"rotation": 180,
 								"damage": 12,
-								"delay": 1.268,
+								"delay": 1.152,
 								"danger_type": "parry_only"
 							},
 							{
@@ -24499,18 +24499,18 @@
 								],
 								"rotation": 180,
 								"damage": 12,
-								"delay": 1.615,
+								"delay": 1.448,
 								"danger_type": "parry_only"
 							},
 							{
-								"projectile": "impact_strong",
+								"projectile": "impact_large_strong",
 								"start": [
-									860,
+									760,
 									0
 								],
 								"rotation": 180,
 								"damage": 14,
-								"delay": 2.347
+								"delay": 2.116
 							},
 							{
 								"projectile": "explosion_fire",
@@ -24520,18 +24520,18 @@
 								],
 								"rotation": 180,
 								"damage": 14,
-								"delay": 2.875,
+								"delay": 2.567,
 								"danger_type": "parry_only"
 							},
 							{
-								"projectile": "impact_basic",
+								"projectile": "impact_large",
 								"start": [
-									1130,
+									1030,
 									0
 								],
 								"rotation": 180,
 								"damage": 12,
-								"delay": 3.597
+								"delay": 3.221
 							},
 							{
 								"projectile": "explosion_fire_small",
@@ -24541,7 +24541,7 @@
 								],
 								"rotation": 180,
 								"damage": 12,
-								"delay": 4.118,
+								"delay": 3.677,
 								"danger_type": "parry_only"
 							},
 							{
@@ -24552,7 +24552,7 @@
 								],
 								"rotation": 180,
 								"damage": 12,
-								"delay": 4.465,
+								"delay": 3.972,
 								"danger_type": "parry_only"
 							}
 						]
@@ -24572,7 +24572,7 @@
 								],
 								"rotation": 180,
 								"damage": 12,
-								"delay": 0.822
+								"delay": 0.772
 							},
 							{
 								"projectile": "explosion_fire_small",
@@ -24582,7 +24582,7 @@
 								],
 								"rotation": 180,
 								"damage": 12,
-								"delay": 1.248,
+								"delay": 1.149,
 								"danger_type": "parry_only"
 							},
 							{
@@ -24593,7 +24593,7 @@
 								],
 								"rotation": 180,
 								"damage": 12,
-								"delay": 1.575,
+								"delay": 1.427,
 								"danger_type": "parry_only"
 							},
 							{
@@ -24604,7 +24604,7 @@
 								],
 								"rotation": 180,
 								"damage": 14,
-								"delay": 2.332
+								"delay": 2.111
 							},
 							{
 								"projectile": "explosion_fire",
@@ -24614,7 +24614,7 @@
 								],
 								"rotation": 180,
 								"damage": 14,
-								"delay": 2.745,
+								"delay": 2.474,
 								"danger_type": "parry_only"
 							},
 							{
@@ -24625,7 +24625,7 @@
 								],
 								"rotation": 180,
 								"damage": 12,
-								"delay": 3.532
+								"delay": 3.185
 							},
 							{
 								"projectile": "explosion_fire_small",
@@ -24635,7 +24635,7 @@
 								],
 								"rotation": 180,
 								"damage": 12,
-								"delay": 3.957,
+								"delay": 3.561,
 								"danger_type": "parry_only"
 							},
 							{
@@ -24646,7 +24646,7 @@
 								],
 								"rotation": 180,
 								"damage": 12,
-								"delay": 4.285,
+								"delay": 3.84,
 								"danger_type": "parry_only"
 							}
 						]
@@ -24666,7 +24666,7 @@
 								],
 								"rotation": 180,
 								"damage": 11,
-								"delay": 0.898
+								"delay": 0.848
 							},
 							{
 								"projectile": "pierce_fast",
@@ -24676,7 +24676,7 @@
 								],
 								"rotation": 180,
 								"damage": 11,
-								"delay": 1.218,
+								"delay": 1.123,
 								"danger_type": "parry_only"
 							},
 							{
@@ -24687,7 +24687,7 @@
 								],
 								"rotation": 180,
 								"damage": 11,
-								"delay": 1.538,
+								"delay": 1.398,
 								"danger_type": "parry_only"
 							},
 							{
@@ -24698,7 +24698,7 @@
 								],
 								"rotation": 180,
 								"damage": 11,
-								"delay": 2.367
+								"delay": 2.153
 							},
 							{
 								"projectile": "pierce_fast",
@@ -24708,7 +24708,7 @@
 								],
 								"rotation": 180,
 								"damage": 11,
-								"delay": 2.687,
+								"delay": 2.428,
 								"danger_type": "parry_only"
 							},
 							{
@@ -24719,7 +24719,7 @@
 								],
 								"rotation": 180,
 								"damage": 11,
-								"delay": 3.007,
+								"delay": 2.703,
 								"danger_type": "parry_only"
 							},
 							{
@@ -24730,7 +24730,7 @@
 								],
 								"rotation": 180,
 								"damage": 11,
-								"delay": 3.837
+								"delay": 3.458
 							},
 							{
 								"projectile": "pierce_fast",
@@ -24740,7 +24740,7 @@
 								],
 								"rotation": 180,
 								"damage": 11,
-								"delay": 4.158,
+								"delay": 3.735,
 								"danger_type": "parry_only"
 							},
 							{
@@ -24751,7 +24751,7 @@
 								],
 								"rotation": 180,
 								"damage": 14,
-								"delay": 4.455,
+								"delay": 3.987,
 								"danger_type": "parry_only"
 							}
 						]
@@ -24771,7 +24771,7 @@
 								],
 								"rotation": 180,
 								"damage": 13,
-								"delay": 0.35
+								"delay": 0.3
 							},
 							{
 								"projectile": "explosion_fire",
@@ -24781,7 +24781,7 @@
 								],
 								"rotation": 180,
 								"damage": 13,
-								"delay": 1.245,
+								"delay": 1.136,
 								"danger_type": "parry_only"
 							},
 							{
@@ -24792,7 +24792,7 @@
 								],
 								"rotation": 180,
 								"damage": 13,
-								"delay": 2.075
+								"delay": 1.892
 							},
 							{
 								"projectile": "explosion_fire",
@@ -24802,7 +24802,7 @@
 								],
 								"rotation": 180,
 								"damage": 13,
-								"delay": 2.455,
+								"delay": 2.218,
 								"danger_type": "parry_only"
 							},
 							{
@@ -24813,7 +24813,7 @@
 								],
 								"rotation": 180,
 								"damage": 13,
-								"delay": 3.685
+								"delay": 3.338
 							},
 							{
 								"projectile": "explosion_fire",
@@ -24823,7 +24823,7 @@
 								],
 								"rotation": 180,
 								"damage": 13,
-								"delay": 4.065,
+								"delay": 3.664,
 								"danger_type": "parry_only"
 							},
 							{
@@ -24834,7 +24834,7 @@
 								],
 								"rotation": 180,
 								"damage": 14,
-								"delay": 4.918
+								"delay": 4.443
 							},
 							{
 								"projectile": "explosion_fire",
@@ -24844,7 +24844,7 @@
 								],
 								"rotation": 180,
 								"damage": 14,
-								"delay": 5.235,
+								"delay": 4.712,
 								"danger_type": "parry_only"
 							}
 						]
@@ -24857,7 +24857,7 @@
 						"multiplier": 1.5,
 						"turns": 2,
 						"text": "잠시 동안 적이 받는 피해가 크게 증가 한다.",
-						"text_duration": 2.4
+						"text_duration": 1.0
 					}
 				]
 			}
