@@ -24360,10 +24360,10 @@
 					"id": "shell",
 					"name": "가시와 화염으로 뒤덮인 외피",
 					"rect": [
-						203,
+						162,
 						585,
-						1039,
-						175
+						1056,
+						173
 					],
 					"damage_multiplier": 0.5,
 					"min_damage": 1
@@ -24856,13 +24856,26 @@
 						"target": "body",
 						"multiplier": 1.5,
 						"turns": 2,
-						"text": "외피가 갈라져 속살이 드러났다.\n2턴 동안 본체가 공격과 패링 반격으로 받는 피해가 1.5배가 된다.",
+						"text": "잠시 동안 적이 받는 피해가 크게 증가 한다.",
 						"text_duration": 2.4
 					}
 				]
 			}
 		],
-		"drops": [],
+		"drops": [
+			{
+				"item": "unknown_coin",
+				"chance": 100,
+				"min": 50,
+				"max": 100
+			},
+			{
+				"item": "thorns_heat",
+				"chance": 100,
+				"min": 1,
+				"max": 1
+			}
+		],
 		"defeat_flags": [
 			"defeated_forest_evil"
 		]
