@@ -741,5 +741,55 @@
 				200
 			]
 		}
+	},
+	"explosion_fire_small": {
+		"name": "작은 화염 폭발",
+		"frames_path": "res://imgs/effects/explosion_fire/explosion_fire_",
+		"frame_count": 9,
+		"frame_time": 0.04,
+		"size": [
+			200,
+			200
+		],
+		"speed": 2000,
+		"life_time": 0.9,
+		"max_distance": 1000,
+		"base_direction": "up",
+		"sound": "fire",
+		"hitbox": {
+			"offset": [
+				55,
+				5
+			],
+			"size": [
+				90,
+				90
+			]
+		}
+	},
+	"explosion_fire_slow": {
+		"name": "느린 화염 폭발",
+		"frames_path": "res://imgs/effects/explosion_fire/explosion_fire_",
+		"frame_count": 9,
+		"frame_time": 0.04,
+		"size": [
+			300,
+			300
+		],
+		"speed": 1000,
+		"life_time": 0.9,
+		"max_distance": 1000,
+		"base_direction": "up",
+		"sound": "fire",
+		"hitbox": {
+			"offset": [
+				50,
+				50
+			],
+			"size": [
+				200,
+				200
+			]
+		}
 	}
 }
