@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bt6yjkgbxgkl3"
-path="res://.godot/imported/unknown_heat180x180.png-9c906a4f82a80df0f66ecfa6d2f4cb56.ctex"
+uid="uid://b6sfklehpx7g5"
+path="res://.godot/imported/thorns_heat180x180.png-09ada83a95bd0d9de9f6e676964d3f37.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://imgs/items/unknown_heat180x180.png"
-dest_files=["res://.godot/imported/unknown_heat180x180.png-9c906a4f82a80df0f66ecfa6d2f4cb56.ctex"]
+source_file="res://imgs/items/thorns_heat180x180.png"
+dest_files=["res://.godot/imported/thorns_heat180x180.png-09ada83a95bd0d9de9f6e676964d3f37.ctex"]
 
 [params]
 
