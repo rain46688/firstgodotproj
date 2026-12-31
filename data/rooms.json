@@ -30558,7 +30558,7 @@
 				"events": [
 					{
 						"type": "text",
-						"text": "낡은 모터 보트다."
+						"text": "낡은 모터보트가 강가에 정박해 있다."
 					},
 					{
 						"type": "choices",
@@ -34071,7 +34071,11 @@
 									},
 									{
 										"type": "text",
-										"text": "그 순간, 생전 느껴보지 못한 고통과 함께 얼굴 피부가 녹아내렸다."
+										"text": "그 순간."
+									},
+									{
+										"type": "text",
+										"text": "생전 느껴보지 못한 고통과 함께 얼굴 피부가 녹아내렸다."
 									},
 									{
 										"type": "text",
@@ -34134,7 +34138,11 @@
 									},
 									{
 										"type": "text",
-										"text": "그 순간, 목 안쪽이 타들어 가는 듯한 통증이 밀려온다."
+										"text": "그 순간."
+									},
+									{
+										"type": "text",
+										"text": "목 안쪽이 타들어 가는 듯한 통증이 밀려온다."
 									},
 									{
 										"type": "conditional_events",
@@ -34863,7 +34871,7 @@
 			"volume_db": 0.0
 		},
 		"atmosphere": {
-			"color": "#00000099",
+			"color": "#000000",
 			"alpha": 0.7
 		},
 		"exits": {
@@ -38743,6 +38751,10 @@
 																"type": "story_dialogue",
 																"name": "얼굴 달린 거목",
 																"text": "... 그래도 도움이 됐다면, 다행이고."
+															},
+															{
+																"type": "flag",
+																"flag": "told_with_heart_tree_b"
 															}
 														]
 													},
@@ -40983,7 +40995,7 @@
 			"volume_db": 0.0
 		},
 		"atmosphere": {
-			"color": "#00000099",
+			"color": "#000000",
 			"alpha": 0.7
 		},
 		"exits": {
@@ -41068,7 +41080,7 @@
 			"volume_db": 0.0
 		},
 		"atmosphere": {
-			"color": "#00000099",
+			"color": "#000000",
 			"alpha": 0.7
 		},
 		"no_exit_messages": {
@@ -41825,7 +41837,19 @@
 			"path": "res://sounds/footsteps_forest.mp3",
 			"volume_db": 0.0
 		},
-		"enter_stories": [],
+		"enter_stories": [
+			{
+				"event": "first_enter_dark_forest_crossroad_03",
+				"required_flag": [
+					"story_defeated_mask_man_done"
+				],
+				"required_flag_missing": [
+					"story_first_enter_dark_forest_crossroad_03_done",
+					"ending_a_flag",
+					"ending_b_flag"
+				]
+			}
+		],
 		"exits": {
 			"up": {
 				"target": "dark_forest_hallway_28",
@@ -43073,7 +43097,7 @@
 			"volume_db": 0.0
 		},
 		"atmosphere": {
-			"color": "#00000099",
+			"color": "#000000",
 			"alpha": 0.7
 		},
 		"exits": {
@@ -43553,7 +43577,7 @@
 			"loop": true
 		},
 		"atmosphere": {
-			"color": "#00000099",
+			"color": "#000000",
 			"alpha": 0.3
 		},
 		"exits": {
@@ -44542,7 +44566,7 @@
 			"loop": true
 		},
 		"atmosphere": {
-			"color": "#00000099",
+			"color": "#000000",
 			"alpha": 0.55
 		},
 		"enter_stories": [

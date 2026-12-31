@@ -1075,7 +1075,7 @@
 	},
 	"wolf_blood_feather": {
 		"name": "늑대 피의 검우",
-		"description": "검붉은 피가 말라붙은 검은 깃털. 심하게 훼손되어 본래의 힘을 잃어버렸다. 그림자와의 계약에 따라 거래의 증표로 사용된다.",
+		"description": "검붉은 피가 말라붙은 검은 깃털. 심하게 훼손되어 본래 깃털의 힘을 잃어버렸지만 그림자와의 계약에 따라 거래의 증표로 사용된다.",
 		"image": "res://imgs/items/wolf_blood_feather180x180.png",
 		"width": 1,
 		"height": 1,

@@ -9649,7 +9649,7 @@
 				"id": "basic_attack_07",
 				"weight": 5,
 				"max_uses": 1,
-				"warning_text": "\"으윽!\"",
+				"warning_text": "\"으윽...!\"",
 				"fire_mode": "sequential",
 				"projectiles": []
 			},
@@ -23493,7 +23493,7 @@
 			400,
 			0
 		],
-		"can_escape": true,
+		"can_escape": false,
 		"encounter_text": "뒤엉킨 나무뿌리 사이로 사람의 얼굴을 닮은 무언가가 모습을 드러냈다.",
 		"observe_text": "수많은 나무뿌리와 살점이 뒤엉켜 하나의 몸을 이루고 있다.\n그 안쪽에서 무언가가 끊임없이 꿈틀거린다.",
 		"weakness_text": "꼬리가 약점인 것 같다.",
