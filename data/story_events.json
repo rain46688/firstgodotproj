@@ -16813,7 +16813,7 @@
 				"type": "portrait",
 				"character": "mask_man",
 				"emotion": "mask",
-				"text": "씨발... 니가 뭔지 알고?"
+				"text": "씨발... 네가 뭔지 알고?"
 			},
 			{
 				"type": "story_dialogue",
@@ -22203,12 +22203,6 @@
 				"text": "여전히 무기는 꿈쩍도 하지 않았다."
 			},
 			{
-				"type": "sound",
-				"path": "res://sounds/stomp_monster.mp3",
-				"volume_db": 5,
-				"wait": false
-			},
-			{
 				"type": "story_dialogue",
 				"text": "거대한 발톱이 눈앞까지 다가왔다."
 			},
@@ -22221,11 +22215,20 @@
 				"text": "누군가 뒤에서 내 옷깃을 움켜쥐었다."
 			},
 			{
+				"type": "sound",
+				"path": "res://sounds/stomp_monster.mp3",
+				"volume_db": 5,
+				"wait": false
+			},
+			{
 				"type": "screen_color",
 				"color": "#000000",
 				"alpha": 1.0,
 				"duration": 0.1,
 				"wait": true
+			},
+			{
+				"type": "stop_bgm"
 			},
 			{
 				"type": "story_dialogue",
@@ -22261,6 +22264,12 @@
 			{
 				"type": "background",
 				"path": "res://imgs/backgrounds/dark_forest_hallway_01.png"
+			},
+			{
+				"type": "bgm",
+				"path": "res://sounds/bgm9.mp3",
+				"volume_db": 0,
+				"loop": true
 			},
 			{
 				"type": "screen_color_clear",
@@ -22396,6 +22405,9 @@
 				"type": "story_dialogue",
 				"name": "나",
 				"text": "뒤져, 이 새끼야!!!"
+			},
+			{
+				"type": "stop_bgm"
 			},
 			{
 				"type": "sound",
@@ -22722,11 +22734,852 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "..."
+				"text": "녀석의 발이 바닥에 질질 끌렸다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "이 상태로는 멀리 도망치기 어려웠다."
 			},
 			{
 				"type": "story_dialogue",
 				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "순간 머릿속에 한 가지 생각이 스쳐 지나갔다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "지금 이 녀석을 내려놓으면."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "적어도 나는 도망칠 수 있지 않을까."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 녀석의 얼굴을 바라보았다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "눈을 감은 채 축 늘어져 있는 얼굴."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "조금 전."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "내 옷깃을 붙잡아 자신 쪽으로 끌어당기던 녀석의 손이 떠올랐다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "...씨발."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 흘러내리던 녀석의 팔을 다시 고쳐 잡았다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "그러게 왜 쓸데없는 짓을 해서..."
+			},
+			{
+				"type": "bgm",
+				"path": "res://sounds/forest.mp3",
+				"volume_db": -5,
+				"loop": true
+			},
+			{
+				"type": "fade"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "얼마나 이동했을까."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "숨이 턱 끝까지 차올랐다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "어깨에 걸쳐진 녀석의 몸은 갈수록 무겁게 느껴졌고, 조금 전부터는 옆구리가 찢어질 듯이 아파왔다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "하아... 하아..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "뒤쪽에서 나무들이 부러지는 소리가 들려왔다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "벌써 빠져나온 건가?"
+			},
+			{
+				"type": "portrait",
+				"character": "pizzagom",
+				"emotion": "pain",
+				"text": "으으..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "야...?"
+			},
+			{
+				"type": "portrait",
+				"character": "pizzagom",
+				"emotion": "pain",
+				"text": "아... 씨..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "정신이 좀 드냐?!"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석이 힘겹게 고개를 들어 올렸다."
+			},
+			{
+				"type": "portrait",
+				"character": "pizzagom",
+				"emotion": "pain",
+				"text": "뭐야..."
+			},
+			{
+				"type": "portrait",
+				"character": "pizzagom",
+				"emotion": "annoyed",
+				"text": "나 왜 이러고 있냐...?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "설명할 시간 없어!"
+			},
+			{
+				"type": "portrait",
+				"character": "pizzagom",
+				"emotion": "annoyed",
+				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석은 그제야 상황을 이해한 듯 뒤쪽을 바라봤다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석이 바닥에 발을 디디려 했다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그러나 곧바로 다리가 꺾이며 몸이 아래로 처졌다."
+			},
+			{
+				"type": "portrait",
+				"character": "pizzagom",
+				"emotion": "pain",
+				"text": "아악!"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "야, 야!"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 넘어질 뻔한 녀석을 겨우 붙잡았다."
+			},
+			{
+				"type": "portrait",
+				"character": "pizzagom",
+				"emotion": "normal",
+				"text": "잠깐만..."
+			},
+			{
+				"type": "portrait",
+				"character": "pizzagom",
+				"emotion": "normal",
+				"text": "다리가 좀..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "걸을 수 있어?"
+			},
+			{
+				"type": "portrait",
+				"character": "pizzagom",
+				"emotion": "annoyed",
+				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석은 대답 대신 자신의 다리를 내려다봤다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그리고 잠시 후."
+			},
+			{
+				"type": "standing",
+				"character": "pizzagom",
+				"emotion": "normal",
+				"position": "center"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "야, 그냥 나 두고 가."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "너 혼자면 도망칠 수 있잖아."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "아, 좀 닥쳐 봐."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "아니, 진짜로..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "그러면 아까 두고 왔지!"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "여기까지 데리고 와서 버릴 거면 내가 뭐 하러 이 고생을 했겠냐?!"
+			},
+			{
+				"type": "standing",
+				"character": "pizzagom",
+				"emotion": "annoyed",
+				"position": "center"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "멀쩡한 쪽 다리에나 힘줘!"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "어..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석이 내 어깨를 붙잡은 손에 힘을 줬다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "조금 전보다는 움직이기 수월해졌다."
+			},
+			{
+				"type": "screen_color",
+				"color": "#000000",
+				"alpha": 1.0,
+				"duration": 0.1,
+				"wait": true
+			},
+			{
+				"type": "background",
+				"path": "res://imgs/events/forest_evil_chase_01.png"
+			},
+			{
+				"type": "standing_clear"
+			},
+			{
+				"type": "screen_color_clear",
+				"duration": 0.5,
+				"wait": true
+			},
+			{
+				"type": "sound",
+				"path": "res://sounds/footsteps_monster.mp3",
+				"volume_db": 0,
+				"wait": false
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석이 넝쿨에서 완전히 벗어난 것 같다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "등 뒤에서 들려오는 소리가 점점 가까워지고 있었다."
+			},
+			{
+				"type": "screen_color",
+				"color": "#000000",
+				"alpha": 1.0,
+				"duration": 0.1,
+				"wait": true
+			},
+			{
+				"type": "background",
+				"path": "res://imgs/backgrounds/dark_forest_door_02.png"
+			},
+			{
+				"type": "standing",
+				"character": "pizzagom",
+				"emotion": "normal",
+				"position": "center"
+			},
+			{
+				"type": "screen_color_clear",
+				"duration": 0.5,
+				"wait": true
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "야... 저기!"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "!?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "앞에! 저거 건물 아니냐?!"
+			},
+			{
+				"type": "standing_clear"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나무들 사이로 희미한 건물이 보였다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "반듯하게 뻗은 벽면과 오래된 콘크리트 구조물."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그 아래로 입구가 하나 있었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "어디로 이어진 곳인지는 알 수 없었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "지금은 그런 걸 따질 여유도 없었다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "조금만 더 버텨!"
+			},
+			{
+				"type": "screen_color",
+				"color": "#000000",
+				"alpha": 1.0,
+				"duration": 0.1,
+				"wait": true
+			},
+			{
+				"type": "background",
+				"path": "res://imgs/backgrounds/swimming_pool_huge_hall_door_01.png"
+			},
+			{
+				"type": "standing_clear"
+			},
+			{
+				"type": "screen_color_clear",
+				"duration": 0.5,
+				"wait": true
+			},
+			{
+				"type": "stop_bgm"
+			},
+			{
+				"type": "bgm",
+				"path": "res://sounds/light_buzz.mp3",
+				"volume_db": -20,
+				"loop": true
+			},
+			{
+				"type": "story_dialogue",
+				"text": "문을 열고 건물 안으로 들어서자마자 나는 녀석을 벽에 기대어 앉혔다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그리고 열려 있던 철문 한쪽을 붙잡아 밀기 시작했다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "으윽...!"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "오랫동안 사용하지 않았던 것인지 문은 좀처럼 움직이지 않았다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "문틈 너머로 숲이 보였다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나무들이 쓰러지고 있었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그 뒤로 거대한 뿔이 모습을 드러냈다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "제발...!"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그때 반대쪽 철문이 움직이기 시작했다."
+			},
+			{
+				"type": "portrait",
+				"character": "pizzagom",
+				"emotion": "angry",
+				"text": "뭐 해, 빨리 밀어!!!"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석이 한쪽 다리를 끌면서 반대편 문을 밀고 있었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 남은 힘을 전부 끌어모았다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "두 철문 사이의 간격이 조금씩 좁아졌다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그리고 그 틈으로..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "끔찍하게 벌어진 입이 보였다."
+			},
+			{
+				"type": "sound",
+				"path": "res://sounds/iron_door_locked.mp3",
+				"volume_db": 5,
+				"wait": false
+			},
+			{
+				"type": "screen_color",
+				"color": "#000000",
+				"alpha": 1.0,
+				"duration": 0.1,
+				"wait": true
+			},
+			{
+				"type": "background",
+				"path": "res://imgs/events/forest_evil_chase_02.png"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "하아... 하아..."
+			},
+			{
+				"type": "portrait",
+				"character": "pizzagom",
+				"emotion": "pain",
+				"text": "하... 씨..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "우리는 철문에서 떨어진 좌우 벽바닥에 주저앉았다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "손이 떨렸다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "숨을 아무리 깊게 들이마셔도 가슴이 답답했다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "철창 너머로 녀석이 보였다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "아슬아슬했다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "조금만 늦었더라면 문을 닫기도 전에 따라잡혔을 것이다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 다시 일어나 주변을 살폈다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "문을 막을 만한 물건이 필요했다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "저 정도의 덩치라면 이런 철문 따위는 얼마든지 부숴 버릴 수 있을 테니까."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "야, 주변에 뭐 막을 만한 거..."
+			},
+			{
+				"type": "portrait",
+				"character": "pizzagom",
+				"emotion": "angry",
+				"text": "...잠깐만."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "왜?"
+			},
+			{
+				"type": "portrait",
+				"character": "pizzagom",
+				"emotion": "annoyed",
+				"text": "저 새끼 좀 봐."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 다시 철문을 바라봤다."
+			},
+			{
+				"type": "bgm",
+				"path": "res://sounds/bgm8.mp3",
+				"volume_db": 0,
+				"loop": true
+			},
+			{
+				"type": "screen_color_clear",
+				"duration": 3.0,
+				"wait": true
+			},
+			{
+				"type": "story_dialogue",
+				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "이상했다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "괴수는 문을 부수려 하지 않았다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "거대한 앞발을 휘두르지도 않았다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그저 철창에 얼굴을 가까이 가져다 댄 채 우리를 바라보고 있었다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "...뭐 하는 거야?"
+			},
+			{
+				"type": "portrait",
+				"character": "pizzagom",
+				"emotion": "annoyed",
+				"text": "나도 몰라."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석의 몸에서는 붉은빛이 새어 나오고 있었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "처음에는 숲 어딘가에 불이 붙은 줄 알았다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "하지만 자세히 보니 불길이 일고 있는 곳은 괴수의 몸이었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "갈라진 나무껍질 사이로 붉은 불꽃이 일렁이고 있었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "괴수의 몸에 아직까지 감겨 있던 나무뿌리들이 검게 타들어 가고 있었다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "..."
+			},
+			{
+				"type": "portrait",
+				"character": "pizzagom",
+				"emotion": "normal",
+				"text": "저거 원래 저랬나?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "아니..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 녀석의 왼쪽 눈을 살폈다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "조금 전까지 내가 무기를 박아 넣었던 자리였다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "하지만 그곳에는 아무것도 없었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "처음 마주쳤을 때와 마찬가지로 그저 새까만 구멍이 뚫려 있을 뿐이었다."
+			},
+			{
+				"type": "screen_color",
+				"color": "#000000",
+				"alpha": 1.0,
+				"duration": 0.1,
+				"wait": true
+			},
+			{
+				"type": "sound",
+				"path": "res://sounds/footsteps_monster.mp3",
+				"volume_db": -5,
+				"wait": false
+			},
+			{
+				"type": "background",
+				"path": "res://imgs/backgrounds/swimming_pool_huge_hall_door_01.png"
+			},
+			{
+				"type": "screen_color_clear",
+				"duration": 0.5,
+				"wait": true
+			},
+			{
+				"type": "story_dialogue",
+				"text": "잠시 후."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "철창 너머에는 다시 짙은 어둠만이 남았다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "..."
+			},
+			{
+				"type": "standing",
+				"character": "pizzagom",
+				"emotion": "annoyed",
+				"position": "center"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "...갔냐?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "그런 것 같은데."
+			},
+			{
+				"type": "standing",
+				"character": "pizzagom",
+				"emotion": "expressionless",
+				"position": "center"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "하아..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석은 벽에 등을 기댄 채 고개를 뒤로 젖혔다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "진짜 뒤지는 줄 알았네..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나도 녀석의 옆에 주저앉았다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "한동안 우리는 아무런 말도 하지 않았다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "지금까지 이곳에서 수많은 괴물들을 상대해 왔다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그중에는 몇 번이고 죽을 고비를 넘겨 가며 겨우 쓰러뜨린 녀석들도 있었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "하지만 저 녀석은..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "어떻게 잡아야 되냐, 저걸..."
+			},
+			{
+				"type": "standing",
+				"character": "pizzagom",
+				"emotion": "angry",
+				"position": "center"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "잡아?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "어떻게 잡아야 되냐, 저걸..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "심장을 가지고 있는 녀석이면 그럴 가치가 있지."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "방금 죽을 뻔했는데도?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "나도 죽기 싫어, 임마."
+			},
+			{
+				"type": "standing",
+				"character": "pizzagom",
+				"emotion": "expressionless",
+				"position": "center"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석은 어이가 없다는 듯 나를 바라봤다."
+			},
+			{
+				"type": "standing",
+				"character": "pizzagom",
+				"emotion": "normal",
+				"position": "center"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "근데 네가 말했던 그 수영장에 있던 놈 있잖아."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "수영장의 관리자라는 녀석?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "어."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "걔는 진짜 사람이었다며."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "자기 말로는 그랬지."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "그럼 저것도 원래는 사람이었던 거냐?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그 질문에는 선뜻 대답할 수 없었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "저택의 주인은 괴물의 모습을 하고 있었지만 자신이 누구인지 알고 있었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "대화를 나눌 수도 있었고, 자신이 살아온 이야기를 들려주기도 했다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그렇다면 저 녀석은 어떨까."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "저 기괴한 모습 속에도 한때 사람이었던 누군가가 남아 있는 걸까."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "아니면 이미 전부 사라져 버린 걸까."
 			},
 			{
 				"type": "conditional_events",
@@ -22736,19 +23589,678 @@
 						"events": [
 							{
 								"type": "story_dialogue",
-								"text": "생각해 보니 모니터로 넘어올 때마다 험한 꼴을 당하는 것 같다."
+								"text": "문득 얼굴 달린 거목에게 들었던 이야기가 떠올랐다."
 							},
 							{
 								"type": "story_dialogue",
-								"text": "이번에는 물속은 아니었다."
+								"text": "이 숲의 지하 어딘가에서 심장을 이용한 실험이 진행되고 있다는 이야기."
 							},
 							{
 								"type": "story_dialogue",
-								"text": "이걸 다행이라고 해야 하나."
+								"text": "그리고 그곳에서 만들어진 기괴한 생명체들이 숲으로 내보내진다고 했다."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "어쩌면..."
+							},
+							{
+								"type": "standing",
+								"character": "pizzagom",
+								"emotion": "normal",
+								"position": "center"
+							},
+							{
+								"type": "story_dialogue",
+								"name": "피자곰",
+								"text": "응?"
+							},
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "누가 저런 걸 만들어 낸 걸지도 몰라."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "피자곰",
+								"text": "...만들었다고?"
+							},
+							{
+								"type": "story_dialogue",
+								"name": "나",
+								"text": "전에 여기 있는 나무한테 들은 이야기가 있거든."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "피자곰",
+								"text": "아, 나무?"
+							},
+							{
+								"type": "story_dialogue",
+								"text": "나는 거목에게 들었던 이야기를 간략하게 설명해 줬다."
+							},
+							{
+								"type": "standing",
+								"character": "pizzagom",
+								"emotion": "annoyed",
+								"position": "center"
+							},
+							{
+								"type": "story_dialogue",
+								"name": "피자곰",
+								"text": "잠깐만."
+							},
+							{
+								"type": "story_dialogue",
+								"name": "피자곰",
+								"text": "그러면 저런 게 더 있을 수도 있다는 거잖아."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "..."
+							},
+							{
+								"type": "story_dialogue",
+								"text": "거기까지는 생각하지 못했다."
 							}
 						]
 					}
 				]
+			},
+			{
+				"type": "story_dialogue",
+				"text": "뭐... 지금은 확실한 게 하나도 없으니까."
+			},
+			{
+				"type": "standing",
+				"character": "pizzagom",
+				"emotion": "expressionless",
+				"position": "center"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "다시 침묵이 흘렀다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 녀석의 다리를 살펴봤다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "다행히 눈에 띄는 출혈은 멎었다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "다리는 좀 어때?"
+			},
+			{
+				"type": "standing",
+				"character": "pizzagom",
+				"emotion": "normal",
+				"position": "center"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "아까보다는 나아."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "움직일 때 좀 아프긴 한데..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "다행이네."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "야."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "왜?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "내가 너라면 솔직히 아까 그냥 두고 갔을 것 같은데."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "너 왜 나 데리고 왔냐?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "너라면 그렇겠지, 넌 멀쩡한 사람도 발로 차서 떨어뜨리는 놈인데."
+			},
+			{
+				"type": "standing",
+				"character": "pizzagom",
+				"emotion": "annoyed",
+				"position": "center"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "그렇네..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석은 힘없이 웃었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 잠시 녀석을 바라봤다."
+			},
+			{
+				"type": "standing",
+				"character": "pizzagom",
+				"emotion": "angry",
+				"position": "center"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "아니, 그러니깐 넌 왜 그랬는데?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "넌 왜 그랬는데?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "네가 뭘?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "아까 나 뒤질뻔할때 네가 잡아당겼잖아."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "!?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "그냥 도망쳤으면 너도 저렇게 안 다쳤을 거 아니야."
+			},
+			{
+				"type": "standing",
+				"character": "pizzagom",
+				"emotion": "expressionless",
+				"position": "center"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "아..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석은 잠시 생각에 잠겼다."
+			},
+			{
+				"type": "standing",
+				"character": "pizzagom",
+				"emotion": "normal",
+				"position": "center"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "글쎄..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "나도 모르게 몸이 먼저 움직였어."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "나도 그래."
+			},
+			{
+				"type": "standing",
+				"character": "pizzagom",
+				"emotion": "angry",
+				"position": "center"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "...뭐?"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 바닥을 짚고 몸을 일으켰다."
+			},
+			{
+				"type": "standing",
+				"character": "pizzagom",
+				"emotion": "expressionless",
+				"position": "center"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석이 멍하니 나를 올려다봤다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "가자."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "왜?"
+			},
+			{
+				"type": "standing",
+				"character": "pizzagom",
+				"emotion": "normal",
+				"position": "center"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "아냐, 그냥 좀 신기해서."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "머갸?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "그냥, 여기 온 뒤로 누가 나 살려 주려고 한 적은 처음이거든."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석은 자신의 손바닥을 내려다봤다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 녀석에게 손을 내밀었다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "일어나."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석은 내 손을 잠시 바라보더니 천천히 손을 뻗었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그리고 내 손을 잡고 몸을 일으켰다."
+			},
+			{
+				"type": "standing",
+				"character": "pizzagom",
+				"emotion": "annoyed",
+				"position": "center"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "고마워요."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "형님..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "이럴 때만 형님이냐?"
+			},
+			{
+				"type": "standing",
+				"character": "pizzagom",
+				"emotion": "angry",
+				"position": "center"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "자기가 부르라며!"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "안해!"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "됐수!"
+			},
+			{
+				"type": "screen_color",
+				"color": "#000000",
+				"alpha": 1.0,
+				"duration": 0.1,
+				"wait": true
+			},
+			{
+				"type": "background",
+				"path": "res://imgs/events/school_stairs_hall_elevator_01.png"
+			},
+			{
+				"type": "stop_bgm"
+			},
+			{
+				"type": "bgm",
+				"path": "res://sounds/light_buzz.mp3",
+				"volume_db": -10,
+				"loop": true
+			},
+			{
+				"type": "standing_clear"
+			},
+			{
+				"type": "camera_zoom",
+				"x": 550,
+				"y": 150,
+				"zoom": 1.5,
+				"duration": 1.0,
+				"wait": true
+			},
+			{
+				"type": "screen_color_clear",
+				"duration": 0.5,
+				"wait": true
+			},
+			{
+				"type": "camera_pan",
+				"x": 1500,
+				"y": 150,
+				"duration": 120.0,
+				"wait": false
+			},
+			{
+				"type": "story_dialogue",
+				"text": "건물 안쪽으로 조금 더 들어가자 긴 복도가 나타났다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "숲과 맞닿아 있는 건물이라고는 생각하기 어려울 정도로 내부는 익숙한 모습을 하고 있었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "벽면을 따라 깔린 타일."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "천장에 매달린 형광등."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그리고 복도 한쪽에 놓여 있는 자판기까지."
+			},
+			{
+				"type": "camera_reset",
+				"duration": 0.5,
+				"wait": false
+			},
+			{
+				"type": "standing",
+				"character": "pizzagom",
+				"emotion": "normal",
+				"position": "center"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "뭐야, 여기..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 어딘가 익숙한 벽의 색을 바라봤다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "이런 곳을 분명 본 적이 있었다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "야, 저기 봐."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석이 정면을 가리켰다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "복도 끝에는 엘리베이터가 한 대 있었다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "엘리베이터?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "이런 데 엘리베이터가 왜 있어?"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 엘리베이터 앞으로 다가갔다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "오래된 철제 문과 그 옆에 붙어 있는 호출 버튼."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "문 위에는 현재 위치를 표시해 주는 작은 표시등이 있었다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "설마 이거..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "잘하면 우리가 찾고 있던 길일지도 모르겠는데."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "방송실로 가는 길?"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 고개를 끄덕였다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "물론 확신할 수는 없었다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "근데 말이야."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "왜."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "걔네한테 동굴 이야기도 할 거냐?"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "당연하지."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "..."
+			},
+			{
+				"type": "standing",
+				"character": "pizzagom",
+				"emotion": "expressionless",
+				"position": "center"
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석이 입을 다물었다."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "당연하지."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "..."
+			},
+			{
+				"type": "standing",
+				"character": "pizzagom",
+				"emotion": "normal",
+				"position": "center"
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "아니, 그건 내가 이야기할게."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "피자곰",
+				"text": "내가 한 짓이잖아."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "그래."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 녀석의 얼굴을 바라봤다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "진지한 표정이었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 다시 엘리베이터를 바라보았다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그토록 찾아 헤맸던 방송실로 돌아갈 수 있는 길."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그러나 한 가지 마음에 걸리는 것이 있었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "조금 전 철문 앞에 서 있던 그 괴수."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석은 분명 우리를 따라 이곳까지 왔다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나무를 뿌리째 뽑아 버리고, 그 수많은 나무뿌리마저 끊어 내며 쫓아왔던 녀석이다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그런 녀석이 고작 낡은 철문 하나를 부수지 못했을 리가 없다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그렇다면..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "녀석은 이 안으로 들어올 수 없었던 걸까."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 엘리베이터 옆에 있는 호출 버튼을 바라봤다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "그리고 조심스럽게 버튼에 손을 가져갔다."
+			},
+			{
+				"type": "change_room",
+				"room": "dark_forest_door_03"
 			},
 			{
 				"type": "screen_color",
