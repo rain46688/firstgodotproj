@@ -12314,7 +12314,7 @@
 							},
 							{
 								"type": "text",
-								"text": "아 이제 다 보여."
+								"text": "아, 이제 다 보여."
 							},
 							{
 								"type": "text",
@@ -35731,7 +35731,7 @@
 															{
 																"type": "story_dialogue",
 																"name": "얼굴 달린 거목",
-																"text": "아 참, 그리고 발밑을 조심해라."
+																"text": "아, 참, 그리고 발밑을 조심해라."
 															},
 															{
 																"type": "story_dialogue",

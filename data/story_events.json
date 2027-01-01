@@ -3422,7 +3422,11 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "지금이 기회였다. 비겁하다는 걸 알아도, 이 순간만큼은 움직여야 했다."
+				"text": "지금이 기회였다. "
+			},
+			{
+				"type": "story_dialogue",
+				"text": "비겁하다는 걸 알아도, 이 순간만큼은 움직여야 했다."
 			},
 			{
 				"type": "story_dialogue",
@@ -3758,7 +3762,11 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "지금이 기회였다. 비겁하다는 걸 알아도, 이 순간만큼은 움직여야 했다."
+				"text": "지금이 기회였다. "
+			},
+			{
+				"type": "story_dialogue",
+				"text": "비겁하다는 걸 알아도, 이 순간만큼은 움직여야 했다."
 			},
 			{
 				"type": "story_dialogue",
@@ -4155,7 +4163,11 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "지금이 기회였다. 비겁하다는 걸 알아도, 이 순간만큼은 움직여야 했다."
+				"text": "지금이 기회였다. "
+			},
+			{
+				"type": "story_dialogue",
+				"text": "비겁하다는 걸 알아도, 이 순간만큼은 움직여야 했다."
 			},
 			{
 				"type": "story_dialogue",
@@ -15824,7 +15836,7 @@
 			},
 			{
 				"type": "camera_pan",
-				"x": 1500,
+				"x": 1150,
 				"y": 150,
 				"duration": 120.0,
 				"wait": false
@@ -15930,7 +15942,7 @@
 			{
 				"type": "sound",
 				"path": "res://sounds/hit_normal.mp3",
-				"volume_db": -10,
+				"volume_db": -5,
 				"wait": true
 			},
 			{
@@ -15940,7 +15952,7 @@
 			{
 				"type": "sound",
 				"path": "res://sounds/hit_normal.mp3",
-				"volume_db": -10,
+				"volume_db": -5,
 				"wait": true
 			},
 			{
@@ -16418,7 +16430,7 @@
 				"type": "sound",
 				"path": "res://sounds/impact_02.mp3",
 				"volume_db": 5,
-				"wait": false
+				"wait": true
 			},
 			{
 				"type": "background",
@@ -19402,7 +19414,7 @@
 			{
 				"type": "sound",
 				"path": "res://sounds/hit_normal.mp3",
-				"volume_db": 0,
+				"volume_db": -5,
 				"wait": false
 			},
 			{
@@ -19412,7 +19424,7 @@
 			{
 				"type": "sound",
 				"path": "res://sounds/hit_normal.mp3",
-				"volume_db": 0,
+				"volume_db": -5,
 				"wait": false
 			},
 			{
@@ -19441,7 +19453,7 @@
 			{
 				"type": "sound",
 				"path": "res://sounds/hit_normal.mp3",
-				"volume_db": 0,
+				"volume_db": -5,
 				"wait": false
 			},
 			{
@@ -21508,8 +21520,16 @@
 			{
 				"type": "bgm",
 				"path": "res://sounds/forest.mp3",
-				"volume_db": -5,
+				"volume_db": -10,
 				"loop": true
+			},
+			{
+				"type": "sound",
+				"id": "forest_insect",
+				"path": "res://sounds/insect_sound.mp3",
+				"volume_db": 0,
+				"loop": true,
+				"wait": false
 			},
 			{
 				"type": "background",
@@ -21527,6 +21547,10 @@
 			{
 				"type": "story_dialogue",
 				"text": "얼마 지나지 않아 여러 갈래로 나뉜 길이 나타났다."
+			},
+			{
+				"type": "stop_sound",
+				"id": "forest_insect"
 			},
 			{
 				"type": "story_dialogue",
@@ -21553,7 +21577,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "피자곰",
-				"text": "잠깐만 있어봐."
+				"text": "잠깐만 있어 봐."
 			},
 			{
 				"type": "story_dialogue",
@@ -21588,7 +21612,7 @@
 			},
 			{
 				"type": "camera_pan",
-				"x": 1500,
+				"x": 1150,
 				"y": 150,
 				"duration": 120.0,
 				"wait": false
@@ -21633,6 +21657,9 @@
 				"text": "딱히 모르겠는데."
 			},
 			{
+				"type": "stop_bgm"
+			},
+			{
 				"type": "standing",
 				"character": "pizzagom",
 				"emotion": "normal",
@@ -21655,9 +21682,6 @@
 			{
 				"type": "story_dialogue",
 				"text": "조금 전까지만 해도 귀에 거슬릴 정도로 들려오던 벌레들의 울음소리가 들리지 않았다."
-			},
-			{
-				"type": "stop_bgm"
 			},
 			{
 				"type": "story_dialogue",
@@ -21704,6 +21728,11 @@
 				"type": "standing_clear"
 			},
 			{
+				"type": "camera_reset",
+				"duration": 0.0,
+				"wait": true
+			},
+			{
 				"type": "background",
 				"path": "res://imgs/backgrounds/dark_forest_hallway_01.png"
 			},
@@ -21718,6 +21747,7 @@
 			},
 			{
 				"type": "sound",
+				"id": "footsteps_monster_01",
 				"path": "res://sounds/footsteps_monster.mp3",
 				"volume_db": 5,
 				"wait": false
@@ -21732,6 +21762,10 @@
 			},
 			{
 				"type": "story_dialogue",
+				"text": "번개 소리?"
+			},
+			{
+				"type": "story_dialogue",
 				"text": "나무가 쓰러졌나?"
 			},
 			{
@@ -21742,7 +21776,18 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "무언가가 다가오고 있었다."
+				"text": "아니다, 무언가가 다가오고 있었다."
+			},
+			{
+				"type": "sound",
+				"id": "footsteps_monster_02",
+				"path": "res://sounds/footsteps_monster.mp3",
+				"volume_db": 8,
+				"wait": false
+			},
+			{
+				"type": "story_dialogue",
+				"text": "자세히 보니..."
 			},
 			{
 				"type": "story_dialogue",
@@ -21750,15 +21795,13 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "처음에는 그저 나무들이 쓰러지고 있는 줄 알았다."
+				"text": "그리고 나무와 나무 사이로 무언가 거대한 것이 오고 있었다."
 			},
 			{
-				"type": "story_dialogue",
-				"text": "하지만 자세히 보니..."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "나무와 나무 사이로 무언가 거대한 것이 오고 있었다."
+				"type": "bgm",
+				"path": "res://sounds/bgm9.mp3",
+				"volume_db": 0,
+				"loop": true
 			},
 			{
 				"type": "portrait",
@@ -21780,14 +21823,16 @@
 				"wait": true
 			},
 			{
-				"type": "background",
-				"path": "res://imgs/events/forest_evil_chase_01.png"
+				"type": "stop_sound",
+				"id": "footsteps_monster_01"
 			},
 			{
-				"type": "bgm",
-				"path": "res://sounds/bgm9.mp3",
-				"volume_db": 0,
-				"loop": true
+				"type": "stop_sound",
+				"id": "footsteps_monster_02"
+			},
+			{
+				"type": "background",
+				"path": "res://imgs/events/forest_evil_chase_01.png"
 			},
 			{
 				"type": "screen_color_clear",
@@ -21833,7 +21878,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "사람의 얼굴을 억지로 잡아 늘여 놓은 듯한 기괴한 형상이었다."
+				"text": "사람의 얼굴을 억지로 잡아늘여 놓은 듯한 기괴한 형상이었다."
 			},
 			{
 				"type": "story_dialogue",
@@ -21841,7 +21886,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "그 안에는 크기도 모양도 제각각인 이빨들이 빼곡하게 들어차 있었다."
+				"text": "그 안에는 크기도 모양도 일정한 이빨들이 빼곡하게 들어차 있었다."
 			},
 			{
 				"type": "story_dialogue",
@@ -21864,7 +21909,7 @@
 				"type": "portrait",
 				"character": "pizzagom",
 				"emotion": "pain",
-				"text": "... 움직이지 마."
+				"text": "윽...!"
 			},
 			{
 				"type": "story_dialogue",
@@ -21905,12 +21950,15 @@
 			{
 				"type": "portrait",
 				"character": "pizzagom",
-				"emotion": "angry",
+				"emotion": "annoyed",
 				"text": "...?"
 			},
 			{
 				"type": "story_dialogue",
 				"text": "저 괴물이 이 숲에서 심장을 지니고 있는 녀석일까?"
+			},
+			{
+				"type": "stop_bgm"
 			},
 			{
 				"type": "story_dialogue",
@@ -21926,18 +21974,13 @@
 			{
 				"type": "portrait",
 				"character": "pizzagom",
-				"emotion": "normal",
+				"emotion": "angry",
 				"text": "피해!!!"
 			},
 			{
 				"type": "sound",
 				"path": "res://sounds/stomp_monster.mp3",
-				"volume_db": 5,
-				"wait": true
-			},
-			{
-				"type": "screen_color_clear",
-				"duration": 3.0,
+				"volume_db": 10,
 				"wait": true
 			},
 			{
@@ -21955,6 +21998,11 @@
 				"text": "땅이 깊게 파이고 사방으로 흙과 돌멩이들이 튀어 올랐다."
 			},
 			{
+				"type": "screen_color_clear",
+				"duration": 3.0,
+				"wait": true
+			},
+			{
 				"type": "story_dialogue",
 				"name": "나",
 				"text": "으윽...!"
@@ -21962,12 +22010,18 @@
 			{
 				"type": "sound",
 				"path": "res://sounds/stomp_monster_02.mp3",
-				"volume_db": 8,
+				"volume_db": 15,
 				"wait": true
 			},
 			{
 				"type": "story_dialogue",
 				"text": "몸을 일으킬 틈도 없이 반대쪽 앞발이 날아왔다."
+			},
+			{
+				"type": "sound",
+				"path": "res://sounds/impact_02.mp3",
+				"volume_db": 5,
+				"wait": true
 			},
 			{
 				"type": "sound",
@@ -22022,7 +22076,7 @@
 			{
 				"type": "standing",
 				"character": "pizzagom",
-				"emotion": "annoyed",
+				"emotion": "angry",
 				"position": "center"
 			},
 			{
@@ -22063,7 +22117,7 @@
 				"type": "sound",
 				"path": "res://sounds/impact_02.mp3",
 				"volume_db": 5,
-				"wait": false
+				"wait": true
 			},
 			{
 				"type": "sound",
@@ -22074,7 +22128,7 @@
 			{
 				"type": "portrait",
 				"character": "pizzagom",
-				"emotion": "normal",
+				"emotion": "angry",
 				"text": "뭐야, 씨...!"
 			},
 			{
@@ -22108,7 +22162,7 @@
 				"type": "sound",
 				"path": "res://sounds/slash.mp3",
 				"volume_db": 5,
-				"wait": false
+				"wait": true
 			},
 			{
 				"type": "screen_color",
@@ -22120,7 +22174,7 @@
 			{
 				"type": "sound",
 				"path": "res://sounds/hit_normal.mp3",
-				"volume_db": -10,
+				"volume_db": -5,
 				"wait": false
 			},
 			{
@@ -22216,8 +22270,9 @@
 			},
 			{
 				"type": "sound",
+				"id": "footsteps_monster_03",
 				"path": "res://sounds/stomp_monster.mp3",
-				"volume_db": 5,
+				"volume_db": 10,
 				"wait": false
 			},
 			{
@@ -22266,6 +22321,10 @@
 				"path": "res://imgs/backgrounds/dark_forest_hallway_01.png"
 			},
 			{
+				"type": "stop_sound",
+				"id": "footsteps_monster_03"
+			},
+			{
 				"type": "bgm",
 				"path": "res://sounds/bgm9.mp3",
 				"volume_db": 0,
@@ -22296,6 +22355,11 @@
 				"type": "story_dialogue",
 				"name": "나",
 				"text": "야, 너..."
+			},
+			{
+				"type": "story_dialogue",
+				"name": "나",
+				"text": "시지키도 않은 짓을..."
 			},
 			{
 				"type": "story_dialogue",
@@ -22333,7 +22397,7 @@
 			{
 				"type": "sound",
 				"path": "res://sounds/stomp_monster.mp3",
-				"volume_db": 5,
+				"volume_db": 10,
 				"wait": true
 			},
 			{
@@ -22347,12 +22411,12 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "나는 발밑에 떨어져 있던 돌멩이를 집어 던졌다."
+				"text": "나는 발밑에 떨어져 있던 돌멩이를 집어던졌다."
 			},
 			{
 				"type": "sound",
 				"path": "res://sounds/stomp_monster_02.mp3",
-				"volume_db": 5,
+				"volume_db": 15,
 				"wait": true
 			},
 			{
@@ -22382,7 +22446,7 @@
 			{
 				"type": "sound",
 				"path": "res://sounds/stomp_monster_02.mp3",
-				"volume_db": 5,
+				"volume_db": 15,
 				"wait": true
 			},
 			{
@@ -22399,7 +22463,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "나는 녀석을 밟고 뛰어올랐다."
+				"text": "나는 괴수의 앞다리를 밟고 뛰어올랐다."
 			},
 			{
 				"type": "story_dialogue",
@@ -22413,7 +22477,7 @@
 				"type": "sound",
 				"path": "res://sounds/slash.mp3",
 				"volume_db": 5,
-				"wait": false
+				"wait": true
 			},
 			{
 				"type": "screen_color",
@@ -22435,6 +22499,12 @@
 			{
 				"type": "story_dialogue",
 				"text": "손잡이가 닿을 때까지."
+			},
+			{
+				"type": "sound",
+				"path": "res://sounds/blood_sound.mp3",
+				"volume_db": 5,
+				"wait": true
 			},
 			{
 				"type": "story_dialogue",
@@ -22506,7 +22576,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "나는 무기에서 손을 놓고 바닥으로 떨어졌다."
+				"text": "나는 무기를 쥔 손에서 힘을 빼고 바닥으로 떨어졌다."
 			},
 			{
 				"type": "story_dialogue",
@@ -22536,11 +22606,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "이건 안 되겠다."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "..."
+				"text": "...끝인가."
 			},
 			{
 				"type": "story_dialogue",
@@ -22572,6 +22638,12 @@
 				"path": "res://sounds/squeeze_sound_02.mp3",
 				"volume_db": 5,
 				"wait": true
+			},
+			{
+				"type": "bgm",
+				"path": "res://sounds/bgm3.mp3",
+				"volume_db": 0,
+				"loop": true
 			},
 			{
 				"type": "screen_color_clear",
@@ -22638,7 +22710,28 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "지금이 기회였다. 나는 서둘러 피자곰에게 달려갔다."
+				"text": "괴수가 몸부림을 치자 녀석의 몸에 박혀 있던 내 무기가 바닥으로 떨어졌다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 재빨리 무기를 주워 들었다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "지금이 기회였다."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "나는 서둘러 피자곰에게 달려갔다."
+			},
+			{
+				"type": "stop_bgm"
+			},
+			{
+				"type": "bgm",
+				"path": "res://sounds/bgm9.mp3",
+				"volume_db": 0,
+				"loop": true
 			},
 			{
 				"type": "screen_color",
@@ -22688,7 +22781,7 @@
 			{
 				"type": "sound",
 				"path": "res://sounds/stomp_monster.mp3",
-				"volume_db": 0,
+				"volume_db": 10,
 				"wait": true
 			},
 			{
@@ -22767,7 +22860,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "눈을 감은 채 축 늘어져 있는 얼굴."
+				"text": "눈을 감은 채 축 늘어져 있는 녀석."
 			},
 			{
 				"type": "story_dialogue",
@@ -22790,6 +22883,9 @@
 				"type": "story_dialogue",
 				"name": "나",
 				"text": "그러게 왜 쓸데없는 짓을 해서..."
+			},
+			{
+				"type": "stop_bgm"
 			},
 			{
 				"type": "bgm",
@@ -23029,7 +23125,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "녀석이 넝쿨에서 완전히 벗어난 것 같다."
+				"text": "괴수가 넝쿨에서 완전히 벗어난 모양이었다."
 			},
 			{
 				"type": "story_dialogue",
@@ -23077,7 +23173,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "나무들 사이로 희미한 건물이 보였다."
+				"text": "나무들 사이로 건물의 윤곽이 희미하게 보였다."
 			},
 			{
 				"type": "story_dialogue",
@@ -23222,7 +23318,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "우리는 철문에서 떨어진 좌우 벽바닥에 주저앉았다."
+				"text": "우리는 철문 너머 양옆의 벽에 등을 기대고 주저앉았다."
 			},
 			{
 				"type": "story_dialogue",
@@ -23246,7 +23342,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "나는 다시 일어나 주변을 살폈다."
+				"text": "나는 다시 주변을 살폈다."
 			},
 			{
 				"type": "story_dialogue",
@@ -23289,8 +23385,14 @@
 				"loop": true
 			},
 			{
+				"type": "sound",
+				"path": "res://sounds/enemy_encounter.mp3",
+				"volume_db": 0,
+				"wait": false
+			},
+			{
 				"type": "screen_color_clear",
-				"duration": 3.0,
+				"duration": 0.1,
 				"wait": true
 			},
 			{
@@ -23345,6 +23447,13 @@
 				"text": "괴수의 몸에 아직까지 감겨 있던 나무뿌리들이 검게 타들어 가고 있었다."
 			},
 			{
+				"type": "screen_color",
+				"color": "#000000",
+				"alpha": 1.0,
+				"duration": 0.1,
+				"wait": true
+			},
+			{
 				"type": "story_dialogue",
 				"name": "나",
 				"text": "..."
@@ -23362,7 +23471,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "나는 녀석의 왼쪽 눈을 살폈다."
+				"text": "나는 녀석의 왼쪽 눈을 살폈었다."
 			},
 			{
 				"type": "story_dialogue",
@@ -23377,13 +23486,6 @@
 				"text": "처음 마주쳤을 때와 마찬가지로 그저 새까만 구멍이 뚫려 있을 뿐이었다."
 			},
 			{
-				"type": "screen_color",
-				"color": "#000000",
-				"alpha": 1.0,
-				"duration": 0.1,
-				"wait": true
-			},
-			{
 				"type": "sound",
 				"path": "res://sounds/footsteps_monster.mp3",
 				"volume_db": -5,
@@ -23394,21 +23496,30 @@
 				"path": "res://imgs/backgrounds/swimming_pool_huge_hall_door_01.png"
 			},
 			{
-				"type": "screen_color_clear",
-				"duration": 0.5,
-				"wait": true
+				"type": "stop_bgm"
 			},
 			{
 				"type": "story_dialogue",
 				"text": "잠시 후."
 			},
 			{
-				"type": "story_dialogue",
-				"text": "철창 너머에는 다시 짙은 어둠만이 남았다."
+				"type": "screen_color_clear",
+				"duration": 3.0,
+				"wait": true
+			},
+			{
+				"type": "bgm",
+				"path": "res://sounds/light_buzz.mp3",
+				"volume_db": -10,
+				"loop": true
 			},
 			{
 				"type": "story_dialogue",
 				"text": "..."
+			},
+			{
+				"type": "story_dialogue",
+				"text": "철창 너머에는 다시 짙은 어둠만이 남았다."
 			},
 			{
 				"type": "standing",
@@ -23429,7 +23540,7 @@
 			{
 				"type": "standing",
 				"character": "pizzagom",
-				"emotion": "expressionless",
+				"emotion": "pain",
 				"position": "center"
 			},
 			{
@@ -23485,11 +23596,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "나",
-				"text": "어떻게 잡아야 되냐, 저걸..."
-			},
-			{
-				"type": "story_dialogue",
-				"text": "심장을 가지고 있는 녀석이면 그럴 가치가 있지."
+				"text": "심장을 가지고 있는 녀석이면 그럴 가치가 있어."
 			},
 			{
 				"type": "story_dialogue",
@@ -23530,7 +23637,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "나",
-				"text": "수영장의 관리자라는 녀석?"
+				"text": "아, 관리자라는 녀석?"
 			},
 			{
 				"type": "story_dialogue",
@@ -23540,7 +23647,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "피자곰",
-				"text": "걔는 진짜 사람이었다며."
+				"text": "걔는 사람이었다며."
 			},
 			{
 				"type": "story_dialogue",
@@ -23567,7 +23674,7 @@
 			},
 			{
 				"type": "story_dialogue",
-				"text": "대화를 나눌 수도 있었고, 자신이 살아온 이야기를 들려주기도 했다."
+				"text": "대화를 나눌 수도 있었고, 자신의 이야기를 들려주기도 했다."
 			},
 			{
 				"type": "story_dialogue",
@@ -23603,12 +23710,6 @@
 								"type": "story_dialogue",
 								"name": "나",
 								"text": "어쩌면..."
-							},
-							{
-								"type": "standing",
-								"character": "pizzagom",
-								"emotion": "normal",
-								"position": "center"
 							},
 							{
 								"type": "story_dialogue",
@@ -23788,7 +23889,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "피자곰",
-				"text": "아니, 그러니깐 넌 왜 그랬는데?"
+				"text": "아니, 그러니까 넌 왜 그랬는데?"
 			},
 			{
 				"type": "story_dialogue",
@@ -23798,17 +23899,17 @@
 			{
 				"type": "story_dialogue",
 				"name": "나",
-				"text": "넌 왜 그랬는데?"
+				"text": "그럼 넌 왜 그랬는데?"
 			},
 			{
 				"type": "story_dialogue",
 				"name": "피자곰",
-				"text": "네가 뭘?"
+				"text": "내가 뭘?"
 			},
 			{
 				"type": "story_dialogue",
 				"name": "나",
-				"text": "아까 나 뒤질뻔할때 네가 잡아당겼잖아."
+				"text": "아까 나 뒤질 뻔할 때 네가 잡아당겼잖아."
 			},
 			{
 				"type": "story_dialogue",
@@ -23905,7 +24006,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "나",
-				"text": "머갸?"
+				"text": "뭐가?"
 			},
 			{
 				"type": "story_dialogue",
@@ -23978,7 +24079,7 @@
 			{
 				"type": "story_dialogue",
 				"name": "피자곰",
-				"text": "안해!"
+				"text": "안 해!"
 			},
 			{
 				"type": "story_dialogue",
@@ -23994,7 +24095,7 @@
 			},
 			{
 				"type": "background",
-				"path": "res://imgs/events/school_stairs_hall_elevator_01.png"
+				"path": "res://imgs/backgrounds/school_stairs_hall_elevator_01.png"
 			},
 			{
 				"type": "stop_bgm"
@@ -24002,7 +24103,7 @@
 			{
 				"type": "bgm",
 				"path": "res://sounds/light_buzz.mp3",
-				"volume_db": -10,
+				"volume_db": -5,
 				"loop": true
 			},
 			{
@@ -24023,7 +24124,7 @@
 			},
 			{
 				"type": "camera_pan",
-				"x": 1500,
+				"x": 1150,
 				"y": 150,
 				"duration": 120.0,
 				"wait": false
@@ -24049,6 +24150,13 @@
 				"text": "그리고 복도 한쪽에 놓여 있는 자판기까지."
 			},
 			{
+				"type": "screen_color",
+				"color": "#000000",
+				"alpha": 1.0,
+				"duration": 0.1,
+				"wait": true
+			},
+			{
 				"type": "camera_reset",
 				"duration": 0.5,
 				"wait": false
@@ -24058,6 +24166,11 @@
 				"character": "pizzagom",
 				"emotion": "normal",
 				"position": "center"
+			},
+			{
+				"type": "screen_color_clear",
+				"duration": 0.5,
+				"wait": true
 			},
 			{
 				"type": "story_dialogue",
@@ -24177,11 +24290,6 @@
 			},
 			{
 				"type": "story_dialogue",
-				"name": "나",
-				"text": "당연하지."
-			},
-			{
-				"type": "story_dialogue",
 				"name": "피자곰",
 				"text": "..."
 			},
@@ -24213,6 +24321,21 @@
 			{
 				"type": "story_dialogue",
 				"text": "진지한 표정이었다."
+			},
+			{
+				"type": "screen_color",
+				"color": "#000000",
+				"alpha": 1.0,
+				"duration": 0.1,
+				"wait": true
+			},
+			{
+				"type": "standing_clear"
+			},
+			{
+				"type": "screen_color_clear",
+				"duration": 0.5,
+				"wait": true
 			},
 			{
 				"type": "story_dialogue",
@@ -24259,15 +24382,18 @@
 				"text": "그리고 조심스럽게 버튼에 손을 가져갔다."
 			},
 			{
-				"type": "change_room",
-				"room": "dark_forest_door_03"
-			},
-			{
 				"type": "screen_color",
 				"color": "#000000",
 				"alpha": 1.0,
 				"duration": 0.1,
 				"wait": true
+			},
+			{
+				"type": "stop_bgm"
+			},
+			{
+				"type": "change_room",
+				"room": "dark_forest_elevator_01"
 			},
 			{
 				"type": "show_game_ui"
